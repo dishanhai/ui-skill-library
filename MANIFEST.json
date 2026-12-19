@@ -1,0 +1,114 @@
+{
+  "name": "GTSH UI Skill Library",
+  "slug": "ui-skill-library",
+  "version": "1.0.0",
+  "created_utc": "2026-12-19T16:35:32.3498482Z",
+  "purpose": "Portable Codex skill bundle for Star Lifter and Humanistic Editorial UI routing",
+  "skills": [
+    "gtsh-ui-style-library",
+    "star-lifter-ui",
+    "humanistic-editorial-ui"
+  ],
+  "files": [
+    {
+      "path": "artwork/asteria-long-form.png",
+      "bytes": 5923518,
+      "sha256": "93dab9893dc5b7220fd4459a5a967989e064648e16274722e6458350d23da8d3"
+    },
+    {
+      "path": "artwork/millennium-long-form.png",
+      "bytes": 866595,
+      "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
+    },
+    {
+      "path": "artwork/SOURCES.md",
+      "bytes": 793,
+      "sha256": "c88a031d52448e88bd0f99fe74aea7a11740579a123139ea3e570bed52a1579f"
+    },
+    {
+      "path": "gtsh-ui-style-library/agents/openai.yaml",
+      "bytes": 258,
+      "sha256": "fb5634bdbbe5d4a7fdbf21b1e607aaa7f696ce91664c275a8c1198aec9e4fda8"
+    },
+    {
+      "path": "gtsh-ui-style-library/SKILL.md",
+      "bytes": 4264,
+      "sha256": "5efc25e87fa3b06e18db53ae66333967d0efee0a4631d8dd88654b20cd828234"
+    },
+    {
+      "path": "humanistic-editorial-ui/agents/openai.yaml",
+      "bytes": 323,
+      "sha256": "9001781768af4886a46cc9c21a85bf45960de10ecca40e27e3f4547362b16f51"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/editorial.css",
+      "bytes": 5712,
+      "sha256": "0769ef26d14b6bf29858d6aa913489576b6fad36619ec75256095e6e6938a8a8"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/icons.svg",
+      "bytes": 7543,
+      "sha256": "4129595f10b4253702781a749c3d5e328c4f3111b433d00eb724533d7d813f50"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/index.html",
+      "bytes": 35209,
+      "sha256": "f1f74aa129a58ff79bb67a7ac755114615e083c83e7086c053c120692eb01ffd"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/landscape.svg",
+      "bytes": 44938,
+      "sha256": "d7243347fee2698901f4da7bbefe06485d2feb095e9f582a65ae8daa0a9add10"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/motion.html",
+      "bytes": 6706,
+      "sha256": "6bfb80986d814ae34f35d9a7483d6756ff00718707e92703edd388bd24515f78"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/motion.js",
+      "bytes": 9663,
+      "sha256": "207116cae1d75649a0062b0d4ed8c85eb9ee3fdd44109ad57de257ee62a5260f"
+    },
+    {
+      "path": "humanistic-editorial-ui/assets/night.svg",
+      "bytes": 44657,
+      "sha256": "17441b2ec63e42754912c83f8545a46fe0e64e58c4e4f2551df4703c4390b3b4"
+    },
+    {
+      "path": "humanistic-editorial-ui/references/composition.md",
+      "bytes": 5588,
+      "sha256": "a9a0731e7a385e6ed4d87fa100779be5f6f4d69651e7bf8769d0d8c937e8aa28"
+    },
+    {
+      "path": "humanistic-editorial-ui/references/organic-motion.md",
+      "bytes": 6246,
+      "sha256": "8ecc5b34e6d8109bb9f0716b9e92b69317d74ac71f74ee651493dcdfa3fbde52"
+    },
+    {
+      "path": "humanistic-editorial-ui/SKILL.md",
+      "bytes": 10271,
+      "sha256": "ab16ff43f0231837f90ea3d8acc07366e85a21cc9027b0f746b72949183f7c45"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1908,
+      "sha256": "d0bb124626d7d71ace1e1e5ac7b8a3921f861162c52457a5e8d37a5d0a865f68"
+    },
+    {
+      "path": "star-lifter-ui/agents/openai.yaml",
+      "bytes": 307,
+      "sha256": "b33c53541e010da887d84f3c339c333f98eb44e876bbc71ce0dd2170759136ff"
+    },
+    {
+      "path": "star-lifter-ui/references/scenes.md",
+      "bytes": 6132,
+      "sha256": "c563cb420df870a8e9943f499133014fb2e74a79a70acbf8bb21d93daeaad37b"
+    },
+    {
+      "path": "star-lifter-ui/SKILL.md",
+      "bytes": 5788,
+      "sha256": "1762ea05e0f325d475879e4875c57609b9f4f7017676452090d46759404adf54"
+    }
+  ]
+}

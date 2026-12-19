@@ -1,0 +1,4 @@
+interface:
+  display_name: "摘星者 UI 风格"
+  short_description: "以恒星巨构、航天仪表与工业排版设计摘星者终端、配方和诊断界面"
+  default_prompt: "使用 $star-lifter-ui 为摘星者主控终端设计一版兼顾巨构观测、工况读数和启停操作的布局。"
