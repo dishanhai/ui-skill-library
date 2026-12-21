@@ -4,7 +4,7 @@ A portable Codex skill bundle for GTSH interface work. The package keeps the two
 
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
 - `star-lifter-ui/` — Star Lifter machine-terminal, observation, recipe, and diagnostic language (copied from the local skill source without edits).
-- `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, and organic-motion references (copied from the local skill source without edits).
+- `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
 - `artwork/` — two completed long-form PNG references and provenance notes. Artwork is optional reference material, not a claim of live-runtime acceptance.
 
 ## Install
@@ -25,4 +25,4 @@ Star Lifter owns machine-terminal hierarchy, 3D observation, production data, re
 
 ## Validation
 
-The package was assembled from the local skill sources, scanned for absolute paths and credential-like strings, and excludes videos, ZIPs, fonts, and large project/build trees. Source directories were not modified.
+`MANIFEST.json` records the byte size and SHA-256 of each published file except the manifest itself. Verify against Git blobs before checkout line-ending conversion. The package excludes videos, ZIPs, fonts, and large project/build trees.
