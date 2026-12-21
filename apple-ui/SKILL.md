@@ -18,6 +18,7 @@ Make the task obvious, the content easy to read, and the next interaction predic
 - Native Apple app ⇒ system components ≻ custom replicas. Check target versions before relying on new materials or symbols. Older OS ⇒ keep the native appearance and equivalent functions.
 - Apple-inspired web, game or other host ⇒ keep its controls, units, fonts, input model and accessibility APIs. Translate hierarchy and behavior. ¬imitate system chrome or bundle Apple assets. A product showcase can use prominent imagery and short copy. Keep operational screens efficient.
 - For platform metrics, material decisions or a standards audit, read the relevant sections of [HIG guidance](references/hig.md). For a redesign across hosts, see [worked decisions](references/examples.md). Verify version-sensitive claims against the linked Apple pages.
+- For a working example of media controls, touch gestures or adaptive materials, open [Sonora](assets/sonora/index.html) locally and follow the [interaction checks](references/examples.md#sonora). Read only the relevant CSS or JavaScript. Keep the example's imagery, player layout and timing specific to that task.
 
 ## §2 Compose from the task outward
 
@@ -37,6 +38,7 @@ Make the task obvious, the content easy to read, and the next interaction predic
 - **Type** · Assign roles before sizes. Title names the place, headline identifies the object, body carries the task, secondary text adds context. Prefer system styles and readable weights. Larger text ⇒ wrap → stack → disclose secondary detail. Preserve essential values and actions.
 - **Shape** · Reuse host control shapes. For custom nested contours, align corner centers where practical. A pill suggests an action or selection. Avoid turning every label into one.
 - **Color** · Use semantic foreground, background, separator, accent and status roles. Give the likely safe action visual priority when one exists. Pair status color with text or a meaningful symbol. Check both appearances on the actual background.
+- **Sheets** · Distinguish a floating menu from a reading surface. For a dark settings sheet, start with a neutral base, a slightly lighter group and a distinct selected control. Separate primary and secondary text by luminance. Reserve tint for meaningful actions. Compare the sheet over both warm and cool scenes to catch unwanted color casts.
 - **Symbols ∧ words** · Match glyph weight and scale to adjacent text. Ambiguous icon ⇒ add a short verb or object name. Supply an accessible name for icon-only actions. Localize labels, reading order and directional symbols.
 
 ## §3 Assign depth by function
@@ -52,6 +54,7 @@ Make the task obvious, the content easy to read, and the next interaction predic
 - Press ⇒ immediate visible state. Keyboard ⇒ logical traversal ∧ visible focus. Gesture ⇒ accessible alternative. Drag ⇒ follow input → preview target → validate release. Cancel ⇒ restore the starting state.
 - Remote action ⇒ pending → confirmed success or actionable error. Preserve input on failure. Prevent duplicate submissions. Destructive action ⇒ explain scope, offer undo where reliable, confirm irreversible loss with a safe exit. ¬make destruction the default.
 - Δ location or state ⇒ show what changed and where it went. Keep transitions brief, interruptible and consistent with the gesture. Reduce Motion ⇒ remove large travel, parallax and bounce. Retain the final state, focus and feedback without motion.
+- Live indicators ⇒ derive them from the state they describe. Preview ≠ commit. Muted ≠ paused. Hidden or reduced motion ⇒ stop decorative updates while preserving the underlying task and its accessible status.
 
 ## §5 Deliver evidence
 
