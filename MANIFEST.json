@@ -3,13 +3,34 @@
   "slug": "ui-skill-library",
   "version": "1.0.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable Codex skill bundle for Star Lifter and Humanistic Editorial UI routing",
+  "purpose": "Portable Codex skills for Apple UI design and GTSH routing between Star Lifter and Humanistic Editorial",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
-    "humanistic-editorial-ui"
+    "humanistic-editorial-ui",
+    "apple-ui"
   ],
   "files": [
+    {
+      "path": "apple-ui/agents/openai.yaml",
+      "bytes": 259,
+      "sha256": "c1ae8080690b94c99e35d53f04795a443636b7c45147e381a0fc13fa172c2d71"
+    },
+    {
+      "path": "apple-ui/references/examples.md",
+      "bytes": 2927,
+      "sha256": "09e3b147aa50ae3f1236f7a7f7a93d839eabb3ab480897fce135731d1327ddb9"
+    },
+    {
+      "path": "apple-ui/references/hig.md",
+      "bytes": 6101,
+      "sha256": "664d7ea6b3b171d5bd56deb276d482209cf3bc8254e9e2535b39306b8a09c0db"
+    },
+    {
+      "path": "apple-ui/SKILL.md",
+      "bytes": 6763,
+      "sha256": "f40998637d735bfdbb0ee2a2b5370cf815f430bf498d55faf97a916e950e8cc8"
+    },
     {
       "path": "artwork/asteria-long-form.png",
       "bytes": 5923518,
@@ -97,8 +118,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1997,
-      "sha256": "41121ebc5034deb9323c8f2e075f06848fdcd2344942193e2aa7eadc35b59a24"
+      "bytes": 2560,
+      "sha256": "ab4655b6f25f3e253937af4f54181391513568a32e8f99d5e2c64f58e6a12498"
     },
     {
       "path": "star-lifter-ui/agents/openai.yaml",
