@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub UI"
+  short_description: "按 GitHub Primer 设计、实现和审查产品界面，支持中文与局部改造"
+  default_prompt: "用 $github-ui 把现有任务列表改成 GitHub Issues 风格，保留原有行为，验证窄屏和深色模式。"

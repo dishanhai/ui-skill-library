@@ -3,20 +3,21 @@
   "slug": "ui-skill-library",
   "version": "1.0.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable Codex skills for Apple, Google, and Microsoft UI design and GTSH routing between Star Lifter and Humanistic Editorial",
+  "purpose": "Portable Codex skills for Apple, Google, Microsoft, and GitHub UI design and GTSH routing between Star Lifter and Humanistic Editorial",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
     "humanistic-editorial-ui",
     "apple-ui",
     "google-ui",
-    "microsoft-fluent"
+    "microsoft-fluent",
+    "github-ui"
   ],
   "files": [
     {
       "path": "README.md",
-      "bytes": 4284,
-      "sha256": "bd0be5b9b3c3135baf1466d24ec567a3072fc6887f9e7980d1c04ae3591b8b5b"
+      "bytes": 4831,
+      "sha256": "204c27310267d6d41e3c308d1758d9059285d452f4448a3304a493cf4763d469"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -122,6 +123,161 @@
       "path": "artwork/millennium-long-form.png",
       "bytes": 866595,
       "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
+    },
+    {
+      "path": "github-ui/SKILL.md",
+      "bytes": 6000,
+      "sha256": "fee29de2dd9c849d1820576985f98ab367bf88a959cc49a97e841843438b8bb6"
+    },
+    {
+      "path": "github-ui/agents/openai.yaml",
+      "bytes": 285,
+      "sha256": "19e0e91dc66b1a8434f03eb827530ddd9aaaba7f047b618f9886eae8c0d3559b"
+    },
+    {
+      "path": "github-ui/assets/issues.html",
+      "bytes": 13541,
+      "sha256": "3a2a8c1a80e056ac7a91e9de0f0f53169668bc95188f666735f47db5546e1759"
+    },
+    {
+      "path": "github-ui/assets/issues.js",
+      "bytes": 9394,
+      "sha256": "ea360de7f350abdf27faaff63530ad5045d5aecbd18dedc25d2bc5f925c19b13"
+    },
+    {
+      "path": "github-ui/assets/primer-LICENSE.txt",
+      "bytes": 1078,
+      "sha256": "e63582a78dddebe610b6cb59f0e7f5f761c1bb6a1c9551443beddc64fe525c3a"
+    },
+    {
+      "path": "github-ui/assets/theme.css",
+      "bytes": 1304,
+      "sha256": "afa370b1b337c850e40dff86537b339d2b273dec79a37fbf3b5f2fa4e1685f19"
+    },
+    {
+      "path": "github-ui/references/access.md",
+      "bytes": 6125,
+      "sha256": "b7dedd55b52370830bae4363d35d351824e823bcb83be6181e1f8a55379e2e49"
+    },
+    {
+      "path": "github-ui/references/actions.md",
+      "bytes": 4402,
+      "sha256": "f768cbaadd790af37eab70e795c5ccc59569e322ee9277e39353740dc760f53f"
+    },
+    {
+      "path": "github-ui/references/audit.md",
+      "bytes": 5584,
+      "sha256": "74a621bc9ea4d69f8415b86056983d23dc87ae92aa0488bad7fcd12aab8806dc"
+    },
+    {
+      "path": "github-ui/references/brief.md",
+      "bytes": 5858,
+      "sha256": "49c25f3e6119c0f24aee5655671e2d73d7dcf15d2f0e417f834943f0c07290d1"
+    },
+    {
+      "path": "github-ui/references/charts.md",
+      "bytes": 1852,
+      "sha256": "63350f6502f110bd61859db565469a3b617722522fec7ca714c139d846de6786"
+    },
+    {
+      "path": "github-ui/references/code.md",
+      "bytes": 4338,
+      "sha256": "cd02afd3af5914d17dd34540d136266aefba7561cee5291caa91cf58754d5510"
+    },
+    {
+      "path": "github-ui/references/color.md",
+      "bytes": 5469,
+      "sha256": "fed4090cc020578a60478c463533371a85dcbba9fff0f5f164e1dbbf16fc07bf"
+    },
+    {
+      "path": "github-ui/references/community.md",
+      "bytes": 4629,
+      "sha256": "3be6d4a1877e83c85d47c8a13a8eb99f81fb90e1d7eb57808c69dc11bfd05abd"
+    },
+    {
+      "path": "github-ui/references/content.md",
+      "bytes": 5892,
+      "sha256": "ea01d43f456651f6784cb363ea5658d5fee16cadd787acabb73f51a1ffdef008"
+    },
+    {
+      "path": "github-ui/references/controls.md",
+      "bytes": 7481,
+      "sha256": "ea93399cf18d71067c45b1f569121816bfb01eb8513b303689b1cb49e4cd41cf"
+    },
+    {
+      "path": "github-ui/references/feedback.md",
+      "bytes": 6038,
+      "sha256": "002baf5f8216e45621317a04effc3843a7c45427a3646ce0f908940d2f3fe749"
+    },
+    {
+      "path": "github-ui/references/inbox.md",
+      "bytes": 2495,
+      "sha256": "96172b29f76d45e713c9ffbe819919c91d524ecb8dbe74828b343e1d9fe38765"
+    },
+    {
+      "path": "github-ui/references/issues.md",
+      "bytes": 5793,
+      "sha256": "b9717c5acedc5482ec03ce224ae03fe30040c03280c1a6a6277d67150c6866af"
+    },
+    {
+      "path": "github-ui/references/layout.md",
+      "bytes": 5713,
+      "sha256": "b7e6ef1c68f3be5b800c04d372394926fc200819aa09ac961a6c2595861cca53"
+    },
+    {
+      "path": "github-ui/references/motion.md",
+      "bytes": 4561,
+      "sha256": "ff992e3b6faf64670a185a9df6f393800b3122b99451aa880f2e43ac929d7b7f"
+    },
+    {
+      "path": "github-ui/references/platform.md",
+      "bytes": 6127,
+      "sha256": "3a7d500e3fa3bc86208e2664457fa4d78428917e54f2b155b5166ff36a20d5c0"
+    },
+    {
+      "path": "github-ui/references/projects.md",
+      "bytes": 4622,
+      "sha256": "f3cef1df133a1c58a686063d32b4cfa9deec3265ec9f562cdb9b280491d33165"
+    },
+    {
+      "path": "github-ui/references/query.md",
+      "bytes": 4765,
+      "sha256": "860ab72e9571ca71a39f5a7e3dc5c239c48a125d815c532ec4791c65f382183b"
+    },
+    {
+      "path": "github-ui/references/release.md",
+      "bytes": 4001,
+      "sha256": "90a68f26213dff5e8b10ee0079f7c246e3766aef26168a52cab75af7f5e38667"
+    },
+    {
+      "path": "github-ui/references/review.md",
+      "bytes": 5614,
+      "sha256": "81ce6431388c2737d4467331316c253a1bdf682084ba39e1a08b024cc442940c"
+    },
+    {
+      "path": "github-ui/references/settings.md",
+      "bytes": 3689,
+      "sha256": "456f651a5b1f07fe01b43c135e1aea052c7689d674fde062afd909e66b3b1b9b"
+    },
+    {
+      "path": "github-ui/references/surfaces.md",
+      "bytes": 4753,
+      "sha256": "c1678c7d55d79bbba093df4f35f489eb062a204d963b62d85d145e3424396fe3"
+    },
+    {
+      "path": "github-ui/references/visual.md",
+      "bytes": 5941,
+      "sha256": "fd8825921264d2d68d114460911dcb04d9f94cef417e61ac328665a793c59f7a"
+    },
+    {
+      "path": "github-ui/scripts/contrast.py",
+      "bytes": 2494,
+      "sha256": "18179caea798a41c30da2eda0836c81ee795cd93df0579d102f852e241cd9ac9"
+    },
+    {
+      "path": "github-ui/scripts/pick.py",
+      "bytes": 6059,
+      "sha256": "5722144efde2816435800cb0af418ad5b3d71570cda33df69ecc46200470bf36"
     },
     {
       "path": "google-ui/SKILL.md",

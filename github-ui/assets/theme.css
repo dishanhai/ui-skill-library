@@ -1,0 +1,51 @@
+/* GitHub UI example · values based on @primer/primitives 11.10.1.
+   Attribute belongs on the skin root. All names below are local aliases.
+   The primary hover/press and strong edge are adapted for contrast. */
+[data-ghui="light"] {
+  color-scheme: light;
+  --gh-canvas: #ffffff;
+  --gh-subtle: #f6f8fa;
+  --gh-inset: #f6f8fa;
+  --gh-float: #ffffff;
+  --gh-line: #d1d9e0;
+  --gh-edge: #6e7781;
+  --gh-ink: #1f2328;
+  --gh-muted: #59636e;
+  --gh-link: #0969da;
+  --gh-good: #1a7f37;
+  --gh-warn: #9a6700;
+  --gh-bad: #d1242f;
+  --gh-done: #8250df;
+  --gh-mark: #fd8c73;
+  --gh-control: #f6f8fa;
+  --gh-hover: #eff2f5;
+  --gh-press: #e6eaef;
+  --gh-primary: #1f883d;
+  --gh-primary-hover: #1c8139;
+  --gh-primary-press: #197935;
+  --gh-on-primary: #ffffff;
+}
+[data-ghui="dark"] {
+  color-scheme: dark;
+  --gh-canvas: #0d1117;
+  --gh-subtle: #151b23;
+  --gh-inset: #010409;
+  --gh-float: #010409;
+  --gh-line: #3d444d;
+  --gh-edge: #808b97;
+  --gh-ink: #f0f6fc;
+  --gh-muted: #9198a1;
+  --gh-link: #4493f8;
+  --gh-good: #3fb950;
+  --gh-warn: #d29922;
+  --gh-bad: #f85149;
+  --gh-done: #ab7df8;
+  --gh-mark: #f78166;
+  --gh-control: #212830;
+  --gh-hover: #262c36;
+  --gh-press: #2a313c;
+  --gh-primary: #238636;
+  --gh-primary-hover: #1f7c33;
+  --gh-primary-press: #196c2c;
+  --gh-on-primary: #ffffff;
+}
