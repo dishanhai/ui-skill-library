@@ -1,0 +1,48 @@
+{
+  "about": "Original Google-inspired web fallback. Tunable examples, not a Google token export. Number fields use the units in their group names.",
+  "schemes": {
+    "light": {
+      "canvas": "#F8FAFD", "sheet": "#FFFFFF", "low": "#F0F4F9", "high": "#E8EDF5",
+      "ink": "#1F1F1F", "sub": "#444746", "line": "#C4C7C5", "edge": "#707577",
+      "primary": "#0B57D0", "on-primary": "#FFFFFF", "accent": "#D3E3FD", "on-accent": "#062E6F",
+      "support": "#E9E3FF", "on-support": "#392272", "focus": "#0A50BD",
+      "danger": "#B3261E", "on-danger": "#FFFFFF", "danger-soft": "#FCE8E6", "on-danger-soft": "#7A1B16",
+      "success": "#126333", "inverse": "#303134", "on-inverse": "#F2F2F2", "inverse-action": "#A8C7FA",
+      "signal-a": "#4285F4", "signal-b": "#8965E0", "signal-c": "#C15C93"
+    },
+    "dark": {
+      "canvas": "#131314", "sheet": "#1E1F20", "low": "#242629", "high": "#2F3237",
+      "ink": "#E3E3E3", "sub": "#C4C7C5", "line": "#444746", "edge": "#929699",
+      "primary": "#A8C7FA", "on-primary": "#062E6F", "accent": "#0842A0", "on-accent": "#D3E3FD",
+      "support": "#45366B", "on-support": "#EAE0FF", "focus": "#BCD6FF",
+      "danger": "#FFB4AB", "on-danger": "#690005", "danger-soft": "#5E231E", "on-danger-soft": "#FFDAD6",
+      "success": "#87DA9A", "inverse": "#E3E3E3", "on-inverse": "#303134", "inverse-action": "#0842A0",
+      "signal-a": "#92B6FA", "signal-b": "#B399FF", "signal-c": "#FFACD1"
+    }
+  },
+  "checks": [
+    ["ink sub primary danger success", "canvas sheet low high", 4.5],
+    ["edge focus", "canvas sheet low high", 3],
+    ["on-primary", "primary", 4.5],
+    ["on-accent", "accent", 4.5],
+    ["on-support", "support", 4.5],
+    ["on-danger", "danger", 4.5],
+    ["on-danger-soft", "danger-soft", 4.5],
+    ["on-inverse inverse-action", "inverse", 4.5]
+  ],
+  "px": {
+    "s1": 4, "s2": 8, "s3": 12, "s4": 16, "s5": 20, "s6": 24, "s8": 32, "s10": 40, "s12": 48, "s16": 64,
+    "r-join": 4, "r-sm": 8, "r-md": 12, "r-lg": 16, "r-xl": 24, "r-dialog": 28, "r-full": 999,
+    "glyph-sm": 18, "glyph": 24, "hit-mouse": 40, "hit-touch": 48,
+    "rail": 80, "nav": 248, "inspector": 320, "focus-width": 2, "focus-gap": 3
+  },
+  "typePx": {
+    "display": [44, 52, 450], "headline": [32, 40, 450], "section": [22, 30, 500],
+    "title": [18, 26, 500], "body": [16, 26, 400], "row": [14, 22, 400],
+    "label": [14, 20, 500], "meta": [12, 18, 450], "code": [14, 22, 400]
+  },
+  "ms": {"instant": 0, "hover": 100, "press": 130, "exit": 160, "enter": 220, "move": 260, "expand": 320, "emphasis": 400},
+  "curves": {
+    "standard": "cubic-bezier(.2,0,0,1)", "arrive": "cubic-bezier(.05,.7,.1,1)", "depart": "cubic-bezier(.3,0,.8,.15)"
+  }
+}

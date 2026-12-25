@@ -1,8 +1,9 @@
 # UI Skill Library
 
-A portable Codex skill bundle for Apple UI design and GTSH interface work.
+A portable Codex skill bundle for Apple and Google UI design and GTSH interface work.
 
 - [`apple-ui/`](apple-ui/SKILL.md) — standalone English rules for Apple platform design, implementation and review. Includes a [HIG reference](apple-ui/references/hig.md) and [worked examples](apple-ui/references/examples.md) for native and other hosts.
+- [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
 - `star-lifter-ui/` — Star Lifter machine-terminal, observation, recipe, and diagnostic language (copied from the local skill source without edits).
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
@@ -16,16 +17,19 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 ## Install
 
-For Apple UI alone, copy the entire `apple-ui/` folder into `.codex/skills/`. For the GTSH router, install the other three skill folders together. A complete install has this layout.
+For Apple UI or Google UI, copy the entire `apple-ui/` or `google-ui/` folder into `.codex/skills/`, respectively. For the GTSH router, install the other three skill folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
+.codex/skills/google-ui/
 .codex/skills/gtsh-ui-style-library/
 .codex/skills/star-lifter-ui/
 .codex/skills/humanistic-editorial-ui/
 ```
 
 Try `Use $apple-ui to review this iPad layout at narrow widths and large text sizes.` The skill translates Apple design guidance to web or game interfaces when requested. It leaves GTSH defaults unchanged.
+
+Try `Use $google-ui to refine a Workspace layout with Gemini motion, retaining existing behavior.` Open the Google UI study offline, or run `python scripts/theme.py demo --out example.html` from the skill folder. The Google style is opt-in and does not change GTSH defaults.
 
 Invoke `$gtsh-ui-style-library`, `$star-lifter-ui`, or `$humanistic-editorial-ui` for GTSH work. The combined skill routes a task to Star Lifter, Humanistic Editorial, or a deliberate shell/content composition.
 

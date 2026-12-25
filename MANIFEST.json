@@ -3,14 +3,25 @@
   "slug": "ui-skill-library",
   "version": "1.0.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable Codex skills for Apple UI design and GTSH routing between Star Lifter and Humanistic Editorial",
+  "purpose": "Portable Codex skills for Apple and Google UI design and GTSH routing between Star Lifter and Humanistic Editorial",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
     "humanistic-editorial-ui",
-    "apple-ui"
+    "apple-ui",
+    "google-ui"
   ],
   "files": [
+    {
+      "path": "README.md",
+      "bytes": 3669,
+      "sha256": "5c646b477f906898cf0b539f19d11513675974cbbb246b043fad03173d81469f"
+    },
+    {
+      "path": "apple-ui/SKILL.md",
+      "bytes": 7644,
+      "sha256": "d98cb8fd490407becdb43927b92d9419bb98c4414f5375bfcb33115aafb710b9"
+    },
     {
       "path": "apple-ui/agents/openai.yaml",
       "bytes": 259,
@@ -72,9 +83,9 @@
       "sha256": "664d7ea6b3b171d5bd56deb276d482209cf3bc8254e9e2535b39306b8a09c0db"
     },
     {
-      "path": "apple-ui/SKILL.md",
-      "bytes": 7644,
-      "sha256": "d98cb8fd490407becdb43927b92d9419bb98c4414f5375bfcb33115aafb710b9"
+      "path": "artwork/SOURCES.md",
+      "bytes": 792,
+      "sha256": "9c2d260df899a36085fc512e17294ba1e096637ce5179234910b2874173f0a37"
     },
     {
       "path": "artwork/asteria-long-form.png",
@@ -87,9 +98,129 @@
       "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
     },
     {
-      "path": "artwork/SOURCES.md",
-      "bytes": 792,
-      "sha256": "9c2d260df899a36085fc512e17294ba1e096637ce5179234910b2874173f0a37"
+      "path": "google-ui/SKILL.md",
+      "bytes": 6256,
+      "sha256": "4a5c6cb64b69ec131b701fcfea61cb7632a809c3b0402488f49e33a278dc7059"
+    },
+    {
+      "path": "google-ui/agents/openai.yaml",
+      "bytes": 425,
+      "sha256": "ce628cff102e2cda811cd13b5520000e5268a7b038f359e4da4fc86196c017ae"
+    },
+    {
+      "path": "google-ui/assets/Google-UI-Study.html",
+      "bytes": 24277,
+      "sha256": "35ca0ffde99cb1ce515d6ec2e6a70296ebf8d157ffe0d0eb34ac6bf4b9e2ca81"
+    },
+    {
+      "path": "google-ui/assets/icon.svg",
+      "bytes": 2094,
+      "sha256": "d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6"
+    },
+    {
+      "path": "google-ui/assets/theme.json",
+      "bytes": 2693,
+      "sha256": "322ab4448213b62b39bddfbe9b3757e32fb2e059e79083e3a3d45d4870f48a65"
+    },
+    {
+      "path": "google-ui/assets/workspace.html",
+      "bytes": 20387,
+      "sha256": "77059378eefe4c5b3c4409d345d3459b893a2a2c0d07b85e895599438ccdc6ca"
+    },
+    {
+      "path": "google-ui/references/access.md",
+      "bytes": 2941,
+      "sha256": "9cb4091897c269c28373b4bfe3452fd587ef39a6cb825df3e60ebd6169288ed2"
+    },
+    {
+      "path": "google-ui/references/art.md",
+      "bytes": 3187,
+      "sha256": "8d45aea584b792e3c234f3e508c0058794396012f2502f26784714c68a9aa0de"
+    },
+    {
+      "path": "google-ui/references/audit.md",
+      "bytes": 3572,
+      "sha256": "bd860635a0a602938c00c97f36bd16e4d4fb6ec1093253a7bc0958125a8a6e50"
+    },
+    {
+      "path": "google-ui/references/brief.md",
+      "bytes": 4293,
+      "sha256": "6e85c49700dcd2ea4cbd3d543890e9f19f970cf1f70e418b9d3d5042099c7761"
+    },
+    {
+      "path": "google-ui/references/contracts.md",
+      "bytes": 4582,
+      "sha256": "2559281f7bb902904ae4154a6661557d439ed746160500ba4b935d2c66d3da7a"
+    },
+    {
+      "path": "google-ui/references/controls.md",
+      "bytes": 4862,
+      "sha256": "f0e61b8cf0db9b5d5e9f0c8edb359ce5889cf5b5fe447b1583be4dfcb2bdcca7"
+    },
+    {
+      "path": "google-ui/references/feedback.md",
+      "bytes": 3506,
+      "sha256": "fee267b25973032bcaf80e36815e81e279a39d3a4c87786ec187b354010f38b2"
+    },
+    {
+      "path": "google-ui/references/foundation.md",
+      "bytes": 5506,
+      "sha256": "440eb62f1e192f47b31da5887d1b757871361d26e6effecab1709a5fb1b953de"
+    },
+    {
+      "path": "google-ui/references/gemini.md",
+      "bytes": 4796,
+      "sha256": "b139909263a15e80e6144134f414bdc27358cab6036794561ebfe6c8991af161"
+    },
+    {
+      "path": "google-ui/references/layout.md",
+      "bytes": 3154,
+      "sha256": "4609d97fafb9b50ca7018198a357146dd92de7e03d36cf8a04bf0b921e0be9b1"
+    },
+    {
+      "path": "google-ui/references/motion.md",
+      "bytes": 3466,
+      "sha256": "4bd6d08c156b16c18d424f40fd502bd550215dec4270a9acd4ce7c790c69c9e9"
+    },
+    {
+      "path": "google-ui/references/pixel.md",
+      "bytes": 2904,
+      "sha256": "0bedc5bbda3fda64f2b907ec5522db376a81619b82baf40bcc4a98821b8f8e4a"
+    },
+    {
+      "path": "google-ui/references/platform.md",
+      "bytes": 4204,
+      "sha256": "5b5d445863acd50b527c9cc7fb9581e58e481891aad3c6723c0714f11359293f"
+    },
+    {
+      "path": "google-ui/references/search.md",
+      "bytes": 3417,
+      "sha256": "e0ce9fac702fb57c8d5ea85a3d3b28a858332ddc2592a6e612a6211ec98eca69"
+    },
+    {
+      "path": "google-ui/references/sources.md",
+      "bytes": 2750,
+      "sha256": "07f192292a4d07e35a1db11d023e0e7770567e01cd102579b13ba46fc8500ec6"
+    },
+    {
+      "path": "google-ui/references/workspace.md",
+      "bytes": 4176,
+      "sha256": "b5512b2619f744e1a0c28bae4b995adec9e681aef0cd451d40fdc04370ec9f49"
+    },
+    {
+      "path": "google-ui/scripts/guide.py",
+      "bytes": 3950,
+      "sha256": "7683f7e3b883b8e7f2756399e432f9ce31ba7f19495c1fb448aaa20513ac9e11"
+    },
+    {
+      "path": "google-ui/scripts/theme.py",
+      "bytes": 4628,
+      "sha256": "ecb1a516f9c84653eef3fb1cc204c9cba088e0dfbae192fb5957ea21ea328240"
+    },
+    {
+      "path": "gtsh-ui-style-library/SKILL.md",
+      "bytes": 4263,
+      "sha256": "6e7d2586a7229e7c92d710736d8f8bfd320224a052c345d27c5ef7252bfd715f"
     },
     {
       "path": "gtsh-ui-style-library/agents/openai.yaml",
@@ -97,9 +228,9 @@
       "sha256": "4a5d626df7df68e21ee53e3a431c421f56b21b855fabbde159ec9c0a45e65dfa"
     },
     {
-      "path": "gtsh-ui-style-library/SKILL.md",
-      "bytes": 4263,
-      "sha256": "6e7d2586a7229e7c92d710736d8f8bfd320224a052c345d27c5ef7252bfd715f"
+      "path": "humanistic-editorial-ui/SKILL.md",
+      "bytes": 21148,
+      "sha256": "c209e9d5045623b83e5d0c3ccc58a88cf91621a3a5c6251387a381242148c402"
     },
     {
       "path": "humanistic-editorial-ui/agents/openai.yaml",
@@ -157,14 +288,9 @@
       "sha256": "5dee920336d22f5b4087752fdd7e7afe9752dfa78e6187f929e781db5c57806f"
     },
     {
-      "path": "humanistic-editorial-ui/SKILL.md",
-      "bytes": 21148,
-      "sha256": "c209e9d5045623b83e5d0c3ccc58a88cf91621a3a5c6251387a381242148c402"
-    },
-    {
-      "path": "README.md",
-      "bytes": 3030,
-      "sha256": "05778c526209ff3caa3b308a3e533e472d11517bc4fb0af0da04cfe48de08494"
+      "path": "star-lifter-ui/SKILL.md",
+      "bytes": 5729,
+      "sha256": "88ba805710c8f13179e5e0bd3ae681d128b95cb8e1c99f145afd68f28c6c88ec"
     },
     {
       "path": "star-lifter-ui/agents/openai.yaml",
@@ -175,11 +301,6 @@
       "path": "star-lifter-ui/references/scenes.md",
       "bytes": 6132,
       "sha256": "c563cb420df870a8e9943f499133014fb2e74a79a70acbf8bb21d93daeaad37b"
-    },
-    {
-      "path": "star-lifter-ui/SKILL.md",
-      "bytes": 5729,
-      "sha256": "88ba805710c8f13179e5e0bd3ae681d128b95cb8e1c99f145afd68f28c6c88ec"
     }
   ]
 }
