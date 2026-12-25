@@ -30,7 +30,7 @@ match dominant_task:
     header → query + applied filters → shared row grid(date, title, kind)
     one primary link per item; narrow → metadata below title
     zero_results → preserve query; show clear_filters iff applied_filters ≠ ∅
-    error → retain query + retry; accept response iff query_id = latest_query_id
+    error → retain query + safe retry if supported; accept response iff query_id = latest_query_id
   act(tool | settings | chat):
     input + relevant data + principal action in first viewport
     section heads + aligned controls + short adjacent help; narrow → label above field
@@ -71,7 +71,7 @@ toggle → native control or named button + programmatic state + noncolor cue
 disclosure → focus remains on trigger; content follows in reading order
 dialog → cancel + restore focus; consequential actions → explain effect before confirmation
 pending → block duplicate submission; retain layout and input
-failure → specific explanation + retry; success → update in place
+failure → specific explanation + available recovery per §17; success → update in place after confirmation
 announce only meaningful changes
 motion := tonal switch 150..250ms | short underline 400..800ms once; no scroll takeover or delay
 animated ink icons and explicit loops → see organic-motion.md for gesture-specific timing

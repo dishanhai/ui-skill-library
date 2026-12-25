@@ -43,7 +43,7 @@ description: "Design or audit humanistic editorial interfaces with warm paper or
 INPUT := {request,target,mode,content,locale,host,constraints,evidence}
 MODE := {design,implement,audit,asset}
 SCOPE := requested_surface ∩ authorized_operations
-PRIORITY := explicit(B) <= H <= defaults
+PRIORITY := highest_first[explicit(B),H,defaults] within SCOPE
 PRESERVE := {meaning,data,navigation,permission,state,accessible_names,brand}
 STYLE := {intellectual,calm,approachable,precise,humane,timeless}
 OUTPUT.locale := INPUT.locale
@@ -57,12 +57,15 @@ CONFLICT(a,b) := select higher PRIORITY; preserve PRESERVE
 
 ## 2::ACTIVATION_AND_ROUTE
 
-ANTHROPIC_BRANCH := explicit(B, Anthropic|Claude|calm editorial UI|conversational creation flow|detailed status feedback)
+ANTHROPIC_BRANCH := in_scope(B) ∧ positive_request(B, Anthropic|Claude|calm editorial UI|conversational creation flow|detailed status feedback)
+mention_as_data|negative_reference|EXCLUDE => ¬activate_by_keyword
 ANTHROPIC_BRANCH => retain(COSMIC_BASE) ∧ apply(relevant_parts(§9..§18),SCOPE) ∧ ¬add(NEVER)
 COPY_ONLY := requested_change limited_to {page_text,UI_strings,copy_review}
 COPY_ONLY => §3 + §14 + applicable_state_checks(§12,§17,§18) ∧ preserve{layout,controls,behavior,keys,placeholders}
 COPY_ONLY => skip(visual_pipeline) ∧ report_missing_capability_instead_of_adding_it
 if ANTHROPIC_BRANCH ∧ writing_or_reviewing_visible_text => read [Voice and examples](references/voice.md)
+if ANTHROPIC_BRANCH ∧ ¬COPY_ONLY ∧ mode≠asset => read relevant sections of [Anthropic design decisions](references/anthropic.md) for surface, visual hierarchy, evidence, interaction and stress tests
+if ANTHROPIC_BRANCH ∧ ¬COPY_ONLY ∧ mode=asset => read [Art direction and evidence](references/anthropic.md) + §7 for illustration
 
 theme(request,host) := explicit_theme(request) ?? host.active_theme ?? paper
 dark_theme := request ∈ {warm_dark,dark_editorial,charcoal,暖调暗色}
@@ -78,8 +81,8 @@ route(mode) :=
   implement -> host_primitives + affected_paths
   audit     -> observed_location × trigger × reader_cost × minimal_fix
   asset     -> requested_medium + useful_size_variants + motion_timing_if_animated
-if hand_drawn_motion(request) => read(references/organic-motion.md)
-if mode=asset => INK + relevant_checks
+if ¬COPY_ONLY ∧ hand_drawn_motion(request) => read(references/organic-motion.md)
+if mode=asset => (ink_requested ? INK : requested_medium) + relevant_checks
 
 ## 3::EDIT
 
@@ -135,7 +138,7 @@ AVOID := {repeated_cards,redundant_wrappers,heavy_shadows,neon_gradients,glassmo
 
 DARK_TOKENS := {base:#141413,paper:#191919,panel:#1F1F1F,raised:#262624,field:#30302E,hover:#403E3C,muted:#87867F,secondary:#B0AEA5,ink:#FAF9F5,clay:#D97757}
 DARK_SEMANTICS := {base:deepest_canvas,paper:main_background,panel:first_surface,raised:second_surface,field:input_or_popover,hover:hovered_control_or_1px_hairline,muted:supporting_information,secondary:readable_prose_or_quiet_line_art,ink:primary_heading_or_key_control,clay:accent_or_focus_or_illustration}
-small_text(bg): bg∈{raised,field,hover} => muted -> secondary; bg∈{field,hover}∧text=clay => secondary|ink; bg=clay=>text=base
+small_text(bg): bg∈{raised,field,hover} => muted -> secondary; bg∈{field,hover}∧text=#D97757 => secondary|ink|verified_link_color(§11); bg=clay=>text=base
 INK_ART(dark) := linen_lines + charcoal_voids + terracotta_focal_point
 hover -> subtle_lift; switch -> 150..250ms_ease; press -> immediate
 loading∧pending∧¬RM=>one_meaningful_gesture+staggered_settle
@@ -174,13 +177,20 @@ REPORT := verified_outcomes ⊥ untested_assumptions
 
 TRIGGER := ANTHROPIC_BRANCH@§2
 INTENT := calm_editorial+generous_whitespace+warm_neutral_surface+restrained_orange+quiet_border+conversational_copy
-LEGIBILITY := task+next_useful_action immediately_clear
-FLOW := prompt|import|local_refine|inline_comment|share_draft|export|handoff
-PRESERVE := original_brief{objects,names,rules,data_model,interaction_requirements}
+LEGIBILITY := reader_question + first_useful_content_or_action immediately_clear
+SURFACE := select(dominant_task, per_region) -> read | retrieve | explain | create | execute
+FLOW := supported_only{prompt,import,local_refine,inline_comment,share_draft,export,handoff}
+PRESERVE += original_brief{objects,names,rules,data_model,interaction_requirements}
+STYLE_TEST := remove(accent,art) -> subject + reading_order + distinction{claim,evidence,action} survive
 BRAND := original_visual_language ∧ ¬{Anthropic_logo,Claude_logo,proprietary_illustration,exact_layout,brand_asset}
 
 ## 10::ANTHROPIC_LAYOUT
 
+read|retrieve|explain => §3..§5 + [Page selection](references/composition.md) + surface examples in references/anthropic.md
+read => question_or_finding -> conditions -> figure_or_example -> interpretation+limits; ¬forced_CTA
+retrieve => query_or_topic -> scannable_rows -> detail -> restore{query,filters,position,focus}
+explain => real_task -> visible_input_and_result -> intervention_or_supported_action
+create|execute => choose only necessary regions below. A shell is optional. Keep prose measure (§4) inside a wider work area.
 DESKTOP := {left_nav(width≈220..248px,quiet,persistent,light_selected_surface,clear_text,small_accent_marker),main(reading_column≈720..920px iff text_led; wider_canvas iff visual|file|prototype|inspection),context?(references,file_details,model,permissions,versions,diagnostics),bottom_dock(input|primary_action,stable_while_active)}
 MOBILE := {top_bar+expandable_drawer,visible_without_scroll{title,current_state,primary_operation},bottom_sheet|drawer{references,diagnostics},input|primary_action within_thumb_reach_above_keyboard}
 TEMPLATE.conversation := header{workspace,model}+output+inline{references,attachments}+generation_state+input{tools,attachments,send}; user_messages=simple; assistant_column=wider; blocks={code,tables,files,citations}; output_stable_while_streaming
@@ -189,7 +199,10 @@ TEMPLATE.execution := {task_title,current_stage?,stage_list?{completed,active,wa
 
 ## 11::ANTHROPIC_TOKENS
 
-A_TOKENS := {warm_canvas:#F7F5F2,content_surface:#FCFBF9,primary_ink:#242321,secondary_ink:#6F6B65,quiet_border:#E5E0D9,restrained_orange:#D97757,soft_orange:#F4E4DC,warning_amber:#B7791F,error_red:#B65345,success_green:#5D795F}
+A_TOKENS := local_adaptation(assets/editorial.css, .he[data-he-palette="warm"]) + optional(data-theme="dark"@same_root)
+ROLE := {art:orange,decorative_rule:line,edge:secondary,link_or_focus:clay,status_text:success|warning|error} -> verify_on_actual_surface(§8)
+ART_ONLY := {restrained_orange:#D97757,warning_amber:#B7791F,error_red:#B65345,success_green:#5D795F} on warm_canvas; ¬assume_text_contrast
+TYPE_CHOICE := §4 for editorial UI; public_brand_artifact_if_requested -> references/anthropic.md; preserve host fonts and language coverage
 A_TYPO := {title:warm_serif?,controls:clear_sans,metadata:clear_sans,long_text:clear_sans,code|id|diagnostics:mono,line_height_long:1.6..1.75,radius:8..18px}
 A_AVOID := {fullscreen_blur,glossy_glass,neon_gradient,dense_ornament,constant_motion}
 
@@ -212,7 +225,9 @@ STATE := {
 }
 STAGE_LABELS := event_backed_examples{"Reading the file","Preparing the preview"} ∧ ¬simulate_steps_with_timers
 PERCENTAGE := show iff measurable_basis
-STREAM := output_position_stable ∧ ¬force_autoscroll(if U_scrolled_up)
+STREAM := output_position_stable ∧ ¬force_autoscroll(if U_scrolled_up) ∧ announce(milestones_only)
+EVENT := bind(operation,target,request,revision_if_available); stale => ¬overwrite_current ∧ ¬announce_as_current; reconcile_committed_effects_separately
+cancel_requested ≠ cancelled; local_stop ≠ confirmed_remote_stop; timeout ≠ confirmed_failure
 generation_stopped=>preserve(safe_generated_prefix)+offer_supported{Resume_if_resumable,Copy}
 SUCCESS := persistent_inline{Completed,Saved_just_now,View,Copy_link}+toast_for_low_risk
 WARNING := amber_inline{what_happened,what_affected,Continue,Review}
@@ -243,12 +258,12 @@ EDIT_PASS := read(title,lead,action) together -> remove_echoes -> check_each_cla
 
 ## 15::EMPTY_AND_ILLUSTRATION_RULES
 
-ILLUSTRATION := task_guidance + next_action_hint; size≈160..240px; ¬compete(primary_operation)
+EMPTY_ILLUSTRATION := task_guidance + next_action_hint; size≈160..240px; ¬compete(primary_operation)
 ILL_STYLE := {forms:{leaf,seed,folded_paper,stem,stone,cloud,orbital_curve},marks:{paper_grain,dry_ink,uneven_weight,registration_imperfection},palette:mostly{warm_charcoal,muted_brown,soft_grey},accent:one{focal_mark,growth_point,annotation,completed_contour},composition:open+generous_space,task_specific_metaphor,¬{photorealism,glossy_3D,hard_gradient,complex_perspective,dense_hatching,excessive_expression}}
 ILL_TEXT := text_outside_illustration unless essential(task)
 EMPTY_MAP := {new_project->{unopened_paper,centered_fold|roll,orange_corner}->Create_project,waiting_input->{seed,baseline,curved_shoot,orange_growth}->Write_prompt|Add_file,file_analysis->{2|3_floating_pages,sparse_marks}->Upload|Inspect,task_complete->{closing_line|closed_shape,calm_loop|seal}->View|Continue,no_search_result->{blank_page,misplaced_orange_mark}->Adjust_search,no_files->{paper_folder,visible_opening}->Add_file,permission_required->{page+thin_boundary}->Request_access,offline->{stable_page+stone+disconnected_mark}->Reconnect|Edit_locally,error->{torn_edge,repair_stitch,orange_repair_point}->Try_again|Inspect}
-ILL_MOTION := {new_project:slow_unfold_once,waiting:gentle_growth_every_2..3s,file_analysis:marks_along_edge_while_active,complete:draw_final_contour_once_then_static,error:interrupt+repair_once_then_stop,RM:static_frame+text_state}
-EMPTY_LAYOUT := [illustration,specific_title,1..2_line_explanation,1_primary_action,?secondary_action]
+ILL_MOTION := {new_project:slow_unfold_once,waiting_input:static,active_wait:gentle_growth_every_2..3s_until_settle,file_analysis:marks_along_edge_while_active,complete:draw_final_contour_once_then_static,error:interrupt+repair_once_then_stop,RM:static_frame+text_state}
+EMPTY_LAYOUT := [illustration?,specific_title,1..2_line_explanation,1_primary_action_if_available,?secondary_action]
 EMPTY_RULES := primary_input_visible_if_task_can_start_directly ∧ secondary=text|quiet_outline ∧ panel_state=local ∧ preserve(nav)
 
 ## 16::INTERACTION_RULES
@@ -257,11 +272,15 @@ INPUT_DISCOVERY := {primary_input_visible_on_first_load@{conversation,creation},
 FILE_DROP := [detected->highlight_zone+"Release to add the file",accepted->show{name,type,size}+upload|parse,ready->"Added and ready to analyze"+next_action]
 FILE_RULES := reject_unsupported_immediately+accepted_formats+recovery; retain(input,during_upload); removable_before_analysis; acceptance_unambiguous
 CITATION := inline_compact_marker@claim|paragraph->keyboard_focusable+SR_readable->expand{title,location,excerpt,open_source?}@sidepanel|popover|disclosure; preserve(scroll,answer); close=>focus(trigger)
-AI_REVISION := every_modification=new_revision+recoverable_previous; preview(affected_region,broad_change); actions={Undo,Restore_previous,Compare}; preserve(original_until_accept|explicit_autosave); metadata≈"Draft 3 · just now"; failure=>previous_active+no_destructive_change
+AI_REVISION := preserve(original_until_accept|explicit_autosave) + preview(affected_region,broad_change) + verify_target_at_write
+conflict => preserve(current_document,safe_suggestion) + explain_changed_scope + repreview_if_supported
+if revision_support => every_modification=new_revision+recoverable_previous; actions=supported_only{Undo,Restore_previous,Compare}; metadata_from_host_only
+if ¬safe_apply => non_destructive_preview + manual_transfer_if_available; ¬promise_history_or_undo
+IME := composing|candidate_commit => ¬submit ∧ ¬hijack{Enter,Escape,ArrowKeys}; preserve(native_multiline_keys)
 LONG_RESPONSE := headings=>visible_outline(hierarchical,predictable,collapsible)+current_section_indicator+Back_to_top; preserve{code,table,citation_positions}@stream
 SIDEBAR := collapse_control(label="Collapse sidebar")+preserve_state?+collapsed_tooltips+focus_labels; mobile=>drawer+visible_close+Escape; ¬cover{primary_input,current_error}
 KEYBOARD := {Tab:forward_reading_order,Shift+Tab:backward,Enter:activate|submit_if_permitted,Shift+Enter:newline_multiline,Escape:close{popover,drawer,temp_mode},ArrowKeys:move{menu,tab,list,outline},Cmd/Ctrl+K:command_or_search_if_provided,Cmd/Ctrl+Enter:submit iff visibly_documented}
-A11Y := focus_visible_always ∧ ¬focus_trap(outside_modal|drawer|popover) ∧ async_state->live_region ∧ icon->accessible_name ∧ ¬color_only
+A11Y := focus_visible_always ∧ contain_focus_only_in_modal ∧ return_focus_on_close ∧ async_state->concise_live_status ∧ interactive_icon->accessible_name ∧ ¬color_only
 
 ## 17::ERROR_RECOVERY
 
@@ -279,6 +298,17 @@ ERROR_RULES := retain(safe_input)+retain(safe_partial_output)+link(existing_sett
 - [Offline specimen](assets/index.html) → adapt to the content. Omit its wordmark, landscape, copy and section order by default.
 
 COPY_CHECK := §14.EDIT_PASS + localized_examples(references/voice.md) if ANTHROPIC_BRANCH ∧ copy_in_scope
-VERIFY := applicable_only(SCOPE) [title+state+primary_operation discoverable<=3s,width_fit(task),review(STATE_QUESTIONS),distinguish{streaming,complete,interrupted,outcome_unknown,limited,capacity,incident},preserve(safe_generated_work,on_recoverable_failure),status_non_color,message_proximity{page,local},show{refine,share,export,handoff} iff B,exclude{brand_asset,exact_proprietary_layout},cosmic_tokens|motifs iff B_requests_cosmic,empty=>task_metaphor+one_primary_action,file_drop=>{detected,accepted,ready},citation=>position_preserved,AI=>{undo,restore,compare},long_response=>heading_navigation,sidebar=>pointer+keyboard_collapse_reopen,actionable_error=>available_next_step,async=>announced_without_disruption,CHECK_BASE+contrast+host_state]
+if COPY_ONLY => COPY_CHECK + applicable_state_checks + preserve_contract(§2); skip layout, CSS and motion tests
+else VERIFY := applicable_only(SCOPE) [
+  subject+state_or_finding+next_step_if_any discoverable≈3s (design target, report timing only if observed),
+  STYLE_TEST,width_fit(task),CHECK_BASE,contrast,host_state,figure=>units+conditions+text_equivalent,
+  review(STATE_QUESTIONS),distinguish{streaming,complete,interrupted,outcome_unknown,limited,capacity,incident},
+  preserve(safe_generated_work,on_recoverable_failure),status_non_color,message_proximity{page,local},
+  show{refine,share,export,handoff} only_if in_scope_and_supported,exclude{brand_asset,exact_proprietary_layout},
+  cosmic_tokens|motifs iff B_requests_cosmic,empty=>task_metaphor_if_helpful+one_available_primary_action_at_most,
+  file_drop=>{detected,accepted,ready},citation=>position_preserved,AI=>{conflict,safe_recovery,supported_revision_actions},
+  long_response=>heading_navigation,sidebar=>pointer+keyboard_collapse_reopen,IME=>candidate_commit_without_submit,
+  actionable_error=>available_next_step_if_any,async=>announced_without_disruption
+]
 EVIDENCE := report{verified,simulated,isolated,live,untested} separately
 PROVENANCE := {workflow_model<-Anthropic_public_Claude_Design_description{prompt_creation,import,inline_comment,direct_edit,adjustment,collaboration,export,handoff},status_model<-Claude_Help_Center{approaching|reached_limit,temporary_capacity,confirmed_incident}}

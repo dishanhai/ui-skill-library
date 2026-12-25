@@ -55,6 +55,20 @@ Do not turn a count of clicks into a claim about trust. If the brief lacks data,
 
 Before delivery, read the heading and control without the supporting text. Then read the whole sequence. Cut anything that merely repeats the adjacent line. Change one fact at a time — remove the save acknowledgment, the active filter or permission to retry — and check that the corresponding promise or action disappears.
 
+## One task, changing facts · 同一任务的不同回执
+
+Suppose a reader selected one paragraph and asked for a shorter version. Let each label say what that step actually does. If the preview is all the host supports, end there.
+
+| Moment | 简体中文 | 繁體中文 | English |
+| --- | --- | --- | --- |
+| Request a preview | 预览精简稿 | 預覽精簡稿 | Preview shorter version |
+| Approve a local replacement | 替换所选段落 | 取代所選段落 | Replace selected paragraph |
+| Text changed before the replacement could be made | 原文有改动，未替换这段文字。 | 原文有變動，未取代這段文字。 | The original changed. The paragraph wasn’t replaced. |
+| Local replacement confirmed, remote save unknown | 已在本机替换这段文字。尚未确认是否同步。 | 已在此裝置上取代這段文字。尚未確認是否同步。 | Paragraph replaced on this device. Sync is unconfirmed. |
+| Export confirmed, delivery unknown, duplicates possible | 已生成「{name}」。无法确认是否已送达，再次发送可能会重复。 | 已產生「{name}」。無法確認是否已送達，再次傳送可能會重複。 | Created “{name}”. Delivery is unconfirmed. Sending again may create a duplicate. |
+
+For a copy-only edit, keep each key, variable and markup boundary in its own string. Read it with a short name and a long mixed-script filename. Keep an uncertain outcome distinct from a refusal. If only the label can change, report a missing safeguard separately. A label cannot add a confirmation step or make an unsafe retry safe.
+
 ## Source notes
 
 - [Anthropic company page](https://www.anthropic.com/company), “Safety as a science” — a principle followed by actions the organization takes.

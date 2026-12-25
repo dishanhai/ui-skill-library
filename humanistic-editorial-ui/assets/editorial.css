@@ -45,6 +45,30 @@
   --he-orange: var(--he-clay);
   --he-prose: var(--he-secondary);
 }
+/* Optional warm palette. For dark mode add data-theme="dark" to the same root. */
+.he[data-he-palette="warm"]:not([data-theme="dark"]) {
+  --he-paper: #f7f5f2;
+  --he-panel: #fcfbf9;
+  --he-ink: #242321;
+  --he-secondary: #645e54; /* also used on hover surfaces */
+  --he-muted: #6f6b65; /* paper and panel only */
+  --he-line: #e5e0d9;
+  --he-orange: #d97757; /* decorative */
+  --he-hover: #f4e4dc;
+  --he-success: #49644d;
+  --he-warning: #84520c;
+  --he-error: #9b3f34;
+}
+.he[data-he-palette="warm"][data-theme="dark"] {
+  --he-orange: #d97757;
+  --he-clay: #f39a79; /* keep small links readable on hover */
+  --he-success: #9fca9f;
+  --he-warning: #edc27d;
+  --he-error: #f79b8a;
+}
+.he[data-he-palette="warm"] .he-status[data-tone="success"] { color: var(--he-success) }
+.he[data-he-palette="warm"] .he-status[data-tone="warning"] { color: var(--he-warning) }
+.he[data-he-palette="warm"] .he-status[data-tone="error"] { color: var(--he-error) }
 .he .he-code { font: 400 1em/1.6 var(--he-mono); letter-spacing: 0; font-variant-ligatures: none }
 .he .he-field {
   font: inherit; color: var(--he-ink); background: var(--he-field);
@@ -94,6 +118,20 @@
 .he :where(a, summary, button):hover { color: var(--he-clay) }
 .he :where(a, summary, button):active { color: var(--he-paper); background: var(--he-clay); transition: none }
 .he :focus-visible { outline: 2px solid var(--he-clay); outline-offset: 4px }
+.he[data-he-palette="warm"] a.he-link {
+  color: var(--he-clay);
+  text-decoration-line: underline;
+  /* Change foreground and background together on release. */
+  transition: none;
+}
+.he[data-he-palette="warm"] a.he-link:hover { text-decoration-thickness: 2px }
+.he[data-he-palette="warm"] a.he-link:active { color: var(--he-paper); background: var(--he-clay) }
+.he[data-he-palette="warm"] .he-field:focus {
+  border-color: var(--he-clay);
+  background: var(--he-panel);
+}
+.he[data-he-palette="warm"] .he-label:focus-within { color: var(--he-clay) }
+.he[data-he-palette="warm"] .he-action { border-radius: 8px }
 .he .he-ui, .he .he-action { font: 500 .9375rem/1.4 var(--he-sans); letter-spacing: 0 }
 .he .he-action {
   display: inline-flex;

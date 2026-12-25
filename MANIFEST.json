@@ -254,8 +254,8 @@
     },
     {
       "path": "humanistic-editorial-ui/SKILL.md",
-      "bytes": 21148,
-      "sha256": "c209e9d5045623b83e5d0c3ccc58a88cf91621a3a5c6251387a381242148c402"
+      "bytes": 23867,
+      "sha256": "1a0d19ac933f7f25dafc09dd856a8f30369dfcaa119943373058b05f3045bda2"
     },
     {
       "path": "humanistic-editorial-ui/agents/openai.yaml",
@@ -264,8 +264,8 @@
     },
     {
       "path": "humanistic-editorial-ui/assets/editorial.css",
-      "bytes": 5569,
-      "sha256": "84e40303c1b5c98f874b0b7a91639114632cabb1c1d0f17c1e47a092413e2de7"
+      "bytes": 7133,
+      "sha256": "35a3326aaec4bfc38e6ab22ed1527a604f453fdccc08069d1d1329b28ab5f538"
     },
     {
       "path": "humanistic-editorial-ui/assets/icons.svg",
@@ -298,9 +298,14 @@
       "sha256": "17441b2ec63e42754912c83f8545a46fe0e64e58c4e4f2551df4703c4390b3b4"
     },
     {
+      "path": "humanistic-editorial-ui/references/anthropic.md",
+      "bytes": 11184,
+      "sha256": "3dc611884a88ae71f4a23b6349c3df51ce976e9c2665d4d41a7e2b76f285b957"
+    },
+    {
       "path": "humanistic-editorial-ui/references/composition.md",
-      "bytes": 5489,
-      "sha256": "974252073b2af1a4fcaf2c7089b6ec9b6f9fd0fcc7c3572dcc07886c52575174"
+      "bytes": 5548,
+      "sha256": "2022c8d484320d77a8ad9295cdd7b96d08c450149f87432d4928050a87f3a4d2"
     },
     {
       "path": "humanistic-editorial-ui/references/organic-motion.md",
@@ -309,8 +314,8 @@
     },
     {
       "path": "humanistic-editorial-ui/references/voice.md",
-      "bytes": 6222,
-      "sha256": "5dee920336d22f5b4087752fdd7e7afe9752dfa78e6187f929e781db5c57806f"
+      "bytes": 7822,
+      "sha256": "ecb2d05213e8567c0d9d7c14040b33e4305b74ecf441b3097de445004a880e80"
     },
     {
       "path": "star-lifter-ui/SKILL.md",
