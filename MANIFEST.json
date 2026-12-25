@@ -3,7 +3,7 @@
   "slug": "ui-skill-library",
   "version": "1.0.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable Codex skills for Apple, Google, Microsoft, and GitHub UI design and GTSH routing between Star Lifter and Humanistic Editorial",
+  "purpose": "Portable Codex skills for Apple, Google, Microsoft, and GitHub UI design and GTSH routing between Star Lifter and Humanistic Editorial; cross-style UI/UX behavior and acceptance",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
@@ -11,13 +11,14 @@
     "apple-ui",
     "google-ui",
     "microsoft-fluent",
-    "github-ui"
+    "github-ui",
+    "vibe-ui-ux"
   ],
   "files": [
     {
       "path": "README.md",
-      "bytes": 4831,
-      "sha256": "204c27310267d6d41e3c308d1758d9059285d452f4448a3304a493cf4763d469"
+      "bytes": 5474,
+      "sha256": "44cc426b294729d755af6f48293cc83a4797e70d17ac0eba8b11caead919d9cb"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -638,6 +639,56 @@
       "path": "star-lifter-ui/references/scenes.md",
       "bytes": 6132,
       "sha256": "c563cb420df870a8e9943f499133014fb2e74a79a70acbf8bb21d93daeaad37b"
+    },
+    {
+      "path": "vibe-ui-ux/SKILL.md",
+      "bytes": 5606,
+      "sha256": "81df55ae140937b29cdadf0cde505d6c0102d8daf7cf2d13df5c1616f709fa4a"
+    },
+    {
+      "path": "vibe-ui-ux/agents/openai.yaml",
+      "bytes": 505,
+      "sha256": "413c5eb1362bc5dff1053d564496aea42da59e738517dbd50fc5633b79c71029"
+    },
+    {
+      "path": "vibe-ui-ux/assets/icon.svg",
+      "bytes": 2922,
+      "sha256": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4"
+    },
+    {
+      "path": "vibe-ui-ux/assets/interaction-lab.html",
+      "bytes": 20610,
+      "sha256": "7e9bc5fe09093a6104a402057ed5df498db442cf4dba8309de525d224990fbe4"
+    },
+    {
+      "path": "vibe-ui-ux/references/controls.md",
+      "bytes": 4344,
+      "sha256": "08704e21d6600b83bea43512eb230dc2d97edc9d276923994a47b0b93f1a78f8"
+    },
+    {
+      "path": "vibe-ui-ux/references/interaction.md",
+      "bytes": 4268,
+      "sha256": "bf75f85d0d57c1b86dc079f3db3077f8af41bfb307943f13c91282075031a21d"
+    },
+    {
+      "path": "vibe-ui-ux/references/layout.md",
+      "bytes": 4235,
+      "sha256": "4f59c30e4c174f75ef64326b9701e3b35acc5db8ca288545867fb486216a0e44"
+    },
+    {
+      "path": "vibe-ui-ux/references/motion.md",
+      "bytes": 4473,
+      "sha256": "77c9685409237c1cf6cae3d3231491aa646c9e0d5214121878f31de3bd3ae82e"
+    },
+    {
+      "path": "vibe-ui-ux/references/verification.md",
+      "bytes": 4691,
+      "sha256": "a099f233bbf623723894ec9ff1f283aea2a7ae6e18a8bcb38becc0042b27bbcf"
+    },
+    {
+      "path": "vibe-ui-ux/scripts/inspect-ui.js",
+      "bytes": 4022,
+      "sha256": "b490125b34bc16fffce1aa5f0280a578f23689c61a2649cadfc56a32eb587ea6"
     }
   ]
 }

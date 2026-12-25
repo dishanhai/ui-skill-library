@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>星环采集 · 控件与交互对照</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#f5f7fc,#0e121b);
+  --text:light-dark(#17233b,#eef3ff);
+  --secondary:light-dark(#50617e,#b1bed6);
+  --selected:light-dark(#24459c,#b4caff);
+  --inverse:light-dark(#fff,#0d1938);
+  --line:light-dark(#ced5e2,#36405a);
+}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:720px;margin:0 auto;padding:clamp(20px,5vh,54px) 14px}
+header,.tools,.caption,.logs{max-width:652px;margin:auto}
+.tag{color:var(--selected);font-weight:600;letter-spacing:.09em;font-size:13px}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.35;letter-spacing:-.02em;margin:7px 0 9px}
+header p{margin:0 0 18px;color:var(--secondary)}
+button,.target,.tools label,.tools input{cursor:pointer}
+button,input{font:inherit;accent-color:var(--selected)}
+button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid var(--selected)}
+.tools,.choice,.tools label,.options,.log-title{display:flex;align-items:center;flex-wrap:wrap}
+.tools{gap:10px;justify-content:space-between}
+.choice{gap:4px;padding:3px;border:1px solid var(--line);border-radius:11px}
+.choice button{padding:7px 15px;color:var(--secondary);border:0;background:transparent;border-radius:8px;min-height:40px;font-size:14px}
+.choice [aria-pressed="true"]{background:var(--selected);color:var(--inverse)}
+.options{gap:4px 16px}
+.tools label{gap:6px;font-size:14px;min-height:44px}
+.tools input{height:16px;width:16px;margin:0}
+#orbit-ui-lab.compact{max-width:354px;margin:auto}
+#orbit-ui-lab.quiet *,#orbit-ui-lab.quiet *::after,#orbit-ui-lab.quiet *::before{transition:none!important}
+#orbit-ui-lab.quiet .orb-console button:active{transform:none}
+#orbit-ui-lab .orb-stage{padding-inline:0!important}
+.caption{min-height:68px;padding:13px 0;color:var(--secondary);font-size:14px}
+.logs{border-top:1px solid var(--line);padding-top:14px}
+.log-title{gap:10px;justify-content:space-between;color:var(--secondary);font-size:13px}
+.log-title strong{font-size:15px;color:var(--text)}
+.logs ol{list-style:none;margin:6px 0;padding:0;font-variant-numeric:tabular-nums}
+.logs li{font-size:14px;padding-block:3px}
+.logs li:not(:first-child){color:var(--secondary)}
+@media(pointer:coarse){.choice button{min-height:44px}}
+
+#orbit-ui-lab .orb-stage {
+  container-type:inline-size;
+  padding:14px 8px 4px;
+}
+#orbit-ui-lab .orb-console {
+  --shell:light-dark(#fcfdff,#171d28);
+  --ink:light-dark(#182238,#f1f4ff);
+  --sub:light-dark(#4e5b73,#b2bed6);
+  --hair:light-dark(#d8dfeb,#394354);
+  --track:light-dark(#ecf0f7,#0c111c);
+  --sel:light-dark(#fff,#38435c);
+  --key:light-dark(#2749a2,#c0d2ff);
+  --keyink:light-dark(#fff,#101d38);
+  --warn:light-dark(#8b4500,#ffca80);
+  margin:auto;
+  width:100%;
+  max-width:652px;
+  background:var(--shell);
+  color:var(--ink);
+  font:400 14px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  text-align:left;
+  display:grid;
+  grid-template-columns:46% minmax(0,1fr);
+  border:1px solid var(--hair);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:0 6px 18px #07132e11;
+}
+#orbit-ui-lab .orb-console * {box-sizing:border-box}
+#orbit-ui-lab .orb-field {
+  min-width:0; position:relative; isolation:isolate; overflow:hidden;
+  background:#0b1121; color:#f3f6ff;
+}
+#orbit-ui-lab .orb-field canvas {position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#orbit-ui-lab .orb-field::after {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 55% 38% at var(--core-x,50%) 55%,#d6e5ff88,#546bff33 60%,transparent);
+  opacity:0;transform:scale(.55);transition:opacity 240ms ease-out,transform 270ms ease-out;
+}
+#orbit-ui-lab .is-on .orb-field::after {opacity:1;transform:scale(1)}
+#orbit-ui-lab .orb-title {
+  position:absolute;top:17px;left:20px;
+  display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;
+}
+#orbit-ui-lab .orb-name {font-size:19px;font-weight:500;letter-spacing:.055em}
+#orbit-ui-lab .orb-caption {font-size:12px;color:#b1bedd;letter-spacing:.08em}
+#orbit-ui-lab .orb-panel {
+  display:flex;flex-direction:column;
+  padding:22px 23px 23px;
+  min-height:286px;
+}
+#orbit-ui-lab .orb-state {
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--sub);gap:8px;flex-wrap:wrap;
+}
+#orbit-ui-lab .orb-state b {
+  font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:7px;
+}
+#orbit-ui-lab .orb-state b:before {
+  content:"";display:inline-block;width:8px;height:8px;border:1.5px solid currentColor;
+  border-radius:50%;box-sizing:border-box;
+}
+#orbit-ui-lab .is-on .orb-state b {color:var(--key)}
+#orbit-ui-lab .is-on .orb-state b:before {background:currentColor}
+#orbit-ui-lab .orb-clean .orb-state {
+  border-bottom:1px solid var(--hair);padding-bottom:15px;margin-bottom:15px;
+}
+#orbit-ui-lab .orb-panel fieldset {
+  padding:0;border:0;margin:0;min-width:0;
+}
+#orbit-ui-lab .orb-panel legend {display:block;padding:0;color:var(--sub);font:inherit;margin:0 0 8px}
+#orbit-ui-lab .orb-pick {
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;isolation:isolate;background:var(--track);
+  padding:3px;border-radius:10px;
+}
+#orbit-ui-lab .orb-pick::before {
+  content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);
+  background:var(--sel);box-shadow:0 1px 4px #0b183729;border-radius:7px;
+  transition:transform 170ms cubic-bezier(.2,.7,.2,1);
+}
+#orbit-ui-lab .orb-pick:has([value="boost"]:checked)::before {transform:translateX(100%)}
+#orbit-ui-lab .orb-pick label {
+  display:grid;place-items:center;position:relative;
+  min-height:40px;color:var(--sub);
+}
+#orbit-ui-lab .orb-pick input {position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+#orbit-ui-lab .orb-pick label:has(input:checked) {color:var(--ink);font-weight:500}
+#orbit-ui-lab .orb-pick label:has(:focus-visible) {outline:2px solid var(--key);outline-offset:-2px;border-radius:7px}
+#orbit-ui-lab .orb-console input:disabled, #orbit-ui-lab .orb-console button[aria-disabled="true"] {cursor:default}
+#orbit-ui-lab .orb-message {
+  font-size:13px;line-height:1.55;min-height:57px;
+  padding:7px 0 8px;color:var(--sub);overflow-wrap:anywhere;
+}
+#orbit-ui-lab .orb-problem {color:var(--warn)}
+#orbit-ui-lab .orb-console button {
+  display:flex;align-items:center;justify-content:center;min-height:44px;gap:7px;
+  padding:7px 12px;border-radius:9px;margin:0;
+  border:1px solid transparent;
+  color:var(--keyink);background:var(--key);
+  font:500 14px/1.45 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  transition:transform 100ms ease-out,filter 120ms ease-out;
+}
+#orbit-ui-lab .orb-clean button {margin-top:auto}
+#orbit-ui-lab .orb-console button[aria-disabled="true"] {background:var(--track);color:var(--sub);border-color:var(--hair)}
+#orbit-ui-lab .orb-console button:active:not([aria-disabled="true"]) {transform:scale(.987)}
+#orbit-ui-lab .orb-console button:hover:not([aria-disabled="true"]) {filter:brightness(1.09)}
+#orbit-ui-lab .orb-confused .orb-panel {justify-content:center;gap:15px}
+#orbit-ui-lab .orb-pair {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#orbit-ui-lab .orb-pair label {
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  background:var(--track);border:1px solid var(--hair);border-radius:9px;
+}
+#orbit-ui-lab .orb-pair input {width:16px;height:16px;accent-color:var(--key);margin:0}
+#orbit-ui-lab .orb-confused .orb-message {text-align:center;padding:0;min-height:22px}
+#orbit-ui-lab .orb-confused .orb-state {border-top:1px solid var(--hair);padding-top:12px}
+@media (pointer:coarse) {#orbit-ui-lab .orb-pick label{min-height:44px}}
+@container (max-width:534px) {
+  #orbit-ui-lab .orb-console {grid-template-columns:1fr;max-width:390px}
+  #orbit-ui-lab .orb-field {height:149px;--core-x:58%}
+  #orbit-ui-lab .orb-panel {min-height:254px;padding:16px 18px 17px}
+  #orbit-ui-lab .orb-clean .orb-state {padding-bottom:11px;margin-bottom:11px}
+  #orbit-ui-lab .orb-title {top:12px;left:15px;flex-direction:column;gap:2px}
+  #orbit-ui-lab .orb-name {font-size:16px}
+  #orbit-ui-lab .orb-message {min-height:56px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #orbit-ui-lab .orb-console *, #orbit-ui-lab .orb-console *::after, #orbit-ui-lab .orb-console *::before {transition:none!important}
+  #orbit-ui-lab .orb-console button:active:not([aria-disabled="true"]) {transform:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="tag">VIBE UI/UX　/　交互对照</div>
+<h1>选好模式，再启动采集</h1>
+<p>先选「增强」并启动，观察被拒绝后如何恢复。再用「标准」启动并连续点击。两版各自保留状态，所有回执均为本地模拟。</p>
+</header>
+<div class="tools">
+  <div class="choice" role="group" aria-label="界面版本">
+    <button type="button" aria-pressed="true" aria-controls="improved">改进版</button>
+    <button type="button" aria-pressed="false" aria-controls="counterexample">反例</button>
+  </div>
+  <div class="options">
+    <label><input type="checkbox" id="compact">窄窗</label>
+    <label><input type="checkbox" id="quiet">减弱动效</label>
+    <label><input type="checkbox" id="slow">慢响应（3 秒）</label>
+  </div>
+</div>
+<div id="orbit-ui-lab">
+  <section class="orb-stage" aria-label="改进版" id="improved">
+    <div class="orb-console orb-clean">
+      <div class="orb-field">
+        <canvas aria-hidden="true"></canvas>
+        <div class="orb-title"><span class="orb-name">星环采集</span><span class="orb-caption">模拟终端</span></div>
+      </div>
+      <div class="orb-panel">
+        <div class="orb-state">当前工况<b aria-live="polite">待机</b></div>
+        <fieldset>
+          <legend>采集模式</legend>
+          <div class="orb-pick">
+            <label><input class="target" type="radio" name="orbital-choice" value="base" checked>标准</label>
+            <label><input class="target" type="radio" name="orbital-choice" value="boost">增强</label>
+          </div>
+        </fieldset>
+        <div class="orb-message" id="orb-detail" role="status" aria-live="polite">运行期间不可切换模式。</div>
+        <button type="button" class="target" aria-describedby="orb-detail">启动采集</button>
+      </div>
+    </div>
+  </section>
+  <section class="orb-stage" aria-label="反例" id="counterexample" hidden>
+    <div class="orb-console orb-confused">
+      <div class="orb-field">
+        <canvas aria-hidden="true"></canvas>
+        <div class="orb-title"><span class="orb-name">星环采集</span><span class="orb-caption">模拟终端</span></div>
+      </div>
+      <div class="orb-panel">
+        <div class="orb-pair">
+          <button type="button" class="target" value="go">启动</button>
+          <button type="button" class="target" value="stop">停止</button>
+        </div>
+        <fieldset>
+          <legend>采集模式</legend>
+          <div class="orb-pair">
+            <label class="target"><input class="target" type="checkbox" checked>标准</label>
+            <label class="target"><input class="target" type="checkbox">增强</label>
+          </div>
+        </fieldset>
+        <div class="orb-message" role="status" aria-live="polite">请选择操作</div>
+        <div class="orb-state">当前工况<b aria-live="polite">待机</b></div>
+      </div>
+    </div>
+  </section>
+</div>
+<p class="caption" id="caption"></p>
+<div class="logs">
+  <div class="log-title"><strong>模拟设备记录</strong><span>本版累计发出 <b id="number">0</b> 次请求</span></div>
+  <ol id="events" aria-label="最近四条事件，最新在前" aria-live="polite"></ol>
+</div>
+</main>
+<script>
+(() => {
+  const root=document.getElementById("orbit-ui-lab");
+  const toggles=document.querySelectorAll(".choice button");
+  const panes=root.querySelectorAll("section");
+  const quiet=document.getElementById("quiet");
+  const slow=document.getElementById("slow");
+  const summary=document.getElementById("events");
+  const totals={improved:0,counterexample:0};
+  const historyByPane={improved:[],counterexample:[]};
+  const caption=document.getElementById("caption");
+  function showHistory() {
+    const visible=root.querySelector("section:not([hidden])");
+    const items=historyByPane[visible.id];
+    document.getElementById("number").textContent=String(totals[visible.id]);
+    summary.replaceChildren();
+    for(const item of (items.length?items:["尚未发送请求"])) {
+      const row=document.createElement("li");
+      row.textContent=item;
+      summary.append(row);
+    }
+  }
+  function log(pane,item) {
+    const items=historyByPane[pane.id];
+    items.unshift(item);
+    if(items.length>4) items.pop();
+    if(!pane.hidden) showHistory();
+  }
+  function select(index) {
+    panes.forEach((pane,i)=>pane.hidden=index!==i);
+    toggles.forEach((toggle,i)=>toggle.setAttribute("aria-pressed",String(i===index)));
+    caption.textContent=index===0?
+      "只改模式时请求数保持不变。设备确认后，工况才会改变。":
+      "此版故意允许多选，点击就显示成功。请对照下方设备回执观察工况回退。";
+    showHistory();
+  }
+  toggles.forEach((toggle,i)=>toggle.addEventListener("click",()=>select(i)));
+  const narrow=document.getElementById("compact");
+  function setPreferences() {
+    root.classList.toggle("quiet",quiet.checked);
+    root.classList.toggle("compact",narrow.checked);
+  }
+  for(const opt of [quiet,narrow]) opt.addEventListener("change",setPreferences);
+  setPreferences();
+  select(0);
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const good=root.querySelector(".orb-clean"), bad=root.querySelector(".orb-confused");
+  const mode=good.querySelector("fieldset"), action=good.querySelector("button"), detail=good.querySelector(".orb-message");
+  const say=(panel,running)=>{
+    panel.classList.toggle("is-on",running);
+    panel.querySelector(".orb-state b").textContent=running?"运行中":"待机";
+  };
+  // Local simulator only. A real terminal gets its result from the machine.
+  function simulation(start,boost,valid,source) {
+    const pane=source.closest('section');
+    const request=(start?'启动':'停止');
+    const current=++totals[pane.id];
+    const order = current.toString().padStart(2,'0');
+    const delay = slow.checked ? 3000 : 1100;
+    log(pane,order+'　发送'+request+'请求');
+    return new Promise(resolve=>{
+      setTimeout(()=>{
+        const accepted=!start||(valid&&!boost);
+        const text=accepted?'确认'+request:(!valid?'拒绝 · 模式冲突或未选择':'拒绝 · 备用供能不足');
+        log(pane,order+'　'+text);
+        resolve({accepted,active:start&&valid&&!boost});
+      },delay);
+    });
+  }
+  let running=false, waiting=false, rejected=false;
+  function update() {
+    say(good,running);
+    mode.disabled=waiting||running;
+    action.setAttribute("aria-disabled",String(waiting||rejected));
+    action.textContent=waiting?(running?"正在停止…":"正在启动…"):(running?"停止采集":"启动采集");
+    detail.classList.toggle("orb-problem",rejected);
+    if(waiting) detail.textContent="已发出请求，等待设备确认。";
+    else if(rejected) detail.textContent="备用供能不足，请切回标准模式。";
+    else if(running) detail.textContent="停止采集后可切换模式。";
+    else detail.textContent=mode.querySelector(":checked").value==="boost"?"启动时将检查备用供能。":"运行期间不可切换模式。";
+  }
+  mode.addEventListener("change",()=>{rejected=false;update()});
+  action.addEventListener("click",async()=>{
+    if(waiting||rejected) return;
+    const boost=mode.querySelector(":checked").value==="boost";
+    waiting=true;update();
+    const reply=await simulation(!running,boost,true,good);
+    waiting=false;rejected=!reply.accepted;
+    if(reply.accepted) running=reply.active;
+    update();
+  });
+  update();
+  const choices=bad.querySelectorAll("input"), message=bad.querySelector(".orb-message");
+  let last=0;
+  bad.querySelectorAll("button").forEach(button=>button.addEventListener("click",async()=>{
+    const current=++last, start=button.value==="go";
+    say(bad,start); message.textContent="操作成功";
+    if(!reduced.matches && !quiet.checked) {
+      bad.getAnimations().forEach(a=>a.cancel());
+      bad.animate([{transform:"scale(.925)",opacity:.52},{transform:"scale(1)",opacity:1}],{duration:530,easing:"ease-out"});
+    }
+    const result=await simulation(start,choices[1].checked,choices[0].checked!==choices[1].checked,bad);
+    if(current!==last)return;
+    if(!result.accepted){say(bad,false);message.textContent="操作失败"}
+  }));
+  // Orthographic diagram of the collector. Each ring is drawn in depth order.
+  function paint(canvas) {
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    const d=Math.min(3,window.devicePixelRatio||1);
+    canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    const c=canvas.getContext("2d"), pi=Math.PI, turn=2*pi;
+    c.scale(d,d);
+    let seed=2319;
+    const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+    const sky=c.createLinearGradient(0,0,w,h);
+    sky.addColorStop(0,"#10182b");sky.addColorStop(.48,"#0a1022");sky.addColorStop(1,"#141932");
+    c.fillStyle=sky;c.fillRect(0,0,w,h);
+    c.translate(w*(h<190?.58:.5),h*(h<190?.54:.55));
+    const radius=Math.min(w*.414,h*.50);
+    function haze(x,y,r,stops) {
+      let g=c.createRadialGradient(x,y,0,x,y,r);
+      stops.forEach(([at,color])=>g.addColorStop(at,color));c.fillStyle=g;
+      c.fillRect(x-r,y-r,2*r,2*r);
+    }
+    haze(0,0,radius*1.42,[[0,"#677de6b5"],[.38,"#33477b8c"],[1,"#1f315000"]]);
+    for(let i=0;i<w*h/115;i++){
+      const x=(rnd()-.5)*w, y=(rnd()-.56)*h;
+      const a=rnd()**3;
+      c.fillStyle="rgba(209,224,255,"+(.15+.8*a)+")";
+      c.beginPath();c.arc(x,y,.22+.64*rnd()**4,0,turn);c.fill();
+      if(a>.975)haze(x,y,3,[[0,"#aebeffaa"],[1,"#789dff00"]]);
+    }
+    c.scale(radius,radius);
+    function arc(r,sy,a,b,color,width) {
+      c.beginPath();c.ellipse(0,0,r,r*sy,0,a,b);c.lineWidth=width;c.strokeStyle=color;c.stroke();
+    }
+    c.save();c.rotate(-.36);
+    for(let j=0;j<3;j++)arc(1.17+j*.15,.40,0,turn,"#a4bdff49",.004);
+    for(let i=0;i<170;i++) {
+      let a=i*turn/170;
+      arc(1.24,.4,a,a+.011,"#c3d2ff83",.009);
+    }
+    c.restore();
+    function band(r,tilt,sy,front,thickness,n) {
+      c.save();c.rotate(tilt);
+      const offset=front?0:pi;
+      arc(r,sy,offset,offset+pi,"#070f21",thickness*1.2);
+      arc(r,sy,offset,offset+pi,"#8da2d1",thickness);
+      arc(r,sy,offset,offset+pi,"#1a274a",thickness*.87);
+      for(let i=0;i<n;i++) {
+        const a=offset+i*pi/n,b=offset+(i+1)*pi/n;
+        const tint=.45+.45*Math.cos(3*a+.52);
+        arc(r,sy,a+.009,b-.009,"rgba(178,199,248,"+tint+")",thickness*.68);
+        arc(r,sy,a+.012,b-.012,"#263457",thickness*.25);
+        if(i%4===1)arc(r,sy,a+.02,b-.02,"#e9f2ff",thickness*.16);
+        if(i%5===3)arc(r,sy,a+.015,b-.015,"#91a6d6",thickness*1.42);
+      }
+      arc(r+thickness*.8,sy,offset,offset+pi,"#d9e6ffae",.007);
+      c.restore();
+    }
+    function rings(front) {
+      band(.79,1.06,.39,front,.045,20);
+      band(.68,.38,.47,front,.027,26);
+      band(1,-.36,.36,front,.083,22);
+      band(.87,-.36,.36,front,.029,29);
+    }
+    rings(false);
+    c.globalCompositeOperation="screen";
+    haze(0,0,.69,[[0,"#eaf4ff"],[.21,"#c7d8ff"],[.36,"#6c9fffca"],[.56,"#7d74ff51"],[1,"#4552ff00"]]);
+    c.save();c.scale(1,.034);haze(0,0,1.25,[[0,"#f9fcff"],[.38,"#aacbff99"],[1,"#6d88ff00"]]);c.restore();
+    for(let i=0;i<250;i++) {
+      const t=rnd()*turn,r=.19+.15*rnd()**4;
+      c.beginPath();c.moveTo(.15*Math.cos(t),.15*Math.sin(t));c.lineTo(r*Math.cos(t),r*Math.sin(t));
+      c.strokeStyle="#9bb9ff48";c.lineWidth=.007;c.stroke();
+    }
+    haze(0,0,.194,[[0,"#fff"],[.85,"#f3f8ff"],[.98,"#e1e9ff"],[1,"#dae6ff00"]]);
+    c.globalCompositeOperation="source-over";
+    rings(true);
+    for(const [x,y] of [[-.807,.525],[.75,-.53],[.413,.665],[-.25,-.733]]) {
+      haze(x,y,.075,[[0,"#f5fbff"],[.22,"#bcd9ff"],[1,"#627fff00"]]);
+    }
+  }
+  const watch=new ResizeObserver(entries=>entries.forEach(entry=>paint(entry.target)));
+  root.querySelectorAll("canvas").forEach(canvas=>{paint(canvas);watch.observe(canvas)});
+})();
+</script>
+</body>
+</html>
