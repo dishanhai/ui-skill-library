@@ -1,0 +1,710 @@
+<!doctype html>
+<html class="mf" lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluent 设计手册</title>
+<style>
+.mf {
+  --mf-space-1: 4px;
+  --mf-space-2: 8px;
+  --mf-space-3: 12px;
+  --mf-space-4: 16px;
+  --mf-space-5: 20px;
+  --mf-space-6: 24px;
+  --mf-space-8: 32px;
+  --mf-space-10: 40px;
+  --mf-radius-flat: 0px;
+  --mf-radius-control: 4px;
+  --mf-radius-overlay: 8px;
+  --mf-radius-round: 999px;
+  --mf-stroke: 1px;
+  --mf-ring: 2px;
+  --mf-icon-s: 16px;
+  --mf-icon: 20px;
+  --mf-icon-l: 24px;
+  --mf-target-compact: 32px;
+  --mf-target: 40px;
+  --mf-target-touch: 48px;
+  --mf-caption-size: 0.75rem;
+  --mf-caption-line: 1.3333;
+  --mf-caption-weight: 400;
+  --mf-body-size: 0.875rem;
+  --mf-body-line: 1.4286;
+  --mf-body-weight: 400;
+  --mf-body-strong-size: 0.875rem;
+  --mf-body-strong-line: 1.4286;
+  --mf-body-strong-weight: 600;
+  --mf-long-size: 1rem;
+  --mf-long-line: 1.5000;
+  --mf-long-weight: 400;
+  --mf-subtitle-2-size: 1rem;
+  --mf-subtitle-2-line: 1.3750;
+  --mf-subtitle-2-weight: 600;
+  --mf-subtitle-1-size: 1.25rem;
+  --mf-subtitle-1-line: 1.3000;
+  --mf-subtitle-1-weight: 600;
+  --mf-title-3-size: 1.5rem;
+  --mf-title-3-line: 1.3333;
+  --mf-title-3-weight: 600;
+  --mf-title-2-size: 1.75rem;
+  --mf-title-2-line: 1.2857;
+  --mf-title-2-weight: 600;
+  --mf-title-1-size: 2rem;
+  --mf-title-1-line: 1.2500;
+  --mf-title-1-weight: 600;
+  --mf-time-none: 0ms;
+  --mf-time-micro: 80ms;
+  --mf-time-fast: 120ms;
+  --mf-time-exit: 150ms;
+  --mf-time-normal: 200ms;
+  --mf-time-enter: 240ms;
+  --mf-time-navigate: 300ms;
+  --mf-ease-standard: cubic-bezier(.33,0,.67,1);
+  --mf-ease-enter: cubic-bezier(.1,.9,.2,1);
+  --mf-ease-exit: cubic-bezier(.7,0,1,.5);
+}
+
+.mf, .mf[data-theme="light"] {
+  --mf-base: #F3F3F3;
+  --mf-content: #FAFAFA;
+  --mf-surface: #FFFFFF;
+  --mf-panel: #F5F5F5;
+  --mf-hover: #EFEFEF;
+  --mf-pressed: #E5E5E5;
+  --mf-selected: #E6F0FB;
+  --mf-on-selected: #083B73;
+  --mf-text: #202020;
+  --mf-secondary: #555555;
+  --mf-divider: #DEDEDE;
+  --mf-outline: #757575;
+  --mf-brand: #0F6CBD;
+  --mf-brand-hover: #115EA3;
+  --mf-brand-pressed: #0C3B64;
+  --mf-on-brand: #FFFFFF;
+  --mf-link: #005A9E;
+  --mf-focus: #161616;
+  --mf-success: #0E6333;
+  --mf-warning: #7A4400;
+  --mf-error: #A4262C;
+  --mf-info-bg: #E6F2FC;
+  --mf-info-fg: #12395E;
+  --mf-ok-bg: #DFF6DD;
+  --mf-ok-fg: #114F22;
+  --mf-warn-bg: #FFF4CE;
+  --mf-warn-fg: #5D3600;
+  --mf-error-bg: #FDE7E9;
+  --mf-error-fg: #801A22;
+}
+
+.mf[data-theme="dark"] {
+  --mf-base: #202020;
+  --mf-content: #272727;
+  --mf-surface: #303030;
+  --mf-panel: #292929;
+  --mf-hover: #373737;
+  --mf-pressed: #404040;
+  --mf-selected: #203C57;
+  --mf-on-selected: #DAEEFF;
+  --mf-text: #F5F5F5;
+  --mf-secondary: #C7C7C7;
+  --mf-divider: #494949;
+  --mf-outline: #A7A7A7;
+  --mf-brand: #85C5FF;
+  --mf-brand-hover: #A4D6FF;
+  --mf-brand-pressed: #64AFF5;
+  --mf-on-brand: #091E33;
+  --mf-link: #97CAFF;
+  --mf-focus: #FFFFFF;
+  --mf-success: #92D5A6;
+  --mf-warning: #FFCF84;
+  --mf-error: #FFB3B8;
+  --mf-info-bg: #173D5C;
+  --mf-info-fg: #D8EBFF;
+  --mf-ok-bg: #163F2A;
+  --mf-ok-fg: #C8F3D6;
+  --mf-warn-bg: #4F390E;
+  --mf-warn-fg: #FFE8B1;
+  --mf-error-bg: #512428;
+  --mf-error-fg: #FFD9DC;
+}
+
+@media (prefers-color-scheme: dark) {
+.mf:not([data-theme]), .mf[data-theme="auto"] {
+  --mf-base: #202020;
+  --mf-content: #272727;
+  --mf-surface: #303030;
+  --mf-panel: #292929;
+  --mf-hover: #373737;
+  --mf-pressed: #404040;
+  --mf-selected: #203C57;
+  --mf-on-selected: #DAEEFF;
+  --mf-text: #F5F5F5;
+  --mf-secondary: #C7C7C7;
+  --mf-divider: #494949;
+  --mf-outline: #A7A7A7;
+  --mf-brand: #85C5FF;
+  --mf-brand-hover: #A4D6FF;
+  --mf-brand-pressed: #64AFF5;
+  --mf-on-brand: #091E33;
+  --mf-link: #97CAFF;
+  --mf-focus: #FFFFFF;
+  --mf-success: #92D5A6;
+  --mf-warning: #FFCF84;
+  --mf-error: #FFB3B8;
+  --mf-info-bg: #173D5C;
+  --mf-info-fg: #D8EBFF;
+  --mf-ok-bg: #163F2A;
+  --mf-ok-fg: #C8F3D6;
+  --mf-warn-bg: #4F390E;
+  --mf-warn-fg: #FFE8B1;
+  --mf-error-bg: #512428;
+  --mf-error-fg: #FFD9DC;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.mf {
+  --mf-time-none: 0ms;
+  --mf-time-micro: 0ms;
+  --mf-time-fast: 0ms;
+  --mf-time-exit: 0ms;
+  --mf-time-normal: 0ms;
+  --mf-time-enter: 0ms;
+  --mf-time-navigate: 0ms;
+}
+}
+
+@media (forced-colors: active) {
+.mf, .mf[data-theme], .mf:not([data-theme]) {
+  --mf-base: Canvas;
+  --mf-content: Canvas;
+  --mf-surface: Canvas;
+  --mf-panel: Canvas;
+  --mf-hover: Canvas;
+  --mf-pressed: Canvas;
+  --mf-selected: Highlight;
+  --mf-on-selected: HighlightText;
+  --mf-text: CanvasText;
+  --mf-secondary: CanvasText;
+  --mf-divider: CanvasText;
+  --mf-outline: CanvasText;
+  --mf-brand: Highlight;
+  --mf-brand-hover: Highlight;
+  --mf-brand-pressed: Highlight;
+  --mf-on-brand: HighlightText;
+  --mf-link: LinkText;
+  --mf-focus: CanvasText;
+  --mf-success: CanvasText;
+  --mf-warning: CanvasText;
+  --mf-error: CanvasText;
+  --mf-info-bg: Canvas;
+  --mf-info-fg: CanvasText;
+  --mf-ok-bg: Canvas;
+  --mf-ok-fg: CanvasText;
+  --mf-warn-bg: Canvas;
+  --mf-warn-fg: CanvasText;
+  --mf-error-bg: Canvas;
+  --mf-error-fg: CanvasText;
+}
+}
+
+*{box-sizing:border-box}html{color-scheme:light dark}html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--mf-base);color:var(--mf-text);font:var(--mf-body-size)/1.6 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}
+a{color:var(--mf-link);text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--mf-focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+h1,h2,h3,p{margin:0}h1{font-size:1.75rem;line-height:1.3;font-weight:600}h2{font-size:1.2rem;font-weight:600;line-height:1.45}
+button,select,textarea{background:var(--mf-surface);border:1px solid var(--mf-outline);border-radius:var(--mf-radius-control);padding:6px 13px;transition:background var(--mf-time-fast)}
+button:hover{background:var(--mf-hover)}button:active{background:var(--mf-pressed)}
+.primary{background:var(--mf-brand);color:var(--mf-on-brand);border-color:transparent}.primary:hover{background:var(--mf-brand-hover)}.primary:active{background:var(--mf-brand-pressed)}
+.icon{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#frame{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:234px minmax(0,1fr)}
+header{grid-column:1/-1;display:grid;grid-template-columns:218px minmax(180px,520px) 1fr;align-items:center;column-gap:16px;padding:13px 18px}
+.brand{display:flex;gap:11px;align-items:center;color:var(--mf-text);text-decoration:none;font-size:1rem;font-weight:600}
+#toggle{display:none}
+#field{background:var(--mf-surface);display:flex;align-items:center;gap:10px;border:1px solid var(--mf-outline);border-radius:5px;padding-inline:11px;color:var(--mf-secondary);min-height:36px}
+#field:focus-within{border-color:var(--mf-brand);box-shadow:inset 0 -2px var(--mf-brand)}
+#q{width:100%;padding:7px 0;border:0;outline:none;background:none;color:var(--mf-text)}#q::placeholder{color:var(--mf-secondary);opacity:1}
+#theme{justify-self:end;width:auto;max-width:100%}
+nav,main{overflow:auto;min-width:0;scroll-padding:18px}
+nav{padding:4px 10px 24px;scrollbar-width:thin}
+nav a{display:flex;align-items:center;gap:12px;border-radius:5px;min-height:39px;padding:6px 12px;margin-bottom:3px;color:var(--mf-text);text-decoration:none;position:relative}
+nav a:hover{background:var(--mf-hover)}
+nav a[aria-current=page]{background:var(--mf-selected);color:var(--mf-on-selected);font-weight:600}
+nav a[aria-current=page]::before{content:"";width:3px;height:18px;background:var(--mf-brand);position:absolute;left:0;top:calc(50% - 9px);border-radius:4px}
+.group,.kicker,.sub,#live{color:var(--mf-secondary)}.group{font-size:.8rem;font-weight:600;margin:20px 12px 7px}
+main{background:var(--mf-content);border:1px solid var(--mf-divider);border-width:1px 0 0 1px;border-radius:8px 0 0 0}
+.page{max-width:1010px;margin:auto;padding:32px clamp(22px,4.7vw,64px) 68px;overflow-wrap:anywhere}
+.page:not(#home){max-width:950px}
+.kicker{font-size:.83rem;color:var(--mf-link);margin-bottom:8px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 39%;min-height:187px;align-items:center;overflow:hidden;border:1px solid var(--mf-divider);border-radius:8px;background:linear-gradient(105deg,var(--mf-surface) 17%,var(--mf-selected))}
+.hero>div{padding:22px 0 22px 28px}.hero h1{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:10px}.hero>svg{height:100%;width:100%;min-height:160px;max-height:205px}
+.hero p{color:var(--mf-secondary)}.jump{display:inline-block;font-weight:600;margin-top:16px}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:26px 0 12px}
+.card{padding:20px 22px;background:var(--mf-surface);border:1px solid var(--mf-divider);border-radius:8px;min-width:0}
+.flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.flex>div{min-width:0}
+label.title,.title{font-weight:600;font-size:1rem}.sub{margin-top:3px}
+#width{width:100%;margin:18px 0 14px;accent-color:var(--mf-brand);min-height:24px}
+#readout{font:600 1.32rem/1.2 "Segoe UI",system-ui;font-variant-numeric:tabular-nums;color:var(--mf-link)}
+#diagram{display:flex;gap:5px;min-height:78px;align-items:stretch;margin-bottom:13px}
+#diagram>div{border-radius:4px;background:var(--mf-panel);min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:flex-grow var(--mf-time-normal) var(--mf-ease-standard);font-variant-numeric:tabular-nums;font-size:.9rem;line-height:1.4;padding-block:6px;overflow:hidden}
+#diagram b{font-size:1rem}#diagram #work{background:var(--mf-selected);color:var(--mf-on-selected)}
+#diagram #rail.mini span{display:none}#diagram #rail.mini{min-width:42px}
+#summary{color:var(--mf-secondary);font-size:.88rem}
+#preset{min-width:136px}
+#route{display:flex;flex-wrap:wrap;gap:8px 18px;margin:15px 0 10px}
+#prompt{display:block;resize:vertical;width:100%;padding:12px 14px;background:var(--mf-panel);line-height:1.65;margin:14px 0}
+.source{display:inline-block;vertical-align:1px;background:var(--mf-selected);color:var(--mf-on-selected);padding:1px 5px;font-weight:600;font-size:.78rem;margin-right:5px;border-radius:3px}
+article>p{margin-top:12px;color:var(--mf-secondary)}
+section{margin-top:26px;padding-block:6px 22px;line-height:1.85;font-size:1rem;border-bottom:1px solid var(--mf-divider);scroll-margin-top:18px}
+section h2{margin-bottom:14px}section p{margin:10px 0}
+ul,ol{padding-inline-start:1.35em}li{margin:.65em 0;padding-inline-start:4px}li::marker{color:var(--mf-link)}
+pre,.table{max-width:100%;overflow-x:auto;border-radius:6px;border:1px solid var(--mf-divider);margin:14px 0}
+pre{background:var(--mf-panel);padding:16px;line-height:1.65;font-size:.88rem}
+code,#route{font-family:Consolas,ui-monospace,monospace}
+table{border-collapse:collapse;width:100%;background:var(--mf-surface);font-size:.9rem;line-height:1.6}
+td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--mf-divider);min-width:7.2em;vertical-align:top}th{background:var(--mf-panel);font-weight:600}
+.copy{font-size:.87rem}
+#results a{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--mf-divider);font-size:1rem}
+#results span{display:block;color:var(--mf-secondary);font-size:.88rem;margin-top:5px}
+#toast{position:fixed;bottom:18px;right:18px;max-width:calc(100% - 36px);background:var(--mf-text);color:var(--mf-base);padding:10px 18px;border-radius:5px;z-index:4}#toast:empty{display:none}
+#manual{background:var(--mf-surface);color:var(--mf-text);border:1px solid var(--mf-outline);width:min(92vw,500px);padding:22px;border-radius:8px}#manual textarea{display:block;width:100%;margin:14px 0}
+#landing-note{margin-top:17px;font-size:.82rem;color:var(--mf-secondary)}
+@media(max-width:940px){
+ #frame{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}
+ header{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px}#toggle{display:flex;padding:9px}#field{flex:1;min-width:150px}#theme{margin-left:auto}
+ nav{grid-row:2;max-height:40dvh;background:var(--mf-base);border-bottom:1px solid var(--mf-divider)}nav:not(.expanded){display:none}
+ main{grid-row:3;border-radius:0;border-left:0}
+ .page{padding:20px 22px 54px}
+}
+@media(max-width:640px){
+ #field{order:5;flex-basis:100%}.page{padding:15px 14px 52px}
+ .brand{font-size:.93rem;gap:6px}.brand svg{width:23px}#theme{max-width:114px;padding-inline:5px}
+ .hero{grid-template-columns:1fr;min-height:0}.hero>div{padding:18px 16px}.hero>svg{display:none}
+ .card{padding:15px}.headrow{margin:21px 0 10px}#diagram>div{font-size:.78rem}#diagram b{font-size:.85rem}
+ #diagram #rail.mini{min-width:32px}section{font-size:.96rem}
+ button,select,nav a,#field{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(forced-colors:active){#field:focus-within,nav a[aria-current=page],#diagram>div{outline:2px solid Highlight}button{border-color:ButtonText}}
+@media print{#frame,main{display:block;height:auto;overflow:visible}header,nav,button,#toast,#results,#home{display:none!important}.page[hidden]{display:block!important}.page{break-before:page;padding:0}pre{white-space:pre-wrap}.table{overflow:visible}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></symbol>
+<symbol id="i-system" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M9 10h12"/></symbol>
+<symbol id="i-material" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-visual" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18q3 0 2-3t3-3q5 0 4-5-2-7-9-7ZM7 10h1m3-3h1m4 2h1m-10 5h1"/></symbol>
+<symbol id="i-motion" viewBox="0 0 24 24"><path d="M2 6h8M2 12h5m-5 6h8M11 7a7 7 0 1 1 0 10 M14 9l3 3-3 3"/></symbol>
+<symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M6 6.5h1m2 0h1"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v7h-7zM14 15h7v5h-7z"/></symbol>
+<symbol id="i-command" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM6 10h1m2 0h1m2 0h1m2 0h1m2 0h.1M7 15h10"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4v4h4V4ZM14 10v4h4v-4ZM6 16v4h4v-4Z"/></symbol>
+<symbol id="i-explorer" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v11ZM3 10h18"/></symbol>
+<symbol id="i-office" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6"/></symbol>
+<symbol id="i-teams" viewBox="0 0 24 24"><path d="M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6M2 20v-2a6 5 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m1 3q5 0 5 6"/></symbol>
+<symbol id="i-copilot" viewBox="0 0 24 24"><path d="M10 4Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 4ZM18 2v7m-3.5-3.5h7"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><path d="M3 19h18M6 15V9m6 6V4m6 11v-4"/></symbol>
+<symbol id="i-feedback" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h7"/></symbol>
+<symbol id="i-implementation" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><path d="M12 2a2 2 0 1 0 .01 4A2 2 0 0 0 12 2ZM3 8l9 2 9-2m-9 2v5l-5 7m5-7 5 7"/></symbol>
+<symbol id="i-audit" viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 3h6v4H9ZM8 13l3 3 5-6"/></symbol>
+<symbol id="i-contracts" viewBox="0 0 24 24"><path d="M9 3H6v18h3m6-18h3v18h-3M9 10h6m-6 4h6"/></symbol>
+<symbol id="i-samples" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9l3 3-3 3m5 0h3"/></symbol>
+<symbol id="i-sources" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol></svg>
+<div id="frame">
+<header>
+<button aria-controls="nav" aria-expanded="false" id="toggle" aria-label="切换目录"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8 16 2l13 6v10L16 24 3 18Z" fill="#458CFF"/><path d="m3 8 13 6v16L3 24Z" fill="#1A61BF"/><path d="m16 14 13-6v16l-13 6Z" fill="#0C3A79"/><path d="M7 15 16 19l9-4v3l-9 4-9-4Z" fill="#CCEAFF"/></svg>Fluent 设计手册</a>
+<label id="field"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="q" placeholder="搜索规范、组件或关键词" aria-label="在所有章节中搜索"></label>
+<select id="theme" aria-label="界面主题"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+</header>
+<nav id="nav" aria-label="手册目录"><a href="#home" data-page="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>工作台</a>
+<div class="group">设计基础</div>
+<a href="#system" data-page="system"><svg class="icon" aria-hidden="true"><use href="#i-system"/></svg>设计方向</a>
+<a href="#material" data-page="material"><svg class="icon" aria-hidden="true"><use href="#i-material"/></svg>材质与深度</a>
+<a href="#visual" data-page="visual"><svg class="icon" aria-hidden="true"><use href="#i-visual"/></svg>色彩与排版</a>
+<a href="#motion" data-page="motion"><svg class="icon" aria-hidden="true"><use href="#i-motion"/></svg>运动与过渡</a>
+<div class="group">Windows 桌面</div>
+<a href="#windows" data-page="windows"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>窗口与导航</a>
+<a href="#layout" data-page="layout"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg>布局与缩放</a>
+<a href="#command" data-page="command"><svg class="icon" aria-hidden="true"><use href="#i-command"/></svg>命令与快捷键</a>
+<a href="#settings" data-page="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>系统设置</a>
+<a href="#explorer" data-page="explorer"><svg class="icon" aria-hidden="true"><use href="#i-explorer"/></svg>资源管理器</a>
+<div class="group">生产力场景</div>
+<a href="#office" data-page="office"><svg class="icon" aria-hidden="true"><use href="#i-office"/></svg>Microsoft 365</a>
+<a href="#teams" data-page="teams"><svg class="icon" aria-hidden="true"><use href="#i-teams"/></svg>Teams 协作</a>
+<a href="#copilot" data-page="copilot"><svg class="icon" aria-hidden="true"><use href="#i-copilot"/></svg>Copilot 助手</a>
+<a href="#data" data-page="data"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg>监控与诊断</a>
+<a href="#feedback" data-page="feedback"><svg class="icon" aria-hidden="true"><use href="#i-feedback"/></svg>反馈与恢复</a>
+<div class="group">实现与验收</div>
+<a href="#implementation" data-page="implementation"><svg class="icon" aria-hidden="true"><use href="#i-implementation"/></svg>技术实现</a>
+<a href="#access" data-page="access"><svg class="icon" aria-hidden="true"><use href="#i-access"/></svg>无障碍</a>
+<a href="#audit" data-page="audit"><svg class="icon" aria-hidden="true"><use href="#i-audit"/></svg>界面评审</a>
+<a href="#contracts" data-page="contracts"><svg class="icon" aria-hidden="true"><use href="#i-contracts"/></svg>形式化约束</a>
+<a href="#samples" data-page="samples"><svg class="icon" aria-hidden="true"><use href="#i-samples"/></svg>任务示例</a>
+<a href="#sources" data-page="sources"><svg class="icon" aria-hidden="true"><use href="#i-sources"/></svg>官方资料</a>
+</nav>
+<main id="body">
+<article id="home" data-name="工作台" class="page">
+<div class="hero">
+<div><div class="kicker">MICROSOFT FLUENT</div><h1 tabindex="-1">界面设计工作台</h1><p>20 个专题 · 64 个小节 · 20 个任务预设</p><a class="jump" href="#system">从设计方向开始 →</a></div>
+<svg viewBox="0 0 352 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="a0" x1="0" y1="0" x2=".64" y2="1"><stop stop-color="#91C8FF"/><stop offset=".45" stop-color="#3D8AE6"/><stop offset="1" stop-color="#17489F"/></linearGradient>
+<linearGradient id="a1" x1="0" y1=".4" x2="1" y2=".7"><stop stop-color="#D5E9FF"/><stop offset=".37" stop-color="#81B3FF"/><stop offset="1" stop-color="#365BDA"/></linearGradient>
+<linearGradient id="a2" x1=".1" y1=".95" x2="1" y2="0"><stop stop-color="#132666"/><stop offset=".56" stop-color="#306BDA"/><stop offset="1" stop-color="#B1C3FF"/></linearGradient>
+</defs><g transform="translate(13 23)"><g transform="translate(36 107) rotate(-29)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(68 98) rotate(-24.6)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(100 89) rotate(-20.2)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a2)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(132 80) rotate(-15.799999999999999)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(164 71) rotate(-11.399999999999999)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(196 62) rotate(-7)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a2)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(228 53) rotate(-2.599999999999998)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(260 44) rotate(1.8000000000000043)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g></g></svg>
+</div>
+<div class="headrow"><h2>窗口布局</h2><a href="#layout-fit">查看计算规则</a></div>
+<div class="card">
+<div class="flex"><label class="title" for="width">可用宽度</label><output id="readout" for="width">1100 px</output></div>
+<input type="range" id="width" aria-describedby="summary" min="320" max="1600" value="1100" step="1">
+<div id="diagram" aria-hidden="true">
+<div id="rail"><span>导航</span><b></b></div><div id="work"><span>主工作区</span><b></b></div><div id="inspector"><span>检查器</span><b></b></div>
+</div>
+<div id="summary"></div>
+</div>
+<div class="headrow"><h2>按任务调用</h2><a href="#samples-patch">查看调用示例</a></div>
+<div class="card">
+<div class="flex"><label class="title" for="preset">选择规则预设</label><select id="preset"><option value="@start">@start</option><option value="@mica">@mica</option><option value="@title">@title</option><option value="@nav">@nav</option><option value="@compact">@compact</option><option value="@settings">@settings</option><option value="@files">@files</option><option value="@search">@search</option><option value="@office">@office</option><option value="@teams">@teams</option><option value="@copilot">@copilot</option><option value="@data">@data</option><option value="@theme">@theme</option><option value="@icons">@icons</option><option value="@motion">@motion</option><option value="@async">@async</option><option value="@a11y">@a11y</option><option value="@review">@review</option><option value="@web">@web</option><option value="@patch">@patch</option></select></div>
+<div id="route"></div>
+<textarea aria-label="Codex 调用指令，可编辑" rows="3" id="prompt"></textarea>
+<div class="flex"><div id="live" role="status"></div><button id="copyPrompt" class="primary">复制调用指令</button></div>
+</div>
+<p id="landing-note">独立设计参考，非微软官方产品。窗口示意使用本套建议值，实际尺寸需按宿主测量。手册可离线阅读，打开官方资料链接时需要联网。</p>
+</article>
+<article id="results" class="page" data-name="搜索结果" hidden><h1 tabindex="-1">搜索结果</h1><p id="total" role="status"></p><div id="hits"></div><button id="clear">清除搜索</button></article>
+<article id="system" class="page" data-name="设计方向"><div class="kicker">设计基础</div><h1 tabindex="-1">设计方向</h1>
+<section id="system-intent" data-topic="system/intent"><h2 tabindex="-1">判断此刻的用户任务</h2><p><span class="source">微软资料</span> Fluent 2 提供跨平台的颜色、间距、字阶、图形、动效与交互体系。Windows 的窗口、材质、系统控件还受操作系统与宿主约束。先选承载环境，再选工作模式。</p>
+<p><span class="source">设计建议</span> 从简报、截图或真实代码确认产品类型。以下是工作模式，不代表微软全部产品共享某个布局。</p>
+<div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">线索</th><th scope="col">基础方向</th><th scope="col">先解决的问题</th><th scope="col">避免套用</th></tr></thead><tbody><tr><td>系统设置、设备管理</td><td>Windows Settings</td><td>当前值、作用范围、即时生效或保存</td><td>每行一个大主按钮</td></tr><tr><td>资源、文件、历史记录</td><td>Explorer</td><td>我在哪、选中谁、下一步操作谁</td><td>巨大欢迎图占掉列表</td></tr><tr><td>创作、文档、表格</td><td>Microsoft 365</td><td>内容、选区、上下文命令、版本</td><td>随焦点切换挪动全部命令</td></tr><tr><td>频道、群组、会话</td><td>Teams</td><td>当前空间、未读位置、回复归属</td><td>把在线与已读合并</td></tr><tr><td>智能助手、Agent</td><td>Copilot</td><td>正在使用的上下文、建议、执行状态</td><td>漂亮的假进度和虚构来源</td></tr><tr><td>平台管理、监控、诊断</td><td>管理控制台</td><td>作用域、时段、异常与处置</td><td>每个数字都做独立卡片</td></tr><tr><td>保留既有品牌</td><td>host</td><td>只改变明确指定的视觉或行为层</td><td>引入全套微软外壳</td></tr></tbody></table></div>
+<p>请求没有语言提示时按产品任务选取。泛称“微软风格”且无平台证据 ⇒ 桌面先选 Windows 11，浏览器应用先选 Fluent 2 Web，已有产品跟随其宿主。明确复古版本如 Windows 95、Metro 则保留所指年代，不自动现代化。</p><button class="copy" data-copy="system/intent">复制本节调用指令</button></section>
+<section id="system-hierarchy" data-topic="system/hierarchy"><h2 tabindex="-1">一次只建立必要的层级</h2><ul><li>先写一句“用户正在对哪个对象做什么，怎样确认结果”。窗口负责当前位置与全局状态，侧栏组织目的地，页头交代范围，命令区提供动词，正文呈对象，检查器描述当前对象。空角色不预留占位。</li><li>层级 ≔ 场景底面 → 主要工作面 → 局部控件 → 临时浮层。持续工作面尽量共享背景，不给每个小组再加一层阴影。悬浮意味着可关闭、可移动或暂时占位。</li><li>信息优先级 ≔ 身份与后果 &gt; 核心操作 &gt; 当前值与异常 &gt; 解释 &gt; 装饰。阅读、编辑模式让正文占主导。诊断模式让故障和直接处置靠近。</li><li>一个操作域先确立一个主动作。打开确认后权重让给当前决定。没有主任务的浏览页可用普通命令栏，避免强塞蓝色按钮。</li><li>识别度来自窗口关系、紧凑节奏、小圆角、状态底板、对齐的图文、明确的键盘路径和恰当材质。去掉品牌标志和强调色再检查，仍应看得出层级与当前状态。</li></ul><button class="copy" data-copy="system/hierarchy">复制本节调用指令</button></section>
+<section id="system-boundaries" data-topic="system/boundaries"><h2 tabindex="-1">混用与约束</h2><ul><li>把每一层交给单个来源。例 host@layout + Windows@surface + Fluent2@controls。宿主导航方向、按钮语义、数据顺序和协议保持。要改交互的请求才改变事件。</li><li>参考图定结构与氛围，现有代码定真实能力，用户指定优先。摄影壁纸、品牌 logo、真实账户、系统权限弹窗与软件名称都不作为默认素材。</li><li>Windows 软件有系统标题区和模型窗口。浏览器内容一般由浏览器提供外框，禁止额外画一组无效最小化/关闭按钮。原型明确标出可用范围。</li><li>不确定开关是本地偏好还是远程操作时先读事件处理与持久化路径。没有证据的效果保持为视觉示例，交付时说清模拟边界。</li></ul><button class="copy" data-copy="system/boundaries">复制本节调用指令</button></section>
+</article>
+<article id="material" class="page" data-name="材质与深度"><div class="kicker">设计基础</div><h1 tabindex="-1">材质与深度</h1>
+<section id="material-choice" data-topic="material/choice"><h2 tabindex="-1">先判断寿命和位置</h2><p><span class="source">微软资料</span> Windows 11 设计语义如下。把材质用到承担对应功能的表面。</p>
+<div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">位置与寿命</th><th scope="col">首选</th><th scope="col">关键行为</th></tr></thead><tbody><tr><td>长期存在的顶层窗口底面</td><td>Mica</td><td>不透明且随主题和桌面壁纸轻微着色，非持续透视下层窗口</td></tr><tr><td>包含页签的标题区与窗口基础层</td><td>Mica Alt 候选</td><td>更强的着色及层次，保留选中页与内容的关系</td></tr><tr><td>临时、可轻触外部关闭的菜单或浮出层</td><td>Acrylic</td><td>半透明、模糊与着色，保持文字和边界可辨</td></tr><tr><td>模态需要让背景退后</td><td>Smoke 或宿主遮罩</td><td>降低背景干扰，实际模态语义由焦点和输入管理保证</td></tr><tr><td>文字密集的编辑区、列表与数据表</td><td>内容填充资源或实体表面</td><td>长期阅读背景稳定，必要分隔可见</td></tr></tbody></table></div>
+<ul><li>Mica 只需在窗口基础层创建一次视觉关系，不能叠多层 Mica 卡片。操作系统可在失焦或不支持时切为中性底。不要每帧捕获桌面。</li><li>系统 API 能设置某种背景不代表设计上适合。优先系统默认控件模板，控件已经绘制 Acrylic 或遮罩时禁止重复加一层。</li><li>显式要求真实材质 ⇒ 先验证宿主、系统、设备、透明配置与合成能力。Web 只能描述近似视觉。无法实现时提供同层级实色方案，说明差异。</li></ul><button class="copy" data-copy="material/choice">复制本节调用指令</button></section>
+<section id="material-resources" data-topic="material/resources"><h2 tabindex="-1">原生资源与绘制顺序</h2><ol><li>核实系统、Windows App SDK、窗口类型及现有资源字典。窗口 backdrop 位于所有内容之后。若覆盖层是不透明页面背景，先检查底面是否被完全挡住。</li><li>在 WinUI 上优先使用框架主题资源。例如 LayerFillColorDefaultBrush 可作为内容层候选。透明只为透出正确的底层，不能把整个父容器连同文字一起降透明度。</li><li>标准控件的正常、悬停、按下、禁用资源保持配套。自定义色通过局部资源重映射。主题改变时动态更新，检查菜单、工具提示、弹窗和次级窗口。</li><li>桌面 Acrylic 与应用内 Acrylic 的采样范围不同。按 API 实际能力选择。长驻对照面板优先保留稳定底。不能复制屏幕或取用户壁纸代替系统材质。</li><li>浮层的视觉顺序与命中顺序一致。半透明背景≠允许穿透。独立浮窗检查窗口焦点、屏幕边缘和 DPI。动画结束后释放离屏中间表面。</li></ol><button class="copy" data-copy="material/resources">复制本节调用指令</button></section>
+<section id="material-fallback" data-topic="material/fallback"><h2 tabindex="-1">退化顺序</h2><p><span class="source">设计建议</span> 操作系统高对比或浏览器 forced colors ⇒ 先遵循系统色与必要边框。透明效果关闭、省电、远程环境、硬件不足或 API 不可用 ⇒ 对应实体资源。不要试图覆盖用户系统偏好。</p>
+<ul><li>Mica → 对应主题的中性窗口底。Mica Alt → 较有区别的中性底，页签仍通过形状和边界标识。Acrylic → 不透明浮层 + 必要边线。Smoke → 保留宿主模态遮罩与不可交互背景。</li><li>Web 不宣称获得桌面 Mica。默认 opaque。若需求明确且支持 CSS backdrop-filter，可对短暂浮层限区近似背景模糊，先写无滤镜版本。系统透明度偏好的检测受平台限制，必要时提供产品已有的关闭入口。</li><li>动态减少与禁用透明是两条独立轴。reduced motion 关闭位移或过冲，不强制用户失去所有层次。高对比优先于品牌色，焦点和选中形状留下。</li><li>验收顺序 ≔ 本窗口激活 → 其他窗口前置 → 切暗色 → 关透明 → 对比度主题 → 恢复。每一步记录实际表面类型、文字、分隔和焦点。静态截图只判断看见的差异。</li></ul><button class="copy" data-copy="material/fallback">复制本节调用指令</button></section>
+<section id="material-composite" data-topic="material/composite"><h2 tabindex="-1">明暗合成与深度</h2><p><span class="source">微软资料</span> Fluent 2 提供从低到高的阴影等级。Web 常用接触阴影与环境阴影组合。Windows 轮廓描边可承担一部分接触边界。</p>
+<p><span class="source">设计建议</span> z0 窗口、z1 正文、z2 可交互内容、z3 浮层、z4 模态作为关系图，不把编号直接当 CSS z-index。先依靠表面与留白，只有跨越其他内容才给明显悬浮感。</p>
+<ul><li>简单不透明底上做常规 source-over 时，每通道按实际工作色域取 C = α × F + (1−α) × B。多层由后往前合成。模糊、HDR、色彩管理和图像会改变结果，最终用真实像素核验。纹理和阴影不计入文字自身对比保证。</li><li>选中项在暗色高亮背景上再叠 hover 时重新检查图标与文字，必要时直接定义 selected-hover。描边一般在深底偏亮、浅底偏暗。过弱分隔只作装饰。</li><li>负例 ≔ 全屏重模糊 + 每行玻璃 + 控件外发光。修正 ≔ 底层统一，主内容可读，弹出层有限透光。验证低端设备与高缩放滚动。</li></ul><button class="copy" data-copy="material/composite">复制本节调用指令</button></section>
+</article>
+<article id="visual" class="page" data-name="色彩与排版"><div class="kicker">设计基础</div><h1 tabindex="-1">色彩与排版</h1>
+<section id="visual-theme" data-topic="visual/theme"><h2 tabindex="-1">角色映射</h2><p><span class="source">微软资料</span> Fluent 2 以 neutral、brand、shared 分类颜色，以 global、alias 两层 token 分离原始值和使用语义。</p>
+<p><span class="source">设计建议</span> 项目若再设一层组件 token，则 global → alias → 局部控件。按语义映射，不凭相似十六进制替换。assets/theme.json 是本技能的 Web 回退示例，未从微软库导出。</p>
+<div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">本包语义</th><th scope="col">Fluent React 常见候选，须核当前版本</th><th scope="col">职责</th></tr></thead><tbody><tr><td>base / content / surface / panel</td><td>colorNeutralBackground1…6</td><td>应用环境、正文、控件、辅助面</td></tr><tr><td>text / secondary</td><td>colorNeutralForeground1 / 2</td><td>主要内容和次级说明</td></tr><tr><td>brand / on-brand</td><td>colorBrandBackground / colorNeutralForegroundOnBrand</td><td>提交、关键入口</td></tr><tr><td>link</td><td>colorBrandForegroundLink</td><td>可导航文字，必要时加下划线</td></tr><tr><td>divider / outline</td><td>colorNeutralStroke2 / 1</td><td>装饰分隔和必要边界要分开测</td></tr><tr><td>focus</td><td>colorStrokeFocus1 / 2</td><td>双层焦点或反差边</td></tr><tr><td>success / warning / error</td><td>状态前景与同类背景角色</td><td>必须有文字、状态语义或图形</td></tr></tbody></table></div>
+<ul><li>以最常停留的工作面为主基准，浅色背景略深、内容更亮。深色避免把层级仅交给阴影，保留相邻面亮度差和实体边缘。主题翻转要同步前景、链接、焦点、图标、图表、提示与系统表单。</li><li>Windows 系统强调色、产品品牌色和危险色分别处理。主题品牌不自动替换警告或成功色。用户指定无青色时从宿主允许的蓝、紫、中性选择，保留足够对比。</li><li>导出 CSS 后以 .mf 为局部作用域，data-theme=light/dark/auto。Portal 另有根时同步主题。--mf-divider 不能单独承担输入轮廓，--mf-outline 可用于必要边界。实际背景变动后重新测。</li></ul><button class="copy" data-copy="visual/theme">复制本节调用指令</button></section>
+<section id="visual-type" data-topic="visual/type"><h2 tabindex="-1">两套字阶分开</h2><p><span class="source">微软资料</span> 下表取自 Windows 与 Fluent 2 Web 常见文字角色。斜线左右为字号与行高，原生使用有效像素，Web 使用 CSS px。相近角色的名字和数值并不总相同。</p>
+<div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">职责</th><th scope="col">Windows</th><th scope="col">Fluent 2 Web</th></tr></thead><tbody><tr><td>补充文字</td><td>Caption 12/16</td><td>Caption 1 12/16</td></tr><tr><td>正文与控件</td><td>Body 14/20</td><td>Body 1 14/20</td></tr><tr><td>强正文</td><td>Body Strong 14/20</td><td>Body 1 Strong 14/20</td></tr><tr><td>次级标题</td><td>Subtitle 20/28</td><td>Subtitle 1 20/26</td></tr><tr><td>普通页名</td><td>Title 28/36</td><td>Title 2 28/36</td></tr><tr><td>大标题</td><td>Title Large 40/52</td><td>Title 1 32/40，可按用途另选</td></tr></tbody></table></div>
+<ul><li>Windows 优先系统 Segoe UI Variable 与系统语言回退。Web 按项目可用字体选 Segoe UI、system-ui、Microsoft YaHei UI、PingFang SC、Noto Sans CJK SC。禁止因缺字体把字形替成图。不随包分发商业字体。</li><li>拉丁可变字体的 optical sizing 要在真实字号看。中文小字先检查笔画和基线，必要时适当增加行高与字号。长文主段落可从 16/24 起试。字重一般 regular/semibold，避免整屏粗字。</li><li>数字列右对齐、等宽数字、符号与单位不漂移。文件名保扩展名、长路径保当前和父级。等宽体只给代码、键名和必要标识符。</li><li>长译文、双向文本、中文标点、emoji、缺字体、200% 文字放大分别测试。Web 用 rem 和无单位行高，原生遵循文本缩放。标签与值能换行，不把自动省略当修复。</li></ul><button class="copy" data-copy="visual/type">复制本节调用指令</button></section>
+<section id="visual-geometry" data-topic="visual/geometry"><h2 tabindex="-1">间距、半径与密度</h2><p><span class="source">微软资料</span> Fluent 2 以 4 为主要间距单位，2、6、10 用于细调。Windows 11 常驻控件与行底常见 4px，浮出层和对话框常见 8px，Tooltip 常见 4px。平台控件主题优先。</p>
+<p><span class="source">设计建议</span> 图标与文字间 6–8，控件组内 8–12，分区 16–24，主页面边距 16–32。外边界与内文字列共享基线。指示条与选择背景独立，状态变化不推挤文本。</p>
+<ul><li>直角用于相接面、数据区与窗口边缘。小圆角表达控件边界。连续的整页胶囊会稀释主操作。头像、状态点、开关滑块可保留圆形。</li><li>紧凑桌面可从行高 32–36 起，常规 40–44，触控优先 44–48。行高 ≥ max(热区, 实测行高之和 + 上下留白)。两行描述、200% 缩放与菜单分别测量。</li><li>每一重分隔先尝试删去。依赖轮廓辨识的控件保留必要描边。重复工作行避免多层卡片与阴影。</li></ul><button class="copy" data-copy="visual/geometry">复制本节调用指令</button></section>
+<section id="visual-icons" data-topic="visual/icons"><h2 tabindex="-1">Fluent System Icons 风格</h2><ul><li>优先项目现有 Microsoft Fluent System Icons 或平台 SymbolIcon、FontIcon。确认包版本、字号、变体与授权。没有资源时用同一网格的原创简洁矢量或文字回退，别赌私用区码点。</li><li>常用 16/20/24 逻辑尺寸按实际资源选。轮廓为常态，填充可表示当前项。笔画、开口、端点和重心在小像素下复核。图标视觉框与点击热区分离。</li><li>图标按钮有可访问动作名，带字图标视为装饰。标志、对象、动作、状态分开。警报用形状与文字，文字按钮避免重复播报。</li><li>RTL 对返回、前进等方向图标做语义镜像。媒体播放、标志与代码方向按对象判断。彩色插图只放在欢迎或空态的任务焦点，紧密命令区优先中性图标。</li><li>需要图形时约定画布、几何轨迹、明暗边界、主题反转与降噪。避免大面积荧光和无关装饰。</li></ul><button class="copy" data-copy="visual/icons">复制本节调用指令</button></section>
+</article>
+<article id="motion" class="page" data-name="运动与过渡"><div class="kicker">设计基础</div><h1 tabindex="-1">运动与过渡</h1>
+<section id="motion-flows" data-topic="motion/flows"><h2 tabindex="-1">为事件指定运动</h2><p><span class="source">微软资料</span> Fluent 的运动强调功能、层级与连续性。时间按距离和对象大小变化。具体参数优先使用当前组件库或平台默认值。</p>
+<p><span class="source">设计建议</span> 每条运动记录 trigger → target → property → progress source → interrupt → reduced。先定义零时长完成路径。</p>
+<div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">触发</th><th scope="col">表现</th><th scope="col">中断或低动态</th></tr></thead><tbody><tr><td>悬停与按下</td><td>底色与局部描边，轻微压实</td><td>取消后恢复真实状态</td></tr><tr><td>切换导航</td><td>强调条沿关系移动或收放</td><td>立即选中，保持焦点</td></tr><tr><td>同级页签切换</td><td>短位移或内容淡入</td><td>直接替换，内容视口不归零</td></tr><tr><td>进入子层级</td><td>一致的轴向过渡，返回方向对应</td><td>直接换页并恢复原锚点</td></tr><tr><td>同一对象列表转详情</td><td>可共享缩略图或轮廓</td><td>源缺失则改局部淡入</td></tr><tr><td>展开详情</td><td>内容出现并让位</td><td>可反向，焦点不进入折叠区</td></tr><tr><td>菜单浮出</td><td>由锚点短移并淡入</td><td>直接显隐并正确回焦</td></tr><tr><td>抽屉进出</td><td>从所属边缘短行程进入</td><td>关闭时语义和键盘同步</td></tr><tr><td>拖放排序</td><td>指针跟随、合法位置和补位</td><td>取消恢复，提供无拖动替代</td></tr><tr><td>后台长任务</td><td>阶段文字和真实进度</td><td>保留静态反馈</td></tr><tr><td>高频读数变动</td><td>固定数字基线，只提示重要差异</td><td>不逐值跳动，不推算</td></tr></tbody></table></div>
+<ul><li>同时发生多个变化时选主角，次级内容遵循读序。列表不能每行累加延迟。关键状态和键盘响应不能等动画播放完。</li><li>导航跨多个页面快速点击时淘汰过期视觉回调。当前页与指示器都由最终路由驱动。退回时保留搜索词、滚动与选择。</li></ul><button class="copy" data-copy="motion/flows">复制本节调用指令</button></section>
+<section id="motion-timing" data-topic="motion/timing"><h2 tabindex="-1">节奏与可逆性</h2><ul><li><span class="source">设计建议</span> 短状态 80–120ms，退场约 150ms，常规展开 180–240ms，页面导航约 240–300ms。只作原型起点。系统动画与现有 Fluent 组件优先，不能重复叠加自制运动。</li><li>进入可用减速曲线，离开可用加速，持续改变位置用平滑加减速。线性只用于恒速过程。时间变化按行程调节，避免微小悬停用长慢动画。</li><li>强调来自位移关系、选中条与局部形变。文字、表格、焦点环和数字减少弹性与缩放。透明度与进度钳制在合法区间。页面主体不反复进出、拉伸或整屏模糊。</li><li>反向操作从当前可见值继续，框架能保留速度时保留。拖动阶段跟手，释放后再过渡。路径改变按新目标重定向。完成回调需检查操作身份。</li><li>系统偏好减少动态、动画时长 0 或视图销毁时，立即结算目标状态、移除临时层、恢复命中与焦点。禁止仅依赖 animationend 或 transitionend 驱动业务。</li></ul><button class="copy" data-copy="motion/timing">复制本节调用指令</button></section>
+<section id="motion-runtime" data-topic="motion/runtime"><h2 tabindex="-1">成本与验收</h2><ul><li>优先平台内置导航、重定位与淡入动画。Web 局部 opacity / transform 通常更易合成，仍需实测。只操作所需属性，禁止 transition:all 与长期全局 will-change。</li><li>几何变化批量读取起止框，中间只做必要布局。必要时用 FLIP，先更新真实布局，再用视觉逆变换过渡。不要复制两个可聚焦编辑器。避免缩放字体导致模糊。</li><li>高 DPI、长列表与大背景优先减滤镜面积、阴影半径和动画数量。单独统计 UI 线程、合成、GPU 和内存。60/120Hz 对应约 16.7/8.3ms 总帧间隔，非该效果独享预算。</li><li>离屏、最小化或被遮挡时暂停非必要循环，恢复时按真实状态重建。保留必要的业务订阅。屏幕阅读器无需听到不断变化的动画数值。</li><li>回归 ≔ 反复开关 → 中途改宽 → 切主题 → 关闭动画 → 后台恢复。记录静止、峰值、终态、再次触发。报告测试设备、窗口、样本与真实帧时间，未测不写性能结论。</li></ul><button class="copy" data-copy="motion/runtime">复制本节调用指令</button></section>
+</article>
+<article id="windows" class="page" data-name="窗口与导航"><div class="kicker">Windows 桌面</div><h1 tabindex="-1">窗口与导航</h1>
+<section id="windows-frame" data-topic="windows/frame"><h2 tabindex="-1">标题栏与非客户区</h2><p><span class="source">微软资料</span> 标准标题栏提供系统移动、缩放、还原、关闭和窗口管理行为。自定义标题区时按目标框架及版本核实拖动区域算法。</p>
+<p><span class="source">设计建议</span> 布局草图 ≔ 应用标记 / 返回 / 页签或文件标题 | 可拖空区 | 可选全局操作 | 系统保留区。逻辑起止受 RTL、缩放、按钮宽度影响。</p>
+<ol><li>原生行为足够 ⇒ 保留原生标题栏。需要扩展 ⇒ 用宿主提供的 TitleBar、AppWindowTitleBar 或等价能力。保留系统菜单、标题、激活状态、双击、窗口贴靠与辅助技术名称。</li><li>读取实际左右保留宽度。计算拖区 ≔ 可用标题区 ∖ 并集(标题按钮、返回、搜索、菜单、页签、滚动、交互控件)。整个标题层设为可拖会吃掉按下、文本选择和拖拽。</li><li>新旧 Windows App SDK 可能采用不同默认交互区处理。检查已安装版本，优先内置行为。需手算矩形时用同一坐标空间，区分 XAML 有效像素与 API 所需物理像素。加载、DPI、窗口大小、标题文本或可见操作变化后重算。</li><li>标题长 ⇒ 先折叠次要命令，搜索缩为有名称的入口，标题保留有辨识度的文件名和未保存标记。不能把标题按钮、搜索或标题字压在一起。窄高优先留拖区。</li><li>失焦时降低外壳权重，保留准确未保存、离线和错误状态。检查最大化、还原、跨屏 100%→150%、鼠标拖动、触控、窗口系统菜单和屏幕阅读器。</li></ol><button class="copy" data-copy="windows/frame">复制本节调用指令</button></section>
+<section id="windows-nav" data-topic="windows/nav"><h2 tabindex="-1">NavigationView 与路径</h2><ul><li><span class="source">微软资料</span> Windows NavigationView 的自动模式参考 LeftMinimal、LeftCompact 与展开左栏。中宽常见区间为 641–1007 有效像素，≥1008 可展开。控件阈值可能已自定义。明确设置的 PaneDisplayMode 优先。</li><li><span class="source">设计建议</span> 只为主要目的地建立导航。少而平的分区可用顶部导航。深层目录依赖树或面包屑，页内互斥视图用标签页。命令不能充当“当前页”。</li><li>激活项 ≔ 轻底板 + 窄强调条 + 可访问当前位置。hover ≠ selected ≠ keyboard focus。折叠后使用可识别图标，有键盘与触屏都能获得的名称。组件自带指示器时不叠第二条。</li><li>展开切收起时保留选中项和树的展开集，目标在溢出区时仍显示当前位置。切页与历史回退使用同一个路由状态，避免先写 selected 再触发第二次导航。</li><li>返回优先关闭最上临时层，再处理子路由与用户编辑保护。浏览器内不拦截全部系统返回。全局查找与当前范围筛选要有不同标签。</li><li>多层面包屑保留当前和最近父级，中间项可折入菜单。末段不可跳转就不要伪装成链接。侧栏与面包屑不要暴露互相矛盾的地址。</li></ul><button class="copy" data-copy="windows/nav">复制本节调用指令</button></section>
+<section id="windows-tabs" data-topic="windows/tabs"><h2 tabindex="-1">多文档与多窗口</h2><ul><li>Tab ≔ 对象身份 + 可读标题 + 未保存/失败信号 + 关闭路径。长标题保关键后缀，同名对象用父路径区别。钉住、分离、重排仅在已有能力支持时展示。</li><li>新建、关闭、移动遵循宿主快捷键，菜单给可见替代。关闭当前项将焦点交给相邻项。关闭最后一个按产品定义进入起始页或关闭窗口。脏文档先处理未保存内容。</li><li>窗口状态分开管理。焦点、选择、滚动、活动弹窗归各自窗口，跨窗口共享领域数据要按版本同步。切换主题关注所有根与弹层。</li><li>拖动页签必须与标题栏拖窗分离。断开显示器后校正窗口位置至可见工作区。不要用整个物理屏幕尺寸决定布局。</li></ul><button class="copy" data-copy="windows/tabs">复制本节调用指令</button></section>
+</article>
+<article id="layout" class="page" data-name="布局与缩放"><div class="kicker">Windows 桌面</div><h1 tabindex="-1">布局与缩放</h1>
+<section id="layout-fit" data-topic="layout/fit"><h2 tabindex="-1">计算保留多少栏</h2><p><span class="source">设计建议</span> 输入 W,H 为宿主已扣除安全区、窗口非客户区和不可用区域后的逻辑可用尺寸。应用的留白再单独计入。先问用户当前要看哪些对象。右侧检查器若承载必要输入应提高其优先级。</p>
+<pre tabindex="0"><code>N ≔ nav.width   C ≔ main.minWidth   D ≔ inspector.width
+M ≔ marginEach   G ≔ gap   n ≔ number of visible panes
+fits ⇔ W ≥ 2M + N + C + D + (n−1)G ∧ heightOK
+C_actual ≔ W − 2M − N − D − (n−1)G</code></pre>
+<ul><li>scripts/layout.py 用 assets/theme.json 的 shell 数值给出候选。默认优先详情，尝试展开导航与详情 → 图标轨与详情 → 展开导航无详情 → 轨道无详情 → 单页重排。--priority nav 先保展开导航，hidden 表示不需要详情。仅求水平可行性，H、字体、长标签和实际控件另测。</li><li>示例默认全宽需 240+560+320+24+48=1192。轨道并排需 1000。1100 时主面 660。360 时收导航、详情转子页，两边各 12，主面 336，标记 reflow。数字可调，不是 NavigationView 官方阈值。</li><li>若任一控件最小宽超出单列，先改文字折行、次字段换行、操作折叠或局部滚动。必要的详情变子页后提供返回。不能仅依 CSS 隐藏入口。</li><li>容器测量要含宿主面板，避免用屏幕分辨率替代窗口或侧栏内部宽度。不要让测量对象随着自身响应模式来回变化。分栏拖动设置上下界，有键盘替代和恢复默认值。</li></ul><button class="copy" data-copy="layout/fit">复制本节调用指令</button></section>
+<section id="layout-reflow" data-topic="layout/reflow"><h2 tabindex="-1">断点变化保留什么</h2><ul><li>状态向量 ≔ route + objectId + selection + anchor + sort + filters + draft + focusIntent。改宽只改变投影。原焦点不存在时定位等价入口或父标题，用户刚已转焦则不抢回。</li><li>页头拥挤先收低频命令，再隐藏辅助描述，搜索改入口，必要时命令分两行。正文先让元数据换行，保留状态与对象身份。主动作与返回始终可达。</li><li>矮窗减少欢迎区与空白。弹层顶部与底部按钮可见，正文独立滚动。固定命令栏与输入栏按实测高度预留空间。小于 480×270 的自绘终端可改为单列或分页，保持主动作、状态和返回路径。</li><li>Web 给可缩列 min-width:0 或 minmax(0,1fr)，长 ID 可断行，代码、二维表和画布局部滚动。宿主本来已经滚动时避免嵌套同向滚动。</li><li>辅助区可同时查看 ⇒ 非模态并排。暂时替代工作面 ⇒ 弹层或详情页。移入浮层前确定关闭和回焦策略。窄窗返回后核对上次条目、滚动和草稿。</li></ul><button class="copy" data-copy="layout/reflow">复制本节调用指令</button></section>
+<section id="layout-dpi" data-topic="layout/dpi"><h2 tabindex="-1">多屏与缩放</h2><ul><li>epx / DIP、物理像素、CSS px、游戏逻辑像素各自标注。按 API 边界转换，原生自动缩放的控件不能再手动乘倍率。常见比例 s=DPI/96 仅用于确定需要该转换的边界。</li><li>把逻辑矩形的左右边分别映射到物理坐标，宽由映射后的差求得。共用边采用同一舍入方法。裁剪区、绘制区、非客户拖动区与命中区保持同一变换链。</li><li>多屏移动时重取监视器工作区、缩放、标题区边距和文本测量。缓存键包括字体、语言、比例与可用宽。工具提示不越出目标屏幕。</li><li>依次验证 100/125/150/200% 显示比例、应用内字号、Web 200% 文本和 400% 缩放。检查 1px 分隔、光标、图标、滚动条、鼠标命中、输入法候选位置。不要仅放大截图。</li></ul><button class="copy" data-copy="layout/dpi">复制本节调用指令</button></section>
+</article>
+<article id="command" class="page" data-name="命令与快捷键"><div class="kicker">Windows 桌面</div><h1 tabindex="-1">命令与快捷键</h1>
+<section id="command-priority" data-topic="command/priority"><h2 tabindex="-1">先决定谁需要留在第一层</h2><p><span class="source">设计建议</span> 对每条命令记录 verb、target、scope、enabledWhen、effect、shortcut、recoverability。没有 handler 的入口不可假装能执行。新设计给出操作契约，已有项目重用原 Command 和校验。</p>
+<ul><li>全局命令属于窗口或产品。对象命令随选择集变化。文本命令跟随选区。局部清除属于输入框。相邻位置的动词作用域不清时写出对象名或数量。</li><li>高频且必需 ⇒ 保留第一层。高风险低频 ⇒ 移入具名菜单，回执前保留恢复路径。互斥选项 ⇒ 单选组。具有真实默认行为和其他同类变体才用拆分按钮。</li><li>空间预算 ≔ 命令栏可用宽度 − 宿主固定控件 − 必需操作 − 预计溢出入口。按完整逻辑组移入“更多”，分隔线不落在首尾。移动前后每项只有一个可达入口，键盘路径和可见名称不丢失。</li><li>空选择用默认命令。单选显示该对象可用命令。多选先求共同能力，只有部分对象可执行时清楚显示作用范围，禁止静默扩大或缩小。不可执行说明原因。</li><li>命令栏随上下文变化时保留最常用操作的位置。选择发生瞬间避免替换指针下的高风险按钮。紧凑图标可用 Tooltip 说明动作与快捷键，触屏保留可见等价路径。</li><li>始终证明“当前对象上最常做的一件事”是否能直接找到。长期首要操作让出过多空间时优先重排搜索、元数据与低频入口。</li></ul><button class="copy" data-copy="command/priority">复制本节调用指令</button></section>
+<section id="command-keys" data-topic="command/keys"><h2 tabindex="-1">键盘、鼠标、触摸</h2><p><span class="source">微软资料</span> 键盘加速键是直接操作的快捷方式，访问键帮助按界面层级发现命令。宿主键位优先。</p>
+<p><span class="source">设计建议</span> 一条命令只实现一次执行函数，菜单、按钮、快捷键都调用同一个 guard。声明 shortcut 不等于已实现。</p>
+<ul><li>Tab/Shift+Tab 移动组间焦点。方向键在完整复合组中移动。Menu 键或 Shift+F10 可提供上下文入口。Esc 每次关闭最上临时层。交互模式未完成时不要把一组按钮声明为 ARIA toolbar。</li><li>Ctrl+S、Ctrl+F、Ctrl+P 和 Ctrl+W 等按产品既有习惯核对。Web 宿主默认处理浏览器键，除非明确要覆盖并有可用替代。Alt 助记符按译文查冲突。显示提示与实际按键同源。</li><li>编辑器、代码区、输入法、读屏程序有各自的优先键。处理组合键前检查 active element、isComposing、repeat、defaultPrevented、当前模态与只读权限。组词回车不得触发发送。</li><li>拖拽开始要有阈值，超过后取消单击候选。释放前标明移动、复制或不允许。Esc / pointercancel / 丢捕获 ⇒ 恢复。用户可以通过菜单或键盘完成等价操作。</li></ul><button class="copy" data-copy="command/keys">复制本节调用指令</button></section>
+<section id="command-menus" data-topic="command/menus"><h2 tabindex="-1">菜单与浮出层</h2><ul><li>动作集合用 menu，选择值用 listbox/combobox，局部表单用 popover/flyout，需要决策才用 dialog。普通导航链接可用 disclosure，不滥用 menu 语义。</li><li>锚点与浮层同属一个操作对象。靠屏幕边缘翻转或偏移，确定最大高度和滚动区域。悬停打开的子菜单允许指针斜向移动，焦点进入后不会突然关闭。</li><li>打开后显示勾选、单选、快捷键与可执行性，方向键、Home/End、Enter 和 Esc 按原生模式实现。关闭恢复触发器。触发器移入溢出后恢复到新的等价入口。</li><li>行右击时明确作用对象。若命中已选成员，通常保留现有集合。若命中未选成员，先按产品契约更新上下文，菜单标题或数量显示真实目标。空白区菜单只给容器操作。</li></ul><button class="copy" data-copy="command/menus">复制本节调用指令</button></section>
+</article>
+<article id="settings" class="page" data-name="系统设置"><div class="kicker">Windows 桌面</div><h1 tabindex="-1">系统设置</h1>
+<section id="settings-groups" data-topic="settings/groups"><h2 tabindex="-1">用值组织设置</h2><ul><li>页头以路径或页名定位，必要时显示范围，例如“本机”“当前工作区”。一组一个短标题。每行排列语义图标 / 标签与解释 / 当前值或主控件 / 可选展开指示。按钮与开关要有不同的点击契约。</li><li>子页面 ⇒ 行尾方向箭头。展开 ⇒ 展开指示与 aria-expanded 或原生等价状态。立即生效 ⇒ 开关。暂存 ⇒ 复选框或表单 + 保存。单选少量值适合单选组，多值列表适合下拉。不要用开关执行一次性命令。</li><li>独立设置可用轻边界和小圆角。一组连续项共面，标题与正文左基线一致。标签固定，解释条件化，当前值独立显示。窄宽时控件放到下一行，不缩小热区。</li><li>有单一操作的普通行可扩大整行热区。包含链接和按钮时各自独立，禁止点击控制项同时触发行展开。禁用依赖项告诉用户如何启用前置项，敏感或无权限场景只展示有权知道的说明。</li><li>优先展示真实值和来源。企业策略锁定、继承、自动、手动、恢复默认语义不同。修改范围要说明本文件、本项目或所有工作区。搜索结果能定位到对应设置行。</li></ul><button class="copy" data-copy="settings/groups">复制本节调用指令</button></section>
+<section id="settings-inputs" data-topic="settings/inputs"><h2 tabindex="-1">表单细节</h2><ul><li>标签持久可读，输入示例不替代标签。必填、格式、单位、范围与错误消息就近关联。初始界面避免提前报错。失焦或提交后给明确修复，后续输入可以解除错误。</li><li>编辑文本保留输入法、光标与选择。数值字段允许短暂负号、小数点和未完成输入，完成后按真实区域格式与范围校验。切换单位不偷偷改变存储精度。</li><li>滑块给数值、单位、键盘步长和精确输入或预设。拖动频繁时允许本地预览，提交时机跟业务约定。不要改变请求节奏与服务端判定。</li><li>列表过滤使用稳定键值，清空条件保留上下文。多字段提交失败时先定位摘要或首错，保留其他字段。错误文字说明修复动作，例如“端口号应在 1 到 65535 之间”仅在真实范围如此时采用。</li><li>复选框混合态表示部分已选，不能混作未加载。切换后台读取状态时明确加载，未知值不能显示为“关”。</li></ul><button class="copy" data-copy="settings/inputs">复制本节调用指令</button></section>
+<section id="settings-save" data-topic="settings/save"><h2 tabindex="-1">三种保存模型</h2><ol><li>本地即时应用 ⇒ 改变值 → 同步界面 → 持久化成功或明确本次有效。写失败显示“本次已应用，未能保存到设备”等准确结果，只有可回滚才给撤销。</li><li>远程即时应用 ⇒ desired 与 confirmed 分离。发送前防重，处理中可展示目标并标明状态。最新回执确认才更新已保存值。失败恢复最近确认值或保留为未同步，取决于产品。超时且结局未知先核实。</li><li>批量表单 ⇒ original / draft / revision 分开。保存捕获快照。提交后新修改不能被旧回执清除。取消只撤销当前编辑范围。离开时按既有产品策略保留或提示。</li></ol>
+<ul><li>“恢复默认”应说明将修改哪些项，哪些策略项不受影响。先比较差异，能可靠撤销时提供恢复。危险、不可逆且影响全局时给明确确认。</li><li>复测 ≔ 改值 → 快速再改 → 第一次回包晚到 → 断网 → 返回 → 重新读取。检查控件、状态、持久化与后台真值一致。</li></ul><button class="copy" data-copy="settings/save">复制本节调用指令</button></section>
+</article>
+<article id="explorer" class="page" data-name="资源管理器"><div class="kicker">Windows 桌面</div><h1 tabindex="-1">资源管理器</h1>
+<section id="explorer-files" data-topic="explorer/files"><h2 tabindex="-1">路径和选择</h2><ul><li>上层由后退/前进/上级、地址或面包屑、当前范围检索构成。命令栏在其下，导航树和正文列表可并排。预览与详情按任务选择，避免两个只读面板挤掉文件名。</li><li>返回还原路径、筛选、布局、排序、卷动锚与选择 ID。上级沿文件结构移动，后退沿访问历史移动。对象不在原位置时提示真实状态。</li><li>selection ≔ stable ID set，focus ≔ keyboard item，anchor ≔ last range origin。它们可不同。刷新、排序、虚拟化和改宽时从稳定 ID 恢复，绝不依赖旧数组索引。</li><li>Shift 范围、Ctrl 加选、方向键与全选按宿主规范保留。过滤隐藏已选项 ⇒ 明示隐藏项数量、作用范围或主动缩小选择并反馈。右击多选时批量动作使用明确的集合快照。</li><li>移动或删除前明确源、目标、名称冲突与可恢复性。批量部分失败时列出失败对象和原因，只重试实际失败子集。拖放目标文字与允许效果一致。</li></ul><button class="copy" data-copy="explorer/files">复制本节调用指令</button></section>
+<section id="explorer-list" data-topic="explorer/list"><h2 tabindex="-1">行、网格与预览</h2><ul><li>主列承担名称与文件类型，尾列放修改时间、大小与状态。重复列的边界稳定，hover 工具不挤动数字。状态图标与文本配对，云端可用、本地可用、同步中、冲突和未知各有区分。</li><li>文件名保留扩展名，长路径保留关键层级，真实名称支持复制。右到左环境用方向隔离，代码、路径与 ID 保住本身方向。重命名校验基于实际文件系统或服务端规则，错误后保留输入。</li><li>树形目录明确展开与选中，懒加载提供失败重试。海量行可虚拟化，焦点行移出视口要能恢复。选中与预览加载分开，旧预览迟到不能覆盖新对象。</li><li>宽屏检查器非模态。窄窗显示详情页，返回原行。删除当前预览对象后焦点转下一项、上一项或空列表标题。屏幕阅读器能获知选中数量与操作结果。</li><li>测试路径 ≔ 多选 → 排序 → 筛选 → 右击 → 打开详情 → 窄化 → 返回 → 删除一项。核对每次作用域和焦点，不能用伪造读写验证文件安全。</li></ul><button class="copy" data-copy="explorer/list">复制本节调用指令</button></section>
+<section id="explorer-search" data-topic="explorer/search"><h2 tabindex="-1">地址与建议</h2><ul><li>搜索框显示实际范围。空查询看导航或真实最近记录。无结果、过滤为空、索引中、权限不足与断网分别说明。保留当前查询，提供清除与恢复。</li><li>显式提交与即时过滤选一种主要预期。输入法组合结束后再触发远程建议。对本地小列表立即更新。服务端请求绑定 query+scope+generation，清空、切换与销毁时让旧回包失效。</li><li>仅过滤用普通 search 输入。真正有建议的可编辑 combobox 关联 listbox，展开状态同步。焦点留在输入框，用 active descendant 指向可见 option。方向键浏览，Enter 确认候选或提交，Esc 先收起，Tab 正常离开。</li><li>建议含独立删除、固定等操作时改用可交互历史列表。结果片段按文本渲染，跳转前保留查询与阅读锚点。敏感路径、内容和凭证不写进不必要的历史、遥测或 URL。</li></ul><button class="copy" data-copy="explorer/search">复制本节调用指令</button></section>
+</article>
+<article id="office" class="page" data-name="Microsoft 365"><div class="kicker">生产力场景</div><h1 tabindex="-1">Microsoft 365</h1>
+<section id="office-ribbon" data-topic="office/ribbon"><h2 tabindex="-1">何时需要功能区</h2><p><span class="source">设计建议</span> 只有大量稳定命令需要按任务族快速检索时才考虑功能区。小工具优先单层命令栏。Office 加载项优先遵守宿主允许的命令与任务窗格，不创建第二套宿主外框。</p>
+<ul><li>层次 ≔ 文档与文件级操作 → 任务标签 → 命令组 → 控件。按用户语言命名，如“插入”“审阅”。高频简单操作放显眼位，罕用属性放更多或任务窗格。</li><li>选择图表、图片、表格才出现关联命令。切换对象时保持基础命令和主编辑位置。上下文失效时禁用或移除，并把已失去作用对象的焦点迁回安全处。</li><li>从宽到窄先收文字、合并组、替换为分组菜单，再缩为单行。每次折叠后核对常用命令与键盘路径。展开与收起的偏好按宿主保存。</li><li>命令的启用条件依据选择、权限、剪贴板与当前模式。格式按钮显示真实混合态。禁用原因可发现。危险操作写出影响对象与范围。</li></ul><button class="copy" data-copy="office/ribbon">复制本节调用指令</button></section>
+<section id="office-editor" data-topic="office/editor"><h2 tabindex="-1">编辑区与任务窗格</h2><ul><li>文档区稳定居中或按内容布局，分页、标尺、网格线与缩放取决于实际对象。表格的固定表头、冻结列、选区和单元格焦点各自可分辨。正文与外壳密度独立。</li><li>右侧可持续查看的工具采用非模态任务窗格，标题描述当前对象，下方提供实际操作。窄宽可换为单页或覆盖面。选择区不得被工具遮挡，返回后恢复光标与滚动。</li><li>文本选择在打开菜单、颜色选择器或浮动工具时留存。应用命令后焦点回原选区。组合输入、撤销栈、复制格式和宿主快捷键优先。</li><li>保存使用文档 ID 与 revision。localDirty → saving(r) → saved(r) | conflict | offline | failed。回执 r 小于最新编辑版本时只更新对应版本状态。退出和换页保护未提交内容。</li><li>新增 AI 或批处理工具先明确选区、预览变更、应用目标和可撤销性。没有回写能力只给可复制结果，不假造“已写入”。</li></ul><button class="copy" data-copy="office/editor">复制本节调用指令</button></section>
+<section id="office-review" data-topic="office/review"><h2 tabindex="-1">评论、共享与审阅</h2><ul><li>评论锚到稳定对象或文本范围。源内容改变时标明定位失效，保留评论本身。线程状态区分未读、待回复、已解决。跳回正文与返回评论互相可达。</li><li>协作者头像、输入位置与编辑锁基于真实事件。冲突时显示双方范围、版本与允许动作。禁止自动覆盖用户新版本。离线草稿明确仅在当前设备可见。</li><li>共享面板包含对象、接收者、权限与作用范围。默认遵从实际权限，不增加访问范围。提交后以确认结果更新，失败时保留输入。示例界面不能发送实际共享邀请。</li><li>审阅差异使用新增/删除标记与位置说明，颜色只作辅助。逐条与全部接受的影响范围要可区分。键盘移到下一处变化时保留上下文。</li></ul><button class="copy" data-copy="office/review">复制本节调用指令</button></section>
+</article>
+<article id="teams" class="page" data-name="Teams 协作"><div class="kicker">生产力场景</div><h1 tabindex="-1">Teams 协作</h1>
+<section id="teams-messages" data-topic="teams/messages"><h2 tabindex="-1">导航和读序</h2><ul><li>先确定组织、团队/空间、频道、会话与线程的真实层级，允许直接会话缺少团队层。应用导航、列表、主对话和线程按可用宽度展开。嵌入 Teams 的应用不得复制宿主导航。</li><li>标题显示当前群组和范围。列表用名称、最后一条有效摘要、时间和未读状态组织。草稿、静音、置顶与被提及有各自语义。敏感摘要服从隐私设置。</li><li>消息按稳定 ID 组织，同作者相邻消息可视觉合并，仍保留时间与作者语义。引用预览可回原文，删除后显示原文不可用。表情反馈和更多操作有键盘与触屏路径。</li><li>读旧消息时新消息用计数或“跳到最新”入口。进入线程保存主会话锚点。切换频道时保存草稿、附件、回复对象与阅读位置，按会话隔离。</li><li>发送快照绑定本地 ID。pending → sent | failed | unknown。服务端回声去重后再确认，不用文本相同推断同一条。编辑、重试或撤回仅按原产品真实能力展示。</li></ul><button class="copy" data-copy="teams/messages">复制本节调用指令</button></section>
+<section id="teams-presence" data-topic="teams/presence"><h2 tabindex="-1">状态与未读</h2><ul><li>在线状态 ≠ 可联系 ≠ 正在输入 ≠ 已读。分别绑定可用数据。过期状态退回未知，头像旁状态点配可读名称，避免只用红绿。</li><li>数量来自可核验对象集合。大数字能视觉折叠但给可访问的真实说明。只知道是否有新内容时使用非数字提示。不得凭展开页面就写入已读。</li><li>优先级按直接提及、回复、普通消息与系统事件确定，尊重用户免打扰策略。重复事件批量摘要，系统通知与应用内通知不要重复轰炸。</li><li>被移出频道、会话重命名、消息删除与网络断开必须有明确后果。保持用户有权保留的草稿，不继续暴露已失效的私密内容。</li></ul><button class="copy" data-copy="teams/presence">复制本节调用指令</button></section>
+<section id="teams-calls" data-topic="teams/calls"><h2 tabindex="-1">会议与共享</h2><ul><li>设备选择、麦克风、摄像头、共享与离开分别显示真实状态。麦克风已静音与没有权限的图形和措辞要不同。敏感行为只有获得授权且能力真实时才启动。</li><li>共享屏幕、窗口与单个标签的范围在执行前明确，持续共享时保留可见停止入口。离开与结束所有人会议分开。</li><li>收缩视频区时保发言人、字幕与核心控制。隐藏控制后键盘操作或焦点进入立即恢复。字幕、举手、会议聊天等只在宿主支持时提供。</li><li>网络差只使用真实质量状态。不得虚构延迟、丢包、录制时间或参会人数。</li></ul><button class="copy" data-copy="teams/calls">复制本节调用指令</button></section>
+</article>
+<article id="copilot" class="page" data-name="Copilot 助手"><div class="kicker">生产力场景</div><h1 tabindex="-1">Copilot 助手</h1>
+<section id="copilot-composer" data-topic="copilot/composer"><h2 tabindex="-1">输入和作用范围</h2><p><span class="source">微软资料</span> 生成式体验要清晰说明能力、局限和用户控制方式。以下是落地策略，按真实宿主裁剪。</p>
+<ul><li>编辑器内优先就地操作或任务窗格，跨对象任务再选独立会话。简短问候后给可执行建议，已有内容时优先呈现任务上下文。</li><li>展示正在使用的对象，如当前选区、当前文件、已选附件或搜索范围。每项可检查、可移除，范围扩大需要清楚表达。没有读到内容时不能声称已读取。</li><li>输入器 ≔ 作用范围与附件 → 多行编辑 → 工具与模式 → 提交/停止。提交守卫包含有效载荷、IME、请求身份、附件就绪和权限。键盘与点击共用入口，快捷键服从产品。</li><li>拖放给实时接受或拒绝提示，文件逐个有上传、成功、移除与失败状态。移除后的回包失效。保留成功项和新草稿，重试只作用于失败项。</li><li>AI 视觉信号可用局部色带、小图标或短时进入，保持中性阅读面与正文对比。专有图标和品牌色需项目资源，原创产品不冒充微软服务。</li></ul><button class="copy" data-copy="copilot/composer">复制本节调用指令</button></section>
+<section id="copilot-stream" data-topic="copilot/stream"><h2 tabindex="-1">响应与来源</h2><ul><li>key ≔ workspaceId × conversationId × turnId × attempt。仅用实际字段，缺失时绑定本地请求实例。阶段 pending → receiving → completed | failed | interrupted | cancelRequested → cancelled 或真实终态。状态名按实际协议裁剪。</li><li>delta 追加，snapshot 替换，有可靠序号才按序号去重。纯文本相同不代表重放。缺少结束回执时只说“连接中断，无法确认是否完成”。停止请求不自动等同于服务端已停。</li><li>渲染按帧合并增量，复用闭合段落与代码块。半截 Markdown、公式、链接先用安全文本，闭合后局部升级。内容不执行任意脚本。复制原文与展示装饰分离。</li><li>更新前贴底且未上翻或选字 ⇒ 跟随最新。否则保留阅读锚点并显示入口。输入框增高、图片晚到、折叠侧栏后复核锚点。读屏播报阶段，不逐字抢读。</li><li>引用锚定到来源和支持范围。详情给标题、证据片段与定位。来源失效或无权限时准确说明，禁止虚构来源、页码和检索进度。切换版本不能错配引用。</li></ul><button class="copy" data-copy="copilot/stream">复制本节调用指令</button></section>
+<section id="copilot-action" data-topic="copilot/action"><h2 tabindex="-1">预览、批准与回执</h2><ul><li>分开表达建议、草稿、等待确认、执行中、已确认和结果未知。工具只显示有证据的动作、作用对象和结果摘要。不要生成看似真实的后台思考、工具调用或执行进度。</li><li>关键操作将目标、范围、后果、可撤销性放在动作附近。编辑文件给差异，发信给接收者与摘要，批处理给数量和失败范围。权限与既有审批要求不因换皮而改变。</li><li>用户确认后若对象、版本、受众或内容变化，按产品契约重新校验，避免旧确认作用于新目标。写入超时先查询真实状态，不盲目重复提交。</li><li>多任务面板稳定保留当前任务、真实事件、待处理数、失败和重试入口。无总量不显示伪百分比。长日志可折叠，正在输入时不抢焦点。</li><li>测试 ≔ 中文选词 → 附件失败后恢复 → 接收长代码 → 上翻 → 取消 → 重试 → 旧消息到达 → 检查可追溯来源。确认无重复提交、串会话、假成功与草稿覆盖。</li></ul><button class="copy" data-copy="copilot/action">复制本节调用指令</button></section>
+</article>
+<article id="data" class="page" data-name="监控与诊断"><div class="kicker">生产力场景</div><h1 tabindex="-1">监控与诊断</h1>
+<section id="data-grid" data-topic="data/grid"><h2 tabindex="-1">先设计比较维度</h2><ul><li>数据结构 ≔ scope + period + columns + rows + sort + selection + freshness。把当前范围、时间和筛选靠近标题。操作属于全局、已选集合还是单行要能分辨。</li><li>纯展示表优先语义 table，提供标题、行列头和排序状态。需要单元格导航和编辑才选择完整 grid。编辑态允许正常文本选择和 IME，Esc 先退出单元格编辑，再处理更外层。</li><li>首列保实体名称，关键状态紧邻。时间、单位、数字对齐，按真实值排序。数字 0、未收集、不可用、不适用、缺权限和过期要有不同表示。小数位遵照业务精度，不增加虚假精度。</li><li>筛选后展示作用范围和可清除条件。远程排序、分页、导出明确“本页”“全部匹配”“已选”。全选分母未知时不用虚构总数。行尾命令有触摸和键盘替代。</li><li>列宽不足时先压缩非关键列，再重排为多行。确需二维对比时横滚限于表区，首列和表头保留语境。缩放后检查焦点未被粘性层挡住。</li><li>大表虚拟化时保留稳定行键、逻辑位置与焦点。请求结果绑定筛选版本。批量操作只针对提交时集合，明确成功和失败子集。</li></ul><button class="copy" data-copy="data/grid">复制本节调用指令</button></section>
+<section id="data-telemetry" data-topic="data/telemetry"><h2 tabindex="-1">真实状态与控制</h2><p><span class="source">设计建议</span> 读取值 ≔ value × unit × source × observedAt × quality。缺项按实际可知范围省略。区分最后观测与现在。新鲜度阈值由产品提供，不私定过期秒数。</p>
+<ul><li>控制 ≔ intent → pending(request) → confirmed | rejected | timed-out | unknown。按钮点击仅确认意图。回执按设备 ID 与请求 ID 绑定。上一轮晚到的回执不能覆盖已确认的新状态。</li><li>运行、停止、排队、资源不足、权限拒绝、断联等文案来自权威数据。只有队首进度与排队数时，仅显示两者。总量未知用无定指示，进度不平滑外推业务值。</li><li>保持服务器判定周期、网络消息、字段、存档、权限和启停回执不变。材质和动效按渲染时钟更新，数值随真实事件刷新。无法读到的功率、温度、帧数不生成占位假读数。</li><li>巨构/三维场景 ≔ 模型居中，状态与入口不遮关键结构。检查器说明当前部位，选择有轮廓和文字两重标识。悬停不抢镜头，切换详情保留观察角度。窄窗检查器变子页或可关闭浮层。</li><li>测试正常、迟到、乱序、丢包、重复提交、跨设备切换、断线重连。确认屏幕绝不先于权威回执宣告运行成功。</li></ul><button class="copy" data-copy="data/telemetry">复制本节调用指令</button></section>
+<section id="data-charts" data-topic="data/charts"><h2 tabindex="-1">解释变化</h2><ul><li>比较类别用条，变化用线，分布用散点或直方。比例需要明确分母。指标卡只有在数值与窗口内任务直接相关时保留。图上写单位、时间区间、基线、数据来源。</li><li>趋势不能跨缺失值连线冒充已知。缩采样保留尖峰或明确聚合方式。告警线必须有来源，色带辅以标注和线型。不同单位避免混用同一刻度。</li><li>hover 与键盘均可读取点值，提供数据表或简洁等价说明。实时滚动时允许暂停视图且不影响真实采集。主题切换后验证图例与曲线对比。</li></ul><button class="copy" data-copy="data/charts">复制本节调用指令</button></section>
+</article>
+<article id="feedback" class="page" data-name="反馈与恢复"><div class="kicker">生产力场景</div><h1 tabindex="-1">反馈与恢复</h1>
+<section id="feedback-status" data-topic="feedback/status"><h2 tabindex="-1">选择最靠近原因的反馈面</h2><div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">情况</th><th scope="col">主反馈</th><th scope="col">必须保留</th></tr></thead><tbody><tr><td>字段错误</td><td>行内支持文字</td><td>输入与焦点定位</td></tr><tr><td>一行正在执行</td><td>原位置忙碌或进度</td><td>对象与动作名</td></tr><tr><td>一组后台工作</td><td>可查看的任务面板</td><td>已知阶段与失败范围</td></tr><tr><td>页面级权限或连接问题</td><td>MessageBar / InfoBar</td><td>影响与可行下一步</td></tr><tr><td>非阻塞成功</td><td>轻量状态或 toast</td><td>真实结果与可用撤销</td></tr><tr><td>需要作决定</td><td>Dialog 或行内确认</td><td>对象、后果、退出</td></tr><tr><td>未知执行结果</td><td>持久对象状态</td><td>核实路径，不直接宣称失败</td></tr></tbody></table></div>
+<ul><li>pending 立即反馈，短任务可不显示旋转器。已知阶段且有可靠分母才用定量进度。保留原按钮几何，防重复执行，不能无差别锁死全应用。</li><li>状态以操作 ID、对象 ID 和尝试号判定，重复回包不重复通知。超时可以显示“尚未确认”，仅在安全且有真实入口时重试。部分完成列出可修复子集。</li><li>后台刷新保留旧内容并标出其时效。首次空、过滤空、读取失败、无权限与尚未加载分别处理。用户正在输入时不抢焦点。</li><li>一件事一个主要播报面。公告用 polite，紧急且阻断任务再用 assertive。关键信息不能只存在于短暂通知。</li></ul><button class="copy" data-copy="feedback/status">复制本节调用指令</button></section>
+<section id="feedback-overlays" data-topic="feedback/overlays"><h2 tabindex="-1">临时层的生命周期</h2><ul><li>Tooltip 只补说明或快捷键。悬停与键盘聚焦可触发，Esc 可关，不能放必须点击的动作。包含链接、输入或确认就用适合互动的弹层。</li><li>临时选择或详情用 flyout。持续对照用非模态面板。对话框只解决当前必须处理的问题。进入先聚焦合理对象，复杂内容可先聚焦标题，危险动作默认焦点避开不可逆项。</li><li>真模态阻止背景交互，Tab 环绕，有可见退出，按既有规则处理 Esc。未保存数据要保护。关闭时把焦点交给触发器或仍存在的逻辑邻居。禁止用半透明遮罩假装完成模态。</li><li>内容超高时固定必要标题与操作，正文可滚动。保留屏幕边缘空隙与软键盘区域。子菜单和二级弹层只处理最上层关闭事件。</li><li>消息条附属于受影响区域。多条按严重度与对象合并，避免布局来回跳。可关闭不等于已解决。Snackbar/Toast 不遮底部控件、编辑器和系统手势区。</li></ul><button class="copy" data-copy="feedback/overlays">复制本节调用指令</button></section>
+<section id="feedback-words" data-topic="feedback/words"><h2 tabindex="-1">中文微文案</h2><ul><li>标签描述对象或值，按钮用动词与对象。明确区分状态、下一步和确认结果。例如“自动保存”作为开关名，“正在保存”作为状态，“保存副本”作为命令。</li><li>本地草稿已写入且上传失败 ⇒ “已保存在此设备。连接恢复后可重试上传。” 只有实现了本地保存才作此承诺。结果未知 ⇒ “尚未确认保存结果。请先查看文件版本。”</li><li>选择为空 ⇒ “先选择文件，再查看属性。” 条件无匹配 ⇒ “没有符合条件的项目。” + 清除筛选。权限控制 ⇒ 提示真实的管理员或申请入口。</li><li>高风险确认标题写具体行为，正文写对象、后果和能否恢复。取消与执行动词成对。错误码放入可复制详情，默认说明能做的修复。</li><li>本地化测试时间、复数、长名称、中文混排与读屏发音。不得裁掉否定词和单位。用用户看得懂的词，不把规则编号和开发变量展示成产品文案。</li></ul><button class="copy" data-copy="feedback/words">复制本节调用指令</button></section>
+</article>
+<article id="implementation" class="page" data-name="技术实现"><div class="kicker">实现与验收</div><h1 tabindex="-1">技术实现</h1>
+<section id="implementation-winui" data-topic="implementation/winui"><h2 tabindex="-1">Windows App SDK / WinUI 3</h2><p><span class="source">微软资料</span> 先核对项目 SDK、操作系统、目标框架与窗口类型。支持的版本可通过 Window.SystemBackdrop 设置 MicaBackdrop。Mica Alt 对应 MicaKind.BaseAlt。下例只展示已支持的 WinUI 3 XAML 片段，不能直接复制到 WPF 或 UWP。</p>
+<pre tabindex="0"><code>&lt;Window.SystemBackdrop&gt;
+    &lt;MicaBackdrop Kind=&quot;Base&quot;/&gt;
+&lt;/Window.SystemBackdrop&gt;</code></pre>
+<ul><li>在有 Microsoft.UI.Xaml 命名空间的 Windows App SDK 窗口上下文中检查类型解析。旧版项目优先已有实现或实色，不能仅为换肤强制升级。使用低层 controller 路径时按官方版本要求检查 IsSupported、配置目标、窗口激活与主题、关闭时资源释放。不要同时使用两条背景路径。</li><li>先检查整个视觉树的背景。保留基础层可见的标题/导航区域，主要内容用主题层填充。SystemBackdrop 不负责处理标题拖动、焦点或命中。菜单优先系统控件。应用对比度主题、透明关闭和非激活回退应有效。</li><li>可用 NavigationView、Frame、CommandBar、InfoBar、ContentDialog 等真实控件。导航源单一，事件避免回环。多窗口 ContentDialog 指向正确 XamlRoot，按框架约束串行显示。ThemeResource 跟随主题，核对 HighContrast 资源。</li><li>最小验证 ≔ 原项目构建 → 打开目标窗口 → 改缩放和主题 → 点击标题栏搜索并拖窗 → 禁透明 → 多窗口退出。非 Windows 环境只报告能验证的部分。</li></ul><button class="copy" data-copy="implementation/winui">复制本节调用指令</button></section>
+<section id="implementation-wpf" data-topic="implementation/wpf"><h2 tabindex="-1">WPF / Win32</h2><ul><li>.NET 9 的 WPF 引入 Fluent 主题，核对实际目标版本和 ThemeMode 能力。支持时可在 Application 或 Window 选择 System/Light/Dark。示意为 &lt;Application ... ThemeMode=&quot;System&quot;&gt;。旧 WPF 保留现有 ResourceDictionary 与样式，不把 WinUI XAML 资源直接粘贴过来。</li><li>动态切换用项目兼容的动态资源或主题机制。ControlTemplate 保留命名部件、焦点、验证、默认按键和 UI Automation。命令沿用 ICommand / CanExecute 与原绑定，避免点击处理器再调用一次业务。</li><li>Win32 需要原生 backdrop 时查目标系统支持的 DWM 属性、窗口样式和渲染路径。先检测能力与返回值，失败进入中性实色。不能用全局透明窗口换取视觉相似却丢失缩放、命中与无障碍。</li><li>自定义 WindowChrome 需测窗口按钮、系统菜单、边缘缩放、最大化保留任务栏、跨 DPI、Alt+Tab 与高对比。已有原生标题可满足时不替换。</li></ul><button class="copy" data-copy="implementation/wpf">复制本节调用指令</button></section>
+<section id="implementation-react" data-topic="implementation/react"><h2 tabindex="-1">Fluent UI React 与通用 Web</h2><ul><li>先查依赖清单、样式层级和 provider。Fluent UI React v9 常用 @fluentui/react-components 的 FluentProvider、webLightTheme、webDarkTheme、tokens、makeStyles。v8 的主题和样式 API 有区别，不自动混装两个版本。</li></ul>
+<pre tabindex="0"><code>import { Button, FluentProvider, webDarkTheme, webLightTheme } from &quot;@fluentui/react-components&quot;
+function Save({ dark, busy, save }: {dark:boolean, busy:boolean, save:()=&gt;void}) {
+  return &lt;FluentProvider theme={dark ? webDarkTheme : webLightTheme}&gt;
+    &lt;Button appearance=&quot;primary&quot; disabled={busy} onClick={save}&gt;
+      {busy ? &quot;正在保存&quot; : &quot;保存更改&quot;}
+    &lt;/Button&gt;
+  &lt;/FluentProvider&gt;
+}</code></pre>
+<ul><li>仅演示主题和控件连接。真实项目把 Provider 放在对应应用根，save 函数持有真实防重、错误、焦点和回执。不要为每个按钮嵌套主题。确认 Portal、菜单与 Dialog 的主题和方向一致。</li><li>无组件库时用原生语义与本包 CSS 变量。使用逻辑属性、容器查询、:focus-visible、prefers-reduced-motion 和 forced-colors。避免全局样式污染。高对比下用 outline/border 表达焦点与边界。</li><li>页面 Web 版只承诺 Fluent 视觉关系，CSS 背景效果不等于 Windows 系统材质。渲染用户输入用安全文本和经过处理的 Markdown，不能执行输入中的脚本。</li></ul><button class="copy" data-copy="implementation/react">复制本节调用指令</button></section>
+<section id="implementation-desktop" data-topic="implementation/desktop"><h2 tabindex="-1">Electron / WebView / 自绘</h2><ul><li>Electron 先核对实际 Electron 版本、Windows 版本和 BackgroundMaterial 能力。宿主负责原生窗口材质，渲染层负责内容层，CSS 的背景若完全不透明会遮盖底面。实际能力不足时用实体回退。保留上下文隔离、权限、CSP 和原有进程边界。</li><li>无框窗口拖区与控件交互区互斥，搜索、菜单与按钮排除拖动。保留操作系统手势与标题栏保留宽度。WebView 不默认承担顶层窗口职责。系统主题、DPI 和输入法桥接按现有宿主实现。</li><li>Qt、游戏 HUD、OpenGL 等自绘按语义角色映射画笔和材质。坐标变换、裁剪、输入与滚动一致。只在允许的局部区域做采样，优先缓存稳定背景。高频工作面保留实体底，不靠整屏模糊建立层次。</li><li>读屏、系统材质、字体加载、帧率和键盘行为必须在对应平台验证。浏览器示例不能证明原生效果。</li></ul><button class="copy" data-copy="implementation/desktop">复制本节调用指令</button></section>
+</article>
+<article id="access" class="page" data-name="无障碍"><div class="kicker">实现与验收</div><h1 tabindex="-1">无障碍</h1>
+<section id="access-contrast" data-topic="access/contrast"><h2 tabindex="-1">衡量并保留非颜色线索</h2><p><span class="source">Web 标准</span> 以下为 WCAG 2.2 部分 Web A/AA 检查，适用范围与例外按原文。原生 Windows 还要单独检查系统缩放、对比度主题与 UI Automation。</p>
+<ul><li>1.4.3 普通文字 ≥4.5:1。大字 ≥3:1，至少 18pt 常规或 14pt 粗体，约 24 或 18.67 CSS px。不能把 Windows 的 epx 直接当成 CSS px。通过判断使用未舍入比值。</li><li>1.4.11 必要非文本图形、控件识别和状态与邻色一般 ≥3:1。装饰性分隔与非活动控件有适用区别。1.4.1 不能只靠颜色。危险要有文字或图形，选择有勾或位置指示。</li><li>脚本仅验证不透明 sRGB 配对。材质、渐变、透明覆盖、图片、不同状态叠加按实际最差相邻区域测。白字不能无条件配系统强调色。彩色按钮上的焦点可用双层反差环。</li><li><span class="source">微软资料</span> Windows 对比度主题使用系统资源，主题改变要动态响应。Web 强制色优先使用 Canvas、CanvasText、ButtonText、Highlight、HighlightText、LinkText 等。阴影和背景图可能被移除，保留可见边界。不要全局禁用强制颜色。</li><li><span class="source">Web 标准</span> 1.4.4 测 200% 文本，1.4.10 纵向内容核 320 CSS px 宽回流，特定二维内容可局部例外。1.4.12 按文字系统适用性检查用户覆盖行高、字距、词距和段距。</li></ul><button class="copy" data-copy="access/contrast">复制本节调用指令</button></section>
+<section id="access-keyboard" data-topic="access/keyboard"><h2 tabindex="-1">全路径</h2><ul><li>无鼠标从入口到主要结果再返回。Tab 顺序遵循视觉与语义。工具栏、树、标签页、网格等复合组件内部方向键遵从平台模式。普通控件保留自然 Tab。支持跳过重复导航。</li><li>2.4.7 焦点可见，2.4.11 不被作者内容完全遮住。<span class="source">设计建议</span> 争取完整可见。焦点与 hover、选中、编辑和禁用区分。核对滚动裁剪、粘性栏、临时遮罩、抽屉与软键盘。</li><li>开启浮层明确初始焦点，关闭回源，源消失回相邻对象。模态背景不可达，非模态不困焦点。用户主动转焦后不要被后台刷新覆盖。</li><li>Ctrl/Alt 快捷键与中文输入法、系统、读屏命令和编辑器冲突要处理。单字符快捷键限适当上下文或提供关闭/重新映射。按下和释放只执行一次。</li><li>Web 优先原生 button、a、input、table、dialog。自定义控件按 APG 选择完整语义与键盘行为。aria-disabled 还需拦截动作，aria-hidden 区域不能保留可聚焦后代。</li></ul><button class="copy" data-copy="access/keyboard">复制本节调用指令</button></section>
+<section id="access-inclusive" data-topic="access/inclusive"><h2 tabindex="-1">辅助技术与其他输入</h2><ul><li>原生控件优先利用 UIA 模式，如 Invoke、Toggle、Selection、ExpandCollapse、Value。自绘的可达名称、角色、状态、值、范围与操作要跟视觉同步。检查 Narrator 实际宣读，缺少桥接要明确限制。</li><li>Web 与原生都给图标动作名称、表单关联标签与可读错误。装饰节点从语义树排除。按重复对象区分多个“更多”。按钮可见文字包含在可访问名称中。状态区域只播重要里程碑。</li><li><span class="source">Web 标准</span> 2.5.8 AA 指针目标通常至少 24×24 CSS px，存在间距、行内、等价控件、用户代理和必要性等条件例外。44×44 CSS px 属于 2.5.5 AAA 目标。2.5.7 拖动给非拖动单指替代，按原文判断例外。</li><li>触摸、笔和键盘能获得悬停帮助与次级动作。拖动可以取消，长按有替代。放大后触控热区不重叠。减少动态时过程可理解，停止或暂停长动画按适用要求提供。</li><li>验证名字、角色、值、操作顺序、状态变化与错误定位。静态截图、自动对比检查和模拟事件都不能证明读屏已通过。</li></ul><button class="copy" data-copy="access/inclusive">复制本节调用指令</button></section>
+</article>
+<article id="audit" class="page" data-name="界面评审"><div class="kicker">实现与验收</div><h1 tabindex="-1">界面评审</h1>
+<section id="audit-evidence" data-topic="audit/evidence"><h2 tabindex="-1">证据边界</h2><ol><li>写出用户需要完成的单条路径。记录目标平台、窗口实际逻辑尺寸、系统缩放、主题、输入设备、状态与数据来源。没有标尺的截图只估相对尺寸。只看见静帧不能确认是真 Mica、系统模糊、键盘可达、授权或请求成功。</li><li>代码能证明资源名、路由与事件连接。运行证据能证明特定条件下的一次表现。视频需核实剪辑、缩放、帧率和输入。没运行就列为待测，别把推断写成复现。</li><li>P0 ≔ 误操作、丢内容、错误对象、主路径不可用。P1 ≔ 操作难发现、焦点被困、严重遮挡、状态误导。P2 ≔ 视觉不一致、噪声、轻微错位。根据实际后果定级。</li><li>每项输出 ≔ 位置和触发 → 证据 → 影响 → 可执行的最小改动 → 复验标准。标出观察、推断和待核。严重问题在前，不做没有量表的百分制评分。</li><li>要求只读评审则不改文件。要求实现时修复并跑相关的运行或构建检查。回归只覆盖实际通过项，不用“应该支持”替代验证。</li></ol><button class="copy" data-copy="audit/evidence">复制本节调用指令</button></section>
+<section id="audit-matrix" data-topic="audit/matrix"><h2 tabindex="-1">差异驱动的检查表</h2><div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr><th scope="col">风险</th><th scope="col">触发条件</th><th scope="col">观察结果</th></tr></thead><tbody><tr><td>视觉层级</td><td>去装饰、灰阶、首屏扫读</td><td>当前页、关键状态和主动作可识别，未进行用户试验不报秒数</td></tr><tr><td>断点</td><td>自定义阈值前后 1 单位、最窄窗口、短高</td><td>主命令可达，选中、焦点、位置和草稿保持</td></tr><tr><td>窗口系统</td><td>还原、最大化、贴靠、失焦、跨屏</td><td>标题区可拖且按钮可点，坐标一致</td></tr><tr><td>主题材质</td><td>亮暗、禁透明、对比度主题、省电</td><td>真实回退有效，不依赖阴影和颜色传意</td></tr><tr><td>文本</td><td>中文、混排、长文件名、放大、RTL</td><td>扩展名、单位和否定词完整，回退字体可读</td></tr><tr><td>命令</td><td>单选、多选、混合权限、溢出菜单、快捷键</td><td>动作同一入口校验，目标与显示范围一致</td></tr><tr><td>输入</td><td>鼠标、触控、键盘、读屏、IME</td><td>无重复提交，焦点返回，辅助技术可获名称与状态</td></tr><tr><td>并发</td><td>A 后发 B，B 先返回，再切对象</td><td>旧结果不覆盖新对象，状态不串线</td></tr><tr><td>失败</td><td>权限撤销、超时、网络中断、重试</td><td>没有假成功、输入丢失或盲目重复写入</td></tr><tr><td>运动</td><td>开合反向、零时长、后台、销毁</td><td>终态、命中、焦点与真实业务一致</td></tr><tr><td>压力</td><td>长表、持续流式输出、大图、高缩放</td><td>布局不过度重算，给实测数据或标出待测</td></tr><tr><td>原约束</td><td>同一输入、数据和操作回放</td><td>无越界改动、重复网络请求或功能删除</td></tr></tbody></table></div><button class="copy" data-copy="audit/matrix">复制本节调用指令</button></section>
+<section id="audit-fixes" data-topic="audit/fixes"><h2 tabindex="-1">可复现的修正</h2><ul><li>像移动端卡片墙 ⇒ 先恢复窗口/工作面关系，列表共面，收回过大圆角。检查动作密度与真实可用空间。</li><li>Mica 设置后不可见 ⇒ 逐层检查窗口、根容器与页面的背景、激活状态和系统偏好。不要盲目加透明或截图采样。</li><li>暗色按钮消失 ⇒ 查真实相邻底和状态色，阴影关闭后仍需有可辨边界。主按钮查 on-brand，次要信息查 secondary。对比度主题单独复核。</li><li>窄窗命令丢失 ⇒ 给溢出占位，按逻辑组移动，再核对快捷键和触屏路径。不能只写 display:none。</li><li>切换检查器时对象错位 ⇒ 以稳定 ID 绑定选区和异步请求。预览过期时不更新当前对象。核对返回后的焦点。</li><li>输入时页面跳动 ⇒ 检查组件重挂载、自动滚动阈值、图片占位与输入栏高度。用户上翻和选字时不跟随。</li></ul><button class="copy" data-copy="audit/fixes">复制本节调用指令</button></section>
+</article>
+<article id="contracts" class="page" data-name="形式化约束"><div class="kicker">实现与验收</div><h1 tabindex="-1">形式化约束</h1>
+<section id="contracts-scope" data-topic="contracts/scope"><h2 tabindex="-1">设计边界</h2><p>公开伪代码。≔ 定义，≡ 可观察行为保持，⇒ 成立则要求，⇏ 不能推出，⇔ 双向，∧ 与，∨ 或，¬ 非，∀ 任意，∃ 存在，∈ 属于，∖ 差集，∩ 交集，∪ 并集，⊆ 子集，∅ 空，|S| 数量，≻ 优先于，Δ 允许修改，K 锁定，@ 作用层。只选择与当前任务有关的断言。</p>
+<pre tabindex="0"><code>01  write ⊆ Δ ∖ K
+02  dependencies(write) ⊆ read
+03  ∀ x ∈ K ⇒ observeAfter(x) ≡ observeBefore(x)
+04  auditOnly ⇒ write = ∅
+05  ∀ layer ∈ Δ ⇒ |owner(layer)| = 1
+06  explicitConstraint ≻ productPattern ≻ prototypeDefault
+07  unsupported(capability) ⇒ documentedFallback ∧ discloseGap
+08  unknown(source) ⇒ ¬assertOfficial(value)
+09  visualOnly ⇒ preserve(routes, handler, protocol, permission, persistence)
+10  claim(verified) ⇒ ∃ evidence(surface, input, observation)
+11  screenshotOnly ⇒ unknown(frameTime, systemMaterial, keyboard, network)
+12  conflict(Δ,K) ⇒ isolate(conflict) ∧ continue(independentWork)</code></pre>
+<p>例如仅允许改变菜单动效时可读事件绑定与弹层逻辑，不能改业务函数。用户要求的层级与现有物理空间不可同时满足时给出可复核的尺寸差额。</p><button class="copy" data-copy="contracts/scope">复制本节调用指令</button></section>
+<section id="contracts-material" data-topic="contracts/material"><h2 tabindex="-1">材质与布局断言</h2><pre tabindex="0"><code>13  nativeMica ⇒ supportedHost ∧ supportedOS ∧ backdropLayer
+14  webBlur ⇏ nativeMica
+15  persistentText ⇒ stableReadableSurface
+16  lightDismiss ∧ transparencyAllowed ⇒ acrylicCandidate
+17  forcedColors ⇒ systemRoles ∧ visibleOutline
+18  ¬transparencyAllowed ⇒ opaqueFallback
+19  modal ⇒ backgroundInert ∧ focusContained ∧ exitAvailable
+20  smoke ⇏ modalSemantics
+21  dragRegion ∩ interactiveRegion = ∅
+22  reservedCaptionArea ∩ appControls = ∅
+23  drawnBounds ≡ hitBoundsMappedToSameSpace   [for the intended target, excluding padding]
+24  sum(panes) + gaps + margins ≤ availableWidth
+25  ¬fits ⇒ reflow ∨ switchProjection
+26  compact → wide → compact ⇒ same(object, selection, draft, anchor)
+27  required(action) ⇒ ∃ path(inputMode, action)
+28  stateMeaning ⇒ cues ∖ {hue, motion} ≠ ∅
+29  contrastMin(allActualAdjacentPairs) ≥ applicableThreshold
+30  textScaleChanged ∨ dpiChanged ⇒ remeasure → reflow → verifyHit</code></pre>
+<p>第 23 条检查坐标映射一致，视觉图标允许小于命中区。颜色阈值只对适用的文本和控件对判断。临时面的材质选择需服从平台能力。</p><button class="copy" data-copy="contracts/material">复制本节调用指令</button></section>
+<section id="contracts-events" data-topic="contracts/events"><h2 tabindex="-1">真值与竞态</h2><pre tabindex="0"><code>31  operation ≔ entity × action × revision × attempt
+32  apply(e) ⇒ belongs(e,operation) ∧ live(operation) ∧ expected(e,state)
+33  confirmed ⇒ authoritativeSuccess(operation)
+34  timeout ∧ ¬terminal ⇒ unknown ∨ interrupted
+35  cancelRequested ⇏ cancelled
+36  ack(r) ∧ r &lt; latestRevision ⇒ ¬markSaved(latestRevision)
+37  retry ⇒ newAttempt ∧ preserve(userDraft)
+38  removed(entity) ∧ latePayload ⇒ ¬resurrect
+39  snapshot ⇒ replace     delta ∧ fresh ⇒ append
+40  noReliableSequence ⇒ ¬deduplicateByText
+41  progressShownAsRatio ⇒ known(done,total,unit,stage) ∧ total &gt; 0
+42  queued ∧ onlyHeadKnown ⇒ display(head, countIfKnown)
+43  filterChanged ⇒ hiddenSelected = ∅ ∨ explicitScope
+44  batchTarget ≡ confirmedSelectionSnapshot
+45  partialFailure ⇒ retrySet ⊆ failedSet
+46  visibleUndo ⇒ supported ∧ timeValid ∧ correctTarget
+47  composing ∨ repeatSubmit ∨ duplicateAttempt ⇒ ¬send
+48  modelSuggestion ⇏ externalActionCompleted</code></pre>
+<p>键由现有产品提供。同一字段不存在时优先局部请求实例和生命周期，不能为界面改造凭空要求新协议。批量目标变化时重新验证，避免旧确认对新对象生效。</p><button class="copy" data-copy="contracts/events">复制本节调用指令</button></section>
+<section id="contracts-motion" data-topic="contracts/motion"><h2 tabindex="-1">运动与非视觉路径</h2><pre tabindex="0"><code>49  duration = 0 ∨ reduced ⇒ settle(target) ∧ preserve(meaning)
+50  animationDisabled ⇒ businessResult ≡ animationEnabledResult
+51  reverse(midFlight) ⇒ startAt(currentVisualState)
+52  stateEvent ⇒ semanticUpdateIndependentOf(animationEnd)
+53  unmount ⇒ invalidate(staleCallbacks) ∧ release(resources)
+54  hidden ⇒ pause(nonessentialLoops)
+55  follow ≔ nearEndBeforeUpdate ∧ ¬readingHistory ∧ ¬selectingText
+56  ¬follow ∧ incomingDelta ⇒ preserve(readingAnchor)
+57  focusRemoved ⇒ focus(logicalSurvivor)
+58  dismiss(topLayer) ⇒ restore(validOwner) ∧ preserve(remainingLayers)
+59  dragRequired ⇒ provideNonDragPathUnlessEssential
+60  output ≔ requestedArtifact + actualChecks + materialLimitations</code></pre>
+<p>结构化评审示例 {&quot;rule&quot;:36,&quot;given&quot;:&quot;r1 pending, r2 dirty&quot;,&quot;event&quot;:&quot;ack(r1)&quot;,&quot;expect&quot;:&quot;r2 stays dirty&quot;,&quot;observed&quot;:null,&quot;status&quot;:&quot;untested&quot;}。面向用户时还原自然语言，不将条件编号印在界面上。</p><button class="copy" data-copy="contracts/motion">复制本节调用指令</button></section>
+</article>
+<article id="samples" class="page" data-name="任务示例"><div class="kicker">实现与验收</div><h1 tabindex="-1">任务示例</h1>
+<section id="samples-patch" data-topic="samples/patch"><h2 tabindex="-1">局部约束示例</h2><ul><li>“给现有 Electron 输入框加微软风格，只改状态反馈。” ⇒ host + Fluent@feedback，Δ{hover,focus,busy}，K{layout,labels,submit,protocol}。用局部反差环、底边与忙碌信号。既有状态来源缺失时不新增假事件。测试中文选词、快速输入、焦点和深色模式。</li><li>“Windows 11 风格，禁止透明与模糊。” ⇒ Windows@hierarchy + Solid@materials。中性窗口底、略亮工作面、行内小圆角、选中条与必要描边。高对比仍用系统色。验收无滤镜和透明叠层，任务层次可辨。</li><li>“只改标题搜索可拖问题。” ⇒ Δ{hit mapping}，K{geometry,appearance,route}。读取 SDK、缩放和可拖区，排除搜索与按钮矩形。复测双击、拖窗、文本选择和跨屏。</li><li>“做一张 Office 风格设置插图。” ⇒ 只给指定画布与图形。勿把整个软件改为功能区，勿添加虚构账户。图像交付遵循当前环境可用的图像工具。</li><li>“调用 Microsoft Graph 并保持原 UI。” ⇒ 这是数据接入要求，不触发视觉改造。若用户显式点名本技能，仍以原界面不变为约束。</li></ul><button class="copy" data-copy="samples/patch">复制本节调用指令</button></section>
+<section id="samples-spec" data-topic="samples/spec"><h2 tabindex="-1">可复用的工程简报</h2><pre tabindex="0"><code>B ≔ task × host × surface × audience × evidence
+P ≔ base + optionalModifier@layer
+K ≔ mustPreserve + disallowedChanges
+E ≔ width × height × DPI × input × locale × theme × contrast × motion
+A ≔ trigger → guard → pending → outcome → recover
+T ≔ initialState → interaction → expectedObservation</code></pre>
+<ul><li>需求“把 1100 宽的文件管理器改成 Fluent，必须显示检查器。” ⇒ Explorer + Windows，命令靠近对象。若采用包内默认值，全展开需要 1192，差 92。改 48 轨道，主区得到 660，检查器 320。360 宽下若仍需同时保留全部列，应报告空间冲突并给可访问的局部横滚或子页方案，不能无提示隐藏必要信息。</li><li>需求“工业设备运行页保留原有服务器判定，宽屏左导航中模型右检查器。” ⇒ 主对象保持，UI 只订阅既有状态与操作 ID。启停请求等待回执，未知不伪造进度。小窗详情改有返回的子页。三组验收图覆盖正常宽、最小宽与错误/权限场景。</li><li>需求“聊天助手保留品牌色和语音入口。” ⇒ Copilot@context + host@color。发送与停止复用同一位置，状态与草稿绑定会话。引用可返回来源，工具卡依据真实事件。验证重试、旧回包、长文上翻与 IME。</li></ul><button class="copy" data-copy="samples/spec">复制本节调用指令</button></section>
+<section id="samples-prompt" data-topic="samples/prompt"><h2 tabindex="-1">提示词和审查示例</h2><p>设计稿提示词应包含目标产品、任务、视口、主体、层次、内容密度、文字与颜色角色、约束和要展示的状态。需要交互时把不可见行为另列验证条目。</p>
+<ul><li>桌面例文 “设计 Windows 11 风格的本地资料管理器，1440×900。上方紧凑路径与检索，左侧导航树，中间连续文件列表，右侧只看当前文件属性。浅灰外壳和较亮的内容面，4px 控件，必要的细边线。当前行以行底和窄强调条标识。系统按钮区域保持空闲。显示实际提供的文件名，不添加使用量或状态数值。”</li><li>深色例文 “设计一张 Fluent 2 风格的暗色任务检查器。页名、已选任务、明确动作在首屏可辨。中性灰层次，冷白正文，少量银蓝强调，琥珀只用于警告。只展示真实阶段文字，未知总量用无定进度。向右展开详情，工作面不做全屏模糊。”</li><li>评审例文 “P1，窗宽降到 680 时保存命令从工具栏移除，更多菜单也无对应项。键盘之外没有可见保存路径。给溢出预留宽度，按组迁移命令。核对 679、680、681 三种宽度和放大字体。” 这是示例情境，真实评审必须以实际观察替换。</li><li>交付约定 ≔ explain 给原则和实例，spec 给结构和事件，prompt 给可直接使用的文本，build/patch 做实际实现与回归，audit 按证据和影响排序。</li></ul><button class="copy" data-copy="samples/prompt">复制本节调用指令</button></section>
+</article>
+<article id="sources" class="page" data-name="官方资料"><div class="kicker">实现与验收</div><h1 tabindex="-1">官方资料</h1>
+<p>精确的 API、组件默认值或最新产品状态以目标版本和官方原文为准。这里仅按主题索引。本技能的布局参数、提示词、场景、配色、交互示例与断言属于实施建议。</p>
+<section id="sources-fluent" data-topic="sources/fluent"><h2 tabindex="-1">Fluent 2</h2><ul><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/design-principles">Design principles</a> · 产品体验与设计原则。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/design-tokens">Design tokens</a> · 全局值与语义别名。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/color">Color</a> · 颜色与角色。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/typography">Typography</a> · Web 与平台字阶。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/layout">Layout</a> · 间距尺度、平台单位与网格。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/iconography">Iconography</a> · 轮廓和填充图标。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/elevation">Elevation</a> · 阴影、描边与平台差异。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/motion">Motion</a> · 动画目的、曲线与连续性。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/accessibility">Accessibility</a> · 信息与可达性。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/components/web/react/core/dialog/usage">React Dialog</a> · 模态与非模态。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/components/web/react/core/drawer/usage">React Drawer</a> · 内联与覆盖层。</li></ul><button class="copy" data-copy="sources/fluent">复制本节调用指令</button></section>
+<section id="sources-windows" data-topic="sources/windows"><h2 tabindex="-1">Windows 11</h2><ul><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials">Materials</a> · Mica、Acrylic、Smoke 的定位。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/style/mica">Mica</a> · 基底、Alt、失焦与实体回退。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic">Acrylic</a> · 采样与用途。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/geometry">Geometry</a> · 角半径和例外。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography">Windows type</a> · Segoe UI Variable 和字阶。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/controls/navigationview">NavigationView</a> · 导航模式。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/controls/title-bar">Title bar</a> · 拖动区域与 SDK 差异。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/uwp/design/layout/screen-sizes-and-breakpoints-for-responsive-design">Window breakpoints</a> · 有效像素与尺寸。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/command-bar">CommandBar</a> · 动态溢出。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/design/input/keyboard-accelerators">Keyboard accelerators</a> · 加速键。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/uwp/accessibility/high-contrast-themes">Contrast themes</a> · 系统对比度。</li></ul><button class="copy" data-copy="sources/windows">复制本节调用指令</button></section>
+<section id="sources-dev" data-topic="sources/dev"><h2 tabindex="-1">宿主与标准</h2><ul><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/windows/apps/develop/ui/system-backdrops">Windows App SDK system backdrops</a> · 目标版本和系统背景。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/dotnet/desktop/wpf/whats-new/net90">WPF .NET 9</a> · 主题与功能范围。</li><li><a target="_blank" rel="noreferrer noopener" href="https://fluent2.microsoft.design/get-started/develop">Fluent 开发入口</a> · 组件库选择。</li><li><a target="_blank" rel="noreferrer noopener" href="https://www.electronjs.org/docs/latest/api/base-window">Electron BaseWindow</a> · 背景材质与操作系统能力。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/office/dev/add-ins/design/task-pane-add-ins">Office task panes</a> · 加载项内容布局。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/design/personal-apps">Teams personal apps</a> · 宿主上下文。</li><li><a target="_blank" rel="noreferrer noopener" href="https://learn.microsoft.com/en-us/microsoft-cloud/dev/copilot/isv/ux-guidance">Generative AI UX</a> · 透明度、预期与控制。</li><li><a target="_blank" rel="noreferrer noopener" href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> · Web 规范与适用例外。</li><li><a target="_blank" rel="noreferrer noopener" href="https://www.w3.org/WAI/ARIA/apg/patterns/">ARIA Authoring Practices</a> · 组件键盘实践参考。</li></ul><button class="copy" data-copy="sources/dev">复制本节调用指令</button></section>
+</article>
+</main>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="manual" aria-labelledby="manualLabel"><h2 id="manualLabel">请选择并复制指令</h2><textarea id="fallback" rows="4" aria-label="待复制的指令" readonly></textarea><button id="close">关闭</button></dialog>
+<script>
+'use strict';
+const topics={"@start": "system/intent system/hierarchy", "@mica": "material/choice material/fallback implementation/winui", "@title": "windows/frame layout/dpi", "@nav": "windows/nav layout/fit", "@compact": "layout/fit layout/reflow command/priority", "@settings": "settings/groups settings/save", "@files": "explorer/files explorer/list", "@search": "explorer/search access/keyboard", "@office": "office/ribbon office/editor", "@teams": "teams/messages teams/presence", "@copilot": "copilot/composer copilot/stream copilot/action", "@data": "data/grid data/telemetry", "@theme": "visual/theme material/composite access/contrast", "@icons": "visual/icons visual/geometry", "@motion": "motion/flows motion/timing", "@async": "feedback/status contracts/events", "@a11y": "access/contrast access/keyboard access/inclusive", "@review": "audit/evidence audit/matrix", "@web": "implementation/react material/fallback", "@patch": "contracts/scope samples/patch"}, dims={"nav": 240, "rail": 48, "main": 560, "detail": 320, "gap": 12, "margin": 24, "compactMargin": 12};
+const $=id=>document.getElementById(id), pages=[...document.querySelectorAll('article.page')], nav=$('nav');
+const index=[...document.querySelectorAll('section[data-topic]')].map(el=>({
+ id:el.id,topic:el.dataset.topic,title:el.closest('article').dataset.name+' · '+el.querySelector('h2').textContent,
+ full:[...el.children].filter(item=>item.tagName!=='BUTTON').map(item=>item.textContent).join(' ').replace(/\s+/g,' ')
+}));
+const q=$('q'),mobile=matchMedia('(max-width:940px)');
+function layout(w,s){
+ for(const pair of [[s.nav,s.detail],[s.rail,s.detail],[s.nav,0],[s.rail,0],[0,0]]){
+   const [n,d]=pair, margin=n?s.margin:s.compactMargin, gap=s.gap*(Number(n>0)+Number(d>0));
+   const c=w-2*margin-n-d-gap;
+   if(c>=s.main||!n)return {n,c,d,margin,gap};
+ }
+}
+function match(items,value){
+ const keys=value.trim().toLowerCase().split(/\s+/);
+ return items.filter(i=>keys.every(k=>(i.title+' '+i.topic+' '+i.full).toLowerCase().includes(k)))
+}
+function draw(){
+ const w=Number($('width').value),{n,c,d,margin,gap}=layout(w,dims);
+ $('readout').textContent=w+' px';
+ for(const [id,x] of [['rail',n],['work',c],['inspector',d]]){
+   const el=$(id);el.hidden=x===0;el.style.flex=x+' 1 0px';el.querySelector('b').textContent=x;
+ }
+ $('rail').classList.toggle('mini',n===dims.rail);
+ const mode=n===dims.nav?'展开导航 '+n:n?'图标栏 '+n:'导航收进菜单';
+ const sentence=mode+'，主区 '+c+'，'+(d?'检查器 '+d:'详情转为子页')+'。两侧各留 '+margin+'，栏间距合计 '+gap+'。'+(c<dims.main?'主区需要单列重排。':'');
+ $('summary').textContent=sentence;$('width').setAttribute('aria-valuetext',w+' 像素。'+sentence);
+}
+function menu(open){nav.classList.toggle('expanded',open);$('toggle').setAttribute('aria-expanded',String(open))}
+function show(kind){
+ pages.forEach(a=>a.hidden=a!==kind);
+ nav.querySelectorAll('[data-page]').forEach(a=>{
+  if(a.dataset.page===kind.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ });
+ document.title=kind.dataset.name+' · Fluent 设计手册';$('body').scrollTop=0;
+}
+function route(focus){
+ const id=location.hash.slice(1),item=index.find(x=>x.id===id);
+ const target=item?$(id):pages.find(a=>a.id===id&&a.id!=='results')||$('home');
+ const page=target.closest('article');
+ show(page);menu(false);q.value='';
+ const header=target.querySelector('h1,h2');
+ if(focus)header.focus({preventScroll:true});
+ if(item)target.scrollIntoView({block:'start'});
+}
+function search(){
+ const query=q.value.trim();
+ if(!query){const raw=q.value;route(false);q.value=raw;return}
+ menu(false);show($('results'));const list=$('hits');list.replaceChildren();
+ const found=match(index,query);
+ $('total').textContent=found.length?'找到 '+found.length+' 个小节':'没有匹配的小节。可缩短关键词或清除搜索。';
+ for(const item of found){
+  const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.title;
+  const s=document.createElement('span');
+  const offset=Math.max(0,item.full.toLowerCase().indexOf(query.toLowerCase().split(/\s+/)[0])-28);
+  s.textContent=(offset?'…':'')+item.full.slice(offset,offset+104)+(offset+104<item.full.length?'…':'');
+  a.append(s);list.append(a)
+ }
+}
+function command(value){
+ return '使用 $microsoft-fluent，按 '+value+' 读取相关规则。保留现有业务逻辑和权限，适配当前平台。检查窄窗、键盘路径、深色与高对比度，并说明实际测试范围。'
+}
+function prepare(){
+ const preset=$('preset').value,selected=topics[preset].split(' ');
+ $('route').replaceChildren();
+ for(const code of selected){
+  const row=index.find(item=>item.topic===code);
+  const a=document.createElement('a');a.href='#'+row.id;a.textContent=row.title;$('route').append(a)
+ }
+ $('prompt').value=command(selected.join('、'));
+ $('live').textContent=preset+'  ·  '+selected.length+' 个相关小节'
+}
+let timer;
+async function copyText(value){
+ try{
+  await navigator.clipboard.writeText(value);$('toast').textContent='指令已复制';
+  clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',1700)
+ }catch(e){
+  $('fallback').value=value;$('manual').showModal();$('fallback').focus();$('fallback').select()
+ }
+}
+$('theme').onchange=e=>document.documentElement.dataset.theme=e.target.value;
+$('toggle').onclick=()=>{const opening=!nav.classList.contains('expanded');menu(opening);if(opening)(nav.querySelector('[aria-current]')||nav.querySelector('a')).focus()};
+mobile.addEventListener('change',()=>{if(mobile.matches&&nav.contains(document.activeElement))$('toggle').focus();menu(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.isComposing&&!$('manual').open&&nav.classList.contains('expanded')){menu(false);$('toggle').focus()}
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route(true)}
+});
+addEventListener('hashchange',()=>route(true));
+q.addEventListener('input',e=>{if(!e.isComposing)search()});q.addEventListener('compositionend',search);
+$('clear').onclick=()=>{q.value='';search();q.focus()};
+$('width').oninput=draw;$('preset').onchange=prepare;
+$('copyPrompt').onclick=()=>copyText($('prompt').value);
+document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copyText(command(el.dataset.copy)));
+$('close').onclick=()=>$('manual').close();
+draw();prepare();route(false);
+</script>
+</body></html>

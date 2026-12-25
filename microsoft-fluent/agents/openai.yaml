@@ -1,0 +1,13 @@
+interface:
+  display_name: Microsoft Fluent
+  short_description: 设计、实现与审查 Fluent 2、Windows 11 和微软生产力界面
+  default_prompt: 用 $microsoft-fluent 优化当前界面，保留既有功能，验证键盘、窄窗、深色和禁用透明效果。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

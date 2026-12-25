@@ -3,19 +3,20 @@
   "slug": "ui-skill-library",
   "version": "1.0.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable Codex skills for Apple and Google UI design and GTSH routing between Star Lifter and Humanistic Editorial",
+  "purpose": "Portable Codex skills for Apple, Google, and Microsoft UI design and GTSH routing between Star Lifter and Humanistic Editorial",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
     "humanistic-editorial-ui",
     "apple-ui",
-    "google-ui"
+    "google-ui",
+    "microsoft-fluent"
   ],
   "files": [
     {
       "path": "README.md",
-      "bytes": 3669,
-      "sha256": "5c646b477f906898cf0b539f19d11513675974cbbb246b043fad03173d81469f"
+      "bytes": 4284,
+      "sha256": "bd0be5b9b3c3135baf1466d24ec567a3072fc6887f9e7980d1c04ae3591b8b5b"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -316,6 +317,156 @@
       "path": "humanistic-editorial-ui/references/voice.md",
       "bytes": 7822,
       "sha256": "ecb2d05213e8567c0d9d7c14040b33e4305b74ecf441b3097de445004a880e80"
+    },
+    {
+      "path": "microsoft-fluent/SKILL.md",
+      "bytes": 6643,
+      "sha256": "e3a12515e65ce23c0ae5e07b4a709dfecdc2b98514b2f7eb8d34910c3aa7ff5f"
+    },
+    {
+      "path": "microsoft-fluent/agents/openai.yaml",
+      "bytes": 428,
+      "sha256": "74f4e3a88a824af3493d2ab5cc9e5f8cc083b4d33885f40a8aa62d97e1e13285"
+    },
+    {
+      "path": "microsoft-fluent/assets/Fluent-Workbench.html",
+      "bytes": 126022,
+      "sha256": "950660c9aaace6754eeba31f8bd77e6868ffd6b74d7bb69c0acbdf0dc2c3d32c"
+    },
+    {
+      "path": "microsoft-fluent/assets/handbook.html",
+      "bytes": 22037,
+      "sha256": "c9870e56bcf5511c17d5e8bbcdd55f41fdb99fb9be17a7f5af05639b41de8a62"
+    },
+    {
+      "path": "microsoft-fluent/assets/icon.svg",
+      "bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "microsoft-fluent/assets/theme.json",
+      "bytes": 2838,
+      "sha256": "b6caa913217ceea531f3a4567f637a83b0a8e6c184dd3b9818d82714607438c7"
+    },
+    {
+      "path": "microsoft-fluent/references/access.md",
+      "bytes": 3549,
+      "sha256": "f5a0c035d0ae3f6fb901f064b7081f35a08e617fdaed2ce30e6eca7a459a94db"
+    },
+    {
+      "path": "microsoft-fluent/references/audit.md",
+      "bytes": 3511,
+      "sha256": "7d2771ab6f7a39cc803afd82d240573c1175b991049375d05df73d41492e15c9"
+    },
+    {
+      "path": "microsoft-fluent/references/command.md",
+      "bytes": 3570,
+      "sha256": "5bce8360bf3f7015961cc07a9ec457dd8d85ba47fd8467b68a31a251fd6b5bfe"
+    },
+    {
+      "path": "microsoft-fluent/references/contracts.md",
+      "bytes": 4776,
+      "sha256": "dc571b18c8f1a1b00c1d8913b7ef92f13b9c18faaa8cecae12a52c8196d2eafc"
+    },
+    {
+      "path": "microsoft-fluent/references/copilot.md",
+      "bytes": 3381,
+      "sha256": "a644131f11a05fac22bb28b7bb9894500a6d3807cfd1147cded61bb8519b3e9f"
+    },
+    {
+      "path": "microsoft-fluent/references/data.md",
+      "bytes": 3212,
+      "sha256": "21d5759fb8353cb8e54e834dd1fc95d5d3635d9eea3afae2278919d0b3c48b83"
+    },
+    {
+      "path": "microsoft-fluent/references/explorer.md",
+      "bytes": 3135,
+      "sha256": "d88c8868764107458ec4cd984438318069fcb5256a21253ba0e3c1dbaaf2227c"
+    },
+    {
+      "path": "microsoft-fluent/references/feedback.md",
+      "bytes": 3384,
+      "sha256": "03d7063f1aaf9fedb93e26c4c71030547c167d0f1bf9b34dabd5cf5ebc122cb1"
+    },
+    {
+      "path": "microsoft-fluent/references/implementation.md",
+      "bytes": 4857,
+      "sha256": "310f0d139dc048b6410d38c68eb86bca1ce563f2816fa0ae55ccff6c623d10fd"
+    },
+    {
+      "path": "microsoft-fluent/references/layout.md",
+      "bytes": 3420,
+      "sha256": "09a8aa706759fca7025bc1cd266864dea0671e7025048662535ab7d089ab76c1"
+    },
+    {
+      "path": "microsoft-fluent/references/material.md",
+      "bytes": 4554,
+      "sha256": "db06fbfdf299b187a3dec6e63f12e1e6c90c263fbcd84706990ec535cdd7cd53"
+    },
+    {
+      "path": "microsoft-fluent/references/motion.md",
+      "bytes": 3698,
+      "sha256": "0427c2bd302a3738451be9d405d1ce68888303e76477c5197d8a7d7c6d2c3dbc"
+    },
+    {
+      "path": "microsoft-fluent/references/office.md",
+      "bytes": 2921,
+      "sha256": "6a358ff8084414b42aa117b4d0204565b970ca52c98f63195c1bd1e17a78f8a0"
+    },
+    {
+      "path": "microsoft-fluent/references/samples.md",
+      "bytes": 4040,
+      "sha256": "a2693288ef1e78c18433940c5ecfd6f8021165606b7b09bb165c58f2df4969db"
+    },
+    {
+      "path": "microsoft-fluent/references/settings.md",
+      "bytes": 3360,
+      "sha256": "6b91b1ed10e493f51c0edfd08a9f0dd9e20086a2f148254d96d3a13eb163cf4d"
+    },
+    {
+      "path": "microsoft-fluent/references/sources.md",
+      "bytes": 3827,
+      "sha256": "f2325af85c3827691f9d19637c36aa9ce58c61365ee40da856d2b444305cdf9e"
+    },
+    {
+      "path": "microsoft-fluent/references/system.md",
+      "bytes": 3411,
+      "sha256": "16c481113d730b6062e7f4012b3f6c21b2d306b16d536961c8db961b022ce49d"
+    },
+    {
+      "path": "microsoft-fluent/references/teams.md",
+      "bytes": 2525,
+      "sha256": "3f17e41c60e4bf43fde7ac6ba85dfca13cfcbef992ffbd49b3fadd5346556f59"
+    },
+    {
+      "path": "microsoft-fluent/references/visual.md",
+      "bytes": 5061,
+      "sha256": "003a91768038388dbeef3fd8686bd63a85f802186ddc6deba3d69f48e05fed61"
+    },
+    {
+      "path": "microsoft-fluent/references/windows.md",
+      "bytes": 3579,
+      "sha256": "c72d866614c030c8aa90f1f3fb0fb83605cf5c5550965d6091ad5579e514ab72"
+    },
+    {
+      "path": "microsoft-fluent/scripts/guide.py",
+      "bytes": 4364,
+      "sha256": "d23b9576e295cc865020210cbad4832540ef16021385623eadb506cc2ec3d422"
+    },
+    {
+      "path": "microsoft-fluent/scripts/handbook.py",
+      "bytes": 6024,
+      "sha256": "4232053a32bf56763011d33f6f59a1ed7876bb428171f8972b592a528b9cd358"
+    },
+    {
+      "path": "microsoft-fluent/scripts/layout.py",
+      "bytes": 2358,
+      "sha256": "146f4d95c8df0c64774ca13392b4a2a3e3ecba58badde99dc1027a34c1a84881"
+    },
+    {
+      "path": "microsoft-fluent/scripts/theme.py",
+      "bytes": 5293,
+      "sha256": "64e24806b8667b85e31f8cccd7b175df64172047b61d66015627172e8ac06ee2"
     },
     {
       "path": "star-lifter-ui/SKILL.md",

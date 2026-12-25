@@ -1,0 +1,44 @@
+{
+  "description": "Independent Fluent-inspired fallback roles for Web prototypes. Values are project defaults. Never replace native theme resources with these by default.",
+  "schemes": {
+    "light": {
+      "base":"#F3F3F3", "content":"#FAFAFA", "surface":"#FFFFFF", "panel":"#F5F5F5",
+      "hover":"#EFEFEF", "pressed":"#E5E5E5", "selected":"#E6F0FB", "on-selected":"#083B73",
+      "text":"#202020", "secondary":"#555555", "divider":"#DEDEDE", "outline":"#757575",
+      "brand":"#0F6CBD", "brand-hover":"#115EA3", "brand-pressed":"#0C3B64", "on-brand":"#FFFFFF",
+      "link":"#005A9E", "focus":"#161616", "success":"#0E6333", "warning":"#7A4400", "error":"#A4262C",
+      "info-bg":"#E6F2FC", "info-fg":"#12395E", "ok-bg":"#DFF6DD", "ok-fg":"#114F22",
+      "warn-bg":"#FFF4CE", "warn-fg":"#5D3600", "error-bg":"#FDE7E9", "error-fg":"#801A22"
+    },
+    "dark": {
+      "base":"#202020", "content":"#272727", "surface":"#303030", "panel":"#292929",
+      "hover":"#373737", "pressed":"#404040", "selected":"#203C57", "on-selected":"#DAEEFF",
+      "text":"#F5F5F5", "secondary":"#C7C7C7", "divider":"#494949", "outline":"#A7A7A7",
+      "brand":"#85C5FF", "brand-hover":"#A4D6FF", "brand-pressed":"#64AFF5", "on-brand":"#091E33",
+      "link":"#97CAFF", "focus":"#FFFFFF", "success":"#92D5A6", "warning":"#FFCF84", "error":"#FFB3B8",
+      "info-bg":"#173D5C", "info-fg":"#D8EBFF", "ok-bg":"#163F2A", "ok-fg":"#C8F3D6",
+      "warn-bg":"#4F390E", "warn-fg":"#FFE8B1", "error-bg":"#512428", "error-fg":"#FFD9DC"
+    }
+  },
+  "pairs": [
+    ["text secondary link", "base content surface panel hover pressed selected", 4.5],
+    ["success warning error", "base content surface panel", 4.5],
+    ["outline focus","base content surface panel hover pressed selected",3],
+    ["on-brand","brand brand-hover brand-pressed",4.5],
+    ["on-selected","selected",4.5],
+    ["info-fg","info-bg",4.5],["ok-fg","ok-bg",4.5],
+    ["warn-fg","warn-bg",4.5],["error-fg","error-bg",4.5]
+  ],
+  "geometry": {
+    "space-1":4,"space-2":8,"space-3":12,"space-4":16,"space-5":20,"space-6":24,"space-8":32,"space-10":40,
+    "radius-flat":0,"radius-control":4,"radius-overlay":8,"radius-round":999,"stroke":1,"ring":2,
+    "icon-s":16,"icon":20,"icon-l":24,"target-compact":32,"target":40,"target-touch":48
+  },
+  "type": {
+    "caption":[12,16,400],"body":[14,20,400],"body-strong":[14,20,600],"long":[16,24,400],
+    "subtitle-2":[16,22,600],"subtitle-1":[20,26,600],"title-3":[24,32,600],"title-2":[28,36,600],"title-1":[32,40,600]
+  },
+  "time": {"none":0,"micro":80,"fast":120,"exit":150,"normal":200,"enter":240,"navigate":300},
+  "curves":{"standard":"cubic-bezier(.33,0,.67,1)","enter":"cubic-bezier(.1,.9,.2,1)","exit":"cubic-bezier(.7,0,1,.5)"},
+  "shell":{"nav":240,"rail":48,"main":560,"detail":320,"gap":12,"margin":24,"compactMargin":12}
+}
