@@ -1,6 +1,6 @@
 ---
 name: apple-ui
-description: "Design, implement, or review Apple-platform interfaces using the Human Interface Guidelines (HIG), including iOS, iPadOS, macOS, and Liquid Glass. Adapt the style to web, game, or desktop UI when Apple design is requested. Skip unrelated Apple products and generic UI polish."
+description: "Design, implement, or review Apple-platform UI with the Human Interface Guidelines (HIG), including iOS, iPadOS, macOS, and Liquid Glass. Adapt Apple-inspired section layouts, segmented controls, copy, type, motion, and color to individual products, websites, games, or desktop UI. Skip unrelated Apple products and generic UI polish."
 ---
 
 # Apple UI
@@ -11,6 +11,7 @@ Make the task obvious, the content easy to read, and the next interaction predic
 
 `A ⇒ B` if A, do B · `→` sequence · `∧` and · `∨` or · `¬` avoid · `≻` prefer · `∀` for each · `Δ` change.
 **HIG** marks paraphrased Apple guidance. **Apply** marks practical choices for this skill. Use the notation here, then write for the user in their language.
+**Observed** describes an example from Apple. Keep examples distinct from platform guidance and original proposals.
 
 ## §1 Resolve the brief
 
@@ -19,6 +20,19 @@ Make the task obvious, the content easy to read, and the next interaction predic
 - Apple-inspired web, game or other host ⇒ keep its controls, units, fonts, input model and accessibility APIs. Translate hierarchy and behavior. ¬imitate system chrome or bundle Apple assets. A product showcase can use prominent imagery and short copy. Keep operational screens efficient.
 - For platform metrics, material decisions or a standards audit, read the relevant sections of [HIG guidance](references/hig.md). For a redesign across hosts, see [worked decisions](references/examples.md). Verify version-sensitive claims against the linked Apple pages.
 - For a working example of media controls, touch gestures or adaptive materials, open [Sonora](assets/sonora/index.html) locally and follow the [interaction checks](references/examples.md#sonora). Read only the relevant CSS or JavaScript. Keep the example's imagery, player layout and timing specific to that task.
+
+### Choose the relevant detail
+
+| Request | Read | Decide |
+|---|---|---|
+| Page sections, product families, segmented controls or distinct designs across products | [Section design](references/sections.md) · [Interactive atlas](assets/sections/index.html) | What question does each section answer? Which change needs a new section, a local choice or a destination? |
+| Product story, UI text, Chinese localization or type | [Writing and typography](references/writing.md) | What can the reader do or understand from the headline and action alone? |
+| Gesture, feedback, transition or scroll narrative | [Motion](references/motion.md) | What stays anchored, what changes, and what survives interruption? |
+| Palette, tint, contrast or appearance | [Color](references/color.md) | Which foreground belongs on each surface in each state? |
+
+When combining them, follow one real action across all three. The words name the change, motion connects its origin and destination, and the resting design remains clear in a still, grayscale view.
+
+**Apply** · For a family of products, share navigation, terms, accessibility and interaction conventions. Derive each product's opening, evidence, section sequence and final action from its own user decision. Hide names and brand colors. If two designs remain interchangeable, revisit the task and the evidence.
 
 ## §2 Compose from the task outward
 

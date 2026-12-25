@@ -1,4 +1,4 @@
 interface:
   display_name: "Apple UI"
-  short_description: "Design and review interfaces with Apple HIG guidance"
-  default_prompt: "Use $apple-ui to review this screen for its target platform and suggest fixes for hierarchy, interaction, and accessibility."
+  short_description: "Refine Apple UI copy, typography, motion, and color"
+  default_prompt: "Use $apple-ui to review this screen for its target platform and suggest accessible improvements to its wording, hierarchy, motion, and color."

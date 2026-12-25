@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品分段设计图册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#19191c;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,main{width:min(1160px,94%);margin:auto}
+header,nav,.end,.steps{display:flex;align-items:center;justify-content:space-between}
+header{padding:20px 0;gap:12px;flex-wrap:wrap}
+header strong{font-size:19px;letter-spacing:-.04em}
+nav{gap:9px}
+select,a{font:inherit;color:inherit}
+nav a,select{display:grid;place-items:center;border:1px solid #d1d1d5;height:44px;background:white;border-radius:23px}
+nav a{width:44px;text-decoration:none;font-size:20px}
+select{padding:0 14px;max-width:58vw}
+:focus-visible,label:has(:focus-visible){outline:3px solid currentColor;outline-offset:4px}
+article{--tone:#ffd69a;position:relative;isolation:isolate;display:grid;grid-template-columns:42% 58%;align-items:center;min-height:444px;border-radius:32px;background:#142439;color:#fff;overflow:hidden}
+.copy{position:relative;z-index:1;padding:48px 0 48px clamp(26px,5vw,72px)}
+small{font-size:14px;font-weight:600;color:var(--tone);letter-spacing:.04em}
+h1{font-size:clamp(34px,4.25vw,58px);line-height:1.16;letter-spacing:-.045em;margin:17px 0}
+p{margin:0}
+.copy p{max-width:24em;font-size:17px;min-height:3.2em;text-wrap:balance}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0;margin:28px 0 0}
+legend,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+label{display:grid;place-items:center;padding:8px 16px;border-radius:32px;border:1px solid currentColor;min-height:44px;font-weight:550;font-size:15px;cursor:pointer}
+label:has(:checked){background:var(--tone);color:#111;border-color:transparent;text-decoration:underline 2px;text-underline-offset:5px}
+label:hover{box-shadow:inset 0 0 0 1px currentColor}
+label:has(:focus-visible){outline-color:var(--tone)}
+label:active{opacity:.78}
+figure{margin:0;padding:16px;min-width:0}
+svg{width:100%;display:block;overflow:visible}
+text{font-family:system-ui,"Microsoft YaHei",sans-serif;font-weight:600;fill:currentColor}
+[data-product="mac"],[data-product="ipad"],[data-product="homepod"]{background:#fff;color:#202124;--tone:#b8e4ff}
+:is([data-product="mac"],[data-product="ipad"],[data-product="homepod"]) small{color:#34516b}
+:is([data-product="mac"],[data-product="ipad"],[data-product="homepod"]) label:has(:focus-visible){outline-color:#154279}
+:is([data-product="mac"],[data-product="homepod"],[data-product="airpods"],[data-product="music"]){grid-template-columns:58% 42%}
+:is([data-product="mac"],[data-product="homepod"],[data-product="airpods"],[data-product="music"]) figure{grid-area:1/1}
+:is([data-product="mac"],[data-product="homepod"],[data-product="airpods"],[data-product="music"]) .copy{padding:48px 44px 48px 20px}
+[data-product="ipad"]{background:#f7eddb;--tone:#fbc491}
+[data-product="watch"]{background:#151818;--tone:#c7fa5d}
+[data-product="airpods"]{background:radial-gradient(ellipse at 22% 20%,#164456,#0b1624 75%);--tone:#91ecff}
+[data-product="vision"]{background:linear-gradient(125deg,#201b35,#544372);--tone:#ebd6ff}
+[data-product="homepod"]{background:#e3eeea;--tone:#8cdfc1}
+[data-product="tv"]{background:#0b0b12;--tone:#c7ceff}
+[data-product="music"]{background:linear-gradient(140deg,#692032,#270c24);--tone:#ffd1de}
+section{padding:26px 3% 30px}
+h2{font-size:20px;margin:0 0 18px}
+.steps{align-items:stretch;gap:16px;list-style:none;margin:0 0 25px;padding:0}
+li{flex:1;border-top:2px solid #c5c6cb;padding-top:10px;color:#55565c}
+li.active{border-color:#1759aa;color:#12539f}
+li span{display:block;font-size:13px;margin-bottom:4px}
+li b{font-size:18px}
+.end{gap:20px;align-items:baseline;flex-wrap:wrap}
+.end p{max-width:54em}
+.end a{color:#134e9a;text-underline-offset:4px;white-space:nowrap}
+footer{color:#65656d;font-size:14px;margin-top:16px}
+@media(min-width:1090px){
+ [data-product="iphone"] figure{padding:0;align-self:stretch;position:relative;mask-image:linear-gradient(90deg,transparent,#000 23%)}
+ [data-product="iphone"] svg{position:absolute;inset:0;height:100%;transform:scale(1.06)}
+}
+@media(min-width:841px){
+ [data-product="mac"],[data-product="tv"]{display:flex;flex-direction:column}
+ [data-product="mac"] .copy,[data-product="tv"] .copy{width:100%;padding:32px 6% 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px}
+ :is([data-product="mac"],[data-product="tv"]) h1{font-size:clamp(34px,3.5vw,46px);margin:0;grid-column:1}
+ :is([data-product="mac"],[data-product="tv"]) h1 br{display:none}
+ :is([data-product="mac"],[data-product="tv"]) fieldset{grid-area:2/2;margin:0}
+ :is([data-product="mac"],[data-product="tv"]) .copy p{min-height:0;max-width:none;grid-column:1/-1}
+ [data-product="mac"] figure{width:min(100%,620px);padding:0 10px 16px}
+ [data-product="tv"] figure{width:min(100%,680px)}
+ [data-product="watch"]{grid-template-columns:50% 50%}
+ [data-product="watch"] .copy p{max-width:20em}
+}
+@media(max-width:840px){
+ article[data-product]{grid-template-columns:1fr}
+ article[data-product] .copy{grid-area:1/1;padding:28px 6% 0}
+ article[data-product] figure{grid-area:2/1;width:min(100%,560px);margin:auto;padding:12px 8px}
+ .copy p{max-width:100%}
+ h1 br{display:none}
+ fieldset{margin-top:18px}
+ h1{margin:10px 0}
+ .steps{display:grid;grid-template-columns:repeat(2,1fr)}
+ header{padding:12px 0}nav{width:100%}select{flex:1}
+}
+@media(max-width:520px){h1 br{display:initial}label{padding:7px 11px}.copy p{font-size:16px}article{border-radius:22px}.steps{gap:12px}li b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){figure svg{animation:reveal .18s ease-out}@keyframes reveal{from{opacity:.65}}}
+@media(forced-colors:active){label:has(:checked){outline:2px solid Highlight;outline-offset:-5px}svg{forced-color-adjust:none}}
+</style>
+<header><strong>产品分段设计图册</strong>
+<nav aria-label="产品"><a id="prev" aria-label="上一款产品">←</a><select aria-label="选择产品"></select><a id="next" aria-label="下一款产品">→</a></nav></header>
+<main>
+<article>
+<div class="copy">
+<small></small>
+<h1></h1>
+<p aria-live="polite" aria-atomic="true"></p>
+<fieldset><legend>切换示意状态</legend></fieldset>
+</div>
+<figure aria-hidden="true"></figure>
+</article>
+<section aria-label="页面结构">
+<h2>页面分段</h2>
+<ol class="steps"></ol>
+<div class="end"><p></p><a target="_blank" rel="noopener noreferrer">查看 Apple 原页 ↗</a></div>
+<footer>独立设计练习 · 每款演示其中一段。图形和数据仅作示意，不代表实测结果或官方界面。</footer>
+</section>
+</main>
+<script>
+const products = [
+  ["iphone","iPhone","iphone-18-pro","实景对照","焦点一换，<br>故事也变了。","看成片|选机型|比较焦点|查看拍摄条件",2,"近景|远景|全景",["帆船清晰，远山虚化。固定构图，只改变焦点。","远山清晰，近处的帆船变得朦胧。","帆船和山脊都清晰，适合对照近景与远景。"],"固定同一张画面，让读者一眼看出差别。窄屏把选项移到图上方，保留相同裁切。"],
+  ["mac","Mac","macbook-pro","并列比较","同一项工作，<br>两种配置。","选择任务|并排看配置|确认兼容性|选择方案",1,"剪辑|编译|渲染",["剪辑同一段素材，甲需 48 秒，乙需 36 秒。","编译同一份代码，甲需 54 秒，乙需 27 秒。","渲染同一个场景，甲需 56 秒，乙需 42 秒。"],"共用起点、单位和量程，耗时越短越好。窄屏按指标逐行比较，保留配置名称。"],
+  ["ipad","iPad","ipad-pro","创作流程","一笔一笔，<br>画出一座山。","打开画布|试用工具|查看成稿|选择配件",1,"线稿|铺色|细节",["先画两道山脊，留出天空的位置。","沿原来的线条铺上底色，前后两层山峰有了距离。","加上日光和飞鸟，线稿变成一张插画。"],"同一幅作品串起不同工具。窄屏让工具说明跟着当前步骤走，画布不换比例。"],
+  ["watch","Apple Watch","apple-watch-ultra-4","活动场景","抬腕，<br>只看这一刻。","出发准备|途中读数|结束回顾",1,"起步|途中|抵达",["刚出发，确认计时已经开始。示例用时 00:08。","途中看配速。示例为每公里 5 分 24 秒。","抵达终点，回看总里程。示例为 5.00 公里。"],"按活动阶段换主读数，单位始终跟着数字。这里用网页选项演示，手表端按原生导航组织。"],
+  ["airpods","AirPods","airpods-pro","听感示意","同一条街，<br>听见不同层次。","走入场景|切换听感|检查佩戴|了解续航",1,"环境声|降低噪声|突出人声",["两组线条同时出现，表示环境声和人声共存。","外围线条减少，示意环境噪声减弱。","中间的波形更突出，示意说话声更容易分辨。"],"用图形和文字说明肉眼看不见的差别。关闭声音或动效也能理解，波形仅作比喻。"],
+  ["vision","Apple Vision Pro","apple-vision-pro","空间尺度","房间没变，<br>视野打开了。","认识空间|调整视窗|进入场景|预约体验",1,"小窗|宽屏|沉浸",["桌面旁留出空间，一扇小窗显示远山。","视窗沿水平方向展开，桌面留在原位。","画面铺到两侧。仍能通过桌面判断方向，选择小窗即可返回。"],"以桌面为固定参照，改变内容的占比。减少动态效果时直接切换静帧，避免相机移动。"],
+  ["homepod","HomePod","homepod-2nd-generation","作用范围","从一角，<br>到整个家。","认识音箱|选择房间|查看联动|确认设备",1,"书房|客厅|两间",["书房被点亮，客厅保持安静。","声音转到客厅，书房回到未选状态。","书房和客厅都已选中。这里只预览范围，不控制设备。"],"从单个对象扩展到空间关系。窄屏保留房间名称和选择标记，实际操作应说明影响范围。"],
+  ["tv","Apple TV 4K","https://www.apple.com/apple-tv-4k/","远距浏览","坐在沙发上，<br>也看得清。","进入画面|浏览片单|了解音响|连接设备",1,"山间|潮汐|入夜",["白框停在《山间》，预览画面展示夕阳与山脊。","白框移到《潮汐》，预览画面换成海面。","白框移到《入夜》，月亮出现。浏览不会自动播放影片。"],"把可见焦点和播放分开。缩小时保留标题与轮廓，电视端另测遥控器方向导航。"],
+  ["music","Apple Music","apple-music","内容发现","从一首歌，<br>走进一张专辑。","发现音乐|浏览曲目|查看设备|比较方案",1,"晨光|留白|晚风",["《晨光》是第一首，封面用琥珀色描绘日出。","《留白》是第二首，浅蓝色的封面换成缓慢的曲线。","《晚风》是第三首，封面转为紫红色的暮光。"],"让内容带出色彩变化，曲名和曲序始终可读。此处没有音频，真实试听需要明确的播放操作。"]
+];
+const $ = s => document.querySelector(s);
+const memories = new Map();
+const render = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
+const translate = (x,y,art) => '<g transform="translate('+x+' '+y+')">'+art+'</g>';
+const rect = (x,y,w,h,fill,r=0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+const dot = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const path = (d,fill,stroke='none',width=2) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
+const type = (x,y,size,s,c='currentColor',anchor='middle') => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" style="fill:${c}">${s}</text>`;
+const grad = (a,b) => `<defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const paint='url(#paint)';
+function landscape(i){
+  return grad(['#a6bbdf','#76dedc','#20154f'][i],['#ffc695','#087790','#bd87da'][i])+
+    rect(0,0,560,340,paint)+dot(375,116,52,'#fff1c9')+
+    path('M0 228L92 108L167 200L285 132L395 208L500 145L560 182V340H0Z',['#804d60','#23698a','#524481'][i])+
+    path('M0 238 Q120 212 290 250 T560 220V340H0Z',['#412b46','#144359','#251942'][i])+
+    render(7,k=>path('M'+(320+k*5)+' '+(262+8*k)+'h'+(126-11*k),'none','#fff5'));
+}
+function artwork(id,i){
+  switch(id){
+    case 'iphone':
+      return `<defs><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <g ${i===0?'filter="url(#soft)"':''}>${landscape(0)}</g>
+        <g transform="translate(128 134)" ${i===1?'filter="url(#soft)"':''}>`+
+        path('M0 133H129L103 151H24Z','#b24a24')+path('M67 0V125H3Z','#fff9eb')+
+        path('M75 22V125H122Z','#ffcb80')+'</g>'+
+        translate(i===1?298:102,i===1?40:126,path('M0 34V0H34 M138 0H172V34 M172 138V172H138 M34 172H0V138','none','#fff',3));
+    case 'mac':
+      return render(5,k=>path('M'+(82+k*105)+' 40v250','none','#d1d6dc')+type(82+k*105,320,21,k*15,'#445563'))+
+        render(2,k=>{
+          const v=[[48,36],[54,27],[56,42]][i][k];
+          return translate(0,65+k*121,type(40,59,26,k?'乙':'甲')+rect(82,10,7*v,76,k?'#145eae':'#163344',12)+type(69+7*v,60,27,v+' 秒','#fff','end'));
+        });
+    case 'ipad':
+      return rect(0,0,560,340,'#fff9ea')+render(16,k=>render(9,j=>dot(k*36+9,j*39+13,1.5,'#ba98745c')))+
+       (i===2?dot(377,114,67,'#f6a337'):'')+
+       path('M-4 259Q59 244 135 136T352 177T570 91V360H-4Z',i?'#7aa69b':'none','#215851',5)+
+       path('M-4 212Q101 155 196 231T417 213T570 149V350H-4Z',i?'#214a46':'none','#1b4544',5)+
+       (i===2?render(4,k=>translate(107+38*k,63+(k%2)*25,path('M0 0q8 -1 13 8q4 -10 13 -10','none','#1b4544',3))):'');
+    case 'watch':
+      return render(60,k=>`<g transform="rotate(${k*6} 280 170)">${rect(276,8,8,k%5?17:26,k<[7,32,60][i]?'#c7fa5d':'#455051',4)}</g>`)+
+       type(280,112,24,['用时','配速','距离'][i],'#c7fa5d')+type(280,195,74,['00:08','5′24″','5.00'][i])+type(280,242,24,['分 · 秒','每公里','公里'][i]);
+    case 'airpods':
+      return render(7,k=>`<ellipse cx="280" cy="170" rx="${63+k*33}" ry="${54+k*17}" fill="none" stroke="${k<[7,2,4][i]?'#63dae988':'#63dae915'}" stroke-width="2"/>`)+
+       render(49,k=>{
+         const a=6+Math.abs(Math.sin(k*1.87)*Math.cos(k*.17))*[46,46,97][i]*Math.sin(k*Math.PI/48);
+         return rect(61+k*9,170-a,5,a*2,'#e5fcff',3);
+       });
+    case 'vision':
+      return grad('#c8b5d9','#ffdbba')+rect(0,0,560,340,paint)+path('M0 262H560V340H0Z','#705972')+
+        `<g transform="translate(280 133) scale(${[.37,.68,1][i]}) translate(-280 -170)" clip-path="url(#frame)">${landscape(2)}</g>`+
+        path('M121 280H445L513 312H53Z','#f8d7b4')+rect(53,312,460,12,'#7d5458')+rect(86,324,9,20,'#432b3c')+rect(458,324,9,20,'#432b3c')+rect(374,253,34,42,'#fbf4dc',6);
+    case 'homepod':
+      return render(2,k=>{
+        const on=i===k||i===2,w=k?294:224;
+        return translate(k?245:10,24,rect(0,0,w,292,on?'#105548':'#c4dbd5',16)+type(w/2,54,28,(on?'✓  ':'')+(k?'客厅':'书房'),on?'#fff':'#223631')+
+          (on?render(3,n=>`<circle cx="${w/2}" cy="162" r="${44+24*n}" fill="none" stroke="#9aead1" opacity="${1-n*.23}" stroke-width="2"/>`):'')+
+          dot(w/2,162,25,on?'#aeffda':'#708981'));
+      });
+    case 'tv':
+      return `<g transform="translate(29 -34) scale(.9)">${landscape(i)}</g>`+rect(0,215,560,125,'#10101b')+
+        render(3,k=>translate(20+k*176,230,rect(0,0,166,92,i===k?'white':'#26263d',12)+rect(5,5,156,82,['#562e3a','#16495b','#392a57'][k],8)+type(83,56,27,['山间','潮汐','入夜'][k])));
+    case 'music':
+      return dot(366,170,154,'#100e14')+render(20,k=>`<circle cx="366" cy="170" r="${64+k*4}" stroke="#272230" fill="none"/>`)+
+        dot(366,170,61,'#d59b88')+dot(366,170,8,'#261128')+
+        grad(['#fead5b','#b7e5fb','#d565aa'][i],['#a7361d','#46709e','#491141'][i])+rect(36,8,324,324,paint,4)+
+        dot(194,153,68,'#fff1d4')+render(14,k=>path('M36 '+(148+k*10)+' q75 -53 165 0t159 0','none',['#7b291d','#224f7c','#621049'][i],4))+
+        type(57,65,30,'0'+(i+1),'#2a1227','start');
+  }
+}
+const menu=$('select');
+for(const [id,name] of products) menu.add(new Option(name,id));
+menu.onchange=()=>{location.hash=menu.value};
+function show(){
+  const pos=Math.max(0,products.findIndex(p=>p[0]===location.hash.slice(1)));
+  const [id,name,url,mode,title,steps,current,choices,captions,note]=products[pos];
+  menu.value=id;
+  document.title=name+' · 产品分段设计图册';
+  $('#prev').href='#'+products[(pos+products.length-1)%products.length][0];
+  $('#next').href='#'+products[(pos+1)%products.length][0];
+  $('article').dataset.product=id;
+  $('small').textContent=name+'  /  '+mode;
+  $('h1').innerHTML=title;
+  $('.steps').innerHTML=steps.split('|').map((step,j)=>`<li class="${j===current?'active':''}"><span>0${j+1}${j===current?' · 当前示例':''}</span><b>${step}</b></li>`).join('');
+  $('.end p').textContent=note;
+  $('.end a').href=url.startsWith('https:')?url:'https://www.apple.com.cn/'+url+'/';
+  const field=$('fieldset');
+  const selected=memories.get(id)??0;
+  field.innerHTML='<legend>'+mode+'</legend>'+choices.split('|').map((choice,j)=>`<label><input type="radio" name="choice" value="${j}" ${selected===j?'checked':''}><span>${choice}</span></label>`).join('');
+  function draw(i){
+    memories.set(id,i);
+    $('.copy p').textContent=captions[i].replace(/(\d) (?=秒|分|公里)/g,'$1\u00a0');
+    $('figure').innerHTML='<svg viewBox="0 0 560 340"><defs><clipPath id="frame"><rect width="560" height="340" rx="22"/></clipPath></defs><g clip-path="url(#frame)">'+artwork(id,i)+'</g></svg>';
+    if(id==='iphone') $('figure svg').setAttribute('preserveAspectRatio','xMidYMid slice');
+  }
+  field.onchange=e=>draw(Number(e.target.value));
+  draw(selected);
+}
+window.addEventListener('hashchange',show);
+show();
+</script>
+</html>

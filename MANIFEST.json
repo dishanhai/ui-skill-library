@@ -19,13 +19,18 @@
     },
     {
       "path": "apple-ui/SKILL.md",
-      "bytes": 7644,
-      "sha256": "d98cb8fd490407becdb43927b92d9419bb98c4414f5375bfcb33115aafb710b9"
+      "bytes": 9171,
+      "sha256": "382f9d94d8c5f5c9a8084c6d29e820ba4d83ecec449919235c670cfe2a55eb30"
     },
     {
       "path": "apple-ui/agents/openai.yaml",
-      "bytes": 259,
-      "sha256": "c1ae8080690b94c99e35d53f04795a443636b7c45147e381a0fc13fa172c2d71"
+      "bytes": 275,
+      "sha256": "9efd03bb3615a66312050d0f55c23c65790d00715fd5182375bea7eed6861f12"
+    },
+    {
+      "path": "apple-ui/assets/sections/index.html",
+      "bytes": 17961,
+      "sha256": "80c894fa56eb1928dcbe01fe6968fa5e32302f697d39b201bfbad9c30af8f75a"
     },
     {
       "path": "apple-ui/assets/sonora/dawn.jpg",
@@ -73,6 +78,11 @@
       "sha256": "14c06b12a7c45de5bca27a3fb4224030096d043f072b126c9cbcac1d63347ecb"
     },
     {
+      "path": "apple-ui/references/color.md",
+      "bytes": 5323,
+      "sha256": "c63f6d11259c3ffddf06ce0c0db9859edac6b087963e002f4141deefd04f49d8"
+    },
+    {
       "path": "apple-ui/references/examples.md",
       "bytes": 5655,
       "sha256": "9336cd471e8aaac3aba8126538010bfc7bb9b40d3fa821e54ee9a6b7976991bd"
@@ -81,6 +91,21 @@
       "path": "apple-ui/references/hig.md",
       "bytes": 6101,
       "sha256": "664d7ea6b3b171d5bd56deb276d482209cf3bc8254e9e2535b39306b8a09c0db"
+    },
+    {
+      "path": "apple-ui/references/motion.md",
+      "bytes": 5841,
+      "sha256": "3c2f2a0d86103335457468e86e3c146e1487d475c8fc7b6cce7c0580229bb33b"
+    },
+    {
+      "path": "apple-ui/references/sections.md",
+      "bytes": 8036,
+      "sha256": "cb0d0932b7451835768e72e78e0333c44ec3e295ba9c9e3c80384b39aed0714a"
+    },
+    {
+      "path": "apple-ui/references/writing.md",
+      "bytes": 6132,
+      "sha256": "94a4d3263379071629bdbebaac3e0a52192472b375c82ff1054b67990f780332"
     },
     {
       "path": "artwork/SOURCES.md",
