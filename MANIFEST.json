@@ -597,13 +597,13 @@
     },
     {
       "path": "mcp/library.mjs",
-      "bytes": 3273,
-      "sha256": "5c9872006ed987cc7bd4fc9a6732ade61b67e1a93f2bd20485580c8198fd8128"
+      "bytes": 3683,
+      "sha256": "8fdce5d7af8aa953345f6bb6f3db611b9634383853d515f3974f5e22424a2660"
     },
     {
       "path": "mcp/server.mjs",
-      "bytes": 2827,
-      "sha256": "1ee3d1770b9b7949318fe4d8104cdf6a6c82154ad095d9b4546a2f819ade46b6"
+      "bytes": 3056,
+      "sha256": "5fb7a0e6b5f43fb1a97129f870c8ae267a1e85935caa4ffbabebc531c0fcd637"
     },
     {
       "path": "microsoft-fluent/SKILL.md",
@@ -2347,13 +2347,13 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 5601,
-      "sha256": "344d6ab3457e4c68edfc0bd535562c069cd92479552f4b43bc99438101e2f061"
+      "bytes": 6557,
+      "sha256": "384f44708f8e4d88b7fb4c50feb4d08d57de03a32539e5f33d9d929cdc74b173"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
-      "bytes": 322,
-      "sha256": "f86d62161cd73b7438c433538a39cbe4b6baad12db0fce4f78dc2f36943b3b13"
+      "bytes": 340,
+      "sha256": "aaf6165ce4d8e983f7610a0e2e5bf9ccc75ca451fc3667bcc6d6e72c900fab6c"
     },
     {
       "path": "plugins/ui-skill-library/skills/vibe-ui-ux/SKILL.md",
@@ -2447,8 +2447,8 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 5412,
-      "sha256": "df4b9199e0a738fb491d534464440b36fad514cc77cccbe3e70c481148dfbed0"
+      "bytes": 5629,
+      "sha256": "8297d522ed96e8ccfc73ab1aedf70d0ef6c35f006cd91f48e38221fa912142f0"
     },
     {
       "path": "tests/plugin.test.mjs",
@@ -2457,8 +2457,8 @@
     },
     {
       "path": "tests/server.test.mjs",
-      "bytes": 6004,
-      "sha256": "d05be03929f4cced32c5e45af9faa2778c22ea20730f91c58a9881faad6de2e3"
+      "bytes": 7400,
+      "sha256": "ff4819f2e2ccc855c3ab399e0798e300a84e1f8d437567009582dc14766bf14b"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",

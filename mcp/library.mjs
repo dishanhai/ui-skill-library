@@ -4,6 +4,7 @@ import { join } from 'node:path'
 const root = realpathSync(new URL('../', import.meta.url))
 const manifest = JSON.parse(readFileSync(join(root, 'MANIFEST.json'), 'utf8'))
 export const skills = manifest.skills
+export const artStyles = ['hand-drawn', 'oil-painting']
 export const documents = new Map()
 
 // Preload only published Markdown. Client arguments are never filesystem paths.
@@ -50,12 +51,13 @@ export function catalog() {
     'Choose the final surface before the style. Use unknown if the context is unresolved.',
     'Surfaces · ' + surfaces.join(', '),
     'Inputs · ' + inputs.join(', '),
+    'Optional art layer · ' + artStyles.join(', '),
     'Skills and optional guide names for read_ui_guide',
     ...skills.map(skill => '- ' + [skill, ...guides.get(skill)].join(' · '))
   ].join('\n')
 }
 
-export function brief({ surface, style = 'vibe-ui-ux', inputs = [] }) {
+export function brief({ surface, style = 'vibe-ui-ux', art, inputs = [] }) {
   const result = [intro, 'Selected surface · ' + surface]
   if (surface.startsWith('game-')) result.push(surfaceSection('game'))
   result.push(surfaceSection(surface))
@@ -64,8 +66,15 @@ export function brief({ surface, style = 'vibe-ui-ux', inputs = [] }) {
   result.push(
     '## ' + style + ' · Adapt only examples that fit ' + surface,
     directions.get(style),
-    'Use read_ui_guide with skill "' + style + '" for the full rules. ' +
-      'Preserve the target interaction and verify it with the requested inputs. State what was simulated.'
+    'Use read_ui_guide with skill "' + style + '" for the full rules.'
   )
-  return result.join('\n\n')
+  if (art && art !== style) {
+    result.push(
+      '## ' + art + ' · Artwork only',
+      'Keep the interface and its behavior. Apply this treatment only to the requested artwork.',
+      directions.get(art),
+      'Use read_ui_guide with skill "' + art + '" for the relevant techniques.'
+    )
+  }
+  return result.join('\n\n') + ' Preserve the target interaction and verify it with the requested inputs. State what was simulated.'
 }

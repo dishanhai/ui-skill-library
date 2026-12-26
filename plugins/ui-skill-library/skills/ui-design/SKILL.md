@@ -3,8 +3,9 @@ name: ui-design
 description: >-
   Choose and combine UI Skill Library guidance for a design, implementation,
   prototype or review when the user needs help choosing a style, combines
-  platforms, pairs a brand identity with an interface, or asks for the full
-  library. 用于通用界面设计、跨场景适配、品牌标志与界面组合。
+  platforms, pairs illustration or brand identity with an interface, or asks
+  for the full library. 用于通用界面设计、跨场景适配、手绘与油画插画、
+  品牌标志和界面的组合。
   For a single named style use its own skill directly. Exclude unrelated API,
   repository and hardware operations.
 ---
@@ -13,7 +14,7 @@ description: >-
 
 Start with the user's action, where it happens and who owns input. Keep reviews read-only. Preserve the requested scope, language, data, host controls and established theme. A visual reference can change the appearance without changing how the host works.
 
-For a logo alone, go straight to Logo Design below. For a mark inside a UI, use that skill for the identity and choose the host guidance independently. Placing an existing logo leaves the artwork intact.
+For standalone art, a mark or a prompt, go directly to the matching entry below. For mixed work, assign each decision once. Logo Design owns the identifying form, the requested medium guides mark-making, and the host owns layout, inputs and feedback. Place existing imagery unchanged unless edits are requested. A painting title in a catalog or an artist name in metadata alone calls for no restyling.
 
 ## Choose the target for each interaction
 
@@ -55,9 +56,13 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 
 For GTSH, keep operating data and actions in the Star Lifter shell and editorial content in its reading region. The [artwork notes](../artwork/SOURCES.md) describe the two visual references. Apply project defaults only within that project. Respect explicit style choices elsewhere. Minecraft alone does not select Ore.
 
+For a hand-drawn field guide, keep wash behind the text and redraw map symbols at their smallest size. For oil-painted art select the [Van Gogh studies](../oil-painting/references/van-gogh.md) only when relevant. An illustrative background in a game menu must leave selection, errors and return prompts readable through every crop. Use the [offline comparison](../oil-painting/assets/study.html) to separate silhouettes, color and relief.
+
 ## Use the read-only MCP when available
 
 Use `get_ui_brief` per surface. Omit `style` when keeping an existing theme. Use the bare IDs from `list_ui_skills` for style and guide calls. The plugin prefix, `ui-design` and `ore-terminal` are invocation names outside that catalog. Use actual supported inputs from `keyboard`, `pointer`, `touch` and `gamepad`. Describe other devices separately.
+
+For artwork inside an interface, add `art` with `hand-drawn` or `oil-painting` independently of the control style. Leave it out for ordinary UI work. Older servers can lack the field or skill. Check discovery and use the bundled specialist if the brief lacks its guidance.
 
 For a GitHub-inspired recipe picker inside a game, start with the following calls.
 

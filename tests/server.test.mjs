@@ -8,6 +8,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n')
 const library = JSON.parse(read('MANIFEST.json'))
+const target = id => read(id + '/SKILL.md').split('## Target surface\n')[1].split('\n## ')[0].trim()
 const client = new Client({ name: 'library-tests', version: '1.0.0' })
 const transport = new StdioClientTransport({
   command: process.execPath,
@@ -40,7 +41,7 @@ test('every named style keeps the requested surface and returns its own guidance
     assert.match(brief, /## game-hud\b/)
     assert.match(brief, /## input-gamepad\b/)
     assert.doesNotMatch(brief, /## (web|input-touch)\b/)
-    const guidance = read(style + '/SKILL.md').split('## Target surface\n')[1]?.split('\n## ')[0].trim()
+    const guidance = target(style)
     assert.ok(guidance && brief.includes(guidance), style)
   }
 })
@@ -62,6 +63,31 @@ test('unknown context leaves structure open and never picks a brand', async () =
   assert.doesNotMatch(text, /## web\b|## game\b|github-ui|star-lifter-ui/)
 })
 
+test('art direction composes with host guidance without changing the controls or repeating a skill', async () => {
+  const tools = (await client.listTools()).tools
+  const schema = tools.find(t => t.name === 'get_ui_brief').inputSchema
+  const treatments = ['hand-drawn', 'oil-painting']
+  assert.deepEqual(schema.properties.art.enum, treatments)
+  assert.ok(!schema.required.includes('art'))
+  for (const args of [
+    { surface: 'game-menu', style: 'microsoft-fluent', inputs: ['gamepad'] },
+    { surface: 'mobile', inputs: ['touch', 'keyboard'] }
+  ]) {
+    const original = await call('get_ui_brief', args)
+    for (const art of treatments) {
+      const combined = await call('get_ui_brief', { ...args, art })
+      const guidance = target(art)
+      assert.ok(!original.includes(guidance))
+      assert.equal(combined.split(guidance).length, 2)
+      assert.ok(combined.includes(target(args.style ?? 'vibe-ui-ux')))
+      assert.equal(await call('get_ui_brief', { ...args, style: art, art }),
+        await call('get_ui_brief', { ...args, style: art }))
+    }
+  }
+  const invalid = await client.callTool({ name: 'get_ui_brief', arguments: { surface: 'web', art: 'apple-ui' } })
+  assert.equal(invalid.isError, true)
+})
+
 test('game briefs add exactly the matching playbook section independently of the skin', async () => {
   const skill = 'game-terminal-ui'
   const guide = await call('read_ui_guide', { skill, guide: 'playbook' })
@@ -72,11 +98,12 @@ test('game briefs add exactly the matching playbook section independently of the
   const games = ['game', 'game-hud', 'game-menu', 'game-inventory', 'game-terminal', 'game-world']
   assert.deepEqual([...rules.keys()].sort(), games.sort())
   for (const surface of [...games, 'web', 'desktop', 'mobile', 'embedded', 'unknown']) {
-    for (const style of [undefined, 'ore-ui', 'star-lifter-ui', 'github-ui', skill]) {
-      const brief = await call('get_ui_brief', { surface, style })
+    for (const options of [{}, { style: 'ore-ui' }, { style: 'star-lifter-ui' }, { style: 'github-ui' },
+      { style: skill }, { style: 'apple-ui', art: 'hand-drawn' }, { art: 'oil-painting' }]) {
+      const brief = await call('get_ui_brief', { surface, ...options })
       for (const [id, rule] of rules) {
         assert.ok(rule.length > 0)
-        assert.equal(brief.split(rule).length - 1, Number(surface === id), [surface, style, id].join(' / '))
+        assert.equal(brief.split(rule).length - 1, Number(surface === id), [surface, options.style, options.art, id].join(' / '))
       }
     }
   }
