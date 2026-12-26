@@ -3,7 +3,8 @@ name: ui-design
 description: >-
   Choose and combine UI Skill Library guidance for a design, implementation,
   prototype or review when the user needs help choosing a style, combines
-  platforms, or asks for the full library. 用于通用界面设计、跨场景适配和风格组合。
+  platforms, pairs a brand identity with an interface, or asks for the full
+  library. 用于通用界面设计、跨场景适配、品牌标志与界面组合。
   For a single named style use its own skill directly. Exclude unrelated API,
   repository and hardware operations.
 ---
@@ -11,6 +12,8 @@ description: >-
 # UI Skill Library
 
 Start with the user's action, where it happens and who owns input. Keep reviews read-only. Preserve the requested scope, language, data, host controls and established theme. A visual reference can change the appearance without changing how the host works.
+
+For a logo alone, go straight to Logo Design below. For a mark inside a UI, use that skill for the identity and choose the host guidance independently. Placing an existing logo leaves the artwork intact.
 
 ## Choose the target for each interaction
 
@@ -35,6 +38,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 
 | Intent | Local entry |
 | --- | --- |
+| Logos, bilingual wordmarks, branded app icons or product families | [Logo Design](../logo-design/SKILL.md) |
 | Preserve existing visuals, fix interaction or check accessibility | [Vibe UI/UX](../vibe-ui-ux/SKILL.md) |
 | Any game layer, including machinery under another skin | [Game Terminal UI](../game-terminal-ui/SKILL.md) and the matching [playbook section](../game-terminal-ui/references/playbook.md) |
 | Apple platform conventions, type or materials | [Apple UI](../apple-ui/SKILL.md) |

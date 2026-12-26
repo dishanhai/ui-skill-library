@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>标志校样 · Logo Proof</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; color: #202327; background: #f3f2ee;
+    font: 1rem/1.6 system-ui, "PingFang SC", sans-serif;
+  }
+  main { width: min(1060px, 92%); margin: clamp(24px, 6vh, 72px) auto }
+  h1, h2, p, figure { margin: 0 }
+  header, .controls, .details, h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+  header, .details, h2 { justify-content: space-between }
+  header { padding-bottom: 20px; border-bottom: 1px solid #c9cac5 }
+  h1 { font-size: clamp(1.75rem, 4vw, 2.25rem); letter-spacing: -.035em }
+  small, figcaption, .index { font: .8125rem/1.5 ui-monospace, Consolas, monospace }
+  .index { letter-spacing: .14em; font-weight: 600 }
+  .index::before {
+    content: ""; display: inline-block; width: 1.4em; height: .65em;
+    background: #e6542c; margin-right: .65em; transform: skew(-28deg);
+  }
+  button, .pick, .filter {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    font: inherit; font-size: .9375rem; cursor: pointer;
+  }
+  button, .pick {
+    padding: 8px 15px; border-radius: 7px; border: 1px solid #a6aaa8;
+    background: transparent; color: inherit;
+  }
+  .pick { position: relative; color: white; background: #202327; border-color: #202327 }
+  .pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+  .pick:hover { background: #393f48 }
+  button:hover { background: #e4e4de }
+  button:active, .pick:active, .filter:active { opacity: .7 }
+  :focus-visible, .pick:focus-within { outline: 3px solid #295bc8; outline-offset: 4px }
+  .filter input { width: 19px; height: 19px; margin: 0; accent-color: #295bc8 }
+  .details { padding: 12px 0; gap: 0 16px }
+  .file { min-width: 0; overflow-wrap: anywhere }
+  #name { font-weight: 650 }
+  #status, footer { color: #555b63; font-size: .875rem }
+  #error { color: #a32b15; margin-bottom: 12px }
+  #error:empty { margin: 0 }
+  #proof {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 342px), 1fr));
+    border-radius: 12px; overflow: hidden; forced-color-adjust: none;
+  }
+  section {
+    --line: #e0e1e3; --minor: #5c626b; background: #fff; color: #202327;
+    padding: clamp(14px, 3vw, 30px);
+  }
+  section.dark { --line: #383f4a; --minor: #bec6d1; background: #171c26; color: #fff }
+  h2 { font-size: .9375rem; font-weight: 600 }
+  small, figcaption { color: var(--minor) }
+  .sizes { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px 6px; border-top: 1px solid var(--line); padding-top: 22px }
+  figure { display: grid; justify-items: center; align-items: center; grid-template-rows: 64px auto; gap: 10px }
+  .large { grid-template-rows: 160px auto; gap: 18px; margin: clamp(20px, 5vh, 48px) auto 24px }
+  img { display: block; object-fit: contain; pointer-events: none }
+  #proof.gray img { filter: grayscale(1) }
+  footer { margin-top: 20px; display: grid; gap: 4px }
+  @media (forced-colors: active) {
+    :focus-visible, .pick:focus-within { outline-color: Highlight }
+    button, .pick { border-color: ButtonText }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="index" lang="en">LOGO PROOF</div><h1>标志校样</h1></div>
+    <div class="controls">
+      <label class="pick">选择本地文件<input id="file" type="file" accept=".svg,.png,image/svg+xml,image/png" aria-describedby="hint"></label>
+      <button id="reset" type="button">恢复示例</button>
+    </div>
+  </header>
+  <div class="details">
+    <div class="file" role="status" aria-atomic="true">
+      <bdi id="name">示例 · 双帆</bdi>
+      <p id="status"></p>
+    </div>
+    <label class="filter"><input id="grayscale" type="checkbox">灰度检查</label>
+  </div>
+  <p id="error" role="alert"></p>
+  <div id="proof">
+    <section aria-labelledby="light"><h2 id="light">白底 <small>#FFFFFF</small></h2></section>
+    <section class="dark" aria-labelledby="dark"><h2 id="dark">深底 <small>#171C26</small></h2></section>
+  </div>
+  <footer>
+    <p id="hint">选择静态 SVG 或 PNG。文件只在本页预览，不会上传或保存。</p>
+    <p>标注为正方形画框边长，单位为 CSS 像素。原稿含留白等比缩放，横向字标需另测最小可读宽度。</p>
+    <p>观察细缝是否闭合、轮廓是否融入背景。灰度检查仅去色，单色稿和反白稿请分别载入。</p>
+  </footer>
+  <noscript>请启用 JavaScript 以显示校样。</noscript>
+</main>
+<script>
+  const sample = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
+    '<path fill="#ef592d" d="M6 55Q32 37 52 5L42 55Z"/>' +
+    '<path fill="#446ce5" d="M50 55L58 16Q66 40 89 55ZM4 63H92L77 78Q71 84 62 84H34Q25 84 19 78Z"/></svg>'
+  )
+  const file = document.getElementById('file')
+  const gray = document.getElementById('grayscale')
+  const proof = document.getElementById('proof')
+  const nameLabel = document.getElementById('name')
+  const statusLabel = document.getElementById('status')
+  const error = document.getElementById('error')
+  let current = null
+  let revision = 0
+
+  function panelImage(size) {
+    const figure = document.createElement('figure')
+    const image = new Image(size, size)
+    image.alt = ''
+    image.draggable = false
+    const caption = document.createElement('figcaption')
+    caption.textContent = size + ' px'
+    figure.append(image, caption)
+    return figure
+  }
+  for (const panel of proof.children) {
+    const large = panelImage(160)
+    large.className = 'large'
+    const row = document.createElement('div')
+    row.className = 'sizes'
+    row.append(...[16, 24, 32, 48, 64].map(panelImage))
+    panel.append(large, row)
+  }
+
+  function display(url, label) {
+    for (const image of proof.querySelectorAll('img')) image.src = url || sample
+    if (current) URL.revokeObjectURL(current)
+    current = url
+    nameLabel.textContent = label
+    statusLabel.textContent = ''
+    error.textContent = ''
+  }
+  function reset() {
+    revision++
+    file.value = ''
+    gray.checked = false
+    proof.classList.remove('gray')
+    display(null, '示例 · 双帆')
+  }
+  document.getElementById('reset').addEventListener('click', reset)
+  gray.addEventListener('change', () => proof.classList.toggle('gray', gray.checked))
+  file.addEventListener('change', async () => {
+    const source = file.files[0]
+    if (!source) return
+    file.value = ''
+    const ticket = ++revision
+    error.textContent = ''
+    statusLabel.textContent = '正在读取新稿…'
+    let url
+    try {
+      if (!/\.(svg|png)$/i.test(source.name)) throw new Error()
+      const type = /\.svg$/i.test(source.name) ? 'image/svg+xml' : 'image/png'
+      // Decode as an image only. Keep the previous proof until the new one is ready.
+      url = URL.createObjectURL(source.slice(0, source.size, type))
+      const candidate = new Image()
+      candidate.src = url
+      await candidate.decode()
+      if (ticket !== revision) return
+      display(url, source.name)
+      url = null
+    } catch {
+      if (ticket !== revision) return
+      statusLabel.textContent = ''
+      error.textContent = '无法读取新稿，已保留当前校样。请检查文件后重新选择静态 SVG 或 PNG。'
+    } finally {
+      if (url) URL.revokeObjectURL(url)
+    }
+  })
+  reset()
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 {
   "name": "GTSH UI Skill Library",
   "slug": "ui-skill-library",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
+  "purpose": "Portable logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
@@ -14,7 +14,8 @@
     "github-ui",
     "vibe-ui-ux",
     "ore-ui",
-    "game-terminal-ui"
+    "game-terminal-ui",
+    "logo-design"
   ],
   "files": [
     {
@@ -39,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 18512,
-      "sha256": "700cec066d01d172d70ff40b7ead734ac5480c6eef40f81e455042a926b36dd2"
+      "bytes": 19948,
+      "sha256": "b6b37d2d71d427db8662679a417c70b6195b05536163c5c12d9e13e050e5d854"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -548,6 +549,31 @@
       "sha256": "30e87865de129f46932b641c6aeae35dd02b0bc2ae222e40ae20204f165dc726"
     },
     {
+      "path": "logo-design/SKILL.md",
+      "bytes": 5419,
+      "sha256": "92794d47440107c3d4bbc12118075f35446ba2895333fd3ecb7783ccacaa97e7"
+    },
+    {
+      "path": "logo-design/agents/openai.yaml",
+      "bytes": 353,
+      "sha256": "b8f16e2a614d71528d7c9164817e50fd3587d27d3a17901801070ba314bfdd9b"
+    },
+    {
+      "path": "logo-design/assets/proof.html",
+      "bytes": 7709,
+      "sha256": "d92513d5f7dd5f334bf9f3f9becd3801d31f77c8df83be7520f65b429de43dae"
+    },
+    {
+      "path": "logo-design/references/cases.md",
+      "bytes": 10219,
+      "sha256": "2b11c1d08658fdaf591a3d825003c86a3f7c2aac38237d889393e2fb57f75354"
+    },
+    {
+      "path": "logo-design/references/production.md",
+      "bytes": 5363,
+      "sha256": "1b289575fda518d471440415e8d256259ab6a68fb781c783282c774396885a97"
+    },
+    {
       "path": "mcp/library.mjs",
       "bytes": 3273,
       "sha256": "5c9872006ed987cc7bd4fc9a6732ade61b67e1a93f2bd20485580c8198fd8128"
@@ -710,7 +736,7 @@
     {
       "path": "npm-shrinkwrap.json",
       "bytes": 43328,
-      "sha256": "7069a8b6b5717c2b17a6ddacb1769ec44df783ffaeb935f0382036add178cc6c"
+      "sha256": "7bc3ad456da6ab8908e78c5830a47e894a0c17c0a16de8fd280fb30ea7ee7b1f"
     },
     {
       "path": "ore-ui/ACCEPTANCE.md",
@@ -1089,8 +1115,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 640,
-      "sha256": "20c59b7078040557f5d104f14b8f42f23005e34257d354083e0265c6e9bd2265"
+      "bytes": 649,
+      "sha256": "00eaf57cbcd8c705e0eed199617fe2d6fb9088bbd615cae890709962a253f9cf"
     },
     {
       "path": "plugins/ore-terminal/assets/icon.svg",
@@ -1641,6 +1667,31 @@
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/voice.md",
       "bytes": 8085,
       "sha256": "30e87865de129f46932b641c6aeae35dd02b0bc2ae222e40ae20204f165dc726"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/logo-design/SKILL.md",
+      "bytes": 5419,
+      "sha256": "92794d47440107c3d4bbc12118075f35446ba2895333fd3ecb7783ccacaa97e7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/logo-design/agents/openai.yaml",
+      "bytes": 370,
+      "sha256": "ae6c42b5703dd1eb530664702bdf80e2c81b6ae5f96633032b0b75762ffad9c8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/logo-design/assets/proof.html",
+      "bytes": 7709,
+      "sha256": "d92513d5f7dd5f334bf9f3f9becd3801d31f77c8df83be7520f65b429de43dae"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/logo-design/references/cases.md",
+      "bytes": 10219,
+      "sha256": "2b11c1d08658fdaf591a3d825003c86a3f7c2aac38237d889393e2fb57f75354"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/logo-design/references/production.md",
+      "bytes": 5363,
+      "sha256": "1b289575fda518d471440415e8d256259ab6a68fb781c783282c774396885a97"
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/SKILL.md",
@@ -2204,8 +2255,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 4979,
-      "sha256": "c73c3fddae9264204b6f4ec420632c2af50fa816ba11330a2d049aa4876c6f56"
+      "bytes": 5354,
+      "sha256": "506b239013124f59582239ba6a834c885f646f476bb3cb68b33b8d33592fc454"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2294,8 +2345,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 3706,
-      "sha256": "0dfbdbecc903ec36634c152c67032ed4e4731ad053208b9b6dbbcf793ac5e3d4"
+      "bytes": 4774,
+      "sha256": "fd656652ab71c9fb0163bd21419078f4bd480c49287a427389525bc0bd916f46"
     },
     {
       "path": "tests/install.test.mjs",
@@ -2304,8 +2355,8 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 4667,
-      "sha256": "eec9346d4c9c22bedc99365787bbf36cb57c6b6f79b858fd7a80a2cd8b866c2d"
+      "bytes": 5412,
+      "sha256": "df4b9199e0a738fb491d534464440b36fad514cc77cccbe3e70c481148dfbed0"
     },
     {
       "path": "tests/plugin.test.mjs",

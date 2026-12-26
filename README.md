@@ -1,10 +1,10 @@
 # UI Skill Library
 
-Ten portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
+Eleven portable skills for logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
 
 ## UI Skill Library for Codex
 
-Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all ten skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all eleven skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
 
 With a Codex CLI that supports plugins, register this repository once and install the full package.
 
@@ -20,10 +20,11 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 | Try | Expected behavior |
 | --- | --- |
 | `$ui-skill-library:ui-design 用 Fluent 做桌面配方编辑器和游戏内配方选择器的 HTML 原型。` | Keep window commands in the editor and playable slots in the selector. |
+| `$ui-skill-library:logo-design 为「山径 Ridgeway」设计双语字标和 16 px 图标，比较深浅底表现。` | Balance both names and test which detail survives in the small symbol. |
 | `$ui-skill-library:google-ui 评审这个手机文件列表的触控和返回行为。` | Apply Google conventions to the app's existing navigation. |
 | `$ui-skill-library:ore-terminal 用 Industrial Ore 设计一台能定位堵塞出口的机器。` | Combine the two game skills and try the local three-theme study. |
 
-For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the ten bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the eleven bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
 
 ### Maintain the full package
 
@@ -121,6 +122,7 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 
 ## Skills
 
+- [`logo-design/`](logo-design/SKILL.md) — original marks, bilingual wordmarks, brand refreshes and product icon families. Compare [26 visual cases and a sound example](logo-design/references/cases.md), check [production constraints](logo-design/references/production.md) or open the [offline proof page](logo-design/assets/proof.html).
 - [`apple-ui/`](apple-ui/SKILL.md) — standalone English rules for Apple platform design, implementation and review. Includes a [HIG reference](apple-ui/references/hig.md) and [worked examples](apple-ui/references/examples.md) for native and other hosts.
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
@@ -132,6 +134,14 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
 - `artwork/` — two completed long-form PNG references and provenance notes. Artwork is optional reference material, not a claim of live-runtime acceptance.
+
+### Logo Design · Which detail survives?
+
+Try `Use $logo-design to compare two original marks for a cycling map. Show what happens in a wide bilingual header, a browser tab and a one-color stamp.` To combine identity work with an interface, ask `$ui-skill-library:ui-design` to keep the host's navigation, focus and existing theme.
+
+Open a local copy of [Logo Proof](logo-design/assets/proof.html) in a browser. Select a static SVG or PNG to view it on white and dark backgrounds at six sizes. Grayscale removes hue. Load the actual one-ink or reversed drawing separately. The page runs offline and keeps the file in the browser.
+
+With MCP alone, use `read_ui_guide` with `{"skill":"logo-design"}`. Add `"guide":"cases"` for comparisons or `"guide":"production"` for artwork checks. The HTML page ships with the skill folder and full plugin.
 
 ### Game UI · Find the blocked outlet
 
@@ -151,7 +161,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-Copy any of the first seven folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
+Copy any of the first eight folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -161,6 +171,7 @@ Copy any of the first seven folders below into `.codex/skills/` to use that skil
 .codex/skills/vibe-ui-ux/
 .codex/skills/ore-ui/
 .codex/skills/game-terminal-ui/
+.codex/skills/logo-design/
 .codex/skills/gtsh-ui-style-library/
 .codex/skills/star-lifter-ui/
 .codex/skills/humanistic-editorial-ui/

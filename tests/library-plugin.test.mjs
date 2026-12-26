@@ -68,6 +68,21 @@ test('all specialist entries can be selected directly and reached from the gener
   }
 })
 
+test('Logo Design links to published guides and a local proof page in both copies', () => {
+  const skill = 'logo-design/'
+  const links = [...read(skill + 'SKILL.md').matchAll(/\]\(((?:references|assets)\/[^)]+)\)/g)].map(m => m[1])
+  assert.ok(links.includes('assets/proof.html'))
+  for (const guide of ['cases', 'production']) assert.ok(links.includes('references/' + guide + '.md'))
+  for (const link of links) {
+    const path = skill + link
+    const original = read(path)
+    assert.equal(read(plugin + 'skills/' + path), original)
+    if (link.endsWith('.md')) assert.equal(documents.get(path), original)
+    else assert.ok(!documents.has(path))
+  }
+  assert.doesNotMatch(read(skill + 'assets/proof.html'), /(?:src|href)="https?:/i)
+})
+
 test('the marketplace offers both plugins and the full package uses the pinned CLI server', () => {
   const market = json('.agents/plugins/marketplace.json')
   const pkg = json(plugin + 'plugin.json')
