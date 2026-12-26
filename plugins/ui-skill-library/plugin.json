@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.0.0",
-  "description": "Design, implement and review UI across games, native apps, embedded panels and the web with the complete UI Skill Library.",
+  "version": "1.1.0",
+  "description": "Design and review logos, product identities and interfaces for games, native apps, embedded panels and the web.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
-  "keywords": ["ui-design", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
+  "keywords": ["ui-design", "logo-design", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "UI Skill Library",
-        "shortDescription": "游戏、桌面、移动、设备与网页的全套界面设计工具",
-        "longDescription": "根据实际操作场景选择交互方式，保留现有主题或采用指定风格。含全库技能、参考指南、离线示例、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "shortDescription": "品牌标志与游戏、桌面、移动、设备和网页界面设计",
+        "longDescription": "设计和评审原创标志、双语字标与系列图标，用离线校样页对照尺寸和底色。按实际使用场景组合交互规则和视觉风格，含全库技能、参考指南、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],
