@@ -5,6 +5,14 @@ description: "Design or audit humanistic editorial interfaces with warm paper or
 
 # H-EUI::FORMAL_SPEC
 
+## Target surface
+
+Choose the layout for the actual task, available attention, input device and viewing distance at the intended UI scale. Use brand references for visual cues. An HTML prototype should preserve how the target interface works.
+
+In a browser demo of live co-op combat, keep the objective and squad progress in a HUD safe area. Borrow the specimen’s serif title, aligned numbers and clay accent. Skip the masthead, scrolling article and accordion rows. Place the quest offer beside the tracker with the game’s controller prompts. Let players accept or dismiss it without losing aim. Mark acceptance only after server confirmation. At play scale, check that players can read progress over moving scenery, see threats and act without firing accidentally.
+
+For a long-form web article, keep the lead, reading column and captioned figures.
+
 ## 0::LEXICON
 
     :=  assignment/definition
@@ -86,7 +94,7 @@ if mode=asset => (ink_requested ? INK : requested_medium) + relevant_checks
 
 ## 3::EDIT
 
-EDITORIAL := {title -> subject,lead -> reason_to_read,section -> progression,caption -> context,headings+captions -> coherent_outline}
+EDITORIAL(article) := {title -> subject,lead -> reason_to_read,section -> progression,caption -> context,headings+captions -> coherent_outline}
 TYPO_MIN := remove{color,boxes,elevation} only if hierarchy survives{scale,face,space}
 HUMANIST := real_verbs + plain_consequences + recoverable_actions + preserve_input_on_failure
 SWISS := shared_axes{header,title,prose,media,rules} + baseline_alignment
@@ -126,7 +134,8 @@ TYPE_SEMANTICS := {
 
 ## 5::GRID_AND_BASE_PALETTES
 
-GRID := {12_columns|8_columns|4_columns} + asymmetric_whitespace
+GRID := host_layout + shared_alignment_axes
+GRID(page_example) := {12_columns|8_columns|4_columns} + asymmetric_whitespace
 PAPER := warm_paper_ink(charcoal_on_ivory,clay_text,orange+sage_art)
 DARK := warm_dark_minimalism(ivory_on_graphite,terracotta_accent) -> §6
 PALETTE_SOURCE := assets/editorial.css
@@ -190,7 +199,7 @@ read|retrieve|explain => §3..§5 + [Page selection](references/composition.md) 
 read => question_or_finding -> conditions -> figure_or_example -> interpretation+limits; ¬forced_CTA
 retrieve => query_or_topic -> scannable_rows -> detail -> restore{query,filters,position,focus}
 explain => real_task -> visible_input_and_result -> intervention_or_supported_action
-create|execute => choose only necessary regions below. A shell is optional. Keep prose measure (§4) inside a wider work area.
+create|execute => choose only necessary regions below. Desktop and mobile examples apply to workspaces. A shell is optional. Keep prose measure (§4) inside a wider work area.
 DESKTOP := {left_nav(width≈220..248px,quiet,persistent,light_selected_surface,clear_text,small_accent_marker),main(reading_column≈720..920px iff text_led; wider_canvas iff visual|file|prototype|inspection),context?(references,file_details,model,permissions,versions,diagnostics),bottom_dock(input|primary_action,stable_while_active)}
 MOBILE := {top_bar+expandable_drawer,visible_without_scroll{title,current_state,primary_operation},bottom_sheet|drawer{references,diagnostics},input|primary_action within_thumb_reach_above_keyboard}
 TEMPLATE.conversation := header{workspace,model}+output+inline{references,attachments}+generation_state+input{tools,attachments,send}; user_messages=simple; assistant_column=wider; blocks={code,tables,files,citations}; output_stable_while_streaming
@@ -292,10 +301,10 @@ ERROR_RULES := retain(safe_input)+retain(safe_partial_output)+link(existing_sett
 
 - [Voice](references/voice.md) → use for the writing branch in §2, including localized examples and source notes.
 - [Organic motion](references/organic-motion.md) → ink timing and loop review. [Offline examples](assets/motion.html) and [Canvas source](assets/motion.js).
-- [Composition](references/composition.md) → select the relevant page layout, art, motion, responsive and test guidance.
+- [Composition](references/composition.md) → select the relevant layout, art, motion, responsive and test guidance for the target surface.
 - [Scoped CSS](assets/editorial.css) → `.he` for paper and `.he[data-theme="dark"]` for charcoal. Map roles to native tokens.
 - [SVG symbols](assets/icons.svg) → inline once. [Day](assets/landscape.svg) and [night](assets/night.svg) are alternate ink treatments.
-- [Offline specimen](assets/index.html) → adapt to the content. Omit its wordmark, landscape, copy and section order by default.
+- [Offline specimen](assets/index.html) → reuse type, spacing and ink details. Adopt page sections or disclosure rows only when the task calls for them. Omit its wordmark, landscape and copy by default.
 
 COPY_CHECK := §14.EDIT_PASS + localized_examples(references/voice.md) if ANTHROPIC_BRANCH ∧ copy_in_scope
 if COPY_ONLY => COPY_CHECK + applicable_state_checks + preserve_contract(§2); skip layout, CSS and motion tests

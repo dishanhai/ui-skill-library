@@ -402,8 +402,8 @@
     },
     {
       "path": "gtsh-ui-style-library/SKILL.md",
-      "bytes": 4263,
-      "sha256": "6e7d2586a7229e7c92d710736d8f8bfd320224a052c345d27c5ef7252bfd715f"
+      "bytes": 4996,
+      "sha256": "c2657fac0ee83219691b4f10d74cd96dfd7075d98ec8cc2c7daeb0a745af043a"
     },
     {
       "path": "gtsh-ui-style-library/agents/openai.yaml",
@@ -412,13 +412,13 @@
     },
     {
       "path": "humanistic-editorial-ui/SKILL.md",
-      "bytes": 23877,
-      "sha256": "48364c1f3e5f68a59e67a3eeb7a9fdbc5919c700a8aa0be0a822df2271ed6dee"
+      "bytes": 24940,
+      "sha256": "3b7b33c494992aed18afe40909ab74dd2a5db9c31092778bab2717537dcd85a3"
     },
     {
       "path": "humanistic-editorial-ui/agents/openai.yaml",
-      "bytes": 294,
-      "sha256": "442de775092d7e5e0152247fa7c6d06eed9587933cfe4cb6c194a91e24b0eecb"
+      "bytes": 299,
+      "sha256": "1f8e318a9122729ce0cf33ba7424eac806e51b0b7b62f916d87a9567536d613e"
     },
     {
       "path": "humanistic-editorial-ui/assets/editorial.css",
@@ -457,13 +457,13 @@
     },
     {
       "path": "humanistic-editorial-ui/references/anthropic.md",
-      "bytes": 14168,
-      "sha256": "d94b7601953cfd289cd564efcb2124148c25e45a6bb942d22c372b2af77cb822"
+      "bytes": 14152,
+      "sha256": "4e4dcfca4371f1e1f721905c3faeb28a5a66d3e7d539ead9d3a0096ca5f9c53f"
     },
     {
       "path": "humanistic-editorial-ui/references/composition.md",
-      "bytes": 5548,
-      "sha256": "2022c8d484320d77a8ad9295cdd7b96d08c450149f87432d4928050a87f3a4d2"
+      "bytes": 6066,
+      "sha256": "1fb0d702c577badf47804246a0e13c62fd9e5c7450e1d5a6f91f88e8b6f1b477"
     },
     {
       "path": "humanistic-editorial-ui/references/organic-motion.md",
@@ -627,13 +627,13 @@
     },
     {
       "path": "star-lifter-ui/SKILL.md",
-      "bytes": 7451,
-      "sha256": "34f890e0b5693f80e03e3d60dd848f38994b79a9a147f0d0581ac9f331c1443f"
+      "bytes": 8354,
+      "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"
     },
     {
       "path": "star-lifter-ui/agents/openai.yaml",
-      "bytes": 352,
-      "sha256": "2d045a616aae23285e440038038fed57166730cd4a3cfc6523557d7987c1eedf"
+      "bytes": 316,
+      "sha256": "efa8d48d051a7d654ddf6efdd92bbf0e074b8075f8b7bbf24b44fc69ec968fb8"
     },
     {
       "path": "star-lifter-ui/references/scenes.md",

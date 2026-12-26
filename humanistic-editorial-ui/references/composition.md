@@ -1,5 +1,7 @@
 # Composition branches
 
+Choose the layout for the activity first. The page grid and type sizes below illustrate reading and workspace layouts. For an overlay, use the host’s safe areas, text scale and input bindings. Check contrast against the scene while it changes.
+
 ```text
 read_only_if_relevant(target)
 units := CSS px at 1×; translate by optical size on native hosts
@@ -22,6 +24,10 @@ avoid := forced tracking, orphan punctuation, one-glyph final lines, synthetic i
 
 ```text
 match dominant_task:
+  track(during_play):
+    keep current objective + progress visible at a glance without taking input focus
+    place a contextual action clear of aim, threat cues and other HUD elements
+    show the bound control label and check accept, dismiss and a late acknowledgment
   read(article | study):
     title + abstract + verified attribution → single measure → supporting figures
     wide → notes align to cited paragraph; narrow → inline notes or linked endnotes

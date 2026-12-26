@@ -4,7 +4,7 @@ Read only the sections relevant to the task. These recommendations adapt practic
 
 ## Surface · Identify the reader's task
 
-Summarize the page in one sentence. Who needs to make what decision, and where? Let the main region answer that question before allocating space to supporting information. A site can have several rhythms. A chart in an article, an end-of-article index and an editor each serve a different task.
+Summarize the task in one sentence. Who needs to make what decision, and where? Check what must stay visible and usable during that decision. The examples below cover pages and workspaces. A chart in an article, an end-of-article index and an editor each serve a different task.
 
 | Task | Read first | Layout and pacing | When space is tight |
 | --- | --- | --- | --- |

@@ -7,6 +7,12 @@ description: "Design, implement or review GTSH Star Lifter UI, including the spl
 
 Show operators the scale of the megastructure, what the machine is doing and what they can do next on a single screen. Use the star and rings to convey scale, instruments to explain how the parts work together and controls that stay in place during operation.
 
+## Target surface
+
+Find the actual viewport, input owner and operation before choosing instruments. For a JEI recipe, reserve ingredient slots, tooltip space and host navigation first. For an observation view, preserve the camera, picking and model silhouette. A compact HUD may need only one anchored instrument. Keep controls in reach when the GUI scale changes. In HTML previews, simulate the target bounds and input paths without adding a scrolling dashboard around the scene.
+
+For a desktop monitor, borrow aligned measurements and clear fault states. Let the window own its menus, resizing and shortcuts. Check the smallest supported view, loss of data and return to the same object. Treat the wide terminal diagram as one scene example.
+
 ## Choose the scene first
 
 Identify the main question the screen must answer. Read the relevant sections of [Composition and interaction for eight scenes](references/scenes.md). When scenes overlap, prioritize the current task. Give the model room during observation, highlight the affected part during diagnostics and keep status and actions in fixed positions during operation. Preserve the selected object and spatial orientation when switching views.
@@ -22,13 +28,13 @@ When adapting this style to another machine, retain the readout hierarchy, mater
 | FUI | Fictional user interface | Float tools near their targets or the viewport edge. Keep boundaries, focus and pressed states visible. Make static ticks easy to distinguish from interactive controls. |
 | Industrial HMI | Human-machine interface | Keep operating status, reasons for blocking and start/stop controls in fixed positions. Arrange inputs, process and outputs in the direction of material flow. Distinguish expected readings from actual values. |
 | Diegetic UI | In-world terminal | Make the screen feel like the machine's own terminal. Use verified sources for the corporate signature, Stellar Engineering Department name, project and equipment IDs. Each needs to appear only once to establish identity. |
-| Glassmorphism | Translucent surfaces | Use dark translucent panels to convey depth. Keep tools clear and navigation frosted. Deepen the background behind dense readings and confirmations. Darken the area behind text locally when the star passes under it. |
+| Glassmorphism | Translucent surfaces | Use local optical effects only where the renderer and theme support them. Otherwise use a solid tonal backing. Preserve contrast behind readings as the star moves. |
 | Cosmic Sublime | Civilizational scale | Contrast a vast star with sparse, distant points of light and tiny engineering nodes. Leave deep space dark and give the outer rings room to extend. |
 | Technical Illustration | Engineering diagrams | Explain the mechanism with section lines, orbital diagrams and leaders. Use solid lines for visible contours, dashed lines for hidden or projected geometry and separate arrows for flow. |
 
 ## Color and space
 
-Follow the project's existing theme. For standalone mockups, start with these colors from GTSH's `EngineeringMarks`.
+Follow the project's existing theme. In GTSH, use silver-blue and cold white for focus and instruments, restrained lavender for accents and amber only for warnings. Keep measured spectral colors distinct from UI roles. The following `EngineeringMarks` examples are optional starting points for standalone studies outside GTSH.
 
 | Layer | Reference colors | Application |
 | --- | --- | --- |

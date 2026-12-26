@@ -7,6 +7,12 @@ description: "Route and compose GTSH interfaces between the Star Lifter machine-
 
 Use this entry skill to choose between the bundled **Star Lifter UI** and **Humanistic Editorial UI** skills without inventing a third visual system. Read only the bundled reference that matches the current surface, then verify the result against the host runtime.
 
+## Target surface
+
+Identify where the player acts and which host owns the available region. For an in-game machine or JEI view, start with its logical bounds, slots, bindings, tooltips and return path. A browser prototype uses those constraints too. An actual release page can use document flow.
+
+For a story beside a recipe, keep the Star Lifter diagram, quantities and interaction intact. Use Humanistic Editorial type and illustration inside the available reading region. When space runs out, offer a detail view through existing navigation. Return to the same recipe. Check long translations and slot hits at supported GUI scales. Keep the GTSH palette and native controls when a named style changes only the presentation.
+
 ## Route by task
 
 - **Star Lifter first**: machine terminals, megastructure observation, 3D scene controls, recipe engineering, diagnostics, production/energy readouts, status and operator actions. Load `../star-lifter-ui/SKILL.md` and the relevant section of `../star-lifter-ui/references/scenes.md`.
@@ -32,7 +38,7 @@ These are user-level defaults, not permission to expand scope:
 3. Read only the linked bundled references needed for that surface.
 4. Reuse host primitives, terminology, icon contracts, and existing APIs. Do not add a new widget system merely to express the style.
 5. Implement the smallest complete change. Keep text, image, SVG, shader, and motion layers semantically connected; decorative motion must stop on exit and respect reduced motion.
-6. Verify at the actual target: desktop/narrow/200% text, focus and pointer states, high contrast, long values, failure/retry/return paths. For Minecraft or other real clients, an offline or offscreen render is a design check, not runtime acceptance.
+6. Verify focus, pointer targets, contrast, long values and failure/retry/return paths. For pages, include narrow widths and 200% text. For Minecraft, test in the loaded client at supported GUI scales. Label offline and offscreen renders as design checks.
 
 ## Bundled skills
 
