@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Sonora · 自然音景</title>
+  <title>Sonora · Nature soundscapes</title>
   <link href="style.css" rel="stylesheet" />
   <body>
     <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -45,8 +45,8 @@
           <button
             id="prefs"
             class="top glass"
-            title="顯示設定"
-            aria-label="顯示設定"
+            title="Display settings"
+            aria-label="Display settings"
             aria-haspopup="dialog"
           >
             <svg viewBox="0 0 24 24">
@@ -55,12 +55,12 @@
               <circle cx="15" cy="17" r="2.8" />
             </svg>
           </button>
-          <button id="full" class="top glass" title="全螢幕" aria-label="全螢幕">
+          <button id="full" class="top glass" title="Full screen" aria-label="Full screen">
             <svg><use href="#expand" /></svg>
           </button>
         </div>
       </header>
-      <section class="hero" aria-label="音景播放器">
+      <section class="hero" aria-label="Soundscape player">
         <div class="title" aria-live="polite" aria-atomic="true">
           <h1 lang="en">Blue Hour</h1>
           <p id="description"></p>
@@ -69,26 +69,26 @@
           <button
             class="side"
             id="volume"
-            title="音量"
-            aria-label="音量"
+            title="Volume"
+            aria-label="Volume"
             aria-expanded="false"
             aria-controls="volumePanel"
           >
             <svg><use href="#speaker" /></svg>
           </button>
           <div id="volumePanel" hidden class="pop glass">
-            <button id="mute" aria-label="靜音" title="靜音">
+            <button id="mute" aria-label="Mute" title="Mute">
               <svg><use href="#speaker" /></svg></button
-            ><input type="range" aria-label="音量大小" id="level" value="40" min="0" max="100" /><output
+            ><input type="range" aria-label="Volume level" id="level" value="40" min="0" max="100" /><output
               for="level"
               id="percent"
               >40%</output
             >
           </div>
-          <button class="step" id="prev" aria-label="上一個音景" title="上一個音景">
+          <button class="step" id="prev" aria-label="Previous soundscape" title="Previous soundscape">
             <svg class="solid"><use href="#skip" /></svg>
           </button>
-          <button id="play" title="播放" aria-label="播放">
+          <button id="play" title="Play" aria-label="Play">
             <svg class="solid start" viewBox="0 0 28 28">
               <path d="M5 5.2Q5 1 8.6 3L24 12Q27.5 14 24 16L8.6 25Q5 27 5 22.8Z" /></svg
             ><svg class="solid pause" viewBox="0 0 28 28">
@@ -96,14 +96,14 @@
               <rect x="17" y="3" width="6" height="22" rx="2" />
             </svg>
           </button>
-          <button class="step" id="next" aria-label="下一個音景" title="下一個音景">
+          <button class="step" id="next" aria-label="Next soundscape" title="Next soundscape">
             <svg style="transform: scaleX(-1)" class="solid"><use href="#skip" /></svg>
           </button>
           <button
             class="side"
             id="timer"
-            title="定時停止"
-            aria-label="定時停止"
+            title="Sleep timer"
+            aria-label="Sleep timer"
             aria-haspopup="dialog"
             aria-describedby="remaining"
           >
@@ -121,85 +121,85 @@
         </div>
         <div id="peek" aria-hidden="true" hidden></div>
       </section>
-      <nav class="scenes" aria-label="切換音景"></nav>
+      <nav class="scenes" aria-label="Choose a soundscape"></nav>
       <div id="toast" role="status"></div>
     </main>
     <dialog id="settings" aria-labelledby="st">
       <div class="heading">
-        <h2 id="st">顯示設定</h2>
-        <button aria-label="完成設定" class="dismiss">
+        <h2 id="st">Display settings</h2>
+        <button aria-label="Done" class="dismiss">
           <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-12" /></svg>
         </button>
       </div>
-      <h3>外觀</h3>
+      <h3>Appearance</h3>
       <div class="options">
         <div class="row">
-          面板配色
-          <div id="theme" class="seg" role="group" aria-label="面板配色">
-            <button>淺色</button><button>深色</button>
+          Theme
+          <div id="theme" class="seg" role="group" aria-label="Theme">
+            <button>Light</button><button>Dark</button>
           </div>
         </div>
         <div class="row">
-          控制列材質
-          <div id="material" class="seg" role="group" aria-label="控制列材質">
-            <button>玻璃</button><button>實色</button>
+          Toolbar
+          <div id="material" class="seg" role="group" aria-label="Toolbar">
+            <button>Glass</button><button>Solid</button>
           </div>
         </div>
         <div class="row">
-          音景字級
-          <div id="size" class="seg" role="group" aria-label="音景字級">
-            <button>標準</button><button>放大</button>
+          Text size
+          <div id="size" class="seg" role="group" aria-label="Text size">
+            <button>Standard</button><button>Large</button>
           </div>
         </div>
         <div class="row">
-          減少動態效果<button id="reduce" class="switch" role="switch" aria-label="減少動態效果"></button>
+          Reduce Motion<button id="reduce" class="switch" role="switch" aria-label="Reduce Motion"></button>
         </div>
       </div>
-      <p class="note">開啟後會停止背景移動與波形動畫，音景仍會播放。</p>
+      <p class="note">The background and waveform stop moving. Audio keeps playing.</p>
       <details>
-        <summary>操作說明與照片來源</summary>
-        <p class="note">左右滑動風景或按 ← → 切換音景。按 Esc 可取消拖曳。環境音由瀏覽器合成。</p>
+        <summary>Controls and photo credits</summary>
+        <p class="note">Swipe the landscape or press ← or → to change scenes. Press Esc to cancel a drag. Your browser synthesizes the sounds.</p>
         <p class="note">
-          攝影作品來自 Unsplash<br /><a
+          Photos from Unsplash<br /><a
             href="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"
             target="_blank"
             rel="noopener"
-            >晨霧</a
+            >Dawn</a
           >
           ·
           <a
             href="https://images.unsplash.com/photo-1518837695005-2083093ee35b"
             target="_blank"
             rel="noopener"
-            >潮汐</a
+            >Tide</a
           >
-          · <a href="https://unsplash.com/photos/HdgZMuaKUsk" target="_blank" rel="noopener">暮色</a> ·
+          · <a href="https://unsplash.com/photos/HdgZMuaKUsk" target="_blank" rel="noopener">Dusk</a> ·
           <a
             href="https://images.unsplash.com/photo-1473448912268-2022ce9509d8"
             target="_blank"
             rel="noopener"
-            >森林</a
+            >Forest</a
           >
           ·
           <a
             href="https://images.unsplash.com/photo-1519681393784-d120267933ba"
             target="_blank"
             rel="noopener"
-            >星夜</a
+            >Stars</a
           >
         </p>
       </details>
     </dialog>
     <dialog id="times" aria-labelledby="tt">
       <div class="heading">
-        <h2 id="tt">定時停止</h2>
-        <button aria-label="關閉定時設定" class="dismiss">
+        <h2 id="tt">Sleep timer</h2>
+        <button aria-label="Close timer settings" class="dismiss">
           <svg><use href="#close" /></svg>
         </button>
       </div>
-      <h3>倒數時間</h3>
+      <h3>Duration</h3>
       <div class="options" id="durations"></div>
-      <p class="note">選擇後立即開始倒數，暫停播放時仍會計時。時間到時聲音會淡出。</p>
+      <p class="note">The timer starts as soon as you choose a duration and keeps counting while playback is paused. The sound fades out when time runs out.</p>
     </dialog>
     <script src="player.js"></script>
   </body>

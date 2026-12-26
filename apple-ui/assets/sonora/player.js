@@ -5,33 +5,33 @@ const $ = (q) => document.querySelector(q),
 const scenes = [
   [
     "First Light",
-    "晨霧",
-    "晨霧山谷",
-    "鳥鳴與微風",
+    "Dawn",
+    "Valley at dawn",
+    "Birdsong and a light breeze",
     "M3 18h18M6 21h12M6 15a6 6 0 0 1 12 0M12 3v3M4 7l2 2M20 7l-2 2M2 14h1M21 14h1",
   ],
   [
     "Tidal Flow",
-    "潮汐",
-    "遠海潮汐",
-    "浪花與海風",
+    "Tide",
+    "Ocean swells",
+    "Surf and sea breeze",
     "M2 6q3-3 6 0t6 0t8 0M2 12q3-3 6 0t6 0t8 0M2 18q3-3 6 0t6 0t8 0",
   ],
   [
     "Blue Hour",
-    "暮色",
-    "山間暮色",
-    "微風與蟲鳴",
+    "Dusk",
+    "Mountain dusk",
+    "A breeze and crickets",
     "M2 19 9.5 5l7.4 14ZM13.5 12.5 16.5 8 23 19h-6M6.2 11.5 9 13l2.3-2.3 2 1.5",
   ],
   [
     "Rainfall",
-    "森林",
-    "雨中森林",
-    "細雨與樹葉",
+    "Forest",
+    "Rain in the forest",
+    "Drizzle on leaves",
     "M5 15a4.5 4.5 0 0 1 .9-8.9A6 6 0 0 1 17 7a4 4 0 0 1 2 7.7M9 14l-2 5M14 14l-3 8M18 17l-1 3",
   ],
-  ["Starfall", "星夜", "繁星夜空", "風鈴與低鳴", "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11ZM17 3v6M14 6h6"],
+  ["Starfall", "Stars", "Starry sky", "Chimes and a low hum", "M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11ZM17 3v6M14 6h6"],
 ];
 let index = 2,
   running = false,
@@ -139,7 +139,7 @@ hero.onpointermove = (e) => {
   main.style.setProperty("--reveal", progress * 0.62);
   pics.forEach((p, n) => p.classList.toggle("preview", !still() && n === next));
   peek.hidden = false;
-  peek.textContent = (dx < 0 ? "← " : "→ ") + scenes[next][1] + (progress >= 1 ? " · 放開切換" : "");
+  peek.textContent = (dx < 0 ? "← " : "→ ") + scenes[next][1] + (progress >= 1 ? " · Release to switch" : "");
 };
 function finishSwipe(commit) {
   if (!drag) return;
@@ -239,11 +239,11 @@ $("#full").onclick = async () => {
       ? document.exitFullscreen()
       : document.documentElement.requestFullscreen());
   } catch {
-    notify("目前無法進入全螢幕");
+    notify("Full screen is unavailable.");
   }
 };
 document.onfullscreenchange = () => {
-  label($("#full"), document.fullscreenElement ? "退出全螢幕" : "全螢幕");
+  label($("#full"), document.fullscreenElement ? "Exit full screen" : "Full screen");
   $("#full use").setAttribute("href", document.fullscreenElement ? "#close" : "#expand");
 };
 const pop = $("#volumePanel"),
@@ -282,7 +282,7 @@ document.onkeydown = (e) => {
 function volume() {
   const val = +level.value;
   if (val) lastVolume = val;
-  label($("#mute"), val ? "靜音" : "取消靜音");
+  label($("#mute"), val ? "Mute" : "Unmute");
   $$("#volume use,#mute use").forEach((el) => el.setAttribute("href", val ? "#speaker" : "#quiet"));
   level.setAttribute("aria-valuetext", val + "%");
   $("#percent").textContent = val + "%";
@@ -428,7 +428,7 @@ document.addEventListener("visibilitychange", syncMeter);
 function displayPlay(state) {
   running = state;
   main.classList.toggle("playing", state);
-  label($("#play"), state ? "暫停" : "播放");
+  label($("#play"), state ? "Pause" : "Play");
   syncMeter();
 }
 let playRequest = 0;
@@ -458,7 +458,7 @@ $("#play").onclick = async () => {
   } catch {
     if (request !== playRequest) return;
     pause();
-    notify("無法播放，請檢查瀏覽器音訊權限");
+    notify("Unable to play. Check your browser’s audio permissions.");
   }
 };
 function setTimer(n) {
@@ -475,7 +475,7 @@ function setTimer(n) {
     if (secs <= 0) {
       pause();
       setTimer(0);
-      notify("定時結束，已停止播放");
+      notify("Timer ended. Playback stopped.");
       return;
     }
     $("#arc").style.strokeDashoffset = 100 * (1 - secs / (n * 60));
@@ -489,7 +489,7 @@ for (const n of [0, 1, 5, 15, 30, 60]) {
   b.className = "choice";
   b.dataset.n = n;
   b.innerHTML =
-    (n ? n + " 分鐘" : "關閉") +
+    (n ? n + " min" : "Off") +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
   b.onclick = () => {
     setTimer(n);

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>产品分段设计图册</title>
+<title>Product section studies</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f5f7;color:#19191c;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
@@ -87,36 +87,36 @@ footer{color:#65656d;font-size:14px;margin-top:16px}
 @media(prefers-reduced-motion:no-preference){figure svg{animation:reveal .18s ease-out}@keyframes reveal{from{opacity:.65}}}
 @media(forced-colors:active){label:has(:checked){outline:2px solid Highlight;outline-offset:-5px}svg{forced-color-adjust:none}}
 </style>
-<header><strong>产品分段设计图册</strong>
-<nav aria-label="产品"><a id="prev" aria-label="上一款产品">←</a><select aria-label="选择产品"></select><a id="next" aria-label="下一款产品">→</a></nav></header>
+<header><strong>Product section studies</strong>
+<nav aria-label="Product"><a id="prev" aria-label="Previous product">←</a><select aria-label="Choose a product"></select><a id="next" aria-label="Next product">→</a></nav></header>
 <main>
 <article>
 <div class="copy">
 <small></small>
 <h1></h1>
 <p aria-live="polite" aria-atomic="true"></p>
-<fieldset><legend>切换示意状态</legend></fieldset>
+<fieldset><legend>Change the example state</legend></fieldset>
 </div>
 <figure aria-hidden="true"></figure>
 </article>
-<section aria-label="页面结构">
-<h2>页面分段</h2>
+<section aria-label="Page structure">
+<h2>Page sections</h2>
 <ol class="steps"></ol>
-<div class="end"><p></p><a target="_blank" rel="noopener noreferrer">查看 Apple 原页 ↗</a></div>
-<footer>独立设计练习 · 每款演示其中一段。图形和数据仅作示意，不代表实测结果或官方界面。</footer>
+<div class="end"><p></p><a target="_blank" rel="noopener noreferrer">View on Apple ↗</a></div>
+<footer>Independent studies of one section per product. Graphics and figures are illustrative. They do not document actual measurements or official interfaces.</footer>
 </section>
 </main>
 <script>
 const products = [
-  ["iphone","iPhone","iphone-18-pro","实景对照","焦点一换，<br>故事也变了。","看成片|选机型|比较焦点|查看拍摄条件",2,"近景|远景|全景",["帆船清晰，远山虚化。固定构图，只改变焦点。","远山清晰，近处的帆船变得朦胧。","帆船和山脊都清晰，适合对照近景与远景。"],"固定同一张画面，让读者一眼看出差别。窄屏把选项移到图上方，保留相同裁切。"],
-  ["mac","Mac","macbook-pro","并列比较","同一项工作，<br>两种配置。","选择任务|并排看配置|确认兼容性|选择方案",1,"剪辑|编译|渲染",["剪辑同一段素材，甲需 48 秒，乙需 36 秒。","编译同一份代码，甲需 54 秒，乙需 27 秒。","渲染同一个场景，甲需 56 秒，乙需 42 秒。"],"共用起点、单位和量程，耗时越短越好。窄屏按指标逐行比较，保留配置名称。"],
-  ["ipad","iPad","ipad-pro","创作流程","一笔一笔，<br>画出一座山。","打开画布|试用工具|查看成稿|选择配件",1,"线稿|铺色|细节",["先画两道山脊，留出天空的位置。","沿原来的线条铺上底色，前后两层山峰有了距离。","加上日光和飞鸟，线稿变成一张插画。"],"同一幅作品串起不同工具。窄屏让工具说明跟着当前步骤走，画布不换比例。"],
-  ["watch","Apple Watch","apple-watch-ultra-4","活动场景","抬腕，<br>只看这一刻。","出发准备|途中读数|结束回顾",1,"起步|途中|抵达",["刚出发，确认计时已经开始。示例用时 00:08。","途中看配速。示例为每公里 5 分 24 秒。","抵达终点，回看总里程。示例为 5.00 公里。"],"按活动阶段换主读数，单位始终跟着数字。这里用网页选项演示，手表端按原生导航组织。"],
-  ["airpods","AirPods","airpods-pro","听感示意","同一条街，<br>听见不同层次。","走入场景|切换听感|检查佩戴|了解续航",1,"环境声|降低噪声|突出人声",["两组线条同时出现，表示环境声和人声共存。","外围线条减少，示意环境噪声减弱。","中间的波形更突出，示意说话声更容易分辨。"],"用图形和文字说明肉眼看不见的差别。关闭声音或动效也能理解，波形仅作比喻。"],
-  ["vision","Apple Vision Pro","apple-vision-pro","空间尺度","房间没变，<br>视野打开了。","认识空间|调整视窗|进入场景|预约体验",1,"小窗|宽屏|沉浸",["桌面旁留出空间，一扇小窗显示远山。","视窗沿水平方向展开，桌面留在原位。","画面铺到两侧。仍能通过桌面判断方向，选择小窗即可返回。"],"以桌面为固定参照，改变内容的占比。减少动态效果时直接切换静帧，避免相机移动。"],
-  ["homepod","HomePod","homepod-2nd-generation","作用范围","从一角，<br>到整个家。","认识音箱|选择房间|查看联动|确认设备",1,"书房|客厅|两间",["书房被点亮，客厅保持安静。","声音转到客厅，书房回到未选状态。","书房和客厅都已选中。这里只预览范围，不控制设备。"],"从单个对象扩展到空间关系。窄屏保留房间名称和选择标记，实际操作应说明影响范围。"],
-  ["tv","Apple TV 4K","https://www.apple.com/apple-tv-4k/","远距浏览","坐在沙发上，<br>也看得清。","进入画面|浏览片单|了解音响|连接设备",1,"山间|潮汐|入夜",["白框停在《山间》，预览画面展示夕阳与山脊。","白框移到《潮汐》，预览画面换成海面。","白框移到《入夜》，月亮出现。浏览不会自动播放影片。"],"把可见焦点和播放分开。缩小时保留标题与轮廓，电视端另测遥控器方向导航。"],
-  ["music","Apple Music","apple-music","内容发现","从一首歌，<br>走进一张专辑。","发现音乐|浏览曲目|查看设备|比较方案",1,"晨光|留白|晚风",["《晨光》是第一首，封面用琥珀色描绘日出。","《留白》是第二首，浅蓝色的封面换成缓慢的曲线。","《晚风》是第三首，封面转为紫红色的暮光。"],"让内容带出色彩变化，曲名和曲序始终可读。此处没有音频，真实试听需要明确的播放操作。"]
+  ["iphone","iPhone","iphone-18-pro","Focus comparison","Shift the focus. <br>Change the story.","View the shot|Choose a model|Compare focus|Check conditions",2,"Near|Far|Both",["The sailboat is sharp against soft mountains. Only the focus changes.","The mountains come into focus as the boat softens.","Both boat and ridge are sharp, making depth easy to compare."],"Hold the frame still so the difference stands out. On narrow screens, move the choices above the image and keep the crop."],
+  ["mac","Mac","macbook-pro","Side by side","One job. <br>Two setups.","Pick a task|Compare setups|Check compatibility|Choose a setup",1,"Edit|Build|Render",["Editing the same footage takes 48 s on A and 36 s on B.","Building the same code takes 54 s on A and 27 s on B.","Rendering the same scene takes 56 s on A and 42 s on B."],"Use the same baseline, units and scale. Shorter is faster. On narrow screens, compare one metric per row and keep both setup names visible."],
+  ["ipad","iPad","ipad-pro","Creative workflow","A mountain, <br>stroke by stroke.","Open canvas|Try tools|View artwork|Choose accessories",1,"Sketch|Color|Detail",["Draw two ridges, leaving room for the sky.","Add color within the outlines to separate the two peaks.","Sunlight and birds turn the sketch into an illustration."],"Use one artwork to connect the tools. On narrow screens, show guidance for the current step and keep the canvas aspect ratio."],
+  ["watch","Apple Watch","apple-watch-ultra-4","Activity stages","One glance <br>at your wrist.","Get ready|Check progress|Review workout",1,"Start|Run|Finish",["Check that the timer has started. Example time 00:08.","Check your pace mid-run. Here it is 5 min 24 s per km.","Review the distance at the finish. This run covered 5.00 km."],"Match the primary reading to the activity stage. Keep units with values. These web controls illustrate the sequence. Use native navigation on a watch."],
+  ["airpods","AirPods","airpods-pro","Sound illustration","One street. <br>Layers of sound.","Enter the scene|Compare sound|Check fit|See battery life",1,"Ambient|Quiet|Voice",["The two sets of lines represent ambient sound and speech.","Fewer outer lines suggest less background noise.","The central waveform stands out as speech becomes clearer."],"Pair diagrams with text to explain an invisible change. Make it work without sound or motion. The waveform is illustrative."],
+  ["vision","Apple Vision Pro","apple-vision-pro","Spatial scale","Same room. <br>Wider view.","Explore space|Resize view|Step inside|Book a demo",1,"Window|Wide|Immersive",["A small window shows distant peaks beside the desk.","The view expands horizontally while the desk stays in place.","The scene fills both sides. The desk remains a landmark. Select Window to return."],"Keep the desk fixed as the view grows. With reduced motion, switch between still frames without moving the camera."],
+  ["homepod","HomePod","homepod-2nd-generation","Scope","From one room <br>to the whole home.","Meet the speaker|Choose rooms|Check groups|Confirm devices",1,"Study|Lounge|Both",["The study lights up. The lounge stays quiet.","Sound moves to the lounge and the study clears.","Both rooms are selected. This preview controls no real devices."],"Move from one object to its surroundings. Keep room names and selection marks on narrow screens. Explain which rooms a real action affects."],
+  ["tv","Apple TV 4K","https://www.apple.com/apple-tv-4k/","Viewing at a distance","Clear from <br>the couch.","Enter the scene|Browse titles|Explore audio|Connect devices",1,"Ridge|Tide|Night",["The white outline rests on Ridge. The preview shows a sunset behind the hills.","The outline moves to Tide and the preview shows the sea.","The outline moves to Night and the moon appears. Browsing never starts playback."],"Separate visible focus from playback. Keep titles and outlines at smaller sizes. Test remote navigation on a TV."],
+  ["music","Apple Music","apple-music","Music discovery","From one song <br>to the album.","Discover music|Browse tracks|See devices|Compare plans",1,"Dawn|Space|Breeze",["Dawn opens the album with an amber sunrise on the cover.","Space, the second track, uses pale blue curves.","Breeze closes the set with a violet dusk."],"Let the artwork set the colors. Keep track names and order legible. This study is silent. A real preview needs a deliberate play action."]
 ];
 const $ = s => document.querySelector(s);
 const memories = new Map();
@@ -148,7 +148,7 @@ function artwork(id,i){
       return render(5,k=>path('M'+(82+k*105)+' 40v250','none','#d1d6dc')+type(82+k*105,320,21,k*15,'#445563'))+
         render(2,k=>{
           const v=[[48,36],[54,27],[56,42]][i][k];
-          return translate(0,65+k*121,type(40,59,26,k?'乙':'甲')+rect(82,10,7*v,76,k?'#145eae':'#163344',12)+type(69+7*v,60,27,v+' 秒','#fff','end'));
+          return translate(0,65+k*121,type(40,59,26,k?'B':'A')+rect(82,10,7*v,76,k?'#145eae':'#163344',12)+type(69+7*v,60,27,v+' s','#fff','end'));
         });
     case 'ipad':
       return rect(0,0,560,340,'#fff9ea')+render(16,k=>render(9,j=>dot(k*36+9,j*39+13,1.5,'#ba98745c')))+
@@ -158,7 +158,7 @@ function artwork(id,i){
        (i===2?render(4,k=>translate(107+38*k,63+(k%2)*25,path('M0 0q8 -1 13 8q4 -10 13 -10','none','#1b4544',3))):'');
     case 'watch':
       return render(60,k=>`<g transform="rotate(${k*6} 280 170)">${rect(276,8,8,k%5?17:26,k<[7,32,60][i]?'#c7fa5d':'#455051',4)}</g>`)+
-       type(280,112,24,['用时','配速','距离'][i],'#c7fa5d')+type(280,195,74,['00:08','5′24″','5.00'][i])+type(280,242,24,['分 · 秒','每公里','公里'][i]);
+       type(280,112,24,['Elapsed','Pace','Distance'][i],'#c7fa5d')+type(280,195,74,['00:08','5′24″','5.00'][i])+type(280,242,24,['min · sec','per km','km'][i]);
     case 'airpods':
       return render(7,k=>`<ellipse cx="280" cy="170" rx="${63+k*33}" ry="${54+k*17}" fill="none" stroke="${k<[7,2,4][i]?'#63dae988':'#63dae915'}" stroke-width="2"/>`)+
        render(49,k=>{
@@ -172,13 +172,13 @@ function artwork(id,i){
     case 'homepod':
       return render(2,k=>{
         const on=i===k||i===2,w=k?294:224;
-        return translate(k?245:10,24,rect(0,0,w,292,on?'#105548':'#c4dbd5',16)+type(w/2,54,28,(on?'✓  ':'')+(k?'客厅':'书房'),on?'#fff':'#223631')+
+        return translate(k?245:10,24,rect(0,0,w,292,on?'#105548':'#c4dbd5',16)+type(w/2,54,28,(on?'✓  ':'')+(k?'Lounge':'Study'),on?'#fff':'#223631')+
           (on?render(3,n=>`<circle cx="${w/2}" cy="162" r="${44+24*n}" fill="none" stroke="#9aead1" opacity="${1-n*.23}" stroke-width="2"/>`):'')+
           dot(w/2,162,25,on?'#aeffda':'#708981'));
       });
     case 'tv':
       return `<g transform="translate(29 -34) scale(.9)">${landscape(i)}</g>`+rect(0,215,560,125,'#10101b')+
-        render(3,k=>translate(20+k*176,230,rect(0,0,166,92,i===k?'white':'#26263d',12)+rect(5,5,156,82,['#562e3a','#16495b','#392a57'][k],8)+type(83,56,27,['山间','潮汐','入夜'][k])));
+        render(3,k=>translate(20+k*176,230,rect(0,0,166,92,i===k?'white':'#26263d',12)+rect(5,5,156,82,['#562e3a','#16495b','#392a57'][k],8)+type(83,56,27,['Ridge','Tide','Night'][k])));
     case 'music':
       return dot(366,170,154,'#100e14')+render(20,k=>`<circle cx="366" cy="170" r="${64+k*4}" stroke="#272230" fill="none"/>`)+
         dot(366,170,61,'#d59b88')+dot(366,170,8,'#261128')+
@@ -194,13 +194,13 @@ function show(){
   const pos=Math.max(0,products.findIndex(p=>p[0]===location.hash.slice(1)));
   const [id,name,url,mode,title,steps,current,choices,captions,note]=products[pos];
   menu.value=id;
-  document.title=name+' · 产品分段设计图册';
+  document.title=name+' · Product section studies';
   $('#prev').href='#'+products[(pos+products.length-1)%products.length][0];
   $('#next').href='#'+products[(pos+1)%products.length][0];
   $('article').dataset.product=id;
   $('small').textContent=name+'  /  '+mode;
   $('h1').innerHTML=title;
-  $('.steps').innerHTML=steps.split('|').map((step,j)=>`<li class="${j===current?'active':''}"><span>0${j+1}${j===current?' · 当前示例':''}</span><b>${step}</b></li>`).join('');
+  $('.steps').innerHTML=steps.split('|').map((step,j)=>`<li class="${j===current?'active':''}"><span>0${j+1}${j===current?' · Featured':''}</span><b>${step}</b></li>`).join('');
   $('.end p').textContent=note;
   $('.end a').href=url.startsWith('https:')?url:'https://www.apple.com.cn/'+url+'/';
   const field=$('fieldset');
@@ -208,7 +208,7 @@ function show(){
   field.innerHTML='<legend>'+mode+'</legend>'+choices.split('|').map((choice,j)=>`<label><input type="radio" name="choice" value="${j}" ${selected===j?'checked':''}><span>${choice}</span></label>`).join('');
   function draw(i){
     memories.set(id,i);
-    $('.copy p').textContent=captions[i].replace(/(\d) (?=秒|分|公里)/g,'$1\u00a0');
+    $('.copy p').textContent=captions[i].replace(/(\d) (?=s\b|min\b|km\b)/g,'$1\u00a0');
     $('figure').innerHTML='<svg viewBox="0 0 560 340"><defs><clipPath id="frame"><rect width="560" height="340" rx="22"/></clipPath></defs><g clip-path="url(#frame)">'+artwork(id,i)+'</g></svg>';
     if(id==='iphone') $('figure svg').setAttribute('preserveAspectRatio','xMidYMid slice');
   }

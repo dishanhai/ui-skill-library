@@ -4,22 +4,22 @@ These are illustrative applications of the skill. Each scenario changes one cons
 
 ## Sonora
 
-Open [index.html](../assets/sonora/index.html) in a browser with its sibling files intact. No server, package manager or network is needed. Choose Play to start locally synthesized sound. The interface is in Traditional Chinese. Use the sliders icon at the top right to open display settings.
+Open [index.html](../assets/sonora/index.html) in a browser with its sibling files intact. No server, package manager or network is needed. Choose Play to start locally synthesized sound. The interface is in English. Use the sliders icon at the top right to open display settings.
 
 **Apply** · Treat the landscape as content. Keep the title and scene description in the open sky where possible. Put only playback commands on the floating surface. The selected thumbnail has an outline and a sound mark, independent of color. Settings use a stable reading surface. The glass is a CSS approximation.
 
 Inspect [style.css](../assets/sonora/style.css) for material, responsive layout and contrast, or [player.js](../assets/sonora/player.js) for input, audio and state. Try these changes one at a time.
 
-**Sheet palette** · Sonora initializes the sheet from the system appearance. Select 深色 to compare a charcoal base (`#1C1C1E`), raised groups (`#2C2C2E`) and white labels. Gray secondary text separates hints from choices. Orange marks completion or the selected timer. Green and thumb position indicate an enabled switch. These values belong to this demo. Use the host's semantic styles for a native implementation.
+**Sheet palette** · Sonora initializes the sheet from the system appearance. Select Dark to compare a charcoal base (`#1C1C1E`), raised groups (`#2C2C2E`) and white labels. Gray secondary text separates hints from choices. Orange marks completion or the selected timer. Green and thumb position indicate an enabled switch. These values belong to this demo. Use the host's semantic styles for a native implementation.
 
 | Input | Observable result |
 |---|---|
-| Switch from 暮色 to 森林 and back with the arrow keys | The title changes contrast, the scene selection follows, and the control positions remain stable. |
+| Switch from Dusk to Forest and back with the arrow keys | The title changes contrast, the scene selection follows, and the control positions remain stable. |
 | Drag horizontally across the landscape, then press Escape or release before the threshold | The preview clears. The selected scene and its audio stay unchanged. A longer drag commits on release. Buttons offer the same destinations. |
 | Start playback, open the speaker, mute and dismiss the volume control | The output meter settles to a line. Pause remains available. Restoring sound restores the previous level. |
 | On a narrow screen, drag the sheet header down slightly, then farther | A short pull restores the sheet. A longer pull dismisses it. The close or completion button also dismisses it. |
-| Compare 玻璃 and 實色, then choose 放大 | The surface changes independently of text scale. Check a narrow viewport and long titles for overlap. |
-| Enable 減少動態效果 during playback | Background drift and meter updates stop. Audio, explicit controls and the countdown still work. |
+| Compare Glass and Solid, then choose Large | The surface changes independently of text scale. Check a narrow viewport and long titles for overlap. |
+| Enable Reduce Motion during playback | Background drift and meter updates stop. Audio, explicit controls and the countdown still work. |
 | Set the timer to one minute | Remaining time and a ring count down. At expiry, the audio fades and the Play action returns. |
 
 For other hosts, keep these state transitions where useful. Choose their own typography, spacing, input thresholds and rendering costs. Photographs are linked in the settings panel and used under the [Unsplash License](https://unsplash.com/license).
