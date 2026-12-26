@@ -1,4 +1,4 @@
 interface:
-  display_name: "Humanistic Editorial UI · 人文编辑式设计"
+  display_name: "Humanistic Editorial UI"
   short_description: "Design warm editorial UI with type, ink icons and organic motion"
   default_prompt: "Use $humanistic-editorial-ui to design a warm dark editorial interface with expressive type, hand-drawn icons and quiet interaction."

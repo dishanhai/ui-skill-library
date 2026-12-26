@@ -68,7 +68,7 @@ if ANTHROPIC_BRANCH ∧ ¬COPY_ONLY ∧ mode≠asset => read relevant sections o
 if ANTHROPIC_BRANCH ∧ ¬COPY_ONLY ∧ mode=asset => read [Art direction and evidence](references/anthropic.md) + §7 for illustration
 
 theme(request,host) := explicit_theme(request) ?? host.active_theme ?? paper
-dark_theme := request ∈ {warm_dark,dark_editorial,charcoal,暖调暗色}
+dark_theme := request ∈ {warm_dark,dark_editorial,charcoal,localize(warm_dark,zh)}
 both_themes := one_semantic_layout + two_palettes + preserve{focus,input,reading_position}
 
 route(request) := [

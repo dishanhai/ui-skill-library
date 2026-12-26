@@ -412,13 +412,13 @@
     },
     {
       "path": "humanistic-editorial-ui/SKILL.md",
-      "bytes": 23867,
-      "sha256": "1a0d19ac933f7f25dafc09dd856a8f30369dfcaa119943373058b05f3045bda2"
+      "bytes": 23877,
+      "sha256": "48364c1f3e5f68a59e67a3eeb7a9fdbc5919c700a8aa0be0a822df2271ed6dee"
     },
     {
       "path": "humanistic-editorial-ui/agents/openai.yaml",
-      "bytes": 319,
-      "sha256": "9e10f6c420adb2c858a4dadbe6a7e7e57cef476e87bd7d70bac1ccaa45323ca2"
+      "bytes": 294,
+      "sha256": "442de775092d7e5e0152247fa7c6d06eed9587933cfe4cb6c194a91e24b0eecb"
     },
     {
       "path": "humanistic-editorial-ui/assets/editorial.css",
@@ -432,8 +432,8 @@
     },
     {
       "path": "humanistic-editorial-ui/assets/index.html",
-      "bytes": 34692,
-      "sha256": "09f1f924568e96207998aa830d070a20b82b9bd5c01140724831e8495421615b"
+      "bytes": 34899,
+      "sha256": "9aebeda74b15f2d548c5a91ef828ca40b698527995131c472677e2bcc8ad2a9c"
     },
     {
       "path": "humanistic-editorial-ui/assets/landscape.svg",
@@ -442,8 +442,8 @@
     },
     {
       "path": "humanistic-editorial-ui/assets/motion.html",
-      "bytes": 6706,
-      "sha256": "6bfb80986d814ae34f35d9a7483d6756ff00718707e92703edd388bd24515f78"
+      "bytes": 6735,
+      "sha256": "e6f654ff7bc578d09cc8cecc96df04ae459fa7d6a74c4887b1db57901ba0bd6a"
     },
     {
       "path": "humanistic-editorial-ui/assets/motion.js",
@@ -457,8 +457,8 @@
     },
     {
       "path": "humanistic-editorial-ui/references/anthropic.md",
-      "bytes": 11184,
-      "sha256": "3dc611884a88ae71f4a23b6349c3df51ce976e9c2665d4d41a7e2b76f285b957"
+      "bytes": 14168,
+      "sha256": "d94b7601953cfd289cd564efcb2124148c25e45a6bb942d22c372b2af77cb822"
     },
     {
       "path": "humanistic-editorial-ui/references/composition.md",
@@ -467,13 +467,13 @@
     },
     {
       "path": "humanistic-editorial-ui/references/organic-motion.md",
-      "bytes": 6246,
-      "sha256": "8ecc5b34e6d8109bb9f0716b9e92b69317d74ac71f74ee651493dcdfa3fbde52"
+      "bytes": 7799,
+      "sha256": "341ae69aba0abdebf2544d6f40703a7d42220311255cd6e5c5b356b3d2dbd009"
     },
     {
       "path": "humanistic-editorial-ui/references/voice.md",
-      "bytes": 7822,
-      "sha256": "ecb2d05213e8567c0d9d7c14040b33e4305b74ecf441b3097de445004a880e80"
+      "bytes": 8085,
+      "sha256": "30e87865de129f46932b641c6aeae35dd02b0bc2ae222e40ae20204f165dc726"
     },
     {
       "path": "microsoft-fluent/SKILL.md",

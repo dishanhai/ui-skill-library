@@ -1,22 +1,22 @@
-# 有机手绘动效 · Organic Hand-drawn Motion
+# Organic Hand-drawn Motion
 
-为图标、状态插画与书写设计手绘动态图形（Hand-drawn Motion Graphics）时，先画出能独立表意的静帧。选一个动作传达含义，例如让纸角抬起表示翻页。保留不对称的轮廓、略有粗细变化的笔画和哑光油墨色。动作停下时，图形仍要清楚。
+When designing hand-drawn motion graphics for icons, status illustrations or handwriting, start with a still frame that conveys the meaning on its own. Choose one gesture, such as lifting a paper corner to signal a page turn. Keep the outlines asymmetric, vary stroke width slightly and use matte ink colors. The image should remain clear when motion stops.
 
-## 三个动作
+## Three gestures
 
-直接打开[离线示例](../assets/motion.html)，对照[绘制源码](../assets/motion.js)观察动作。三枚图标每 4.8 秒一起回到起点。移用时只取与当前任务有关的图形，图注和播放控件留在示例页。
+Open the [offline examples](../assets/motion.html) directly and compare the motion with the [drawing code](../assets/motion.js). All three icons return to their starting positions together every 4.8 seconds. Reuse only the graphics relevant to the task. Leave the captions and playback controls on the demo page.
 
-| 图标 | 单次周期 | 动作与停顿 |
+| Icon | Cycle | Motion and pause |
 | --- | --- | --- |
-| 思考 · Thinking | 2.4 s | 四角星芒先略收，长短尖角先后舒展。短线交替写出、收去，主星回稳后留白。切换到放射花时，让各瓣沿自身方向伸缩，保持花心连贯。 |
-| 同步 · Syncing | 4.8 s | 卫星沿倾斜椭圆变速绕行。按后半环、行星、前半环的顺序绘制。卫星只画一次，随所在半环分层，在行星轮廓外切换前后关系，让它自然隐入星体背后再露出。 |
-| 翻页 · Page turn | 2.4 s | 书脊固定，右页由外缘抬起，向左翻过书脊。纸面侧立时变窄，墨线随纸弯曲并受纸面遮挡。落页后让纸角稍晚贴平，留出阅读时间。 |
+| Thinking | 2.4 s | Let the four-pointed star contract slightly, then extend its long and short points in sequence. Draw and retract the short strokes in turn. Pause once the star settles. In the radial flower variant, extend and contract each petal along its own axis while keeping the center intact. |
+| Syncing | 4.8 s | Move the satellite at varying speed along a tilted ellipse. Draw the back half of the orbit, then the planet, then the front half. Draw the satellite once, on the layer for its current half of the orbit. Switch layers outside the planet’s outline so the satellite slips behind the planet and reappears naturally. |
+| Page turn | 2.4 s | Keep the spine fixed. Lift the right page at its outer edge and turn it left across the spine. Narrow the page as it turns edge-on. Let ink lines bend with the paper and disappear behind it where covered. Let the corner settle just after the page lands, then pause for reading. |
 
-放射花参考 GIF 每轮 7.6 秒（190 帧，每帧 40 毫秒）。示例借用它的不规则放射轮廓和错峰感，周期沿用思考的 2.4 秒。
+The reference GIF for the radial flower runs for 7.6 seconds per cycle (190 frames at 40 milliseconds each). The example borrows its irregular radial outline and staggered timing while retaining the Thinking icon's 2.4-second cycle.
 
-### 复用绘制函数
+### Reuse the drawing function
 
-用普通 `<script src="motion.js"></script>` 加载脚本。每个图标使用独立的 Canvas 2D 画布，按实际显示尺寸和设备像素比设置画布宽高。下例绘制同步图标的静帧。
+Load the script with a plain `<script src="motion.js"></script>` tag. Give each icon its own Canvas 2D surface. Set its width and height from the displayed dimensions and device pixel ratio. This example draws a still frame of the Syncing icon.
 
 ```js
 const ctx = document.querySelector('canvas').getContext('2d');
@@ -24,38 +24,38 @@ const palette = { ink: '#f2e7d4', clay: '#ef946d', paper: '#1d1c1a' };
 EditorialMotion.draw(ctx, 'syncing', 0, palette);
 ```
 
-第二个参数可选 `thinking`、`flower`、`syncing`、`page`。第三个参数是经过的秒数。绘制函数会用 `paper` 铺满画布，取所在表面的实际底色。由宿主按状态调度 `requestAnimationFrame`，用其时间戳差除以 1000 计算秒数。单次翻页在 2.4 秒内结束并回到静帧。无需叠加 `.he-loader` 的旋转动画。示例中的进度条可拖动或用方向键停在指定时间。
+The second argument accepts `thinking`, `flower`, `syncing` or `page`. The third is elapsed time in seconds. The drawing function fills the canvas with `paper`, so use the actual background color of the surrounding surface. Have the host schedule `requestAnimationFrame` according to state. Divide the difference between timestamps by 1000 to get seconds. A single page turn finishes within 2.4 seconds and returns to the still frame. There is no need to add the `.he-loader` spin animation. In the demo, drag the scrubber or use the arrow keys to pause at a specific time.
 
-## 动作如何衔接
+## Connect the movements
 
-- 做**有机形变（Organic Morphing）**时，固定花心、书脊等支点。沿受力方向改变局部控制点。用轻微的挤压与拉伸（Squash and Stretch）保持视觉重量，纵向拉长时横向略收。让两侧的幅度和到达时间稍有差别，形成非对称运动（Asymmetric Motion）。
-- 用轻微反向蓄力作为**预备动作（Anticipation）**，随后沿弧线运动（Arc Motion），先加速展开，接近终点时柔和减速。起势和收尾可用不同的时长，短促回弹一次即可。
-- 让相邻笔画依次起动，形成**错落动效（Staggered Motion）**。前一笔尚未停稳，下一笔已开始，这种错峰运动（Overlapping Action）让笔势连贯。主体带出次级运动（Secondary Motion），主体停下后，纸角等局部以惯性跟随（Follow Through）自然收尾。
-- 在**动态停顿（Moving Hold）**期间只留极少量局部变化。需要完全静止时，连轮廓更新也暂停。阅读、输入及高频操作优先保持静止。
-- 设计**笔触动画（Stroke Animation）**时，按落笔、行笔、转折、提笔拆分曲线。让笔触沿书写方向生长（Stroke Reveal），弯处放慢，顺势加速，以笔压改变线宽。写完稍停，再按动作需要消隐。等宽线可用 SVG 的 `pathLength="1"` 配合虚线偏移。有笔锋时，用沿中心线移动的遮罩揭开粗细渐变的实心轮廓，交叉笔画分开遮罩。
+- For **organic morphing**, anchor the flower center, book spine or other pivot. Move local control points in the direction of force. Use subtle squash and stretch to preserve visual weight. Narrow the shape slightly as it grows taller. Vary the amplitude and arrival time on each side for asymmetric motion.
+- For **anticipation**, move slightly in the opposite direction before following an arc. Accelerate as the shape opens and ease out near the end. The opening and settling phases can differ in length. One short rebound is enough.
+- For **staggered motion**, start adjacent strokes in sequence. Begin each stroke before the previous one settles so the overlapping action keeps the gesture continuous. Let the main gesture drive secondary motion. After it stops, let details such as the paper corner follow through naturally under their own momentum.
+- During a **moving hold**, keep only tiny local changes. For complete stillness, pause contour updates too. Favor stillness while reading, typing or performing frequent actions.
+- For **stroke animation**, divide curves into initial contact, travel, turns and lift-off. Reveal each stroke in the direction of writing. Slow down around bends, accelerate with the gesture and vary width with pressure. Pause briefly at the end, then fade the stroke if the action calls for it. For uniform strokes, combine SVG `pathLength="1"` with a dash offset. For tapered strokes, move a mask along the centerline to reveal a filled contour of varying width. Mask intersecting strokes separately.
 
-## 幅度与时间
+## Amplitude and timing
 
-先从建议范围的低值试起，按实际显示尺寸调整，避免把所有变化叠在同一处。
+Start at the low end of each range and adjust at the actual display size. Avoid applying every change to the same area.
 
-| 属性 | 建议值 | 参照 |
+| Property | Suggested value | Reference |
 | --- | --- | --- |
-| 轮廓偏移 | 0.3%–1.2% | 主体短边，局部控制点沿法线偏移 |
-| 笔画粗细变化 | 5%–15% | 原始笔宽，保留笔锋和内部空隙 |
-| 局部伸缩 | 4%–16% | 尖角、花瓣等局部原长 |
-| 整体呼吸幅度 | 1%–4% | 主体原尺寸，必要时只改变一轴 |
-| 轻微旋转 | ±2°–6° | 围绕支点轻摆，轨道公转另算 |
-| 局部动作延迟 | 30–120 ms | 相邻动作的起点间隔 |
-| 手绘线条沸动（Line Boil） | 8–12 fps | 仅更新细微轮廓差异 |
-| 整体运动 | 目标 60 fps | 位移、轨迹、主要形变按经过时间连续求值 |
+| Contour displacement | 0.3%–1.2% | Use the shorter dimension of the main shape. Move local control points along the normal. |
+| Stroke width variation | 5%–15% | Use the original stroke width. Preserve tapered tips and interior gaps. |
+| Local stretch | 4%–16% | Use the original length of the point, petal or other detail. |
+| Overall breathing amplitude | 1%–4% | Use the original size of the main shape. Vary only one axis if needed. |
+| Slight rotation | ±2°–6° | Rock gently about the pivot. Calculate orbital motion separately. |
+| Local delay | 30–120 ms | Measure the interval between the starts of adjacent gestures. |
+| Hand-drawn line boil | 8–12 fps | Update only the slight variations in the outline. |
+| Overall motion | Target 60 fps | Evaluate displacement, trajectories and major deformations continuously from elapsed time. |
 
-让同一时钟驱动两种节奏。以秒计，令 `t = elapsed % period`。主动作使用连续相位 `t / period`，轮廓可用 `floor(t × 10)` 选择预先设计的微小变化，每周期分别有 24 或 48 次采样。首尾两个样本的差异应与相邻样本相近。丢帧后仍按时间定位，避免按帧累加位移或逐帧取随机数。
+Drive both rhythms from the same clock. In seconds, set `t = elapsed % period`. Use the continuous phase `t / period` for the main gesture. For the contour, use `floor(t × 10)` to select small, predesigned variations, giving 24 or 48 samples per cycle respectively. The difference between the last and first samples should be similar to that between neighboring samples. After a dropped frame, recover the position from elapsed time. Avoid accumulating displacement or drawing random numbers on each frame.
 
-避免恒速机械旋转、同步缩放、高频抖动、反复弹跳、凝胶形变、亮面、霓虹发光、粒子拖尾和重度运动模糊。去掉与动作无关的图文、控件和持续装饰动画。
+Avoid mechanical constant-speed rotation, synchronized scaling, rapid jitter, repeated bouncing, gelatinous deformation, glossy finishes, neon glow, particle trails and heavy motion blur. Remove unrelated text, graphics, controls and persistent decorative animation.
 
-## 状态与验收
+## States and acceptance checks
 
-1. **区分演示与实际操作。** 演示可循环并提供暂停。实际翻页只响应一次，操作立即生效。等待动效只在任务进行中播放，长等待可收为静态提示。成功、失败、取消或离开时停止。依据实际回执显示结果，保留状态文字和可用操作。
-2. **检查减动。** 系统或宿主要求减少动效时，直接显示清晰的静帧，关闭轨迹、呼吸和线条沸动。播放中切换也应生效。只向读屏软件报告有意义的状态变化。
-3. **检查空间关系。** 在目标尺寸和小尺寸下暂停，确认星尖可分、花心无裂缝、卫星遮挡正确、翻页时底层墨线不穿纸。若线条挤成一团，先删次要纹理。明暗两种底色都要保留可辨轮廓。
-4. **检查时间。** 连看至少两轮，再慢看首尾相邻帧。比较位置、速度、笔宽与显隐，避免接缝跳动或重复末帧。分别核对周期和实际渲染表现，标注未测的平台与帧率。
+1. **Distinguish demos from live actions.** Demos may loop and offer Pause. A real page turn happens once and the action takes effect immediately. Animate waiting only while a task is active. For a long wait, a static message can take over. Stop on success, failure, cancellation or exit. Show results based on actual acknowledgments. Keep status text and available actions visible.
+2. **Check reduced motion.** When the system or host requests reduced motion, show a clear still frame immediately. Disable movement along paths, breathing and line boil. Honor changes during playback too. Announce only meaningful state changes to screen readers.
+3. **Check spatial relationships.** Pause at the target size and at smaller sizes. Check that the star points stay distinct, the flower center has no gaps, the satellite passes behind the planet correctly and underlying ink never shows through the turning page. If lines merge, remove secondary texture first. Keep contours recognizable on both light and dark backgrounds.
+4. **Check timing.** Watch at least two complete cycles, then slow down the frames on either side of the loop boundary. Compare position, velocity, stroke width and visibility to catch jumps or a repeated final frame. Check cycle length and actual rendering performance separately. Report untested platforms and frame rates.

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>有机手绘动效 · 思考、同步与翻页</title>
+<title>Hand-drawn motion · Thinking, syncing and turning a page</title>
 <link rel="stylesheet" href="editorial.css">
 <style>
 body.he {
@@ -49,21 +49,21 @@ input { accent-color:var(--art-clay); height:44px; width:clamp(6rem,16vw,12rem);
 </style>
 </head>
 <body class="he" data-theme="dark">
-<main aria-label="有机手绘动效示例">
+<main aria-label="Hand-drawn motion studies">
   <div class="plates">
-    <figure><canvas data-icon="thinking" aria-hidden="true"></canvas><figcaption>思考<span lang="en">THINKING</span></figcaption></figure>
-    <figure><canvas data-icon="syncing" aria-hidden="true"></canvas><figcaption>同步<span lang="en">SYNCING</span></figcaption></figure>
-    <figure><canvas data-icon="page" aria-hidden="true"></canvas><figcaption>翻页<span lang="en">PAGE TURN</span></figcaption></figure>
+    <figure><canvas data-icon="thinking" aria-hidden="true"></canvas><figcaption>Thinking<span lang="en">RADIAL</span></figcaption></figure>
+    <figure><canvas data-icon="syncing" aria-hidden="true"></canvas><figcaption>Syncing<span lang="en">LOOP</span></figcaption></figure>
+    <figure><canvas data-icon="page" aria-hidden="true"></canvas><figcaption>Turning a page<span lang="en">FOLD</span></figcaption></figure>
   </div>
-  <footer class="he-ui" aria-label="演示控制">
-    <button id="play" type="button">暂停</button>
-    <input id="seek" type="range" min="0" max="4.8" step="0.01" value="0" aria-label="动画进度（秒），调整后暂停">
-    <span id="still" hidden>已按系统偏好显示静帧</span>
-    <button id="variant" type="button">换成放射花</button>
-    <button id="theme" type="button">切换浅色</button>
-    <a href="index.html#motion">返回手册</a>
+  <footer class="he-ui" aria-label="Playback controls">
+    <button id="play" type="button">Pause</button>
+    <input id="seek" type="range" min="0" max="4.8" step="0.01" value="0" aria-label="Position in seconds. Seeking pauses playback.">
+    <span id="still" hidden>Reduced motion is on. Showing still frames.</span>
+    <button id="variant" type="button">Show flower</button>
+    <button id="theme" type="button">Light mode</button>
+    <a href="index.html#motion">Back to handbook</a>
   </footer>
-  <noscript>请启用 JavaScript 以查看本地动效。</noscript>
+  <noscript>Enable JavaScript to view the offline motion studies.</noscript>
 </main>
 <script src="motion.js"></script>
 <script>
@@ -105,7 +105,7 @@ function refresh() {
   document.getElementById('still').hidden = !still;
   play.hidden = seek.hidden = still;
   if (still) seconds = seek.value = 0;
-  play.textContent = paused ? '播放' : '暂停';
+  play.textContent = paused ? 'Play' : 'Pause';
   play.classList.toggle('paused',paused);
   draw();
   if (!document.hidden && !paused && !still) frame = requestAnimationFrame(tick);
@@ -115,13 +115,13 @@ seek.oninput = () => { paused = true; seconds = seek.valueAsNumber; refresh() };
 variant.onclick = () => {
   const flower = contexts[0].canvas.dataset.icon !== 'flower';
   contexts[0].canvas.dataset.icon = flower ? 'flower' : 'thinking';
-  variant.textContent = flower ? '换成星芒' : '换成放射花';
+  variant.textContent = flower ? 'Show starburst' : 'Show flower';
   draw();
 };
 theme.onclick = () => {
   const paper = document.body.dataset.theme === 'dark';
   document.body.dataset.theme = paper ? 'paper' : 'dark';
-  theme.textContent = paper ? '切换暗色' : '切换浅色';
+  theme.textContent = paper ? 'Dark mode' : 'Light mode';
   layout();
 };
 reduced.addEventListener('change',refresh);
