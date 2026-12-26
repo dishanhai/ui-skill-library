@@ -1,63 +1,63 @@
-# 评审、验收与证据
+# Review, acceptance, and evidence
 
 ## inspect
 
-> 同样本 × 同视口 × 同主题 → 骨架 → 列线与行高 → 状态细节。静帧不能证明运行行为。
+> Same sample × same viewport × same theme → structure → column alignment and row height → state details. A still frame cannot establish runtime behavior.
 
-1. 固定样本 ≔ 同一对象、数据状态、身份、主题、视口、设备像素比、字体、缩放与滚动位置。只有截图 ⇒ 记录可见边界与未知项。官网实时对照还需区分公开页、登录页、预览功能和企业版本。
-2. 先看结构。画出应用头、仓库导航、工作工具、主体、属性和浮层边界。比较首个标题起点、表头列对齐、首个完整行、首屏行数、主操作个数。不同截图分辨率先换算到同一逻辑比例。
-3. 再看局部。记录主次字号、行高、留白、头像框、边框、圆角、背景差、图标占位与焦点。用稳定色块取样，图像色彩管理、压缩与抗锯齿会引入误差。不要据截图断言 CSS 属性值。
-4. 定位偏差 ⇒ 先改共同父容器或令牌，再改单个例外。若全页都偏移相同距离，先查边距与缩放。只有某行偏高，先看换行、字体和隐藏操作是否仍占位。动态内容单独对照。
-5. 视觉对照不证明回执、交互、读屏或性能。只看静帧时报告「可见」「推测」「待实测」。无参照图时以工作流和公开原则评价，避免编造相似度分数。
+1. Fix the sample ≔ same object, data state, user identity, theme, viewport, device pixel ratio, fonts, zoom, and scroll position. Screenshot only ⇒ record visible boundaries and unknowns. For live GitHub comparisons, also distinguish public and signed-in pages, preview features, and enterprise editions.
+2. Start with structure. Trace the app header, repository navigation, task tools, main content, properties, and overlays. Compare the first title's starting point, table header alignment, first complete row, rows visible above the fold, and primary action count. Normalize screenshots of different resolutions to a common logical scale first.
+3. Inspect details next. Record primary and secondary type sizes, line heights, spacing, avatar bounds, borders, corner radii, background differences, icon slots, and focus. Sample stable color patches. Color management, compression, and antialiasing introduce errors. Avoid claiming exact CSS values from screenshots.
+4. Found a discrepancy ⇒ fix shared containers or tokens before individual exceptions. A uniform page offset suggests checking margins and zoom first. For one unusually tall row, check wrapping, fonts, and space reserved for hidden actions. Compare dynamic content separately.
+5. Visual comparison cannot establish acknowledgments, interactions, screen reader behavior, or performance. Label still-frame findings “Visible,” “Inferred,” or “Needs testing.” Without a reference image, assess the workflow and published principles. Avoid invented similarity scores.
 
 ## matrix
 
-> Δ × 易错边界 → 主路径 + 失败恢复 + 键盘 + 窄屏 + 主题。回查 ≡。区分模拟与真实。
+> Δ × likely edge cases → main path + recovery + keyboard + narrow screens + themes. Recheck ≡. Distinguish simulation from live tests.
 
-按改动挑最易出错的交叉组合，保留一条完整主路径。输入 → 预期均为可观察断言。
+Select the riskiest combinations for the change and cover one complete main path. Each input → expectation pair must be observable.
 
-|场景|应看到什么|
+|Scenario|Expected observation|
 |---|---|
-|320px + 长中文 + 200% 字体|能读完整标题、触达按钮和返回，局部二维数据之外无双轴滚动|
-|临界宽前后 1px + 选中行|列折叠可逆，选择、草稿和焦点不跳走|
-|浅/深 + hover/press/focus + 强制色|文字与必要边界清楚，选中和焦点可同时辨认|
-|Tab / Shift+Tab + 两层弹窗 + Esc|按顺序进出，关闭最上层后焦点回原触发器|
-|中文组字 + Enter + 迟到建议|选词不提交，旧结果不覆盖当前内容|
-|读取失败 + 空集合 + 无权限|三条路径文案、动作和可见数据不同|
-|双击 + 超时后已成功|只产生一笔已确认结果，未知阶段不误报|
-|筛选后跨页多选 + 部分失败|确认集合不扩大，失败项能单独重试|
-|拖动 + 越界 + 失焦|占位与捕获释放，原位恢复，另有无需拖动的入口|
-|减少动态 + 连续开关|无需帧结束回调，最终焦点、遮罩和点击范围准确|
-|深链 + 列表新增 + 后退|回到稳定对象，必要时解释已离开当前结果|
+|320px + long Chinese text + 200% font size|Full titles are readable, actions and Back are reachable, and only local two-dimensional data needs scrolling on both axes|
+|1px either side of a breakpoint + selected row|Columns collapse and expand reversibly. Selection, draft, and focus stay put|
+|Light/dark + hover/press/focus + forced colors|Text and essential boundaries stay clear. Selection and focus remain distinguishable together|
+|Tab / Shift+Tab + two stacked dialogs + Esc|Focus enters and exits in order. Closing the top layer restores its trigger's focus|
+|Chinese IME composition + Enter + late suggestions|Choosing a candidate never submits. Stale results leave current content intact|
+|Load failure + empty collection + no permission|Each path has distinct copy, actions, and visible data|
+|Double-click + success after timeout|Exactly one confirmed outcome. No premature claim while status is unknown|
+|Filtered selection across pages + partial failure|The confirmed set stays fixed. Failed items can be retried separately|
+|Drag + leave bounds + lose focus|Remove the placeholder, release capture, and restore the original position. Offer a non-drag alternative|
+|Reduced motion + rapid toggles|Final focus, backdrop, and hit areas are correct without a frame completion callback|
+|Deep link + new list entry + Back|Return to the same object by stable ID. Explain if it has left the results|
 
-分开记录真实设备、模拟媒体、自动化与人工观察。项目改动要运行相关构建和测试。没有加载对应产物时不宣称已在实例生效。
+Record physical devices, simulated media settings, automation, and manual observations separately. Run relevant builds and tests for project changes. Claim an effect in an instance only after loading the matching artifact.
 
 ## traps
 
-> 去色无状态 ∨ 颜色换底失读 ∨ 收窄丢操作 ∨ 旧请求改新对象 ⇒ 优先修复实质风险。
+> Status lost without color ∨ unreadable text on a new background ∨ actions lost at narrow widths ∨ stale requests changing a new object ⇒ fix functional risks first.
 
-|观察或理由|风险|可验证修正|
+|Observation or rationale|Risk|Verifiable correction|
 |---|---|---|
-|「看起来像」只靠黑底和绿按钮|工作对象不清|移除颜色后仍能认出当前范围、标题和主动作|
-|每行都做悬浮卡片|密度低，列线断裂|共用表头与外框，比较同高度能扫读的完整行|
-|彩色标签与状态点一起堆|分类、结果和优先级混淆|每个颜色有含义，状态单独配词|
-|直接取官方色号|换背景后可能不足 4.5∶1|按实际配对逐态计算|
-|菜单与普通链接都加 menu 角色|键盘路径失配|按真实行为选链接、菜单或标签页|
-|「手机放不下」就藏起主操作|功能消失|重排并实测仅触屏可完成|
-|「CI 绿了」就能合并|缺少审批或版本过期|核对最新提交、保护规则、冲突和权限|
-|截断超长路径后只给悬停提示|相似对象无法判别|提供聚焦和触摸也可见的完整名称|
-|接口超时直接重试写入|结果可能已生效|核对原操作后再给安全的重试入口|
-|把数量未知写成零|可误判任务清空|区分未读、读取失败、已确认空|
-|显示动画才表示处理中|降低动态时丢状态|保留文字与可读状态|
-|示例在浏览器可用就声称集成完成|宿主、依赖、权限不同|分别记录离线、集成和实际运行证据|
+|“Looks like GitHub” relies on a black background and green buttons|Unclear object|Scope, title, and primary action remain recognizable without color|
+|Every row is a floating card|Low density and broken column alignment|Share a header and outline. Compare complete rows scannable at the same height|
+|Colored labels piled alongside status dots|Category, outcome, and priority blur together|Give each color a meaning and each status its own text|
+|Official color values used directly|Contrast may fall below 4.5∶1 on another background|Calculate each actual pairing in every state|
+|Menus and ordinary links all use the menu role|Keyboard behavior mismatches|Choose links, menus, or tabs by actual behavior|
+|Hide the main action because “it won't fit on mobile”|Lost functionality|Reflow and complete the task using touch alone|
+|“CI is green” implies ready to merge|Missing approval or stale revision|Check the latest commit, protection rules, conflicts, and permissions|
+|Truncate long paths and reveal them only on hover|Similar objects become indistinguishable|Show full names on focus and touch too|
+|Retry writes immediately after timeout|The change may already have taken effect|Check the original operation before offering a safe retry|
+|Display an unknown count as zero|Work appears cleared|Distinguish unfetched data, failed reads, and confirmed emptiness|
+|Only animation indicates progress|Reduced motion hides status|Keep text and an accessible status|
+|Claim integration because a browser demo works|Host, dependencies, and permissions may differ|Record offline, integration, and live evidence separately|
 
 ## evidence
 
-> 影响排序 → 位置 + 触发 + 后果 + 证据 + 修正 + 复测。明确缺口，¬推断为已测。
+> Rank by impact → location + trigger + consequence + evidence + fix + retest. State gaps, ¬ present inference as tested.
 
-评审按实际影响排序。先报误操作、不可恢复和不能完成任务，再报状态误导、不可访问、阅读效率和局部视觉。每条写「位置 + 触发 → 实际影响 → 证据 → 最小修正 → 复测」。只有建议时标为建议。没有可靠发现时说明覆盖范围与缺口。
+Rank findings by actual impact. Lead with unintended actions, irreversible loss, and blocked tasks. Follow with misleading states, accessibility barriers, reading efficiency, and local visual details. Use “location + trigger → actual impact → evidence → smallest fix → retest.” Label suggestions as such. If no reliable findings emerge, report coverage and gaps.
 
-- 可复现例「在 320px 视口打开第 3 行菜单并关闭，焦点回到页面顶部，键盘用户要重新走过 14 项。恢复到该行的按钮，若行已删则给相邻行。复测最后一行与过滤后移除。」
-- 截图例「右侧评论数字与负责人头像挤在一起。单帧可见两列起点不一致。建议固定尾列网格，待检查长名称和触控热区。」不要把无法从图中证明的原因写成事实。
-- 实施验收 ≔ 改动文件与实际行为，主路径和边界的测试环境与结果，未验证的部分。借用公开规范时附原始链接。对外材料只用可公开的样本，截图裁去私有路径、身份和敏感数据。
-- 若任务只要提示词或短答案，直接给所求。避免额外附带完整检查报告、工具日志和与改动无关的风险清单。
+- Reproducible example. “At 320px, open and close the menu on row 3. Focus jumps to the top, forcing keyboard users through 14 items again. Restore focus to that row's button or a neighboring row if deleted. Retest the last row and removal by filtering.”
+- Screenshot example. “On the right, the comment count crowds the assignee's avatar. The frame shows inconsistent starting positions for the two columns. Use a fixed grid for the trailing columns and check long names and touch targets.” Avoid stating unproven causes as facts.
+- Implementation acceptance ≔ changed files and actual behavior, environments and results for the main path and edge cases, and remaining gaps. Link to original public standards when used. Use public samples in external materials and crop private paths, identities, and sensitive data from screenshots.
+- If asked only for a prompt or short answer, give it directly. Omit full inspection reports, tool logs, and risks unrelated to the change.

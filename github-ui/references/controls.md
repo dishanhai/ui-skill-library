@@ -1,85 +1,85 @@
-# 操作、输入与浮层控件
+# Actions, inputs, and overlays
 
 ## buttons
 
-> 换目的地⇒链接，执行⇒按钮。每组主动作≤1。分裂按钮的执行与展开独立聚焦。
+> Navigation ⇒ link, action ⇒ button. Primary actions per group ≤1. Focus the action and menu halves of a split button separately.
 
-打开文件、跳到历史 ⇒ 链接，正文内用带下划线的蓝色文字。保存、复制、展开 ⇒ 按钮。常规操作用浅底细边，绿色实底留给当前任务的主动作。相邻按钮等高，关联紧密的按钮组共用外轮廓，内部留细分隔。
+Open a file or visit history ⇒ link. Use underlined blue text in body copy. Save, copy, or expand ⇒ button. Give standard actions a light fill and thin border. Reserve solid green for the current task's primary action. Align adjacent button heights. Give closely related buttons a shared outline with thin internal separators.
 
-[G] Primer 建议[按钮组](https://primer.style/product/components/button/guidelines/)的主按钮放末尾，避免并排多个主按钮。[分裂式按钮](https://primer.style/product/components/button-group/)左侧执行动作，右侧展开更多选项。
+[G] Primer recommends placing the primary action last in a [button group](https://primer.style/product/components/button/guidelines/) and avoiding multiple primary buttons side by side. A [split button](https://primer.style/product/components/button-group/) executes on the left and reveals more options on the right.
 
-例如左侧按钮写「压缩合并」，右侧箭头命名「选择合并方式」。改选后更新左侧按钮文案，执行仍需确认。图标按钮用「复制提交编号」这类可朗读名称。窄屏收起低频操作，保留主动作文字。
+For example, label the left button “Squash and merge” and name the right arrow “Choose merge method.” Update the left label after a change and still require confirmation to execute. Give icon buttons accessible names such as “Copy commit ID.” Collapse less-used actions on narrow screens and keep the main action's text.
 
-用 Tab 逐个聚焦两半，焦点环不能被外框裁掉。回车展开再按 Esc，确认未触发合并。请求未完成时原位显示进度，失败恢复按钮和焦点。
+Tab to each half and check that the outer border leaves the focus ring intact. Open with Enter and dismiss with Esc. Verify that no merge occurred. Show pending progress in place and restore the button and focus on failure.
 
 ## fields
 
-> 可见标签 → 字段 → 关联说明与错误。校验只接纳当前值。保留输入，定位首错。
+> Visible label → field → associated instructions and errors. Accept validation only for the current value. Preserve input and focus the first error.
 
-单行填仓库名，多行写描述，候选值固定时用选择框。标签、输入框、格式说明自上而下左对齐，短值限制框宽。细边框区分输入区，聚焦加高对比外环。窄屏改单列，前缀如所有者名称可上移，保留完整含义。
+Use a single line for a repository name, multiple lines for a description, and a select for fixed choices. Stack labels, inputs, and format hints with shared left alignment. Limit field width for short values. Use thin input borders and a high-contrast outer focus ring. Switch to one column on narrow screens. Move prefixes such as owner names above the field if needed, preserving their full meaning.
 
-[G] [表单指南](https://primer.style/product/ui-patterns/forms/)要求保留标签，不能用占位文字替代。提交失败可将焦点移至首个错误字段，三处及以上错误可提供可跳转的错误摘要。
+[G] [Form guidelines](https://primer.style/product/ui-patterns/forms/) require persistent labels even with placeholders. After a failed submission, focus may move to the first invalid field. For three or more errors, consider a linked error summary.
 
-校验失败 ⇒ 红色图标 + 原因 + 修正方式紧贴对应字段，如「此名称已被使用，请换一个名称」。让读屏能从字段读出关联错误。远端校验只接纳当前值的结果，连接失败显示「暂时无法验证」。
+Validation failure ⇒ place a red icon + cause + remedy beside the field, such as “This name is taken. Choose another name.” Associate the error so screen readers can announce it from the field. Accept remote validation results only for the current value. On connection failure, show “Unable to verify right now.”
 
-连续输入两个仓库名，让旧响应最后返回。检查错误归属、已填描述和键盘焦点，再放大两倍确认修正提示没有截断。
+Enter two repository names in succession and return the older response last. Check which value the error belongs to, the existing description, and keyboard focus. Double the zoom and check that the remedy remains fully visible.
 
 ## choices
 
-> 独立勾选用复选，互斥用单选，立即变视图用分段，立即保存布尔值用开关。
+> Independent choices ⇒ checkboxes, exclusive choices ⇒ radio buttons, instant view changes ⇒ segmented control, instantly saved booleans ⇒ switches.
 
-复选框用于可独立勾选的项，父项部分选中用短横并读出混合状态。单选圆点用于同组互斥选项，组标题说明选择目的。整段标签可点，辅助说明与文字对齐。窄屏长选项逐行排列。
+Use checkboxes for independent items. Mark a partially selected parent with a dash and announce its mixed state. Use radio buttons for mutually exclusive options with a group heading explaining the choice. Make the full label clickable and align supporting text with it. Stack long options on narrow screens.
 
-[G] [开关](https://primer.style/product/components/toggle-switch/guidelines/)用于即时保存的布尔设置。同一设置若需显式保存则用复选框。[分段控件](https://primer.style/product/components/segmented-control/guidelines/)立即应用一个选项，文字型建议 2 至 5 项。
+[G] Use a [toggle switch](https://primer.style/product/components/toggle-switch/guidelines/) for a Boolean setting saved immediately and a checkbox if it requires explicit saving. A [segmented control](https://primer.style/product/components/segmented-control/guidelines/) applies one choice immediately. For text segments, 2 to 5 options are recommended.
 
-如「统一 / 分栏」用浅底分段，选中段加独立边界。装不下 ⇒ 改为显示当前值的选择按钮。开关靠近固定名称，保存中标记等待，失败回到上次确认值并提示原因。
+For “Unified / Split,” use a subtle segmented background and a separate outline for the selected segment. Too little room ⇒ switch to a selection button displaying the current value. Place a switch next to a stable label. Mark it pending during save. On failure, restore the last confirmed value and explain why.
 
-试用空格勾选复选框、方向键换单选项、Tab 聚焦分段后回车应用。模拟开关保存失败，在高对比模式下核对位置与读屏状态一致。
+Check Space to toggle a checkbox, arrows to change radio selection, and Tab then Enter to focus and apply a segment. Simulate a failed switch save. In high contrast, check that the switch position agrees with the announced state.
 
 ## menus
 
-> 命令菜单≠列表框。需搜索⇒选择面板。活动项≠已选项。Esc 收起并返焦。
+> Command menu ≠ listbox. Search needed ⇒ select panel. Active item ≠ selected item. Esc closes and restores focus.
 
-复制链接、编辑、删除等短命令用紧凑菜单。文字左对齐，快捷键靠右，破坏性动作放在分隔线后。只需在一列候选值里选取 ⇒ 列表框，选项内避免再放独立按钮。焦点描边与已选勾号分别表示正在浏览和已选中。
+Use compact menus for short commands such as Copy link, Edit, and Delete. Align labels left and shortcuts right. Put destructive actions after a separator. Choosing from one column of values ⇒ listbox. Avoid separate buttons inside options. Use a focus outline for the item being explored and a checkmark for the selected value.
 
-[G] [操作菜单](https://primer.style/product/components/action-menu/guidelines/)内不放输入框。需过滤候选项时用[选择面板](https://primer.style/product/components/select-panel/guidelines/)，单选即关，多选可连续勾选，选择过程中避免重排。
+[G] Keep inputs out of [action menus](https://primer.style/product/components/action-menu/guidelines/). For filtering, use a [select panel](https://primer.style/product/components/select-panel/guidelines/). Close immediately on single selection, allow successive checks for multiple selection, and avoid reordering during selection.
 
-筛选标签时固定搜索框，仅滚动结果。无匹配可清空搜索，读取失败可原位重试，已选数量保持可见。窄屏面板占满可用宽度，长标签换行并保留勾号列。
+When filtering labels, pin the search field and scroll only the results. Offer to clear a search with no matches and retry a failed read in place. Keep the selected count visible. On narrow screens, use the available width, wrap long labels, and preserve the checkmark column.
 
-在命令菜单用上下键移动，Esc 返回入口。再筛选两个不同前缀的标签，各勾一个后清空搜索，核对两项仍在、计数为二。
+Move through a command menu with Up/Down and return to the trigger with Esc. Then filter labels by two different prefixes. Select one under each, clear search, and verify both selections remain with a count of two.
 
 ## dialog
 
-> 阻断任务⇒模态 + 焦点约束 + 取消。持续对照⇒非模态。高风险操作¬默认聚焦执行。
+> Blocking decision ⇒ modal + focus containment + Cancel. Ongoing comparison ⇒ nonmodal. High-risk action ⇒ ¬ focus execution by default.
 
-删除分支等需要停下确认的任务 ⇒ 模态对话框。标题点名分支，正文说明影响，右上角可关闭，下方并排取消与明确的操作名。危险确认避免默认聚焦执行键。保存失败时错误留在框内，保留输入。
+Use a modal dialog for decisions that must interrupt the task, such as deleting a branch. Name the branch in the title, explain the impact in the body, provide a top-right close button, and pair Cancel with an explicit action label below. Avoid initial focus on destructive actions. On save failure, keep the error and input in the dialog.
 
-[G] Primer 的[对话框](https://primer.style/product/components/dialog/guidelines/)包含可见关闭按钮，侧滑对话框也会阻止背景交互。窄屏含输入框的对话框应全屏显示。
+[G] Primer [dialogs](https://primer.style/product/components/dialog/guidelines/) include a visible close button. Sliding dialogs also block background interactions. Dialogs with inputs should fill the screen at narrow widths.
 
-模态打开 ⇒ 背景变暗且不可操作，焦点进入框内，Tab 循环。需要对照代码持续查看符号 ⇒ 用非模态辅助面板，页面保持可用，无全局遮罩，提供返回正文入口。窄屏留出软键盘空间，长正文独立滚动。
+Modal opens ⇒ dim and disable the background, move focus inside, and cycle Tab within the dialog. To inspect symbols while comparing code, use a nonmodal side panel with the page still interactive, no global backdrop, and a way back to the main content. On narrow screens, reserve space for the on-screen keyboard and scroll long content independently.
 
-试在模态内打开下拉菜单。首次 Esc 只收菜单，再次退出对话框后焦点回到触发按钮。对照非模态场景，核对能直接选中正文。
+Open a dropdown inside a modal. The first Esc should close only the dropdown. The second closes the dialog and restores focus to the trigger. In the nonmodal case, verify that body text is directly selectable.
 
 ## hints
 
-> 简短补充用 tooltip，交互内容用可关闭浮层，关键后果常显。键盘与触屏都能获取。
+> Brief context ⇒ tooltip, interactive content ⇒ dismissible popover, critical consequences ⇒ persistent text. Support keyboard and touch.
 
-[G] [工具提示](https://primer.style/product/components/tooltip/guidelines/)为可交互元素补充上下文，悬停或键盘聚焦时出现。[气泡浮层](https://primer.style/product/components/popover/guidelines/)可含文字、链接或按钮，应提供关闭方式，避免承载错误信息。
+[G] [Tooltips](https://primer.style/product/components/tooltip/guidelines/) add context to interactive elements on hover or keyboard focus. [Popovers](https://primer.style/product/components/popover/guidelines/) can contain text, links, or buttons. Provide a way to dismiss them and keep error messages elsewhere.
 
-图标旁只需补「复制路径」这类短说明 ⇒ 小块高对比底色，贴近目标并避开指针。提示内不放可点动作，焦点留给触发控件。已有文字标签时补充用途，避免读屏重复朗读。费用、权限、校验失败等重要说明就地常显。
+Brief icon hints such as “Copy path” ⇒ use a small high-contrast surface near the target and clear of the pointer. Keep tooltips free of actions and leave focus on the trigger. When a text label exists, add purpose without repeating the label to screen readers. Keep costs, permissions, and validation failures visible in context.
 
-新筛选语法的示例和帮助链接 ⇒ 由明确按钮打开带边框的气泡，尖角对准入口。窄屏靠边时翻转位置，触屏有可点入口。内容加载失败时保留关闭键。
+Examples and help links for new filter syntax ⇒ open a bordered popover from a clearly labeled button. Point the tip at its trigger. Flip placement near narrow screen edges and provide a tappable trigger. Keep Close available if content fails to load.
 
-用键盘聚焦图标并按 Esc，确认提示消失、焦点不动。再用触屏打开气泡，核对链接与关闭键均在可见区域。
+Focus the icon by keyboard and press Esc. Verify the tooltip disappears without moving focus. Open the popover by touch and check that links and the close button are in view.
 
 ## paging
 
-> 固定页可定位且可回退。总量未知⇒加载更多。追加失败≡已加载项，重试去重。
+> Fixed pages support direct links and Back. Unknown total ⇒ Load more. Append failure ≡ loaded items. Deduplicate retries.
 
-[G] [分页指南](https://primer.style/product/components/pagination/guidelines/)建议每页有独立地址，分页放在内容末尾，只有一页时省略。[窄屏仍需保留桌面提供的页码链接](https://primer.style/product/components/pagination/accessibility/)。
+[G] [Pagination guidelines](https://primer.style/product/components/pagination/guidelines/) recommend a unique URL for each page, pagination after the content, and omitting it for a single page. [Keep desktop page-number links on narrow screens](https://primer.style/product/components/pagination/accessibility/).
 
-需要回查固定页 ⇒ 列表下居中排列上一页、页码、下一页。当前页用实底圆角块并标明「当前页」，省略号只表示跳过若干页。窄屏让链接分行，保留前后页文字。切换筛选回到首页，地址同步筛选与排序。
+Need to revisit a fixed page ⇒ center Previous, page numbers, and Next below the list. Give the current page a solid rounded fill and identify it as “Current page.” Use ellipses only to indicate skipped pages. On narrow screens, wrap links and retain Previous and Next text. Return to the first page on filter changes and synchronize filters and sort order with the URL.
 
-连续追读且总数未知 ⇒ 用「加载更多」。等待时原位显示进度，失败保留已加载行和重试入口，末批明确结束。追加成功后焦点落在首条新增内容，播报新增数量。
+Continuous reading with an unknown total ⇒ use “Load more.” Show progress in place. Keep loaded rows and offer retry on failure. Mark the end after the final batch. After a successful append, focus the first new item and announce the added count.
 
-用键盘翻到第二页，打开一条记录再后退，检查页码、焦点和滚动位置。再模拟追加超时重试，核对无重复行且页脚可达。
+Navigate to page two by keyboard, open an entry, and go back. Check page number, focus, and scroll position. Simulate an append timeout and retry. Check for duplicate rows and verify the footer remains reachable.

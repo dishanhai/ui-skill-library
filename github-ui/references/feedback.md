@@ -1,62 +1,62 @@
-# 状态、反馈与恢复
+# Status, feedback, and recovery
 
 ## busy
 
-> 操作 → 即时反馈 + 局部等待 → 真实结果。分母未知¬显示假百分比。首载与刷新分开。
+> Action → immediate feedback + local pending state → actual result. Unknown total ⇒ ¬ invent percentages. Distinguish initial load from refresh.
 
-[G] [加载指引](https://primer.style/product/ui-patterns/loading/)建议在对应内容附近反馈，并减少替换时的布局偏移。
+[G] [Loading guidance](https://primer.style/product/ui-patterns/loading/) recommends feedback near the affected content and minimal layout shifts during replacement.
 
-- 首次加载 ∧ 骨架已知 ⇒ 用与真实标题、主列、头像等高的静态占位。未知布局 ⇒ 简短状态文字。局部刷新 ⇒ 旧数据仍属于当前范围时可保留并标明正在更新。切账号、权限或仓库 ⇒ 先移除旧范围内容。
-- 点击立即有按压反馈。按钮等待时保持原宽或允许必要换行，进度和可读名称同在。仅锁会冲突的动作。长时间操作给阶段、最近活动及可用的取消方式。不可取消时解释离开后的影响。
-- 进度可计量 ⇒ 已完成 / 总量，说明单位。总量可变或未知 ⇒ 阶段文字或不定进度。上传完成 ≠ 处理完成。多个独立区域分别结束，不让一个头像拖住整页。
-- 测瞬时完成、长等、失败后恢复、刷新时继续输入和零动画。骨架不可聚焦、不可伪装成真实计数。读屏接收开始与结论，避免每次轮询重复播报。
+- First load ∧ known layout ⇒ use static placeholders matching the heights of real titles, main columns, and avatars. Unknown layout ⇒ brief status text. Local refresh ⇒ keep existing data only if it still belongs to the current scope and mark it as updating. Account, permission, or repository change ⇒ remove previous content first.
+- Give immediate press feedback. Keep a pending button's width or allow necessary wrapping. Show progress alongside an accessible name. Lock only conflicting actions. For long tasks, show the phase, latest activity, and any way to cancel. If cancellation is unavailable, explain the effect of leaving.
+- Measurable progress ⇒ completed / total with units. Variable or unknown total ⇒ phase text or indeterminate progress. Upload complete ≠ processing complete. Let independent regions finish separately so one avatar cannot hold up the page.
+- Test instant completion, long waits, recovery after failure, continued typing during refresh, and disabled animation. Keep skeletons unfocusable and avoid suggesting real counts. Announce the start and outcome to screen readers without repeating every poll.
 
 ## empty
 
-> 从未创建≠无匹配≠无权限≠读取失败。按证据选入口，保留可恢复条件。
+> Nothing created ≠ no matches ≠ no permission ≠ read failure. Choose actions from evidence and preserve conditions needed for recovery.
 
-[G] [空状态](https://primer.style/product/ui-patterns/empty-states/)按意图选择图形、标题和动作。[部分不可用](https://primer.style/product/ui-patterns/degraded-experiences/)要说明受影响的位置。
+[G] Choose [empty state](https://primer.style/product/ui-patterns/empty-states/) graphics, titles, and actions by intent. For [partial outages](https://primer.style/product/ui-patterns/degraded-experiences/), identify the affected area.
 
-|可观察事实|就地文案示例|下一步|
+|Observable fact|Inline copy example|Next step|
 |---|---|---|
-|集合已读且从未创建|这里还没有议题|有权才显示新建议题|
-|过滤后为零|没有符合当前条件的议题|修改或清除筛选|
-|全部处理完|今天的通知已处理完|查看已完成或安静结束|
-|独立模块读取失败|暂时无法加载参与者|原位重试，保留正文|
-|访问受限|当前账号无法查看此内容|按实际策略切换账号或申请访问|
-|离线且有缓存|当前显示上次同步的版本|标同步时间和重新连接|
-|未知或不可透露|找不到或无法查看该对象|保留安全返回路径|
+|Collection loaded and no items ever created|No issues here yet|Show New issue only with permission|
+|Zero filtered results|No issues match these filters|Edit or clear filters|
+|All items handled|You're caught up on today's notifications|View completed items or finish quietly|
+|Independent module failed to load|Unable to load participants right now|Retry in place and keep the main content|
+|Access restricted|This account can't view this content|Switch accounts or request access as policy allows|
+|Offline with cached data|Showing the last synced version|Show sync time and offer to reconnect|
+|Unknown or undisclosable|This item couldn't be found or viewed|Keep a safe way back|
 
-首用可给小图形与一个主动作，筛选无结果优先保留输入和查询，局部错误不要代替全页。不得根据缺少字段推断集合为空、删除成功或对象一定存在。测试 0 条、404、部分响应和过期缓存四种输入。
+First use may warrant a small illustration and one primary action. Preserve input and query when filters return no matches. Keep local errors confined to their region. Never infer an empty collection, successful deletion, or an object's existence from missing fields. Test 0 items, a 404, a partial response, and stale cache.
 
 ## message
 
-> 范围决定位置，持续性决定载体。对象 + 结果 + 下一步。唯一恢复入口不可随提示消失。
+> Scope determines placement, persistence determines format. Object + outcome + next step. Keep the only recovery action available after messages disappear.
 
-先按范围与持续性选反馈。字段错误 ⇒ 贴字段。行级失败 ⇒ 原行原因与恢复。区域不可用 ⇒ 区域顶部提示。全局中断 ⇒ 页级横幅。必须先作决定 ⇒ 对话框。短时且可在页面复查的结果 ⇒ 轻提示或按钮文字变化。关键失败和唯一撤销入口不能只靠自动消失的消息。
+Choose feedback by scope and persistence. Field error ⇒ beside the field. Row failure ⇒ cause and recovery on that row. Region unavailable ⇒ notice at its top. Global interruption ⇒ page banner. Decision required first ⇒ dialog. Brief, recheckable result ⇒ toast or button label change. Never rely solely on an auto-dismissing message for a critical failure or the only undo action.
 
-- 内容 ≔ 哪个对象 + 发生什么 + 已保留什么 + 下一步。例如「发布未完成。草稿已保留，请重新上传 2 个附件」。错误技术细节可展开，避免暴露凭据、私密路径或未经处理的日志。
-- 重复失败按同一对象与原因合并。新成功只能清除同一操作的旧消息。弹出提示不抢焦点。关闭横幅后若原控制消失，焦点移向有关内容。
-- 复制 ⇒ 剪贴板成功才短暂显示「已复制」，失败提供手动选择。撤销 ⇒ 带对象和有效期，服务端恢复失败时保留错误。检查两个操作相继完成、窗口切走以及读屏只宣读一次。
+- Content ≔ object + what happened + what was preserved + next step. For example, “Publishing didn't finish. Your draft is saved. Upload 2 attachments again.” Make technical details expandable and keep credentials, private paths, and raw logs out.
+- Combine repeated failures by object and cause. A new success can clear only stale messages for the same operation. Keep pop-up notices from stealing focus. If dismissing a banner removes the focused control, move focus to related content.
+- Copy ⇒ briefly show “Copied” only after clipboard success. Offer manual selection on failure. Undo ⇒ identify the object and time limit. Keep errors visible if server restoration fails. Test two operations finishing in succession, switching windows, and hearing each result only once.
 
 ## async
 
-> 读按范围与代次，写按对象、版本和操作 ID。超时≔未知，先核对。迟到回执¬覆盖新稿。
+> Match reads by scope and generation, writes by object, version, and operation ID. Timeout ≔ unknown. Check first. Late acknowledgments ¬ overwrite newer drafts.
 
-`readKey ≔ actor + scope + query + sort + page + generation`。`writeKey ≔ actor + resourceID + expectedVersion + operationID`。是 UI 核对项，具体字段沿用现有协议。
+`readKey ≔ actor + scope + query + sort + page + generation`. `writeKey ≔ actor + resourceID + expectedVersion + operationID`. Treat these as UI checks and use the existing protocol's fields.
 
-1. 查询变化递增代次，比较完整键再接纳。A → B → A 时旧 A 与新 A 文本相同，代次不同。取消旧请求可省资源，仍需防迟到。
-2. 写入前保留确认过的基线值与编辑稿。发送中防双击，允许不冲突的输入。回执核对对象、版本和操作，旧成功仅更新对应基线，不能覆盖后续编辑。
-3. 拒绝 ⇒ 解释限制。校验失败 ⇒ 保留输入。冲突 ⇒ 展示当前与拟议值，重新应用前复核。超时 ⇒ 结果未知，先查任务或重新取数。重试遵循后端幂等契约。关闭弹窗 ≠ 取消远端任务。
-4. 服务器只确认排队 ⇒ 显示已排队。完成 ⇒ 同步列表、详情及计数。界面已切对象 ⇒ 更新正确对象的缓存，避免新页弹出无关结果。测双击、反序回包、断线后实际成功、编辑中权限撤销。
+1. Increment the generation on query changes. Compare the complete key before accepting results. In A → B → A, old and new A have the same text but different generations. Canceling old requests can save resources. Still guard against late responses.
+2. Before writing, retain the confirmed baseline and draft. Prevent double submission while sending and allow unrelated input. Match acknowledgments to the object, version, and operation. A stale success updates only its matching baseline and leaves later edits intact.
+3. Rejected ⇒ explain the restriction. Validation failure ⇒ preserve input. Conflict ⇒ show current and proposed values for review before reapplying. Timeout ⇒ outcome unknown. Check the job or refetch first. Follow the backend's idempotency contract for retries. Closing a dialog ≠ canceling a remote task.
+4. Server confirms queueing only ⇒ show queued. Completion ⇒ synchronize list, details, and counts. User switched objects ⇒ update the correct object's cache and avoid unrelated notices on the new page. Test double-clicks, reversed responses, success despite disconnection, and permission revocation during editing.
 
 ## batch
 
-> 执行集合 ≔ 成功 + 失败 + 跳过 + 处理中 + 待核实，互斥计数。仅重试明确失败项。
+> Execution set ≔ succeeded + failed + skipped + processing + unverified, with mutually exclusive counts. Retry only confirmed failures.
 
-执行集合 S ≔ 确认时可识别的已选目标，扣除手动排除项。显示作用范围、数量、操作和后果。无法固定全部匹配结果时只对明确 ID 执行。用户确认后不追加新对象。
+Execution set S ≔ selected targets identifiable at confirmation, minus manual exclusions. Show scope, count, action, and consequences. If all matches cannot be frozen, act only on explicit IDs. Never add objects after confirmation.
 
-- 分区 ≔ 已确认成功 + 明确失败 + 已跳过 + 仍在处理 + 待核实。每个 ID 恰属一组，数量和 = |S|。缺少回执属于待核实，不能计为失败或成功。显示「12 项中成功 8、失败 2、跳过 1、待核实 1」。
-- 成功项更新并移出重试集。失败项保留原因和勾选，入口写「重试失败的 2 项」。跳过列出无权限或版本变化。待核实单列「检查状态」。重试前重验目标与权限。行因筛选消失 ⇒ 总结仍可查。
-- 保持当前阅读位置，结果条按需展开到失败行。取消未发出的余项时保留已完成事实。键盘在动作消失后回到结果标题或下一可操作行。
-- 验部分回执重复、同一行重试与旧批次迟到、取消时最新一项刚好成功。不能把收到了整批响应读作每一项成功。
+- Partition ≔ confirmed success + confirmed failure + skipped + still processing + unverified. Each ID belongs to exactly one group. Counts sum to |S|. Missing acknowledgments stay unverified and contribute to neither success nor failure. Show “8 of 12 succeeded, 2 failed, 1 skipped, 1 unverified.”
+- Update successful items and remove them from the retry set. Keep failed items checked with reasons and offer “Retry 2 failed items.” Explain skips such as missing permission or version changes. Offer “Check status” separately for unverified items. Recheck targets and permissions before retrying. Rows filtered out ⇒ keep the summary accessible.
+- Preserve the reading position. Let the result bar expand to reveal failed rows. Canceling unsent work preserves completed outcomes. If the active control disappears, return keyboard focus to the results heading or next actionable row.
+- Test duplicate partial acknowledgments, a row retry racing a late response from the old batch, and the latest item succeeding just as cancellation occurs. Receipt of a batch response alone cannot establish success for every item.

@@ -1,37 +1,37 @@
-# 筛选、搜索与结果
+# Filtering, search and results
 
 ## filter
 
-> 草稿≠已应用条件。列表、计数、勾选共用查询。改条件保留分组和原文。语法错误¬批改旧结果。
+> Draft ≠ applied filters. Rows, counts and checks share one query. Preserve grouping and source text. Syntax error ⇒ ¬ bulk edits on stale results.
 
-- [G] 仓库议题页和议题面板支持 AND、OR、括号分组，条件间空格默认按 AND 处理。输入时可提示限定符、候选值和错误。[议题筛选](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests)
-- 列表上方左放预设菜单，查询框占余宽。表头放状态、负责人、标签与排序。已应用查询 ≔ 列表、数量和菜单勾选共同读取的条件。编辑草稿只改输入框，Enter 或应用后回第一页，排序独立保留。
-- 菜单修改单个条件 ⇒ 保留其余原文、引号和分组。复杂表达式无法无损改写 ⇒ 定位原文供编辑。错误就地指出位置，保留上次结果并标明对应条件，禁用对旧结果的批量动作。
-- 窄屏合并次要入口为「筛选 · 3」，面板显示待应用条件，Esc 放弃本次修改。清除筛选 ≡ 当前仓库范围。验「甲或乙」分组外再加负责人，结果中两类都受负责人约束。
+- [G] Repository issue pages and the issues dashboard support AND, OR and parentheses. Spaces default to AND. Input can suggest qualifiers and values and flag errors. [Filter issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests)
+- Place presets above the list on the left. Let the query field fill the remaining width. Put state, assignee, label and sort in the header. Applied query ≔ conditions shared by rows, counts and menu checkmarks. Draft edits affect only the field. Enter or Apply resets to page one and preserves sort separately.
+- Change one condition from a menu ⇒ preserve all other text, quotes and grouping. Complex expression cannot be rewritten losslessly ⇒ select the source for editing. Pinpoint syntax errors inline. Keep previous results labeled with their query and disable bulk actions on them.
+- On narrow screens, combine secondary controls into “Filters · 3”. Show pending conditions in the panel. Esc discards this edit. Clear filters ≡ current repository scope. Add an assignee outside “(A OR B)” and verify it constrains both alternatives.
 
 ## search
 
-> 范围 + 词串 + 类型 → 结果。扩大范围要明确。账号切换⇒撤销旧建议与缓存。
+> Scope + terms + type → results. Require explicit scope expansion. Account switch ⇒ invalidate old suggestions and cache.
 
-- [G] GitHub 页顶搜索可限定当前仓库、组织或扩至全站，提交查询可进入完整结果页。[搜索范围](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github)
-- 全局搜索放应用顶栏，列表内搜索贴近对应表头。展开时放大输入区，前置范围按钮，尾部清空与退出分开。跨范围同名对象显示完整归属路径。「在当前仓库搜索」与「在全站搜索」写出目标，扩大范围需显式选择。
-- 快捷键只在非编辑区且无模态层、无组字时生效。打开后聚焦输入，允许原生选取粘贴。关闭后焦点回到触发器。窄屏铺满可用宽度，软键盘弹出时保留范围、输入和返回。
-- 提交时固定范围、词串与类型，后退可恢复。切换账号 ⇒ 清掉旧建议与缓存，按新权限重查。验同一词在两个仓库分别搜索，迟到的旧响应不能改写新标题、数量或结果。
+- [G] GitHub's header search can target the current repository, organization or all of GitHub. Submitting opens full results. [Search scope](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github)
+- Put global search in the app header and local search near its list header. Expand the field on open. Lead with scope and separate Clear from Close at the end. Show full ownership paths for names shared across scopes. Label destinations “Search this repository” and “Search all of GitHub”. Require explicit expansion.
+- Enable shortcuts only outside editors, modals and IME composition. Focus the field on open and support native selection and paste. Restore focus to the trigger on close. On narrow screens, use available width and keep scope, input and Back visible above the virtual keyboard.
+- Capture scope, terms and type on submit for Back navigation. Account switch ⇒ discard old suggestions and caches, then query under new permissions. Search the same term in two repositories. A late response must never rewrite the new title, count or results.
 
 ## suggest
 
-> 组字⇒IME 优先。仅当前会话最新响应可见。方向键选项，Enter 确认，Esc 先收建议。
+> Composition ⇒ IME first. Show only the current session's latest response. Arrows select, Enter confirms, Esc dismisses suggestions first.
 
-- [G] GitHub 搜索建议按类别展示近期搜索与可访问对象，选择具体对象可直达其页面。[建议与补全](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github)
-- 输入框下沿对齐浮层，按动作分组。行首类型图标，中间高亮命中片段，右注「跳转」「补全」或「搜索」。补全只替换光标所在词段，保留后文。窄屏长路径折行，当前项滚入可视区。
-- 组合框保持输入焦点，方向键切换活动项，读出名称和位置。Enter 有活动项 ⇒ 执行该项，否则提交原查询。Esc 先收建议。输入法组字期间由输入法接管方向键、回车与退出，结束后按最终文本仅请求一次。
-- 输入或范围改变、面板关闭 ⇒ 立即使旧请求失效，清除旧活动项。仅接纳当前会话最新序号的回包。加载、无建议、出错均为不可选提示。验甲 → 乙 → 甲乱序返回与关闭后迟到，旧项不能复现或被误选。
+- [G] GitHub groups recent searches and accessible objects by category. Selecting an object opens its page directly. [Suggestions and completion](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github)
+- Align the popup below the input and group by action. Each row has a type icon, highlighted match and trailing “Jump”, “Complete” or “Search”. Completion replaces only the token at the caret and preserves following text. On narrow screens, wrap long paths and scroll the active item into view.
+- Keep combobox focus in the input. Arrows change the active option and announce its name and position. Active option + Enter ⇒ run it. Otherwise submit the original query. Esc dismisses suggestions first. During composition, give arrows, Enter and Esc to the IME. Request once with the final text.
+- Input or scope change or panel close ⇒ invalidate requests and clear the active option immediately. Accept only the latest sequence number for the current session. Loading, no suggestions and errors are nonselectable messages. Test out-of-order A → B → A and late arrivals after close. Stale options must never reappear or be selected.
 
 ## results
 
-> 类型决定布局与可用筛选。代码搜索¬排序。失效条件显式清除，返回复原位置。
+> Type determines layout and filters. Code search ⇒ ¬ sorting. Disclose removed filters. Back restores position.
 
-- [G] [结果筛选](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github)按类型提供语言等条件。[GitHub 代码搜索不支持排序](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/sorting-search-results)。
-- 左栏列对象类型 + 数量，选中项用侧边色条与加粗文字。下方只列当前类型可用的筛选项。右侧顶行显示范围、命中数量和可用排序。切到代码 ⇒ 移除旧排序条件和入口。窄屏 ⇒ 类型选择与筛选按钮置顶，条件面板关闭后回到原按钮。
-- 仓库行突出所有者与名称，次行描述，末行语言、收藏数与更新时间。议题行突出状态、标题与来源编号。代码命中按文件聚合，路径链接在上，等宽片段带行号，命中加背景和字重，横滚限于片段。
-- 类型或条件改变 ⇒ 回首页，标明已移除的不兼容条件。分页去重，后退还原页码、位置与焦点。总数未知显示已加载数。无匹配给移除条件，权限受限说明可见范围，网络失败原位重试，三者文案分开。
+- [G] [Results filters](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/about-searching-on-github) such as language depend on type. [GitHub code search does not support sorting](https://docs.github.com/en/search-github/getting-started-with-searching-on-github/sorting-search-results).
+- List types + counts on the left. Mark selection with a side stripe and bold text. Below, show only applicable filters. Top right ≔ scope, hit count and available sort options. Switch to code ⇒ remove previous sort and control. Narrow screens ⇒ move the type picker and Filters button to the top. Return focus to the button on panel close.
+- Repository row ≔ prominent owner and name, then description, then language, stars and update time. Emphasize state, title and source number for issues. Group code hits by file. Put a path link above monospaced, numbered snippets. Highlight matches with fill and weight. Limit horizontal scrolling to the snippet.
+- Type or filter change ⇒ return to page one and identify incompatible filters removed. Deduplicate across pages. Back restores page, position and focus. Unknown total ⇒ show loaded count. Distinguish no matches (offer filter removal), restricted access (explain visibility) and network failure (retry in place).

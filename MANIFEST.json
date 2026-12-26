@@ -127,23 +127,23 @@
     },
     {
       "path": "github-ui/SKILL.md",
-      "bytes": 6000,
-      "sha256": "fee29de2dd9c849d1820576985f98ab367bf88a959cc49a97e841843438b8bb6"
+      "bytes": 6798,
+      "sha256": "fdfb92252f25ea29122306ad0968e609e9a0a5f641ddec54a3c4b4e5c391c940"
     },
     {
       "path": "github-ui/agents/openai.yaml",
-      "bytes": 285,
-      "sha256": "19e0e91dc66b1a8434f03eb827530ddd9aaaba7f047b618f9886eae8c0d3559b"
+      "bytes": 279,
+      "sha256": "0108600ec7506f29bb247cdcd7d8ede8a7917afb0f4b1af058088468f504b7ec"
     },
     {
       "path": "github-ui/assets/issues.html",
-      "bytes": 13541,
-      "sha256": "3a2a8c1a80e056ac7a91e9de0f0f53169668bc95188f666735f47db5546e1759"
+      "bytes": 13543,
+      "sha256": "233c6220c1d829f995bb809f5d357136a7f4e09d1647aa99ad22b876f0f6727b"
     },
     {
       "path": "github-ui/assets/issues.js",
-      "bytes": 9394,
-      "sha256": "ea360de7f350abdf27faaff63530ad5045d5aecbd18dedc25d2bc5f925c19b13"
+      "bytes": 9504,
+      "sha256": "30db4f3b975fa99dcaeee66bfd0d0601f293ad56dbb785257a5324a4f2165bc6"
     },
     {
       "path": "github-ui/assets/primer-LICENSE.txt",
@@ -157,118 +157,118 @@
     },
     {
       "path": "github-ui/references/access.md",
-      "bytes": 6125,
-      "sha256": "b7dedd55b52370830bae4363d35d351824e823bcb83be6181e1f8a55379e2e49"
+      "bytes": 7586,
+      "sha256": "decc75a87130db6aaa563b520b3c3efac389b10a4b50e8999b4e35d6265866dd"
     },
     {
       "path": "github-ui/references/actions.md",
-      "bytes": 4402,
-      "sha256": "f768cbaadd790af37eab70e795c5ccc59569e322ee9277e39353740dc760f53f"
+      "bytes": 5383,
+      "sha256": "d398ea707c56ba0b3e8e2ae66c2645d3221e49878d15f03029082e10548025e2"
     },
     {
       "path": "github-ui/references/audit.md",
-      "bytes": 5584,
-      "sha256": "74a621bc9ea4d69f8415b86056983d23dc87ae92aa0488bad7fcd12aab8806dc"
+      "bytes": 7116,
+      "sha256": "678b1750dd2b9322c600445c01708c85cefc9701afd3486440d0336b4339434a"
     },
     {
       "path": "github-ui/references/brief.md",
-      "bytes": 5858,
-      "sha256": "49c25f3e6119c0f24aee5655671e2d73d7dcf15d2f0e417f834943f0c07290d1"
+      "bytes": 7106,
+      "sha256": "a250145ebfdb67e8e297c89134bcd9702778f6370bf3227f65914df835f9cd3d"
     },
     {
       "path": "github-ui/references/charts.md",
-      "bytes": 1852,
-      "sha256": "63350f6502f110bd61859db565469a3b617722522fec7ca714c139d846de6786"
+      "bytes": 2443,
+      "sha256": "68b06cbe90dfc92a5e14f6e388c11631c62ccfb356edcdfcec8f76d304050716"
     },
     {
       "path": "github-ui/references/code.md",
-      "bytes": 4338,
-      "sha256": "cd02afd3af5914d17dd34540d136266aefba7561cee5291caa91cf58754d5510"
+      "bytes": 5358,
+      "sha256": "8079918d81aa80838eed68e03cc1a77dfb7b34512bfc96b190a363e80868bfc4"
     },
     {
       "path": "github-ui/references/color.md",
-      "bytes": 5469,
-      "sha256": "fed4090cc020578a60478c463533371a85dcbba9fff0f5f164e1dbbf16fc07bf"
+      "bytes": 6457,
+      "sha256": "e53fece14f603af224563e684846ef8d97501898de6e4fa0fcc68356a289c311"
     },
     {
       "path": "github-ui/references/community.md",
-      "bytes": 4629,
-      "sha256": "3be6d4a1877e83c85d47c8a13a8eb99f81fb90e1d7eb57808c69dc11bfd05abd"
+      "bytes": 5744,
+      "sha256": "14822450ceb118e75bd890134c8b04b04c835071009fd931598ef2c580435300"
     },
     {
       "path": "github-ui/references/content.md",
-      "bytes": 5892,
-      "sha256": "ea01d43f456651f6784cb363ea5658d5fee16cadd787acabb73f51a1ffdef008"
+      "bytes": 7202,
+      "sha256": "5c3ba73d1c85089c8d443b1fdbb9b6e0aef6c29d6d7a6fc21dc558186c5badbc"
     },
     {
       "path": "github-ui/references/controls.md",
-      "bytes": 7481,
-      "sha256": "ea93399cf18d71067c45b1f569121816bfb01eb8513b303689b1cb49e4cd41cf"
+      "bytes": 9281,
+      "sha256": "fcce57c1ce425f660b2c50fab3da91bad1ae4895a7eba4412cc2e3bab8f89414"
     },
     {
       "path": "github-ui/references/feedback.md",
-      "bytes": 6038,
-      "sha256": "002baf5f8216e45621317a04effc3843a7c45427a3646ce0f908940d2f3fe749"
+      "bytes": 7398,
+      "sha256": "094ad8d009745ea7b9e8c2908e647f075cf0c7b1dbb13363389c15fc8ab1cf59"
     },
     {
       "path": "github-ui/references/inbox.md",
-      "bytes": 2495,
-      "sha256": "96172b29f76d45e713c9ffbe819919c91d524ecb8dbe74828b343e1d9fe38765"
+      "bytes": 2814,
+      "sha256": "753543353bfc03f6a4c1deadb41f45123b7713e05c77865d8c0f70b9c3258b58"
     },
     {
       "path": "github-ui/references/issues.md",
-      "bytes": 5793,
-      "sha256": "b9717c5acedc5482ec03ce224ae03fe30040c03280c1a6a6277d67150c6866af"
+      "bytes": 6780,
+      "sha256": "c00f9e9a0551370e938bd7105d5ddfdfe252619ac440097213e47af8a637c6a3"
     },
     {
       "path": "github-ui/references/layout.md",
-      "bytes": 5713,
-      "sha256": "b7e6ef1c68f3be5b800c04d372394926fc200819aa09ac961a6c2595861cca53"
+      "bytes": 6520,
+      "sha256": "f2e3c25f07b6cf9c71ba1616516ef4f6c034a3641db4936f9807b43e78fb8091"
     },
     {
       "path": "github-ui/references/motion.md",
-      "bytes": 4561,
-      "sha256": "ff992e3b6faf64670a185a9df6f393800b3122b99451aa880f2e43ac929d7b7f"
+      "bytes": 5469,
+      "sha256": "0ea5e06f71802671a4d2cfa3508b9dfcb67fbe7577a21ed741aaae4b00c57fd0"
     },
     {
       "path": "github-ui/references/platform.md",
-      "bytes": 6127,
-      "sha256": "3a7d500e3fa3bc86208e2664457fa4d78428917e54f2b155b5166ff36a20d5c0"
+      "bytes": 7020,
+      "sha256": "840f78328bc6ed9c39e1bec46cdd5fbab48f9b9fab01c33c6c904d0fc8b29292"
     },
     {
       "path": "github-ui/references/projects.md",
-      "bytes": 4622,
-      "sha256": "f3cef1df133a1c58a686063d32b4cfa9deec3265ec9f562cdb9b280491d33165"
+      "bytes": 5363,
+      "sha256": "715862d341a297b5fe5adedc85eb2b62ec1d27366b960c646a83bc1fe7ff5567"
     },
     {
       "path": "github-ui/references/query.md",
-      "bytes": 4765,
-      "sha256": "860ab72e9571ca71a39f5a7e3dc5c239c48a125d815c532ec4791c65f382183b"
+      "bytes": 5418,
+      "sha256": "43caa5a17f2e71ac509c98c5e6085f5d04eb99d7fb139c4903c5b876ea737ead"
     },
     {
       "path": "github-ui/references/release.md",
-      "bytes": 4001,
-      "sha256": "90a68f26213dff5e8b10ee0079f7c246e3766aef26168a52cab75af7f5e38667"
+      "bytes": 4354,
+      "sha256": "722ba675fc576940b3a6a8412bce3a5ab6babcc69e4b5eab493f453414c243ed"
     },
     {
       "path": "github-ui/references/review.md",
-      "bytes": 5614,
-      "sha256": "81ce6431388c2737d4467331316c253a1bdf682084ba39e1a08b024cc442940c"
+      "bytes": 6639,
+      "sha256": "6e784ac42969cd19f3a19ca4aca7c074f6cba73b6ea716d8d58052a38f986449"
     },
     {
       "path": "github-ui/references/settings.md",
-      "bytes": 3689,
-      "sha256": "456f651a5b1f07fe01b43c135e1aea052c7689d674fde062afd909e66b3b1b9b"
+      "bytes": 4332,
+      "sha256": "58b3c6378becd7168a99293d82de24d2aa5280200ca8c1b21ed970d9edf4d929"
     },
     {
       "path": "github-ui/references/surfaces.md",
-      "bytes": 4753,
-      "sha256": "c1678c7d55d79bbba093df4f35f489eb062a204d963b62d85d145e3424396fe3"
+      "bytes": 5559,
+      "sha256": "ac86306ca2f3e6cc7119f2f7197462fcda61efb41ce140154ab0b113f72e644f"
     },
     {
       "path": "github-ui/references/visual.md",
-      "bytes": 5941,
-      "sha256": "fd8825921264d2d68d114460911dcb04d9f94cef417e61ac328665a793c59f7a"
+      "bytes": 6749,
+      "sha256": "55fd97302794959591a0206966134b9362746b23e9dbd79836aa0c667ffac7d2"
     },
     {
       "path": "github-ui/scripts/contrast.py",

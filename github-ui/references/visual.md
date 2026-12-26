@@ -1,58 +1,58 @@
-# 字体、表面与识别
+# Typography, surfaces and identity
 
 ## type
 
-> 标题约 20–32，界面 14，长文 16，元数据 12，代码 13。按真实字形与字号缩放验行盒。
+> Titles ≈ 20–32, UI 14, prose 16, metadata 12, code 13. Check line boxes with actual glyphs and text scaling.
 
-[G] [Primer 字体](https://primer.style/product/getting-started/foundations/typography/)用相对字号和无单位行高。[字阶](https://primer.style/product/primitives/typography/)以根字号 16px 折算如下。按信息角色选取，字号与文档标题级别分开。
+[G] [Primer typography](https://primer.style/product/getting-started/foundations/typography/) uses relative font sizes and unitless line heights. The [type scale](https://primer.style/product/primitives/typography/) below assumes a 16px root. Choose by information role, independently of document heading level.
 
-|角色|字号与行高|适配|
+|Role|Size × line height, weight|Use|
 |---|---|---|
-|title large|32 × 1.5，600|对象名称或大标题，编号降权重|
-|title medium|20 × 1.625，600|区段与次级页标题|
-|body large|16 × 1.5|长文、讨论正文|
-|body medium|14 × 1.5|工具、表格、常规文字|
-|body small|12 × 1.625|时间、作者、补充信息|
-|codeBlock|13，等宽|差异、源文件、日志|
+|title large|32 × 1.5, 600|Object name or main heading, with a muted number|
+|title medium|20 × 1.625, 600|Section or secondary page heading|
+|body large|16 × 1.5|Long text and discussion bodies|
+|body medium|14 × 1.5|Tools, tables and ordinary text|
+|body small|12 × 1.625|Time, author and supplementary details|
+|codeBlock|13, monospace|Diffs, source and logs|
 
-- 界面使用宿主系统无衬线。正文与元数据靠字重和间距区分。摘要链接默认清晰，技术标识符用等宽，中文缺字交给可读回退。计时器采用等宽数字，计数增加不挤掉动作。不要把整页改成代码字体。
-- 文字与图标光学居中，复合行按首行对齐。先用「合并请求 #1024 · v2.1.0-rc.12」「构建失败」「ffi」「漢🙂」量行盒。字号上调后按钮、标记、表头自然增高。截断前确保识别对象的差异仍可见。
+- Use the host system sans serif for the UI. Separate body and metadata by weight and spacing. Make summary links evident by default, use monospace for technical identifiers and provide legible fallbacks for missing Chinese glyphs. Use tabular figures for timers. Keep actions visible as counts grow. Avoid page-wide monospace.
+- Optically center icons with text and align compound rows to the first line. Measure line boxes with “Merge request #1024 · v2.1.0-rc.12”, “Build failed”, “ffi” and a Han character (U+6F22) followed by 🙂. Let buttons, badges and headers grow with font size. Keep distinguishing details visible when truncating.
 
 ## surface
 
-> 同类内容共面 + 细线内分隔。圆角约 3/6/12。投影留给浮层。焦点不可裁。
+> Group related content on one surface with thin dividers. Radii ≈ 3/6/12. Reserve shadows for overlays. Never clip focus.
 
-[G] [尺寸变量](https://primer.style/product/primitives/size/)的小、中、大圆角为 3、6、12px，默认 medium，full 用于完全圆形或胶囊。以下为组合建议。
+[G] [Size tokens](https://primer.style/product/primitives/size/) give small, medium and large radii of 3, 6 and 12px. The default is medium. Use full for circles or pills. The following combinations are suggestions.
 
-- 画布连续，页头或表头用弱底。内容同属一组 ⇒ 一圈 1px 细线 + 同一外圆角，内部用直线。密集列表不逐行悬浮。表头浅底与外框相接，首尾裁角而焦点环不可裁。组间可只留白。
-- 小内联代码 ≈ 3，常规按钮、输入框、文件列表 ≈ 6，较大对话框 ≈ 12。计数与短状态可全圆角。避免标题、每个按钮、长文本都包胶囊。嵌套内框随内距缩小。
-- 只有遮盖其他内容的层需要明显投影。优先用宿主浮层令牌，保留轮廓和背景差。悬停行改背景，禁止抬升导致阅读基线抖动。危险区细边界即可，避免整块高饱和底。
-- 缩小预览，第一眼应是对象标题和可操作项，随后才是容器。每条线能解释在分隔哪两个范围。遮住品牌后仍能通过导航标记、表头、行密度与状态读出结构。
+- Keep the canvas continuous and tint page or table headers lightly. Related content ⇒ one 1px outline with shared outer corners and straight internal dividers. Keep dense rows flat. Join the header fill to the frame. Clip outer corners while preserving focus rings. Whitespace alone can separate groups.
+- Inline code ≈ 3, regular buttons, inputs and file lists ≈ 6, large dialogs ≈ 12. Fully round counts and brief states where useful. Avoid pills around headings, every button or long text. Reduce nested radii according to inset.
+- Use prominent shadows only for layers overlapping content. Prefer host overlay tokens with distinct outlines and fills. Tint hovered rows without shifting the reading baseline. Use a fine boundary for danger zones and avoid saturated full-area fills.
+- Zoom out. Object titles and actions should register before containers. Identify exactly what each line separates. With branding hidden, navigation markers, headers, row density and states should still reveal the structure.
 
 ## icons
 
-> 语义 → 宿主图标或 Octicons → 光学对齐。装饰隐藏，图标按钮命名。图形尺寸≠热区。
+> Meaning → host icon or Octicon → optical alignment. Hide decoration and name icon buttons. Graphic size ≠ hit area.
 
-[G] [Octicons](https://primer.style/octicons/) 是 GitHub 的图标集。[图标指南](https://primer.style/product/getting-started/foundations/icons/)区分装饰图形和携带信息的图形。项目已有相同语义图标时沿用，精确指定 Octicons 时查目标资源实际存在的名称、尺寸、许可与导出。
+[G] [Octicons](https://primer.style/octicons/) is GitHub's icon set. The [icon guidelines](https://primer.style/product/getting-started/foundations/icons/) distinguish decorative and informative graphics. Reuse matching project icons. When Octicons are required, verify names, sizes, licenses and exports in the target assets.
 
-- 推荐起点 ≈ 16px 配常规行，较大图标 ≈ 24px。尽量用对应光学尺寸的路径，保留原始填充或描边规则。不同图形装入相同槽位，对准视觉中心。小图标检查 1× 与非整数缩放。
-- 建议语义词典 ≔ 代码文件用文件或代码，标签用吊牌，比较用两端分支，合并用汇合，复制用叠页，展开用折角，外链只标真实外部目标。加减号表示差异时另有行语义。方向性箭头按阅读方向处理，代码图形不随意镜像。
-- 装饰 SVG 从辅助树隐藏且不聚焦。图标独占按钮 ⇒ 给按钮完整动作名，避免重复朗读。只靠图标显示状态 ⇒ 加可读状态名，必要时显示文字。图形 16 不代表热区 16。核查高对比模式、禁用、键盘和触屏。
+- Start at ≈ 16px for regular rows and ≈ 24px for larger icons. Use paths drawn for the optical size and preserve original fill or stroke rules. Fit different shapes into equal slots and align visual centers. Check small icons at 1× and fractional scales.
+- Suggested mapping ≔ file or code for source files, tag for labels, two branch tips for comparison, converging branches for merge, overlapping pages for copy, chevron for expansion and external-link marks only for external destinations. Pair diff signs with row semantics. Adapt directional arrows to reading direction. Avoid arbitrary mirroring of code symbols.
+- Hide decorative SVGs from the accessibility tree and focus order. Icon-only button ⇒ name the full action once on the button. Icon-only state ⇒ add an accessible name and visible text if needed. A 16px graphic does not imply a 16px target. Check high contrast, disabled states, keyboard and touch.
 
 ## labels
 
-> 分类≠状态≠计数≠筛选条件。交互项有明确行为。数量未知≠0。自定义颜色重算对比。
+> Category ≠ state ≠ count ≠ filter. Make interactive behavior clear. Unknown count ≠ 0. Recheck contrast for custom colors.
 
-- 分类 Label ≔ 短名词，可用分类色。计数 CounterLabel ≔ 相邻对象的数量，弱底、紧凑、数字对齐。StateLabel ≔ 状态图形 + 独立可读文字。可移除筛选 Token ≔ 条件 + 带名称的移除按钮。几种同为圆角小块，语义不同。
-- 标签与标题同行时自然折行，标签过多优先保留关键两三个，其余用「另有 4 个标签」展开。若点击改变筛选，使用按钮，打开固定目标用链接。纯类别不显示手形，不进 Tab 顺序。
-- 未知计数 ≠ 0。计数来自当前范围时标明范围，跨页总量与本页量区分。上限缩写只用于展示，能取到原值时给完整值。快速变化不逐个打断读屏。
-- 自定义颜色按合成背景重新选深浅字，不能稳定达标 ⇒ 中性底 + 色点 + 明文。用同色不同名、空分类、超长中文、999 → 1,000、私有计数不可见测试。次要标签让位于标题与关键结果。
+- Label ≔ short category noun, optionally color-coded. CounterLabel ≔ adjacent object's count with subtle fill, compact spacing and aligned digits. StateLabel ≔ icon + self-contained state text. Removable Token ≔ condition + named remove button. Similar rounded shapes have distinct semantics.
+- Wrap labels naturally beside titles. Prioritize two or three key labels and expand the rest via “4 more labels”. Use buttons to filter and links for fixed destinations. Static categories get no pointer cursor or tab stop.
+- Unknown count ≠ 0. Identify scope and distinguish page counts from totals. Cap or abbreviate for display only. Expose the full value when available. Avoid interrupting screen readers for every rapid update.
+- Choose light or dark text against the composited custom background. Unreliable contrast ⇒ neutral fill + color dot + explicit text. Test same color with different names, empty categories, long Chinese labels, 999 → 1,000 and hidden private counts. Prioritize titles and key results over secondary labels.
 
 ## avatar
 
-> 身份 + 显示名 + 类型 → 头像与稳定占位。重名补账号，叠放热区不抢焦点。
+> Identity + display name + type → avatar and stable placeholder. Disambiguate with handles. Stacked targets must preserve focus.
 
-- 人员头像固定尺寸和占位，建议列表 20–24、讨论 32–40、资料页按空间放大。圆形适合个人，组织可用有圆角的方形。机器人、团队、外部参与者要有明确类型标签，不靠轮廓推断身份。
-- 头像与名字同一链接 ⇒ 只读一次姓名。单独头像按钮命名「查看林秋的资料」。重名补账号与所属组织。头像加载失败保留尺寸和稳定替代标记。授权不足时不补真实姓名。
-- 多人堆叠保持少量可辨对象，额外数量按钮展开完整列表。叠放图像不等于可相互覆盖的热区。键盘可独立访问人员选择与移除，焦点不会藏到相邻头像下。
-- 点击打开资料卡时先展示身份、关系和当前对象内的动作。悬停卡可移入、可关闭，触屏有明确入口。试加载迟到、同名成员、移除最后一人和指派权限变化。
+- Reserve fixed avatar space. Suggested sizes are 20–24 for lists, 32–40 for discussions and larger as space allows on profiles. Use circles for people and optionally rounded squares for organizations. Label bots, teams and external participants explicitly. Shape alone cannot establish identity.
+- Avatar and name in one link ⇒ announce the name once. Name a standalone button “View Lin Qiu's profile”. Add handle and organization for duplicate names. Keep size and a stable fallback on image failure. Never add real names without permission.
+- Stack only a few recognizable people. Let an overflow count button open the full list. Overlapping images still need separate hit areas. Make selection and removal independently keyboard accessible. Keep focus visible above neighboring avatars.
+- On profile card open, lead with identity, relationship and actions for the current object. Allow pointer entry and dismissal on hover cards and provide an explicit touch trigger. Test late loading, duplicate names, removing the last person and changes in assignment permissions.

@@ -1,17 +1,17 @@
-# 贡献日历与趋势图
+# Contribution calendars and trend charts
 
 ## activity
 
-> 日期 × 计数 → 周列日行 + 强度图例 + 焦点读数。缺测≠零。窄屏局部滚动。
+> Date × count → week columns, day rows + intensity legend + values on focus. Missing ≠ zero. Limit scrolling to the calendar on narrow screens.
 
-- [G] [贡献日历](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/viewing-contributions-on-your-profile)点击方格查看单日活动，选起点后按住 Shift 点击终点可选区间，最长展示一个月。
-- 图头 ≔ 统计范围 + 贡献总数 + 年份选择。横轴按周，纵轴为星期，月名对齐对应周。方格边长 ≈ 10px，间隙 ≈ 3px，零值用中性底，正值用四级递深绿色，图下注明少到多，缺数据用独立纹理。
-- 焦点与悬停都显示完整日期和次数。Tab 一次进入，左右移周、上下移日，回车选中并更新下方明细。窄屏仅日历横滚，聚焦格自动进入视口。用跨年、闰日与空白占位检查日期连续、焦点可见、日计数与明细相符。
+- [G] On the [contribution calendar](https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/viewing-contributions-on-your-profile), select a cell to view a day's activity. Select a start date and Shift-click the end date for a range of up to one month.
+- Header ≔ reporting period + total contributions + year selector. Plot weeks horizontally and weekdays vertically. Align month names with their weeks. Use ≈10px squares with ≈3px gaps, a neutral fill for zero, four progressively darker greens for positive counts, and a distinct texture for missing data. Label the scale from “Less” to “More” below.
+- Show full dates and counts on focus and hover. Tab once to enter, move left/right by week and up/down by day, and press Enter to select and update details below. On narrow screens, scroll only the calendar horizontally and bring focused cells into view. Check year boundaries, leap days, and blank placeholders for date continuity, visible focus, and agreement between daily totals and details.
 
 ## series
 
-> 指标 + 单位 + 范围 → 颜色与线型双编码 + 实值。缺测断线，柱图显零基线，提供等价表。
+> Metric + unit + range → encode series by color and line style + show actual values. Break lines at gaps, show a zero baseline for bars, and offer an equivalent table.
 
-- [G] [Primer 数据可视化](https://primer.style/product/ui-patterns/data-visualization/)规定折线宽 2px，首条实线，其余线型各异。建议最多五条折线。坐标轴标签对背景的对比度至少 4.5∶1，轴线至少 3∶1。
-- 图头放指标名、单位与日期范围，图例用线型样本 + 系列名，多系列未直接标注 ⇒ 图例常驻。点数过密先减少刻度标签，≡真实采样点。零值落零线，缺测处断线。柱图从零起，含负值时显出零基线。
-- 悬停或键盘移动沿时间轴显示竖向参考线与同日各值，窄屏读数放图下。提供可切换的等价数据表。用灰度和高对比度复查交叉线仍可区分，逐项核对筛选前后单位、日期、表格值和提示读数。
+- [G] [Primer data visualization](https://primer.style/product/ui-patterns/data-visualization/) specifies 2px lines, a solid first line, and distinct styles for the rest. It recommends at most five lines. Axis labels need ≥4.5∶1 contrast against the background and axis lines ≥3∶1.
+- Show the metric name, unit, and date range in the header. Pair each series name with its line sample. Multiple series without direct labels ⇒ keep the legend visible. For dense data, reduce tick labels first, ≡ actual samples. Plot zeros on the baseline and break lines at missing values. Start bars at zero and show the zero baseline for negative values.
+- On hover or keyboard movement along the time axis, show a vertical guide and all values for that date. Place readings below the chart on narrow screens. Allow switching to an equivalent data table. Check that intersecting lines remain distinct in grayscale and high contrast. Compare units, dates, table values, and tooltip readings before and after filtering.

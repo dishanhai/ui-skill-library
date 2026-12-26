@@ -1,57 +1,57 @@
-# 可访问性与验算
+# Accessibility checks
 
 ## contrast
 
-> 实际前景 × 合成底色 × 各控件态 → 普通字≥4.5∶1，大字和必要非文本通常≥3∶1。判定前不舍入。
+> Actual foreground × composited background × control state → normal text ≥4.5∶1, large text and essential non-text cues generally ≥3∶1. Compare before rounding.
 
-[W] 按 [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) 核对常规文字 ≥4.5∶1，大字 ≥3∶1。大字通常指 18pt 常规或 14pt 粗体及等效字形。无法确认时按常规文字。标志、非活动组件及纯装饰等例外按原文，不能把辅助信息一律当禁用项。[非文本对比](https://www.w3.org/TR/WCAG22/#non-text-contrast)针对识别控件、状态或理解图形所需的视觉信息，通常与相邻颜色 ≥3∶1。
+[W] Check [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/#contrast-minimum) for normal text ≥4.5∶1 and large text ≥3∶1. Large text generally means 18pt regular, 14pt bold, or equivalent glyph sizes. When unsure, use the normal text threshold. Apply the standard's exceptions for logos, inactive components, and pure decoration as written. Supporting information still needs contrast. [Non-text contrast](https://www.w3.org/TR/WCAG22/#non-text-contrast) generally requires ≥3∶1 against adjacent colors for visual information needed to identify controls and states or understand graphics.
 
-- 先确认最终背景。混合、透明、渐变、图片和叠层按实际合成检查最差位置。常规、选中、悬停、按下、聚焦逐态取样。弱分隔线若是唯一的输入边界需加强。文本测原字色而非抗锯齿边缘。
-- 不透明 sRGB ≔ 通道归一化 c，c ≤ .04045 时线性值 c/12.92，否则 ((c+.055)/1.055)^2.4。亮度 L ≔ .2126R + .7152G + .0722B。比值 ≔ (较亮 L + .05)/(较暗 L + .05)。按未舍入结果判定，4.478 不能算通过 4.5。
-- 例 `python scripts/contrast.py '#f85149' '#212830'` ⇒ 4.4402∶1，普通小字未达标。用默认字色写错因，红叉作冗余提示，或换底再测。单次比值不能证明页面合规。
+- Establish the final background first. Check the worst point after blending, transparency, gradients, images, and overlays. Sample rest, selected, hover, pressed, and focused states. Strengthen faint dividers that serve as the only input boundary. Measure the specified text color before edge antialiasing.
+- Opaque sRGB ≔ normalize each channel to c. For c ≤ .04045 use c/12.92, otherwise ((c+.055)/1.055)^2.4. Luminance L ≔ .2126R + .7152G + .0722B. Ratio ≔ (lighter L + .05)/(darker L + .05). Compare the unrounded result. 4.478 falls short of 4.5.
+- Example `python scripts/contrast.py '#f85149' '#212830'` ⇒ 4.4402∶1, below the threshold for normal small text. Explain the error in the default text color with a red cross as a redundant cue, or change the background and retest. One ratio cannot establish page compliance.
 
 ## focus
 
-> 打开模态 → 记录来源 → 焦点入框且不出框 → 逐层退出 → 返原控件或相邻对象。焦点环全程可见。
+> Open a modal → remember its trigger → move focus inside and contain it → close one layer at a time → return to the trigger or a neighbor. Keep the focus ring visible throughout.
 
-[W] [焦点可见](https://www.w3.org/TR/WCAG22/#focus-visible)与[焦点不被完全遮挡](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum)分别看。实践目标是完整看到焦点与对象。
+[W] Check [Focus Visible](https://www.w3.org/TR/WCAG22/#focus-visible) and [Focus Not Obscured (Minimum)](https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum) separately. Aim to keep the entire focus indicator and object visible.
 
-- Tab 顺序随阅读和任务流程。当前页、选中、悬停不能替代键盘焦点。可用 2px 实线 + 2px 偏移起步，遇深浅混合底加反色隔层。复选框、头像、页码、代码行锚点也检。强制色下保留系统描边。
-- [模态实践](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) ⇒ 打开前记触发器。短表单聚焦首个合理输入，长说明聚焦可编程标题，高风险操作先落取消。焦点不出框，背景不可操作，始终有可见退出。嵌套层一次退一层。
-- 关闭 ⇒ 原按钮仍可用则归还，否则相邻行或结果标题。删除最后一行后不落空白文档。提交错误 ⇒ 关联提示与首错。展开、滚动与粘顶要为焦点预留空间。指针点按后仍可切回键盘。
+- Follow reading and task order with Tab. Distinguish keyboard focus from current page, selection, and hover. Start with a 2px solid outline + 2px offset. Add a contrasting layer on mixed backgrounds. Check checkboxes, avatars, page numbers, and code line anchors too. Preserve system outlines in forced colors.
+- [Modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) ⇒ record the trigger before opening. Focus the first appropriate field in short forms, a programmatically focusable heading for long explanations, and Cancel for high-risk actions. Contain focus, make the background inert, keep an exit visible, and dismiss nested layers one at a time.
+- On close ⇒ return focus to the original button if usable, otherwise a neighboring row or the results heading. Avoid dropping focus onto the document after deleting the last row. Submission error ⇒ associate the message with the first invalid field. Reserve space for focus when expanding, scrolling, or using sticky elements. Allow keyboard use after pointer input.
 
 ## keys
 
-> 链接≠页签≠菜单≠组合框。按行为选键盘模型。组字 ∨ 文本编辑 ⇒ 让输入法和平台先处理。
+> Link ≠ tab ≠ menu ≠ combobox. Match keyboard behavior to the control. Composition ∨ text editing ⇒ let the IME and platform handle input first.
 
-[W] 以下是 WAI-ARIA APG 的常用模式，选择与组件行为匹配的一种。原生控件已有键盘行为时避免重复触发。
+[W] Choose the WAI-ARIA APG pattern that matches the component's behavior. Avoid double activation when native controls already handle keys.
 
-|对象|进入与移动|提交与退出|
+|Control|Entry and movement|Commit and exit|
 |---|---|---|
-|普通导航|Tab / Shift+Tab 逐链接|Enter 打开，保留浏览器新标签能力|
-|[标签页](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)|Tab 到当前项，左右选择，竖向用上下|面板预载可即时激活，否则 Enter 或空格确认|
-|[菜单按钮](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)|Enter 或空格展开，方向键移项|Enter 执行，Esc 收回并返焦|
-|[可编辑组合框](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)|焦点留在输入框，活动候选可被朗读|Enter 选择，Esc 收建议，文字编辑键交还平台|
-|普通表格|Tab 只到可操作内容|排序按钮提供名称与方向。无二维编辑需求不加 grid 键盘模型|
+|Standard navigation|Tab / Shift+Tab through links|Enter opens. Preserve the browser's new-tab behavior|
+|[Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)|Tab to the active tab. Use Left/Right, or Up/Down for vertical tabs|Activate preloaded panels immediately. Otherwise confirm with Enter or Space|
+|[Menu button](https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/)|Enter or Space opens. Arrow keys move between items|Enter executes. Esc closes and restores focus|
+|[Editable combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/)|Keep focus in the field and expose the active suggestion to screen readers|Enter selects. Esc dismisses suggestions. Leave text editing keys to the platform|
+|Standard table|Tab only to interactive content|Expose sort button names and direction. Reserve grid keyboard behavior for two-dimensional editing|
 
-不要全局截获输入、粘贴、浏览器快捷键。单字符快捷键给关闭、改键或仅聚焦时启用的办法。输入法选词、弹层叠加、屏幕缩放时分别检查。操作均有可发现的可点入口。
+Avoid globally intercepting typing, paste, or browser shortcuts. Let users disable or remap single-character shortcuts, or enable them only on focus. Check IME candidate selection, stacked overlays, and screen magnification separately. Provide a discoverable clickable control for every action.
 
 ## targets
 
-> Web 指针目标一般≥24×24 CSS px，触控≈44×44。拖动配单指非拖动入口。320px 验重排与热区。
+> Web pointer targets generally ≥24×24 CSS px, touch ≈44×44. Pair dragging with a single-pointer alternative that requires no drag. Test reflow and hit areas at 320px.
 
-[W] [指针目标下限](https://www.w3.org/TR/WCAG22/#target-size-minimum) 一般为 24×24 CSS px。小目标需满足原文间距、等价入口、行内、用户代理或必要性例外。间距例外要检查每个小目标中心的直径 24px 圆与其他目标及小目标圆的关系。相邻 16px 纯图标紧挨不适用。
+[W] The [minimum target size](https://www.w3.org/TR/WCAG22/#target-size-minimum) is generally 24×24 CSS px. Smaller targets must meet the standard's spacing, equivalent, inline, user agent, or essential exception. For spacing, check each undersized target's centered 24px-diameter circle against other targets and the circles of other undersized targets. Adjacent 16px icon-only targets with no gap fail this test.
 
-- 粗指针优先约 44×44 热区。视觉图标仍可为 16。扩大命中范围不能抢相邻行、选择框或滚动。悬停内容可被移入、关闭和保持，触屏可直接触达。移动手势提供按钮替代。
-- [拖动](https://www.w3.org/TR/WCAG22/#dragging-movements)通常要有无需拖动的单指路径，如菜单「移至待审阅」。键盘路径单独检。按下只反馈，松开时执行可取消的关键操作。
-- [重排](https://www.w3.org/TR/WCAG22/#reflow)对常规纵滚内容测 320 CSS px 宽，横滚内容测 256 CSS px 高。依赖二维空间的内容按原文例外局部处理。放大文字后复查末尾按钮与软键盘遮挡。
+- Aim for 44×44 hit areas for coarse pointers. The visible icon can stay at 16px. Larger hit areas must leave neighboring rows, checkboxes, and scrolling usable. Let users hover over, dismiss, and keep hover content visible. Make it directly accessible by touch. Provide buttons for mobile gestures.
+- [Dragging](https://www.w3.org/TR/WCAG22/#dragging-movements) generally requires a single-pointer alternative without dragging, such as a “Move to review” menu item. Test the keyboard path separately. Give feedback on press and perform critical, cancelable actions on release.
+- Test [reflow](https://www.w3.org/TR/WCAG22/#reflow) at 320 CSS px wide for regular vertically scrolling content and 256 CSS px high for horizontally scrolling content. Apply the standard's two-dimensional exceptions only where needed. Enlarge text and check trailing buttons and on-screen keyboard overlap.
 
 ## announce
 
-> 名称 + 角色 + 值 + 状态 → 辅助技术可辨。关键结果只播报一次，¬抢焦点。语义树检查≠读屏实测。
+> Expose name + role + value + state to assistive technology. Announce key outcomes once, ¬ steal focus. Accessibility tree inspection ≠ screen reader testing.
 
-[W] [状态消息](https://www.w3.org/TR/WCAG22/#status-messages)应能让辅助技术在不转移焦点的情况下确定。检查语义树中的名称、角色、值与状态，另做真实读屏验证。
+[W] Assistive technology should be able to identify [status messages](https://www.w3.org/TR/WCAG22/#status-messages) without a focus change. Inspect names, roles, values, and states in the accessibility tree and test with an actual screen reader separately.
 
-- 导航区分全局、仓库、设置。一级标题标明对象。列表保留有序关系，表格标明行列归属。相同的行尾菜单按钮要能区分所属对象。可见标签包含在可访问名称中。折叠、选中、混合、忙碌、当前页和排序按真实变化更新。
-- 查询完成、已复制、保存成功 ⇒ 礼貌播报简短结论。立即有风险且需打断才使用紧急提醒。多个区域同时更新先合并，计时器、流式文本和每帧进度避免逐字播报。虚拟列表读出可知的真实位置。
-- 图形、状态和颜色都要有等价文字。报错与字段关联，提示能重读。场景验收 ≔ 只听不看，找到「第 3 条的更多操作」，改状态，听到结果，返回原行。只有自动化树检查时写明未做实际朗读。
+- Distinguish global, repository, and settings navigation. Name the object in the top-level heading. Preserve list order and table row and column associations. Identify each row's object in otherwise identical trailing menu button names. Include visible labels in accessible names. Keep expanded, selected, mixed, busy, current page, and sort states accurate.
+- Query complete, copied, or saved ⇒ announce a brief result politely. Reserve assertive announcements for immediate risks that warrant interruption. Combine concurrent updates. Avoid announcing every timer tick, streamed word, or progress frame. Report actual positions in virtualized lists when known.
+- Give graphics, status, and color equivalent text. Associate errors with fields and allow messages to be reread. Acceptance check ≔ by ear alone, find “More actions for item 3,” change its status, hear the result, and return to the original row. If only automated tree checks ran, disclose the missing screen reader test.

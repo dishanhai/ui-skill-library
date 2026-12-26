@@ -1,49 +1,49 @@
-# 仓库与代码浏览
+# Browsing repositories and code
 
 ## repo
 
-> 仓库 + 可见性 → 版本选择 → 最新提交 → 文件表 → README。切分支 ⇒ 全部内容同版本。
+> Repository + visibility → revision selector → latest commit → file table → README. Branch change ⇒ show the same revision throughout.
 
-仓库首页先让人认出项目、确认版本、打开文件。首行放所有者 / 仓库名 + 可见性，关注、收藏、派生靠右，选中 Code 页签即见文件区。归档仓库在操作前解释只读原因。
+Help users identify the project, confirm the revision, and open a file from the repository home page. Start with owner / repository name + visibility. Align Watch, Star, and Fork to the right. Show files as soon as the Code tab is selected. For archived repositories, explain the read-only state before users attempt an action.
 
-分支选择器靠近文件列表，右侧「代码」展开克隆地址与下载项。列表顶行给当前版本的最近提交 + 历史入口。宽屏侧栏放简介、项目链接、版本发布，窄屏把简介压成一行，其余移到列表之后。复制地址失败 ⇒ 保留可选文本和键盘焦点。
+Keep the branch selector near the file list. On the right, “Code” opens clone URLs and download options. Show the latest commit for this revision and a history link at the top of the list. On wide screens, put the description, project links, and releases in a sidebar. On narrow screens, compress the description to one line and move the rest below the list. Copy URL fails ⇒ keep selectable text and keyboard focus.
 
-[G] 多份自述文件并存时，展示优先级为 `.github` ≻ 根目录 ≻ `docs`。[README 选取规则](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+[G] When multiple README files exist, display priority is `.github` ≻ repository root ≻ `docs`. [README selection](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 
-空仓库给初始化指引，读取失败给重试。用两个分支的不同 README 验证，快速切换后文件、提交、正文都属于最后一次选择。
+Offer setup guidance for an empty repository and retry for a failed read. Switch rapidly between two branches with different READMEs. Verify that files, commit, and README all match the final selection.
 
 ## tree
 
-> 仓库 × 版本 × 路径 ≔ 文件身份。展开≠打开。窄屏收树保留路径与返回锚点。
+> Repository × revision × path ≔ file identity. Expand ≠ open. On narrow screens, collapse the tree and keep the path and return anchor.
 
-路径 ≔ 仓库 + 分支、标签或提交 + 相对路径。面包屑逐级可回退，末段标当前位置。目录表中名称靠左，最近提交摘要居中，时间靠右。折叠箭头只控制侧树展开，文件名链接负责打开，避免同一点击触发两种动作。
+Path ≔ repository + branch, tag, or commit + relative path. Let users return to each level via breadcrumbs and mark the last segment as current. Place names on the left, latest commit summaries in the middle, and times on the right of the directory table. Disclosure arrows only expand or collapse the side tree. File name links open files. Keep these click targets separate.
 
-[G] 仓库页的 `t` 可打开文件查找器。[仓库快捷键](https://docs.github.com/en/get-started/accessibility/keyboard-shortcuts)
+[G] On a repository page, `t` opens the file finder. [Repository shortcuts](https://docs.github.com/en/get-started/accessibility/keyboard-shortcuts)
 
-查找框保留可见入口。编辑文本或关闭单键快捷键时 ⇒ 不拦截按键。结果用父路径区分同名文件。方向键移动，回车打开，退出后焦点回到入口。窄屏把文件树收进抽屉，表格先隐藏提交摘要，长文件名保留扩展名。
+Keep a visible way to open the finder. Editing text or single-key shortcuts disabled ⇒ leave keystrokes alone. Show parent paths to distinguish identically named results. Use arrow keys to move, Enter to open, and restore focus to the trigger on exit. On narrow screens, move the tree into a drawer, hide commit summaries first, and retain extensions on long names.
 
-换分支后原文件不存在 ⇒ 说明缺失路径，提供返回原版本和查看上级目录。试从两个 `index.ts` 中选第二个，再后退，核对高亮路径、展开节点和列表位置。
+File missing after a branch change ⇒ identify the missing path and offer the previous revision and parent directory. Choose the second of two `index.ts` files and go back. Check the highlighted path, expanded nodes, and list position.
 
 ## blob
 
-> 固定提交 + 路径 + 行段 → 永久链接。复制原文去行号。续行不另编号，越界说明原因。
+> Pinned commit + path + line range → permalink. Omit line numbers on copy. Leave wrapped continuations unnumbered and explain out-of-range links.
 
-文件头并列版本、路径、大小与历史。正文区按格式提供源码或预览，复制内容、复制链接、查看原文分开命名。二进制或超出展示上限 ⇒ 说明原因并给可用的下载入口，避免用空代码框表示加载成功。
+Show revision, path, size, and history together in the file header. Offer source or preview according to format. Label “Copy contents,” “Copy link,” and “View raw” separately. Binary or over the display limit ⇒ explain why and provide an available download action. An empty code box must never imply a successful load.
 
-[G] 文件页按 `y` 可将分支链接替换为固定提交的永久链接，也可链接特定行或行段。[固定版本链接](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
+[G] On a file page, `y` replaces a branch URL with a permalink to a fixed commit. Links can also target a line or range. [Permanent file links](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
 
-行号区可聚焦，指定起止行后高亮选区并朗读范围。分享时固定当前已显示的提交，复制代码时排除行号。窄屏仅代码区横滚，换行产生的续行不另编号。链接指向越界行 ⇒ 保留文件并提示范围无效。
+Make the line-number gutter focusable. After users choose start and end lines, highlight the selection and announce the range. Pin shared links to the displayed commit. Exclude line numbers when copying code. On narrow screens, scroll only the code horizontally and leave wrapped continuations unnumbered. Line out of range ⇒ keep the file visible and flag the invalid range.
 
-选第 8 至 12 行 → 复制固定链接 → 模拟后续提交在文件开头插入十行 → 重开原链接。检查链接仍指向原提交和原五行，选区首行未被固定工具栏遮住。
+Select lines 8 to 12 → copy the permalink → simulate a later commit inserting ten lines at the top → reopen the original link. Verify it still points to the original commit and five lines. Check that the fixed toolbar leaves the first selected line visible.
 
 ## history
 
-> 版本 × 路径 → 相关提交。切全仓历史 ≡ 版本。短 SHA 展示，复制完整值，返回定位原提交。
+> Revision × path → relevant commits. Switch to repository history ≡ revision. Display short SHAs, copy full values, and return to the original commit.
 
-先在标题露出当前分支和路径，再按日期分组。每行优先展示提交摘要与短 SHA，作者、时间次之。摘要打开该次改动，另设「浏览此时的文件」进入快照。复制按钮名称带短 SHA，实际复制完整值，键盘操作后就地反馈。
+Show the branch and path in the heading, then group entries by date. Prioritize commit summary and short SHA in each row, with author and time secondary. Open the change via its summary and offer “Browse files at this point” for the snapshot. Include the short SHA in the copy button's name, copy the full value, and give inline feedback after keyboard activation.
 
-[G] 文件历史聚焦影响该文件的提交，分支历史范围更广。文件历史里找不到某次提交时，可转到仓库提交页查找。[不同历史视图](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits)
+[G] File history focuses on commits affecting that file. Branch history covers more. If a commit is missing from file history, look for it on the repository commits page. [Comparing history views](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits)
 
-从文件切到仓库 ≡ 所选版本，移除路径条件并更新标题。窄屏让作者与时间下移，保留摘要和短 SHA。加载下一页失败 ⇒ 留住前页和重试入口。遇合并提交时标明当前比较的父提交。
+File → repository ≡ selected revision. Remove the path filter and update the heading. On narrow screens, move author and time down and keep summary and short SHA visible. Next page fails ⇒ preserve the previous page and offer retry. For merge commits, identify the parent used for comparison.
 
-用一条只改别处的提交检验两个范围。打开旧提交再返回，检查路径、日期分组、加载页及焦点均恢复。
+Test both scopes with a commit affecting only another path. Open an older commit and return. Verify the path, date grouping, loaded pages, and focus are restored.

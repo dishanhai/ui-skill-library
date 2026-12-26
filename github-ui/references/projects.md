@@ -1,37 +1,37 @@
-# 项目视图与排期
+# Project views and scheduling
 
 ## views
 
-> 同一数据 × 多套视图。视图设置≠事项字段。放弃布局¬撤销已确认修改。
+> One dataset × multiple views. View settings ≠ item fields. Discarding layout changes ⇒ ¬ undo confirmed edits.
 
-- [G] 项目每个视图各占一个页签。调整过滤、分组或排序后，名称旁的小点提示尚未保存，其他人暂时看不到这些变化。[管理视图](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views)
-- 项目名下横排视图，当前项加粗并标底线。布局图标 + 名称 + 页签菜单，末尾新建。下行查询框旁放视图设置，按布局列出字段、分组与排序。窄屏将溢出页签收进选择器，始终显示当前名称。
-- 视图 ≔ 同一批事项的呈现配置。Δ 筛选只改可见集合，Δ 事项字段会影响其他视图。设置有改动 ⇒ 给可读的未保存提示、保存、另存副本或放弃。权限不足解释原因。保存失败保留临时配置。
-- 方向键移到相邻页签，Enter 切换，Esc 退出菜单。按视图恢复焦点与滚动。验放弃布局改动后，已确认的负责人变更仍在，其他视图引用同一事项。
+- [G] Each project view has a tab. A dot beside its name marks unsaved filter, grouping or sorting changes that others cannot yet see. [Manage views](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/managing-your-views)
+- Arrange tabs below the project name. Bold and underline the active tab. Each has a layout icon + name + menu, with New at the end of the strip. Beside the query field below, show view settings for fields, grouping and sort by layout. On narrow screens, move overflow into a picker and keep the active name visible.
+- View ≔ presentation settings for the same items. Δ filter affects visibility only. Δ item field affects other views. Settings changed ⇒ show a readable unsaved indicator with Save, Save a copy and Discard. Explain missing permissions and preserve temporary settings on failure.
+- Arrow keys move between tabs, Enter switches and Esc exits menus. Restore focus and scroll per view. Discard layout changes and verify a confirmed assignee change survives and other views reference the same item.
 
 ## table
 
-> 行 ID × 字段 → 真实值。方向键移格，编辑时输入优先。分组变化先预告字段改写。
+> Row ID × field → actual value. Arrows navigate cells. Input takes priority during edits. Preview field changes before moving groups.
 
-- [G] 项目表可隐藏字段。按字段分组后，把事项拖到另一组会写入目标组的值。[表格布局](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-table-layout)
-- 淡底表头放字段类型、名称与排序方向。窄行号区 + 可伸缩标题列 + 类型化字段列。细线对齐行列，组头显示展开键、组值和计数。横滚仅限表区。窄屏优先保留标题与状态，固定列挤压编辑区 ⇒ 改用单行详情编辑。
-- 静态对照用语义表格。可编辑网格 ⇒ 单个焦点入口，方向键移格，Enter 进入编辑，Esc 撤销未提交输入。编辑时键盘交给输入控件和输入法。空值与只读值分别标明。
-- 跨组前预告字段变化并给菜单替代。按事项 ID + 字段跟踪保存，拒绝旧回执覆盖新编辑。排序后行移位 ⇒ 焦点跟随原事项，若移出筛选则提示去向。验隐藏列再显示，原值完整。
+- [G] Project tables can hide fields. When grouped by field, dragging an item to another group writes that group's value. [Table layout](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-table-layout)
+- Put field type, name and sort direction on a tinted header. Narrow row numbers + flexible title + typed field columns. Use hairlines to align cells. Group headers show a toggle, value and count. Scroll horizontally within the table. On narrow screens, prioritize title and state. Pinned columns crowd the editor ⇒ edit one row in a detail view.
+- Use semantic tables for static comparisons. Editable grid ⇒ one tab stop, arrows to move, Enter to edit, Esc to cancel uncommitted input. While editing, yield keys to the input and IME. Distinguish empty and read-only values.
+- Preview the field change before crossing groups and offer a menu alternative. Track saves by item ID + field. Reject stale acknowledgments that would overwrite newer edits. Row moves after sorting ⇒ follow the item with focus. Explain where it went if filtered out. Hide and restore a column to verify intact values.
 
 ## board
 
-> 目标列 ≔ 字段值。移动 → 插入预览 → 复核 → 回执。Esc 或越界⇒原位且未写入。
+> Destination column ≔ field value. Move → insertion preview → recheck → acknowledgment. Esc or drop outside ⇒ restore with no writes.
 
-- [G] 看板可用单选或迭代字段分列，跨列移动会改写该字段。列上限是提醒，超限仍能添加卡片。[看板布局](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout)
-- 横排等宽浅底列，列头放标记、名称、数量与上限、菜单。卡片细边框，顶部弱化来源编号，中段突出标题，底部放标签与负责人。空列留投放区和新增入口。窄屏可切换单列，显示相邻列名。
-- 按住手柄即时反馈，越过拖动阈值后卡片随指针，原处占位。目标列描边 + 插入线 + 字段变化预览。自动排序 ⇒ 标出预计归位处。边缘滚动后重算落点，释放时复核目标、权限与版本。
-- Esc、越界释放或指针取消 ⇒ 撤掉预览，恢复原位与焦点，零写入。键盘菜单可指定目标列，手动排序时可指定位置。回执前标处理中，失败回原位，冲突则重读。跨列后取消 ⇒ 字段和两列数量均不变。
+- [G] Boards can group by a single-select or iteration field. Crossing columns updates that field. Column limits warn but still allow additions. [Board layout](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout)
+- Use equal-width tinted columns in a row. Header ≔ marker, name, count and limit, menu. Give cards thin borders, muted source and number at top, a prominent title, then labels and assignees. Keep drop and add targets in empty columns. On narrow screens, allow single-column switching with neighboring names visible.
+- Respond immediately on handle press. Past the drag threshold, follow the pointer and leave a placeholder. Show destination outline + insertion line + field change preview. Automatic sorting ⇒ mark the expected final position. Recompute after edge scrolling and recheck destination, permissions and version on release.
+- Esc, out-of-bounds drop or pointer cancellation ⇒ remove the preview, restore position and focus, write nothing. A keyboard menu can set the column and, for manual sorting, position. Mark pending until acknowledged, restore on failure and refetch on conflict. Cancel after crossing columns ⇒ field and both counts stay unchanged.
 
 ## roadmap
 
-> 事项 × 日期或迭代 → 时间条。拖中段保跨度，拖端点改范围。日期输入可替代，跨时区验日历日。
+> Item × date or iteration → bar. Drag center to preserve duration or ends to resize. Offer date inputs. Check calendar days across time zones.
 
-- [G] 路线图用日期或迭代字段定位事项，拖动可调整起止日期或所属迭代。[路线图布局](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout)
-- 左侧事项名与右侧时间条共用行高。顶部大刻度标年月，小刻度标周或日。今日线带文字，时间条标起止，未排期单列清单。缩放以当前日期焦点为锚，窄屏提供按时间排序的文本视图。
-- 拖中段平移并保持跨度，拖端点只改一端。随指针显示日期预览，迭代按有效区间吸附。起日晚于止日或落在无效区 ⇒ 标明原因并禁止提交。Esc、指针取消或越界释放恢复原值。键盘可用日期框或迭代菜单完成同一修改。
-- 放开后复核区间和版本，回执前保留待保存标记。失败还原并提供重试。按项目约定解释日期边界，验跨月、闰日、切换时区，纯日期字段重开仍是原日历日。
+- [G] Roadmaps position items by date or iteration fields. Dragging can change start and end dates or iteration. [Roadmap layout](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout)
+- Align item names on the left and bars on the right with shared row heights. Label major ticks by year and month, minor ticks by week or day. Label today and bar endpoints. List unscheduled items separately. Anchor zoom to the focused date and offer a chronological text view on narrow screens.
+- Drag the center to move a fixed span or an endpoint to change one date. Preview dates by the pointer. Snap iterations to valid ranges. Start after end or invalid drop ⇒ explain and block submission. Esc, pointer cancellation or dropping outside restores previous values. Support equivalent keyboard edits through date fields or iteration menus.
+- Recheck range and version on release. Keep the pending indicator until acknowledged. Restore on failure and offer Retry. Interpret date boundaries per project conventions. Test month boundaries, leap day and time zone changes. Reopen date-only fields and verify the same calendar day.

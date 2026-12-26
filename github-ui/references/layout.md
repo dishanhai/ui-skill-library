@@ -1,54 +1,54 @@
-# 布局与导航
+# Layout and navigation
 
 ## shell
 
-> 全局路径 → 对象导航 → 就近工具 → 工作面。常规≤1280px，为宽 diff 和看板按需放宽。
+> Global path → object navigation → local tools → workspace. Default ≤1280px. Allow extra width for diffs and boards.
 
-[G] [Primer 布局](https://primer.style/product/getting-started/foundations/layout/)区分应用头部、内容区和窗格。常规页面最大宽度常取 1280px，包含内边距。窄于 768px 单栏，768px 起可用两栏，1400px 起可选三栏。小至大尺寸内容边距常用 16px，1280px 起可用 24px，窗格 16px。应用头随页面滚走。
+[G] [Primer layout](https://primer.style/product/getting-started/foundations/layout/) distinguishes the app header, content area and panes. Standard pages often cap width at 1280px including padding. Use one column below 768px, up to two from 768px and optionally three from 1400px. Content padding is typically 16px from small through large and may reach 24px from 1280px. Pane padding is 16px. The app header scrolls away.
 
-建议从对象向外排版。全局层 ≔ 折叠菜单 + 所属路径 + 搜索 + 少量个人入口。局部层 ≔ 仓库导航 + 当前对象标题、可见性与动作。工作层 ≔ 本地筛选 + 内容 + 可选属性。已有外壳 ⇒ 保留，只给缺少的层。
+Design outward from the object. Global ≔ collapsible menu + ownership path + search + a few personal shortcuts. Local ≔ repository navigation + object title, visibility and actions. Workspace ≔ local filters + content + optional properties. Existing shell ⇒ preserve it and add only missing layers.
 
-- 工具型界面让真实数据在首屏可见。页头与内容起点对齐，跨区细边分隔，工作面共底。仓库概览可有右侧 About 区，单项设置可在左侧导航，宽 diff 和看板放宽上限。
-- 同一页对象路径只说一次。标题较长时动作下移，标题与编号保持邻接。可固定局部筛选栏，须考虑粘顶叠加高度，键盘跳转时标题、命中行和焦点不被盖住。
+- In tools, show real data in the first viewport. Align the header with the content edge. Separate regions with thin rules on a shared background. Repository overviews can put About on the right, settings pages can put navigation on the left, and wide diffs and boards can exceed the cap.
+- Show the object path once per page. For long titles, move actions down and keep the number beside the title. Local filters may stick. Account for stacked sticky heights so keyboard jumps leave headings, matching rows and focus visible.
 
 ## nav
 
-> 目的地用链接，面板用页签，模式用分段，命令用按钮。返回 ≡ 查询 + 行 ID + 焦点。
+> Links for destinations, tabs for panels, segments for modes, buttons for commands. Back ≡ query + row ID + focus.
 
-[G] [UnderlineNav](https://primer.style/product/components/underline-nav/)用于同层导航，前置图标保持一致。[导航原则](https://primer.style/product/ui-patterns/navigation/)要求位置可辨、子页可回到上一级。
+[G] [UnderlineNav](https://primer.style/product/components/underline-nav/) links peers with consistent leading icons. [Navigation principles](https://primer.style/product/ui-patterns/navigation/) call for clear location cues and a route from child pages to their parent.
 
-- 目的地变更 ⇒ 真链接、可复制 URL、前进后退、当前页标记。页内同一位置切面板 ⇒ 标签页键盘模型。改变同一视图的显示模式 ⇒ 分段选择。打开命令 ⇒ 按钮。视觉长得相似时仍按行为区分语义。
-- 水平导航 ≈ 图标 16 + 名称 + 可选弱计数。当前项半粗 + 下缘 2px 标记，hover 在项内淡底。项目溢出先收低频项，更多菜单标出当前项，或保留可平移且能看见选中项的轨道。
-- 纵向导航按工作分组。二级缩进只表达一层真实从属。路径过长时保留根与当前对象，折叠的中段可展开。面包屑分隔符不参与朗读。
-- 返回 ≔ 范围 + 查询 + 排序 + 页码或游标 + 行 ID + 焦点。刷新后位置失效 ⇒ 优先原行，再同组邻行，最后结果标题。
+- New destination ⇒ real link, copyable URL, Back/Forward and current-page marker. Swap panels in place ⇒ tab keyboard model. Change modes in one view ⇒ segmented control. Invoke a command ⇒ button. Choose semantics by behavior even if controls look alike.
+- Horizontal item ≈ 16px icon + name + optional muted count. Mark the active item with semibold text and a 2px underline. Tint only the hovered item. Move infrequent items into More first and mark the active item there, or use a scrollable strip that keeps it visible.
+- Group vertical navigation by task. Indent only one real level of children. On long paths, keep root and current object, with an expandable middle. Hide breadcrumb separators from screen readers.
+- Back ≔ scope + query + sort + page or cursor + row ID + focus. Stale position after refresh ⇒ original row first, then a neighbor in the same group, then the results heading.
 
 ## split
 
-> 内容盒宽扣除固定工具列 ≥ 各栏最小宽之和 + 间隙 ⇒ 并排。空间不足按任务优先级收栏。
+> Content width minus fixed tools ≥ sum of column minimums + gaps ⇒ side by side. Collapse lower-priority panes first.
 
-可用宽 W ≔ 容器内容盒宽 − 盒内固定工具列占宽。内容盒已排除内边距，勿重复扣除。并排条件 ≔ W ≥ 左区最小宽 + 主区可用下限 + 右区最小宽 + 实际间隙总和。没有某栏时该项取 0。先用长内容测下限，受宿主侧栏影响时按容器决定。
+Available width W ≔ container content-box width − fixed tool columns inside it. The content box already excludes padding. Fit test ≔ W ≥ left minimum + usable main minimum + right minimum + sum of actual gaps. Count absent panes as 0. Measure minimums with long content first. When host sidebars affect space, use container width.
 
-- 例 ≈ 左树 240 + 间距 24 + 正文 560 + 间距 24 + 属性 280，共 1128。W=1100 ⇒ 属性移到正文后或从摘要打开。W=800 ⇒ 树收进抽屉。主任务为选文件 ⇒ 先保留树，主任务为读评论 ⇒ 先保留正文。
-- 分割条支持键盘、最小/最大限制与复位。缩小窗口后夹取当前宽度，放大可恢复用户偏好。单区动时不让整页与左右窗格同时争滚轮。
-- 同一对象只挂一份可交互内容。抽屉与常驻栏切换 ≡ 展开树、查询与选中路径。原焦点仍存在则跟随，消失时移到新入口。窗口来回跨临界值 1px 验无循环抖动。
+- Example ≈ tree 240 + gap 24 + body 560 + gap 24 + properties 280 = 1128. W=1100 ⇒ move properties after the body or open them from a summary. W=800 ⇒ move the tree into a drawer. Selecting files ⇒ prioritize the tree. Reading comments ⇒ prioritize the body.
+- Support keyboard resizing, minimums, maximums and reset on splitters. Clamp widths as windows shrink and restore preferences as space returns. While scrolling one region, avoid wheel contention between the page and both panes.
+- Mount one interactive copy per object. Switching between drawer and persistent pane ≡ tree expansion, query and selected path. Follow the focused element if it survives, otherwise focus the new trigger. Resize back and forth by 1px across the breakpoint to check for oscillation.
 
 ## narrow
 
-> 可断行 → 低频动作合并 → 尾列下移 → 辅栏可展开。320px 验主操作、返回和长名称。
+> Wrap → group infrequent actions → stack trailing columns → collapse side panes. At 320px, check primary action, Back and long names.
 
-[G] [Primer 响应式](https://primer.style/product/getting-started/foundations/responsive/)考虑 320px 宽、256px 高、放大及用户输入偏好。以下按可用空间依次降级。
+[G] [Primer responsive design](https://primer.style/product/getting-started/foundations/responsive/) considers 320px width, 256px height, zoom and input preferences. Adapt in this order as space shrinks.
 
-1. 先让搜索框与标题收缩、断行。给弹性子项可收缩的最小宽。图标和短状态保持可见，动作移到下一行。禁止整页横向裁切遮掩溢出。
-2. 同类低频动作合为带名称的更多菜单，保留主操作、选中数与退出。尾列元数据移入次行。右栏属性改摘要入口。抽屉能关闭并回到原行。
-3. 宽表若按对象阅读 ⇒ 转成带字段名的行。确需二维比较 ⇒ 区域内滚动并保留列头。代码、长哈希提供复制或换行，滚动区域可聚焦。行标题不能仅靠悬停展示全称。
-4. 软键盘、浏览器工具条和底部安全区会改变可用高度。弹层限高，正文可滚，输入和取消可达。检验 320px 宽、长中文、200% 文字、短横屏和当前焦点。分别记录真机与模拟视口。
+1. Let search and titles shrink or wrap first. Give flexible children a minimum width that permits shrinking. Keep icons and short states visible. Move actions down. Never hide overflow by clipping the whole page horizontally.
+2. Group related infrequent actions in a named More menu. Keep the primary action, selected count and exit visible. Move trailing metadata to line two and open right-hand properties from a summary. Closing a drawer returns to the original row.
+3. Wide table read by object ⇒ use rows with field names. Two-dimensional comparison required ⇒ scroll locally and retain headers. Allow copying or wrapping code and long hashes. Make scroll areas focusable. Expose full row titles beyond hover.
+4. Account for virtual keyboards, browser chrome and bottom safe areas. Cap overlay height, scroll the body and keep input and Cancel reachable. Check 320px width, long Chinese text, 200% text size, short landscape screens and current focus. Record device and simulated viewport results separately.
 
 ## density
 
-> 首屏容量 ≔ 列表可用高度 ÷ 实测行高，向下取整。空间不足先减次要信息。热区单独验。
+> Full rows in view ≔ floor(available list height ÷ measured row height). Trim secondary details first. Check hit areas separately.
 
-[G] [尺寸变量](https://primer.style/product/primitives/size/)在 16px 根字号下控件档位为 24 / 28 / 32 / 40 / 48px。medium 间距 8，正常左右内边距 12。数值是可见尺寸，触控热区独立验算。
+[G] [Size tokens](https://primer.style/product/primitives/size/) at a 16px root font give control sizes of 24 / 28 / 32 / 40 / 48px. Medium spacing is 8 and normal horizontal padding is 12 per side. These are visible dimensions. Check touch targets separately.
 
-- 紧凑目录 ≈ 32–40px 单行。议题两行 ≈ 12 上 + 22 主行 + 2 间距 + 18 元数据 + 12 下。自然换行继续增高，头像或按钮不裁切。触控场景先增加行内留白。
-- 节奏 ≈ 图标到文字 4–8，同组动作 8，块内 12–16，区段 24–32。表头与行复用同一列网格。状态、标题、数字列建立垂直对齐线。多一层容器先检查是否重复提供边线和内边距。
-- 首屏可见完整行数 ≈ 可用列表高度除以实测行高后向下取整。挤不下时先移次要元数据，再调整间距，不压缩文字和焦点环。验 0、1、2、很多行和中途插入异常消息。
+- Compact directory ≈ 32–40px per single line. Two-line issue ≈ 12 top + 22 title + 2 gap + 18 metadata + 12 bottom. Grow for wrapping without clipping avatars or buttons. For touch, increase space inside rows first.
+- Spacing ≈ 4–8 from icon to text, 8 between related actions, 12–16 within blocks, 24–32 between sections. Share a column grid between headers and rows. Align states, titles and numbers vertically. Check nested containers for redundant borders and padding.
+- Full rows in view ≈ available list height divided by measured row height, rounded down. Move secondary metadata first, then adjust spacing. Preserve text size and focus rings. Test 0, 1, 2 and many rows plus an error message inserted mid-list.

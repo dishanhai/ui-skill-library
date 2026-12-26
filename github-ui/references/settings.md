@@ -1,33 +1,33 @@
-# 设置与访问管理
+# Settings and access management
 
 ## shell
 
-> 对象路径 + 左侧组导航 + 主栏设置。窄屏收目录，保留当前名称。取消返焦。
+> Object path + grouped navigation on the left + main settings. Collapse navigation on narrow screens and keep the current name. Cancel restores focus.
 
-- [G] [Primer 导航列表](https://primer.style/product/components/nav-list/)用于纵向排列链接、标明当前视图，建议设置页给导航区加标题。
-- 首行 ≔ 对象头像 + 账号、组织或仓库全名 + 返回对象链接。左栏宽 ≈ 240px，分组小标题用次要色，当前页用浅底 + 侧边短线 + `aria-current="page"`。右栏页标题下放细分隔线，组间距 ≈ 24px，组内标签、字段和说明共用左边线。
-- 主栏容不下完整字段 ⇒ 导航收为页首「设置目录」，按钮旁≡当前页名。键盘展开 → 选页 → 焦点落新页标题，取消则回按钮。用两个同名设置页切换对象，核对路径、标题与选中项同步，返回时焦点可见，旧对象字段不再出现。
+- [G] [Primer NavList](https://primer.style/product/components/nav-list/) stacks links vertically and identifies the current view. Give settings navigation a heading.
+- First row ≔ avatar + full account, organization or repository name + link back to the object. Left rail ≈ 240px with muted group headings. Mark the current page with a tinted fill + short side bar + `aria-current="page"`. Add a thin rule below the right-hand title. Space groups ≈ 24px apart and align labels, fields and descriptions on one left edge.
+- Main column too narrow for full fields ⇒ collapse navigation into “Settings menu” at the top. ≡ Current page name beside the button. Open by keyboard → choose page → focus the new heading. Cancel returns to the button. Switch objects between identically named settings pages. Check synchronized path, heading and selection, visible focus on return and no stale fields.
 
 ## save
 
-> 同一表单选显式或自动保存。校验失败定位首错，旧回执¬覆盖新编辑。
+> Choose explicit save or autosave per form. Focus the first validation error. Late acknowledgments ⇒ ¬ overwrite newer edits.
 
-- [G] [Primer 保存模式](https://primer.style/product/ui-patterns/saving/)规定同一表单不混用自动与显式保存。未改动或校验失败仍可聚焦并触发保存。普通表单默认左下保存、右邻取消，弹窗右下取消在前、保存居末。
-- 显式提交 ≔ 主按钮「保存个人资料」+ 次按钮「取消」。校验失败 ⇒ 字段下写改法，关联说明并聚焦首错。提交中≡按钮宽度，阻止重复请求，回执成功后再更新已保存值。
-- 即时开关单列成组，失败 ⇒ 恢复上次确认值 + 行内重试。模拟保存延迟，等待期间再次输入，核对旧回执不会抹掉新 Δ，离开仍提示存在未保存内容。
+- [G] [Primer saving patterns](https://primer.style/product/ui-patterns/saving/) keep autosave and explicit save separate within a form. Save remains focusable and actionable on unchanged or invalid forms. Standard forms place Save at bottom left with Cancel beside it on the right. Dialogs place Cancel then Save at bottom right.
+- Explicit save ≔ primary “Save profile” + secondary “Cancel”. Validation failure ⇒ explain fixes below fields, associate each description and focus the first error. During submission ≡ button width. Block duplicate requests and update saved values only on success.
+- Group instant toggles separately. Failure ⇒ restore the last confirmed value + offer inline Retry. Simulate delayed saving and type again while waiting. Verify an old acknowledgment preserves the newer Δ and leaving still prompts about unsaved changes.
 
 ## permissions
 
-> 身份 × 授权来源 × 角色 → 实际权限。移除直授≠失去全部访问。提交后重新核对。
+> Identity × grant source × role → effective permissions. Removing direct access ≠ losing all access. Recheck after submission.
 
-- [G] [组织仓库角色](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)按权限从低到高列出 Read、Triage、Moderate、Write、Maintain、Admin。
-- 访问列表 ≔ 搜索与类型筛选 → 头像 + 名称 + 唯一账号 → 授权来源 → 角色菜单 → 更多操作。菜单项用角色名 + 一句关键能力，勾选当前值。按服务端可授角色生成选项，保留自定义角色的全名，继承项旁给来源链接，¬可编辑 ⇒ 静态文字解释原因。
-- 窄屏把来源与角色移至姓名下，Tab 读出「修改某人的角色」。降权前说明 Δ 与剩余访问途径，取消≡原值。模拟直授和团队授权并存，移除直授后重新核对实际权限，禁止将单一来源消失显示为已失去全部访问。
+- [G] [Organization repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization) in ascending order of access are Read, Triage, Moderate, Write, Maintain and Admin.
+- Access list ≔ search and type filters → avatar + name + unique handle → grant source → role menu → More. Give each role one sentence on its key capability and check the current role. List only roles the server permits granting. Preserve full custom names and link sources for inherited grants. ¬ editable ⇒ static text explaining why.
+- On narrow screens, place source and role below the name. Tab should announce “Change Taylor's role”. Explain the Δ and remaining access paths before a downgrade. Cancel ≡ original value. Simulate direct and team grants together. Remove direct access, recompute effective permissions and avoid reporting total loss when one source disappears.
 
 ## danger
 
-> 完整对象名 + 后果 + 恢复范围 → 核对 → 可取消确认。默认焦点避开破坏性动作。
+> Full object name + consequences + recovery limits → verify → cancellable confirmation. Keep initial focus off destructive actions.
 
-- [G] [删除仓库](https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository)入口位于常规设置底部的 Danger Zone。流程包含阅读警告与输入仓库名。删除会永久移除团队权限，私有仓库的派生仓库也会删除。
-- 危险区用一圈细红边，内部分行用中性线。左列动作名 + 具体后果，右列危险按钮。窄屏 ⇒ 按钮随本行说明下移。点按 → 弹窗展示完整对象名、可恢复范围与受影响对象 → 按实际要求核对名称 → 明确按钮「删除此仓库」。
-- 初始焦点给说明或取消，输入框回车不直接删除。测试相似名称、Esc 和请求超时。提交前取消 ⇒ 回触发处且无副作用，结果未知 ⇒ 先核实状态再开放重试。
+- [G] [Delete a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository) starts in the Danger Zone at the bottom of General settings. Users read warnings and enter the repository name. Deletion permanently removes team permissions and deletes forks of private repositories.
+- Use a thin red outline with neutral row dividers. Put action and consequences on the left and the danger button on the right. Narrow screens ⇒ stack each button under its description. Press → dialog with full object name, recovery limits and affected objects → verify name as required → explicit “Delete this repository” button.
+- Initially focus the explanation or Cancel. Enter in the field must never delete directly. Test similar names, Esc and timeouts. Cancel before submission ⇒ return to the trigger without side effects. Unknown outcome ⇒ verify state before enabling Retry.

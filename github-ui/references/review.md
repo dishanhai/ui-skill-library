@@ -1,61 +1,61 @@
-# 拉取请求与审阅
+# Pull requests and reviews
 
 ## header
 
-> 标题 + 编号 + 来源与目标 → 比较范围 + 已查看进度。筛选进度≠全局进度。
+> Title + number + source and target → comparison range + viewed progress. Filtered progress ≠ overall progress.
 
-标题 + 弱化的编号占首行，下一行放草稿、开放、已合并或已关闭的文字标记，写清「作者希望将 来源分支 合入 目标分支」。跨仓库时两端补所有者。分支名可复制，长名称中间省略，键盘聚焦可读全称。
+Lead with the title and muted number. Next, label Draft, Open, Merged or Closed and state “Author wants to merge source into target.” Include both owners for cross-repository changes. Allow branch names to be copied, truncate in the middle and expose full names on keyboard focus.
 
-讨论、提交、检查、文件改动各占一个页签，计数未返回时保留占位。进入文件页 ⇒ 固定显示当前比较范围、已查看进度和提交审阅入口。窄屏标题可换行，页签横滚时让选中项可见，长标题滚走后保留编号和状态。
+Give Conversation, Commits, Checks and Files changed separate tabs. Reserve space for pending counts. Files changed ⇒ keep comparison range, viewed progress and the review submission control visible. On narrow screens, wrap the title, keep the selected tab in view while scrolling horizontally and retain number and state after a long title scrolls away.
 
-[G] 标记 Viewed 会折起文件。文件之后发生改动，已查看标记会被移除。[跟踪审阅进度](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request)
+[G] Marking a file Viewed collapses it. Subsequent changes to that file remove the mark. [Track review progress](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request)
 
-试在十个文件中筛出两个并标记一个，分开显示筛选范围与全局进度。再模拟该文件收到改动，核对进度回退、需重新查看的提示与焦点位置。
+Filter ten files to two and mark one viewed. Show filtered and overall progress separately. Simulate a change to that file and check the progress decrease, prompt to review again and focus position.
 
 ## diff
 
-> 比较双方 + 旧新行号 + 增删标记 → 对齐双栏。窄屏统一视图。切版无映射⇒保留旧片段与草稿。
+> Both revisions + old and new line numbers + change signs → aligned columns. Narrow screens use unified view. No mapping ⇒ keep old snippet and draft.
 
-[G] PR 的三点比较 `A...B` 展示从两分支的合并基点到来源分支 B 最新提交的改动。两点比较 `A..B` 直接比较两个端点。[分支比较](https://docs.github.com/en/pull-requests/reference/branches)
+[G] A PR's three-dot comparison `A...B` shows changes from the branches' merge base to the latest commit on source branch B. Two-dot `A..B` compares endpoints directly. [Compare branches](https://docs.github.com/en/pull-requests/reference/branches)
 
-范围选择器写清「整个 PR」或「指定两次提交」，显示实际比较的短 SHA。切换前记录版本对、文件路径和当前行所属侧。新范围无可靠对应 ⇒ 回到文件头并提示，保留旧版链接与原草稿。
+Label the range “Entire PR” or “Two selected commits” and show the actual short SHAs. Before switching, capture the revision pair, file path and side of the current line. No reliable mapping ⇒ return to the file header, explain why and retain the previous revision link and original draft.
 
-左侧文件树，主区每文件一条窄标题栏，含路径、增删数和折叠键。分栏左旧右新，双侧行号 + 增删符号 + 字词底色。按同一段改动对齐两栏，展开上下文或评论时补齐高度。窄屏切统一视图，保留两套行号，超长代码只在块内横滚。
+Place a file tree on the left. Give each file a slim header with path, addition and deletion counts and a collapse toggle. In split view, put old on the left and new on the right. Show both line numbers, change signs and word-level fills. Align each hunk and equalize heights when expanding context or comments. On narrow screens, switch to unified view with both line numbers. Scroll long code only inside its block.
 
-用键盘展开旧行上方的上下文，再切换分栏与统一视图。检查原行仍在视口内，重命名保留前后路径，未加载的大文件有明确提示。
+Use the keyboard to expand context above an old line, then switch between split and unified views. Verify the original line remains visible, renamed files show both paths and unloaded large files are clearly marked.
 
 ## thread
 
-> 锚点 ≔ PR × 版本对 × 路径 × 起止侧与行。重排≡锚点，失效须重选。过时≠已解决。
+> Anchor ≔ PR × revision pair × path × start and end sides and lines. Reflow ≡ anchor. Reselect invalid anchors. Outdated ≠ resolved.
 
-[G] GitHub 行评论接口使用提交、文件路径和行位置。删除行用 `LEFT`，新增或上下文行用 `RIGHT`，多行另传起始行与起始侧。[审阅评论参数](https://docs.github.com/en/rest/pulls/comments)
+[G] GitHub's line comment API uses commit, file path and line position. Use `LEFT` for deletions and `RIGHT` for additions or context. Include start line and side for multiline comments. [Review comment parameters](https://docs.github.com/en/rest/pulls/comments)
 
-行号旁的加号在悬停和聚焦时显现，触屏常显。点首行 → 拖选或指定末行 → 在选区下展开输入框。键盘也能设起止行。框头复述文件、侧别与行段，窄屏让选区末行和输入框同时留在软键盘上方。
+Show the plus beside line numbers on hover and focus, always on touch. Choose first line → drag or specify last line → open the editor below the range. Support both endpoints by keyboard. Repeat file, side and range in the editor header. On narrow screens, keep the final selected line and editor above the virtual keyboard together.
 
-草稿锚点 ≔ PR + 比较版本对 + 路径 + 起止侧与行。界面换行、折叠或筛选 ≡ 锚点。收到新提交且原行无法映射 ⇒ 展示旧片段，保留文字，重选位置后才可转发到新版。过时与已解决分开标记。
+Draft anchor ≔ PR + revision pair + path + side and line at each endpoint. Wrapping, collapsing or filtering ≡ anchor. New commit with no reliable line mapping ⇒ show the old snippet and retain text. Require a new selection before posting against the latest revision. Mark outdated and resolved independently.
 
-用左右第 42 行内容不同的样例，在删除行起草后切到统一视图。核对评论仍跟着删除行，退出编辑将焦点还给原入口。
+Use a diff where left and right line 42 differ. Draft on the deleted line, then switch to unified view. Verify the comment stays with the deletion and focus returns to the original trigger on editor exit.
 
 ## submit
 
-> 编辑稿≠待提交≠已发布。总评 + 逐文件核对 + 实发条数 → 提交。超时先查记录。
+> Editing ≠ pending ≠ published. Summary + per-file check + exact outgoing count → submit. Check records after timeout.
 
-[G] 行评论可立即发布，也可[加入审阅后批量提交](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request)。待提交评论仅本人可见。提交时可选评论、批准或请求修改。[审阅流程](https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart)
+[G] Publish line comments immediately or [add them to a review for batch submission](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request). Pending comments are visible only to their author. Choose Comment, Approve or Request changes at submission. [Review workflow](https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart)
 
-首条给「立即发布这条」和「开始审阅」，后续加入同一批。编辑中的文字、已保存待提交、已发布分开呈现。提交入口显示待发条数，按文件列出可跳回的评论，另列未保存草稿。仅显示当前角色可用的决定，批准需主动选择。
+Offer “Post this comment now” and “Start a review” for the first comment. Add later comments to the same batch. Distinguish active edits, saved pending comments and published comments. Show the pending count on the submission control. Group linked comments by file and list unsaved drafts separately. Offer only decisions available to the current role. Require explicit approval selection.
 
-窄屏改全屏确认页，保留总评、条数与返回编辑。按 Esc ≡ 待提交内容。放弃整批前写明将丢弃几条。发送期间锁定重复提交，超时先核对服务端审阅记录。
+On narrow screens, use full-screen confirmation with the summary, count and a way back to editing. Esc ≡ pending content. State how many comments will be lost before discarding a batch. Block duplicate submission while sending. On timeout, check server review records first.
 
-模拟两文件各一条待发、第三条仍在编辑。提交预览应明确将发布两条。断网恢复后检查无重复记录，第三条可继续编辑。
+Simulate one pending comment in each of two files and a third still being edited. The preview should specify two outgoing comments. After reconnecting, verify no duplicates and that the third remains editable.
 
 ## merge
 
-> CI 通过≠可合并。按最新提交核验权限、保护、审批与冲突。入队≠已合并。
+> Passing CI ≠ merge eligibility. Check permissions, protections, approvals and conflicts against the latest commit. Queued ≠ merged.
 
-[G] 受保护分支可要求审批、状态检查、讨论全部解决或进入合并队列。入队后还要结合目标分支最新版本和队列中排在前面的改动重新检查。[分支保护与队列](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+[G] Protected branches may require approvals, status checks, resolved conversations or a merge queue. Queued changes must pass checks with the latest target branch and changes ahead in the queue. [Branch protection and queues](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
-讨论末尾汇总当前提交的检查、审批、冲突与权限。阻塞原因 ≻ 全绿摘要，每项给能处理的人和对应入口。服务端尚在计算 ∨ 结果属于旧提交 ⇒ 显示核验中，暂缓直接合并。必须排队 ⇒ 主按钮写「加入合并队列」。
+End the conversation with current-commit checks, approvals, conflicts and permissions. Blockers ≻ all-green summary. Identify who can address each blocker and link the action. Server still computing ∨ stale commit results ⇒ show verification in progress and defer direct merge. Queue required ⇒ label the primary button “Join merge queue”.
 
-允许直接合并 ⇒ 仅列仓库支持的方式。确认区复述目标分支、来源 SHA 与提交历史影响。窄屏把限制说明放在按钮上方，取消后焦点返回。确认期间版本变化 ⇒ 重新核验。收到入队回执只显示已排队。
+Direct merge allowed ⇒ list only supported repository methods. Restate target branch, source SHA and history impact at confirmation. On narrow screens, put restrictions above the button. Restore focus on cancel. Revision changes during confirmation ⇒ recheck. An enqueue acknowledgment means queued only.
 
-分别模拟 CI 全绿仍缺一票、已入队仍在检查、服务端确认合并成功。只有最后一组显示已合并及结果链接。
+Simulate passing CI with one approval missing, queued checks still running and a server-confirmed merge. Show Merged and a result link only in the final case.

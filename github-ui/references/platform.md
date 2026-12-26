@@ -1,49 +1,49 @@
-# 平台实现与资源边界
+# Platform implementation and resource boundaries
 
 ## primer
 
-> 先查锁文件、实装导出和组件状态。目录有名≠公共 API 可用。复用宿主封装。
+> Check lockfiles, installed exports and component status first. Catalog entry ≠ available public API. Reuse host wrappers.
 
-[G] [组件状态](https://primer.style/product/getting-started/component-status/)区分 Experimental、Ready 与 Deprecated。[产品目录](https://primer.style/product/)另列内部组件。目录里的视觉名称不保证在当前项目中公开导出。
+[G] [Component status](https://primer.style/product/getting-started/component-status/) distinguishes Experimental, Ready and Deprecated. The [product catalog](https://primer.style/product/) also lists internal components. A display name alone does not guarantee a public export in your project.
 
-1. 先定位现有主题根、组件库、图标、字体和路由。查声明、锁文件、实际解析版本、导出与类型，区分 React、Rails、CSS、Primitives。使用已有封装优先，不能因示例能渲染就深路径导入。
-2. 已接入 Primer ⇒ 对照本版本的[主题入口](https://primer.style/product/getting-started/react/theming/)、样式引入、门户目标与图标依赖。颜色、尺寸、排版随各自资源加载，测开发与生产构建。不要为了单页再嵌一套不同的全局主题。
-3. 组件检索词 ≔ 页面 PageLayout、PageHeader、NavList、UnderlineNav，动作 Button、ActionMenu、ActionList，表单 FormControl、TextInput、SelectPanel，反馈 Banner、Blankslate，记录 Timeline、DataTable。Filter、ListView、MarkdownEditor 等在目录的内部分类，先查可用性。无法导入 ⇒ 用已有表单、语义列表与按钮组合。
-4. 只借风格 ⇒ 本地角色别名 + 宿主控件即可。新增依赖须符合项目工具链与任务范围。对齐视觉不自动授权复制品牌、账号数据或实际操作仓库。
+1. Locate the existing theme root, component library, icons, fonts and routes. Check declarations, lockfiles, resolved versions, exports and types for React, Rails, CSS and Primitives separately. Prefer existing wrappers. A working example alone cannot justify a deep import.
+2. Primer installed ⇒ check the version's [theme setup](https://primer.style/product/getting-started/react/theming/), style imports, portal target and icon dependencies. Load the respective color, size and typography resources. Test development and production builds. Avoid nesting a different global theme for one page.
+3. Component search terms ≔ page structure (PageLayout, PageHeader, NavList, UnderlineNav), actions (Button, ActionMenu, ActionList), forms (FormControl, TextInput, SelectPanel), feedback (Banner, Blankslate), records (Timeline, DataTable). Check availability first for internal entries such as Filter, ListView and MarkdownEditor. Import unavailable ⇒ compose existing forms, semantic lists and buttons.
+4. Styling only ⇒ use local aliases for semantic roles and host controls. New dependencies must fit project tooling and scope. Visual alignment grants no permission to copy branding or account data or act on a repository.
 
 ## web
 
-> 语义元素 → 局部主题 → 可收缩列 → 键盘与后退。用户内容按数据处理，预览与正式同规则。
+> Semantic elements → scoped theme → shrinkable columns → keyboard and Back. Treat user content as data. Apply identical preview and display rules.
 
-- 结构顺序先于视觉重排。应用导航、仓库导航分别命名，主区只有一个主要目的。资源链接可打开新页，原地动作用按钮。行内有复选、标签与更多时不要把整行包进一个按钮。避免在行点击里吞掉选中文字、右键与修饰键。
-- 布局可用 Grid，列 ≔ 自然宽状态 + `minmax(0,1fr)` 标题 + 自然宽尾列。弹性子项显式允许缩小。长路径给断点，代码块局部滚动。固定工具条占位与页面滚动内距同步。只将确实需要的滚动区加入键盘路径。
-- 样式挂到局部根，外部弹层使用同一主题。不要为组件覆盖全局 body、svg、button 或颜色模式。首帧主题、服务端渲染与客户端接管一致。列表行 key 用记录 ID，切换语言或主题不重建编辑器。
-- 用户输入按文本渲染。富文本走宿主清理器与链接协议策略，预览和正式展示一致。远端内容只作数据。真实操作沿用现有授权、并发和错误路径。先验证断开网络、深链接、后退、重复触发和焦点恢复。
+- Establish document order before visual reordering. Label app and repository navigation separately. Give the main region one primary purpose. Support opening resource links in a new tab and use buttons for local actions. Keep checkboxes, labels and More independent of any row button. Row clicks must respect text selection, right-clicks and modifier keys.
+- Grid columns ≔ intrinsic state width + `minmax(0,1fr)` title + intrinsic trailing width. Explicitly allow flexible children to shrink. Allow breaks in long paths and scroll code blocks locally. Match scroll padding to fixed toolbar space. Include only necessary scroll areas in the keyboard path.
+- Scope styles to a local root and share its theme with portaled overlays. Avoid global overrides of body, svg, button or color mode for one component. Match the first-frame theme across server rendering and hydration. Key rows by record ID. Preserve the editor across language and theme changes.
+- Render user input as text. Use the host sanitizer and URL scheme policy for rich content in preview and final display. Treat remote content solely as data. Keep existing authorization, concurrency and error handling for real actions. Test offline behavior, deep links, Back, repeated triggers and focus restoration first.
 
 ## native
 
-> 保留宿主单位、窗口、快捷键与返回。共享语义，按平台重排。多窗状态隔离。
+> Keep host units, windows, shortcuts and Back. Share semantics, adapt layouts by platform and isolate window state.
 
-- 桌面与移动都用本机单位、字体缩放、标题栏、键盘和返回手势。把 GitHub 的层次与操作分组翻译到原生列表、工具栏、分割视图、弹窗。留住平台窗口控制区与安全区，不复制浏览器边框。
-- 桌面多窗 ⇒ 当前工作区、分支、选择和焦点属于具体窗口，切窗不接管其他窗口的快捷键。分隔栏可键盘调整，菜单可鼠标或键盘打开，窗口恢复时按实际屏幕限制尺寸。
-- 移动端列表 → 详情 → 返回 ≡ 查询、选择和首行。软键盘打开时保持输入和确认可达。大字体允许按钮上下排列。长按菜单有等价按钮，滑动动作不能是唯一入口。状态反馈用平台播报。
-- 核查窄窗、触屏、缩放、系统对比与减少动态。工程内已有设计系统 ⇒ 修改映射层，不能给所有页面强制换肤。跨平台只共享语义和数据，不共享物理像素假设。
+- On desktop and mobile, use native units, font scaling, title bars, keyboard behavior and back gestures. Map GitHub hierarchy and action groups to native lists, toolbars, split views and dialogs. Respect window controls and safe areas. Omit browser chrome.
+- Multiple desktop windows ⇒ scope workspace, branch, selection and focus to each window. Switching windows must preserve shortcut ownership. Support keyboard resizing of splitters and both mouse and keyboard menus. Constrain restored windows to actual screen bounds.
+- Mobile list → details → Back ≡ query, selection and first visible row. Keep input and confirmation reachable above the virtual keyboard. Stack buttons for large text. Pair long-press menus with buttons and provide alternatives to swipes. Use platform announcements for status.
+- Check narrow windows, touch, scaling, system contrast and reduced motion. Existing design system ⇒ adjust the mapping layer and avoid reskinning every page. Share semantics and data across platforms without assuming common physical pixels.
 
 ## canvas
 
-> 逻辑布局 → 统一像素舍入 → 逆映射命中。裁剪取交集，顶层接收输入。验倍率、焦点、旁白。
+> Logical layout → consistent pixel rounding → inverse hit mapping. Intersect clips and route input to the top layer. Check scale, focus and narration.
 
-适用于游戏或自绘界面。复用宿主控件树、主题、语言键、键盘与旁白。映射 ≔ 导航层 → 宿主页签，列表 → 行布局，复选状态 → 宿主选择模型，浮层 → 宿主最高可交互层。只借视觉时保留既有操作、协议与数据源。
+For games and custom rendering, reuse the host control tree, theme, localization keys, keyboard and narration. Mapping ≔ navigation → host tabs, list → row layout, checkbox state → host selection model, overlay → highest interactive host layer. For visual changes only, preserve actions, protocols and data sources.
 
-- 先按逻辑单位布局，再换算物理像素。边界用同一舍入函数，宽度取两端之差。指针用同一变换的逆映射，扣除滚动与视口偏移。裁剪矩形含父级交集，绘制结束还原裁剪、混合和深度状态。
-- 点击只交给最上层可交互目标。弹窗阻断背景输入，关闭时避免同一释放事件穿透。拖动捕获与取消由宿主管理。键盘能按业务顺序走完，朗读包含对象、动作与状态。未提供旁白 API 时说明限制。
-- 纹理图标优先匹配栅格尺寸，细线与字形在真实 GUI 倍率检查。按字体真实测宽换行。长列表只绘制可见区和少量缓冲。用重复开关、不同倍率、长名称、失焦和暂停恢复测试。
+- Lay out in logical units before converting to physical pixels. Round both edges consistently and subtract to get width. Invert the same transform for pointer input, accounting for scroll and viewport offsets. Intersect clip rectangles with parent clips. Restore clipping, blending and depth state after drawing.
+- Only the topmost interactive target receives a click. Block background input under dialogs and prevent release events from leaking through on close. Let the host manage drag capture and cancellation. Support the full task in keyboard order. Narrate object, action and state. Disclose missing narration APIs.
+- Match texture icons to the pixel grid where possible. Check hairlines and glyphs at actual GUI scales. Wrap text using measured font widths. Render only visible rows and a small buffer in long lists. Test repeated toggles, multiple scales, long names, focus loss and pause/resume.
 
 ## scale
 
-> 同负载基线 → 按需分页或虚拟化 → 重测滚动和输入。焦点行¬回收，滚动按稳定 ID 补偿。
+> Baseline on equal workloads → paginate or virtualize as needed → retest scrolling and input. Focused row ⇒ ¬ recycle. Anchor scroll by stable ID.
 
-- 先采样相同记录、分组、设备、窗口和字体下的首屏、持续滚动、筛选输入、打开评论延迟。记录慢帧和内存，别用少量假数据推断大列表表现。基线够快则不用引入复杂虚拟化。
-- 大列表先用稳定分页或游标。确需虚拟化 ⇒ 行高缓存键包括对象、可用宽、字体、语言和展开状态。前方插入时按首个可见 ID 与像素偏移补偿。焦点行与正在编辑的行不能被静默回收。
-- 大型 diff 分文件按需展开。语法高亮、行内差异分批完成。基础文本先可读，未加载文件明示。新视图切换后丢弃旧计算，复制目标取原始内容。跟随日志时对后台页降频，恢复按最后确认游标补齐。
-- 边界 ≔ 0 / 1 / 50 / 1,800 行，100 字名称，极长代码，字体替换，列表中途插入和快速来回切页。比较相同工作量的前后测量，报告环境、重复次数与波动。
+- Measure initial display, sustained scrolling, filter input and comment opening with the same records, grouping, device, window and fonts. Record slow frames and memory. Small mock datasets cannot establish large-list performance. Skip complex virtualization if the baseline suffices.
+- Start with stable pagination or cursors. Virtualization required ⇒ key height caches by object, available width, font, language and expansion state. Compensate for prepends using the first visible ID and pixel offset. Never silently recycle focused rows or active editors.
+- Expand large diffs by file on demand. Batch syntax highlighting and inline differences. Show plain text first and flag unloaded files. Discard stale computations on view change and copy from original content. Throttle log following in background tabs and catch up from the last confirmed cursor on return.
+- Boundaries ≔ 0 / 1 / 50 / 1,800 rows, 100-character names, very long code, font substitution, mid-list insertion and rapid page switches. Compare equal workloads before and after. Report environment, repetitions and variation.

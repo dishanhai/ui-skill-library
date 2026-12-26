@@ -1,46 +1,46 @@
-# 界面文案、内容与时间
+# Interface copy, content, and time
 
 ## voice
 
-> 动作 ≔ 动词 + 对象。失败 ⇒ 具体原因 + 保留内容 + 恢复入口。术语前后一致。
+> Action ≔ verb + object. Failure ⇒ specific cause + retained content + recovery action. Use consistent terms.
 
-- [G] Primer 建议英文按钮与标签按句子大小写书写，不加标点。反馈沿用触发动作的词，错误信息具体且不责备用户。[内容规范](https://primer.style/product/getting-started/foundations/content/)
-- 动作 ≔ 动词 + 对象。「保存视图」对应 Save view，「删除分支」对应 Delete branch。确认框主按钮写明后果，次按钮写「取消」。界面按语言选一套，分支名、命令、产品名保留原拼写。窄屏允许按钮换行，保留区分动作的对象。
-- 状态连读「保存视图 → 正在保存视图 → 已保存视图」。超时未获确认 ⇒ 「尚未确认保存结果」+ 「检查状态」。局部失败 ⇒ 「12 项中有 2 项更新失败」+ 「重试这 2 项」。
-- 字段下说明问题与补救。「分支名已存在，请换一个名称」对应 A branch with this name already exists. Choose another name. 保留原输入，提交后聚焦首个错误，读出字段名与提示。切换语言核对对象、数量和否定含义。
+- [G] Primer recommends sentence case and no punctuation for English buttons and labels. Reuse action terms in feedback. Write specific errors without blaming users. [Content guidelines](https://primer.style/product/getting-started/foundations/content/)
+- Action ≔ verb + object. Use the local equivalents of “Save view” and “Delete branch.” Name the consequence on the primary confirmation button and label the secondary button “Cancel.” Use one consistent set of terms per language. Preserve the original spelling of branches, commands, and product names. Let buttons wrap on narrow screens and keep the object that distinguishes each action.
+- Use consistent wording across “Save view → Saving view → View saved.” Timeout without acknowledgment ⇒ “Save status unconfirmed” + “Check status.” Partial failure ⇒ “2 of 12 items failed to update” + “Retry these 2 items.”
+- Explain the problem and remedy below the field. Localize “A branch with this name already exists. Choose another name.” Preserve input, focus the first error after submission, and announce the field name and message. Switch languages and verify objects, counts, and negation.
 
 ## cjk
 
-> 混排按字素断行，路径保留差异与方向。IME 组字 ⇒ 暂停快捷键、提交和改写。
+> Wrap mixed scripts at grapheme boundaries. Preserve distinguishing path segments and direction. IME composition ⇒ suspend shortcuts, submission, and rewriting.
 
-- [G] Primer 建议先考虑换行，截断时应允许鼠标、键盘和读屏用户获取全文，避免仅依赖悬停提示。[可访问的文本截断](https://primer.style/accessibility/patterns/truncation/)
-- 中文、拉丁字母与数字共行 ⇒ 检查基线、行高和标点避头尾。代码与版本号用等宽字，缺字回退到覆盖对应文字的字体。换行按字素边界，避免拆开组合音标和表情序列。视觉间距不写入可复制的标识符。
-- 路径优先在分隔符处换行。窄屏面包屑 ⇒ 保留根与末段，中间目录收进可展开菜单。删除确认显示完整路径。仓库名、账号与文件名各自隔离双向文本方向，保留路径分隔符和扩展名顺序。可疑方向控制符给显示原字符的入口。
-- IME 组字时保留选区和候选窗，暂停快捷键、提交与自动改写。上屏后按最终文本更新一次。验 320px 混排中文、阿拉伯文、版本号与长路径，复制结果逐字等同原文。
+- [G] Primer recommends wrapping first. If truncating, make the full text accessible by mouse, keyboard, and screen reader. Avoid hover-only hints. [Accessible truncation](https://primer.style/accessibility/patterns/truncation/)
+- Chinese, Latin letters, and numbers on one line ⇒ check baselines, line height, and punctuation restrictions at line beginnings and ends. Use monospace for code and versions, with fallback fonts that cover missing glyphs. Break lines at grapheme boundaries to keep combining marks and emoji sequences intact. Keep visual spacing out of copied identifiers.
+- Prefer path breaks at separators. Narrow breadcrumbs ⇒ keep the root and final segment and put intermediate directories in an expandable menu. Show full paths in deletion confirmations. Isolate bidirectional text for each repository name, username, and filename. Preserve separator and extension order. Offer a way to reveal suspicious directional control characters.
+- During IME composition, preserve the selection and candidate window. Suspend shortcuts, submission, and automatic rewriting. Update once with the committed text. Test Chinese, Arabic, version numbers, and long paths together at 320px. Verify that copied text matches the source character for character.
 
 ## markdown
 
-> 承载场景 → 标题层级 + 引用 + 代码 + 表格。预览与发布同规则，复制≡原文。
+> Rendering context → heading hierarchy + quotes + code + tables. Use the same rules for preview and publishing. Copied content ≡ source.
 
-- [G] GitHub 上的 Markdown 文件有两个或更多标题时可从大纲跳转。普通段落内的单次换行在议题评论中显示为换行，在 Markdown 文件中默认并入同一行。[基础语法](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
-- 按承载场景渲染 GFM。正文沿阅读列排版，标题按级别递减，前距大于后距，前两级下加细线。引用用左竖线与次级文字。行内代码浅底紧凑，围栏代码块等宽、保留缩进，复制只取原文，未知语言按纯文本显示。
-- 任务列表的复选框对齐首行。只读 ⇒ 可读出完成状态。可写 ⇒ 空格切换，保存失败还原并提示。表格保留语义表头、列对齐与斑马纹。窄屏表格和代码块各自横滚，支持键盘访问，页面宽度稳定。
-- 长文大纲映射唯一标题锚点，定位避开固定页头。预览与发布共用解析和内容清理规则。验重复标题分别跳转、长代码不撑破正文、表格可滚至首末列。
+- [G] GitHub Markdown files with two or more headings support outline navigation. Within a normal paragraph, a single newline creates a line break in issue comments and joins the same line by default in Markdown files. [Basic syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
+- Render GFM for the host context. Set body text in a reading column. Decrease heading size by level, leave more space above than below, and underline the first two levels with thin rules. Use a left rule and muted text for quotes. Keep inline code compact on a subtle fill. Use monospace for fenced blocks, preserve indentation, copy only source text, and display unknown languages as plain text.
+- Align task checkboxes with the first line. Read-only ⇒ expose completion status. Writable ⇒ toggle with Space, revert and explain on save failure. Preserve semantic headers, column alignment, and alternating row fills in tables. On narrow screens, give tables and code blocks separate keyboard-accessible horizontal scrolling and keep page width stable.
+- Map long-document outlines to unique heading anchors. Keep targets clear of fixed headers. Share parsing and sanitization between preview and publishing. Test separate jumps to duplicate headings, long code staying within the reading column, and scrolling to both the first and last table columns.
 
 ## editor
 
-> 工具作用于选区。预览 ≡ 原稿与光标。附件按 ID 更新，移除后迟到回执¬重插。
+> Tools act on the selection. Preview ≡ draft and caret. Track attachments by ID. Late acknowledgments after removal ⇒ ¬ reinsert.
 
-- [G] GitHub 评论框工具条支持常用格式、提及、任务列表和议题或拉取请求链接。[评论工具条](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/about-writing-and-formatting-on-github)
-- 框顶左放撰写与预览，右侧分组放格式、引用、代码和列表。图标按钮有动作名称，窄屏将低频动作收进更多。应用格式 ⇒ 包裹选区或把光标留在标记间，单次撤销可还原。引用回复保留草稿，在引用后留空行。
-- 输入 @ 或 # ⇒ 按权限补全对象，显示所属仓库或账号。方向键选项，Enter 插入，Esc 收起，组字期间交给输入法。切换预览 ≡ 原文、选区和滚动位置。仅呈现与当前草稿版本匹配的回包。
-- 底边给文件选择入口，也接收粘贴与拖放。逐件显示进度、取消和重试，按附件标识替换占位。上传中阻止提交。移除后回执迟到 ⇒ 不插入链接。验上传时继续输入，正文与附件位置都保留。
+- [G] The GitHub comment toolbar supports common formatting, mentions, task lists, and links to issues or pull requests. [Comment toolbar](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/about-writing-and-formatting-on-github)
+- Place Write and Preview at the top left. Group formatting, quotes, code, and lists on the right. Name icon buttons by action. Move less-used actions into More on narrow screens. Apply formatting ⇒ wrap the selection or leave the caret between markers. Restore with one undo. Quoted replies preserve the draft and leave a blank line after the quote.
+- Type @ or # ⇒ suggest objects within permissions, showing their repository or account. Use arrows to navigate, Enter to insert, and Esc to dismiss. Defer to the IME during composition. Toggle preview ≡ source, selection, and scroll position. Render only responses matching the current draft revision.
+- Place a file picker at the bottom and accept paste and drop. Show progress, cancel, and retry per file. Replace placeholders by attachment ID. Block submission during upload. Late acknowledgment after removal ⇒ leave the link out. Continue typing during upload and verify that both text and attachment positions survive.
 
 ## time
 
-> 活动用相对时间，审计用绝对时间与时区，运行用时长。纯日期不跨日，未知≠零。
+> Activity uses relative time, audits use absolute time with zone, and runs use duration. Date-only values stay on the same day. Unknown ≠ zero.
 
-- [G] Primer 按场景区分相对时间、精确日期与任务耗时，日期各部分的顺序可随语言环境变化。[RelativeTime](https://primer.style/product/components/relative-time/guidelines/)
-- 活动流用「刚刚」「3 分钟前」。时间链接悬停或聚焦可查完整日期、时刻和时区，触屏可从详情查看。截止、预约、审计 ⇒ 绝对时间优先，跨年写年份。窄屏可另起一行，避免用有歧义的纯数字短日期。
-- 时间点按选定时区显示，排序比较原始时刻。纯日期 ≡ 原日历日。任务耗时 ≔ 结束时刻减开始时刻，运行中用当前时刻计算。排队与执行分列，同列单位统一，写「2 分 08 秒」或「不足 1 秒」。缺失数据写「未知」，避免误报零耗时。
-- 相对时间到单位边界再刷新，后台恢复时重算，读屏只播报关键状态变化。完成后停止计时。验跨午夜与夏令时切换，标签正确变化，实际耗时与排序不受影响。
+- [G] Primer distinguishes relative time, exact dates, and task duration by context. Date component order can vary by locale. [RelativeTime](https://primer.style/product/components/relative-time/guidelines/)
+- Use “just now” and “3 minutes ago” in activity feeds. Reveal the full date, time, and zone on hover or focus of time links and in details on touch devices. Deadlines, scheduled events, and audits ⇒ prioritize absolute times and include the year across year boundaries. Wrap to another line on narrow screens and avoid ambiguous numeric short dates.
+- Display instants in the chosen zone and sort by underlying timestamps. Date-only value ≡ original calendar day. Duration ≔ end time minus start time. For running tasks, use the current time. Separate queue and execution times. Keep units consistent within a column, as in “2 min 08 sec” or “under 1 second.” Label missing data “Unknown” to avoid implying zero duration.
+- Refresh relative time at unit boundaries and recalculate on return from the background. Announce only key state changes to screen readers. Stop timers on completion. Test midnight and daylight saving transitions for correct label updates, elapsed time, and ordering.

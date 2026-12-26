@@ -1,19 +1,19 @@
-# 通知收件箱与订阅
+# Notifications and subscriptions
 
 ## triage
 
-> 未读、保存、完成、退订分离。通知完成≠关闭议题。移行后焦点去相邻对象。
+> Separate Unread, Saved, Done and Unsubscribe. Done ≠ closing an issue. Move focus to a neighbor when a row leaves.
 
-- [G] 已读改变阅读状态，保存方便稍后复查，完成将通知移出收件箱，可在已完成中找回。退订会移出通知，直至本人或所属团队被提及，或本人被请求审查时才可能恢复提醒。[整理通知](https://docs.github.com/en/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/managing-notifications-from-your-inbox)
-- 左栏列收件箱、已保存、已完成、筛选与仓库。主区顶行切换全部或未读，可按仓库分组。每行依次放勾选、未读标记、对象图标、来源与标题、收到原因、时间和操作。未读标题加粗，聚焦行内控件时同样显示操作。
-- 选择后用批量条显示数量与动作。保存、标为已读、完成分别命名，完成通知 ⇒ ¬ 关闭议题。窄屏侧栏收进抽屉，原因移到次行，保留可点的更多菜单。空格勾选，Enter 打开标题，Esc 退回触发器。
-- 完成获确认后移行，焦点顺移，末行移除后回组头。失败项原位重试。新到通知先显示数量，避免阅读中整列跳动。验仅看未读时标为已读，切回全部仍能找到原会话。
+- [G] Mark as read updates read status. Save keeps a notification for later. Done moves it from Inbox to Done, where you can retrieve it. Unsubscribe removes it. Alerts may resume if someone mentions you or your team or requests your review. [Manage notifications](https://docs.github.com/en/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/managing-notifications-from-your-inbox)
+- Left rail ≔ Inbox, Saved, Done, filters and repositories. Above the list, switch between All and Unread and offer grouping by repository. Row ≔ checkbox + unread marker + object icon + source and title + reason + time + actions. Bold unread titles. Show actions on focus within the row as well as hover.
+- On selection, show a count and distinct bulk actions for Save, Mark as read and Done. Done ⇒ ¬ close the issue. On narrow screens, use a drawer for the sidebar, move the reason to line two and keep More tappable. Space toggles selection, Enter opens the title and Esc returns to the trigger.
+- Remove a row once Done is confirmed. Focus the next row or the group header after the last. Retry failures in place. Show a count before inserting new arrivals to avoid shifting the list. Mark a thread as read in Unread, then check that it still appears in All.
 
 ## subscriptions
 
-> 会话 × 仓库 × 渠道分开。退订≠忽略。提交前写清影响，回执后同步。
+> Separate thread × repository × delivery channel. Unsubscribe ≠ Ignore. Explain effects before saving and sync on acknowledgment.
 
-- [G] 取消关注仓库后，参与讨论或被提及时仍可能收到通知。忽略仓库会屏蔽该仓库的通知，包括提及。[管理订阅](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions)
-- 把会话、仓库、接收渠道分开。会话旁说明「因被指派而收到」并给单条订阅开关。仓库名旁用关注菜单显示当前级别与适用范围，单选项下附后果。选自定义 ⇒ 展开可选事件，渠道偏好另设入口。
-- 批量退订前列出对象类型、仓库范围、数量和将停止的提醒，提供取消。忽略仓库 ⇒ 明示提及也将静音。窄屏面板保留完整仓库路径，方向键切换级别，Esc 放弃未提交改动，焦点回到触发器。
-- 保存中锁定本次提交，收到回执后同步入口文字与选中标记。权限变更或失败 ⇒ 重读现值，保留可重试项。验退订单个会话后，同仓库其他会话、关注级别及邮件偏好均未改动。
+- [G] After you unwatch a repository, participation or mentions can still trigger alerts. Ignore silences all repository notifications, including mentions. [Manage subscriptions](https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-subscriptions-for-activity-on-github/managing-your-subscriptions)
+- Give each thread a subscription toggle and a reason such as “You were assigned.” Beside the repository name, show the current watch level and scope in a Watch menu. Explain each radio option below its label. Custom ⇒ expand event choices. Keep channel preferences separate.
+- Before bulk unsubscribe, list object types, repository scope, count and alerts that will stop. Offer Cancel. Ignore repository ⇒ state that even mentions will be muted. Keep the full repository path on narrow screens. Arrow keys switch levels. Esc discards pending changes and returns focus to the trigger.
+- Block duplicate saves until acknowledgment, then sync the control label and checkmark. Permission change or failure ⇒ fetch the current value and retain retryable items. After unsubscribing from one thread, verify other threads in that repository, watch level and email preferences are unchanged.

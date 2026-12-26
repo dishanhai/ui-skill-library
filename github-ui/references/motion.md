@@ -1,50 +1,50 @@
-# 时间、运动与中断
+# Timing, motion and interruptions
 
 ## timing
 
-> 11.10.1 预设 · hover 100ms，状态 200ms，进入 300ms，退出 200ms。实站时序另测。
+> 11.10.1 presets · hover 100ms, state change 200ms, enter 300ms, exit 200ms. Measure live controls separately.
 
-[G] [Primer 11.10.1 语义动效](https://github.com/primer/primitives/blob/e484b61007d251589f298829ab5a817707023072/src/tokens/functional/motion/motion.json5) 和 [基础曲线](https://github.com/primer/primitives/blob/e484b61007d251589f298829ab5a817707023072/src/tokens/base/motion/easing.json5) 可作定标。括号为 cubic-bezier 的四个参数。
+[G] Use [Primer 11.10.1 semantic motion](https://github.com/primer/primitives/blob/e484b61007d251589f298829ab5a817707023072/src/tokens/functional/motion/motion.json5) and [base easing](https://github.com/primer/primitives/blob/e484b61007d251589f298829ab5a817707023072/src/tokens/base/motion/easing.json5) as references. Parentheses give the four cubic-bezier parameters.
 
-|语义|时长|用法|
+|Token|Duration|Use|
 |---|---|---|
-|micro|100ms|悬停、色阶、轻反馈。焦点先可见|
-|short|200ms|展开、切换、局部状态|
-|medium|300ms|浮层和面板进出|
-|long|500ms|少量复杂分步演示，日常操作避免|
+|micro|100ms|Hover, color shifts, subtle feedback. Show focus immediately|
+|short|200ms|Expansion, toggles, local state changes|
+|medium|300ms|Overlay and panel entry or exit|
+|long|500ms|Occasional complex, staged demos. Avoid for routine actions|
 
-hover (.25,.1,.25,1) · enter (.3,.8,.6,1) · exit (.7,.1,.75,.9) · move (.6,0,.2,1) · linear (0,0,1,1)。
+hover (.25,.1,.25,1) · enter (.3,.8,.6,1) · exit (.7,.1,.75,.9) · move (.6,0,.2,1) · linear (0,0,1,1).
 
-[G] 此版本预组装的 `--motion-transition-*` 分别为 enter 300ms + enter 曲线、exit 200ms + exit 曲线、hover 100ms + hover 曲线、stateChange 200ms + move 曲线。精确采用令牌时用这组。
+[G] This version bundles `--motion-transition-*` as enter 300ms + enter easing, exit 200ms + exit easing, hover 100ms + hover easing and stateChange 200ms + move easing. Use these pairs for exact token matching.
 
-按下当帧反馈，数据完成时立即更新。高频重复行为可缩短或取消，避免逐行排队。例如频繁开关的日志窗可缩短至 200ms 进入、100ms 退出，仅淡入淡出。该缩短值为设计建议。要对齐实站某一控件 ⇒ 同版录屏测首帧、位移峰值和稳定帧。
+Respond on the press frame and update as soon as data arrives. Shorten or skip frequent transitions and avoid queuing rows. A frequently toggled log panel could fade in over 200ms and out over 100ms. These shorter times are suggestions. Match a live control ⇒ record the same version and measure the first frame, peak displacement and settled frame.
 
 ## transitions
 
-> 原因 → 锚点 → 可变属性 → 终态。反向从当前值接续，旧回调¬销毁新层。
+> Cause → anchor → changing properties → end state. Reverse from current values. Stale callback ⇒ ¬ remove the new overlay.
 
-每段写成「原因 → 锚点 → 可变属性 → 终态 → 中断」。只动有因果的层。
+Describe each transition as cause → anchor → changing properties → end state → interruption. Animate only layers affected by the action.
 
-- 行 hover ⇒ 底色渐变，图标位置、边框尺寸不变。按下立即加深，释放或移出恢复，键盘按下同步反馈。禁用不产生已执行错觉。
-- 筛选 ⇒ 保持输入、表头和已选条件稳定，结果局部替换。大量变更不让整表飞入。单项移动可从原位置过渡，目标行静态高亮一次。排序后跟踪 ID。
-- 锚定菜单 ⇒ 先算可用边再显现，原点靠触发器。日志窗 ⇒ 遮罩和内容一同显现，在打开当帧安排焦点。收起时防穿透。关后立刻再开 ⇒ 从当前可见值接续，旧完成事件不能销毁新层。
-- 折叠细节 ⇒ 箭头与内容同向，折叠前将内部焦点交回标题。内容重新测高时不突跳。异步消息修改高度 ⇒ 固定当前阅读行。验快速连按、切页、切主题和后台恢复。
+- Row hover ⇒ ease the fill while preserving icon positions and border dimensions. Darken on press, restore on release or exit and mirror feedback for keyboard presses. Disabled controls must never imply execution.
+- Filter ⇒ keep input, header and applied filters stable. Replace results locally. Avoid animating an entire table into view. A moved item can transition from its old position with one static destination highlight. Track IDs after sorting.
+- Anchored menu ⇒ choose the available side before showing it, with the origin near the trigger. Log panel ⇒ show backdrop and content together and schedule focus on the opening frame. Block click-through while closing. Immediate reopen ⇒ resume from current values and prevent earlier completion events from removing the new overlay.
+- Collapsible details ⇒ coordinate chevron and content direction. Return inner focus to the heading before collapse. Avoid jumps on height remeasurement. Async messages change height ⇒ anchor the current reading row. Test rapid presses, page and theme switches and return from the background.
 
 ## drag
 
-> 按下 → 过阈值 → 跟随指针与预览 → 松开复核 → 确认。取消或越界⇒原位恢复，提供非拖动入口。
+> Press → cross threshold → follow pointer and preview → recheck on release → confirm. Cancel or drop outside ⇒ restore. Offer a drag alternative.
 
-`idle → armed → dragging → proposed → pending → confirmed / restored`。缺少写权限时保留只读浏览。按下手柄记录对象 ID、前后邻居、原组、滚动和选中状态。移动越过宿主拖动阈值才开始，避免点击变拖动。触屏在专用手柄上区分滚动与排序。
+`idle → armed → dragging → proposed → pending → confirmed / restored`. Keep browsing available without write access. On handle press, record object ID, both neighbors, original group, scroll and selection. Start only past the host drag threshold to distinguish clicks. On touch, use dedicated handles to distinguish sorting from scrolling.
 
-- 拖起保持按下偏移，镜像随指针，原位保留占位。目标线标明插入前后，整列高亮表示改组。无效区域给原因。边缘自动滚动后重算命中，镜像不挡命中。
-- 在有效区松开 ⇒ 再验目标存在、权限与约束，使用邻居 ID 或约定排序键。原位释放不发请求。Esc、失去捕获、窗外取消或越界释放 ⇒ 还原未提交的变化。已发送后取消按服务端能力处理。
-- 支持「移动到…」和上移、下移，读出终点组和序号。用拖动途中插入新记录、跨列后失败、空列首位和滚动到末端验证。冲突时保留外部新记录，不能用旧整表覆盖。
+- Preserve the grab offset. Move a preview with the pointer and leave a placeholder. Use an insertion line for before/after and highlight the whole column for group changes. Explain invalid targets. Recompute hits after edge scrolling. Keep the preview out of hit testing.
+- Valid drop ⇒ recheck target existence, permissions and constraints. Use neighbor IDs or the agreed sort key. Dropping in place sends no request. Esc, lost capture, cancellation outside the window or an out-of-bounds drop ⇒ undo unsubmitted changes. After sending, follow server cancellation capabilities.
+- Offer “Move to…”, Move up and Move down. Announce destination group and position. Test insertion during drag, failure after crossing columns, first position in an empty column and scrolling to the end. Preserve concurrent additions on conflict. Never overwrite the table with an old snapshot.
 
 ## reduce
 
-> 减少动态⇒取消非必要插值与循环。≡ 状态、焦点和进度。0ms 也能完成操作。
+> Reduced motion ⇒ skip nonessential interpolation and loops. ≡ State, focus and progress. Actions must complete even at 0ms.
 
-- 系统减少动态或宿主关闭动效 ⇒ 取消位移、缩放、连续旋转、闪烁、扫光与自动滚动，改为即时显隐、文字状态、静态轮廓。保留操作反馈和进度数值。缩短或取消视觉插值不改变请求节奏。
-- 生命周期由状态驱动，避免等待 animationend 才可用、才转焦点或解锁。运行时偏好切换 ⇒ 取消旧计时器和帧回调，将当前对象落到最新目标。关闭后不留透明热区。不可见区暂停纯装饰。
-- 帧时间按实际增量推算，卡顿不加速补播。动效只影响必要层，避免每帧重排整棵列表。连续输入与拖动优先。
-- 验证 0ms 路径、进出中反向、焦点环首帧、失焦恢复、禁用动画仍能判断运行状态。没有录屏或事件证据时，只描述预期，不报告已测时序。
+- System requests reduced motion or host disables animation ⇒ remove movement, scaling, continuous rotation, flashing, shimmer and automatic scrolling. Use instant visibility changes, text states and static outlines. Retain feedback and numeric progress. Changing interpolation must preserve request timing.
+- Drive the lifecycle from state. Never wait for animationend to enable interaction, move focus or unlock. Preference changes at runtime ⇒ cancel old timers and frame callbacks, then settle at the latest target. Leave no invisible hit areas after closing. Pause offscreen decoration.
+- Use actual elapsed time per frame. Avoid accelerated replay after stalls. Animate only affected layers and avoid laying out the entire list every frame. Prioritize continuous input and dragging.
+- Test 0ms, reversal during entry and exit, first-frame focus rings, focus recovery and recognizable running states with animation disabled. Without recordings or event evidence, describe intended behavior only. Do not report measured timings.

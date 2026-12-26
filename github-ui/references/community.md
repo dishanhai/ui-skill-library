@@ -1,41 +1,41 @@
-# 个人与社区页面
+# Profiles and community pages
 
 ## profile
 
-> 身份 → 置顶项目 → 活动。排序可键盘操作，取消恢复原位，失败保留排序草稿。
+> Identity → pinned projects → activity. Support keyboard reordering. Cancel restores the original order. Save failure preserves the draft order.
 
-- [G] [个人主页置顶](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile)可混选仓库与 Gist，合计最多六项，支持拖动排序。
-- 宽屏左栏 ≔ 圆形头像 → 粗体显示名 → 次色账号 → 简介与关系操作。右栏 ≔ 个人 README → 置顶 → 贡献记录。置顶区用两列细边框，项目名可点，描述靠上，语言点 + 文字及收藏数贴底。窄屏头像缩至姓名旁，置顶改单列，视觉顺序≡阅读顺序。
-- 编辑时显示已选数，满额仍可取消已选项。拖动时卡片跟随指针并预览插入位置，键盘提供前移与后移，移动后播报新序号。用六项混排测试 Esc 恢复原序及保存失败后保留待提交排序。
+- [G] [Profile pins](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/pinning-items-to-your-profile) can mix repositories and gists, up to six items total, with drag reordering.
+- Wide left column ≔ circular avatar → bold display name → muted username → bio and relationship actions. Right column ≔ profile README → pins → contributions. Use two columns of thin-bordered pins with linked project names, descriptions near the top, and a language dot + text and star count at the bottom. On narrow screens, shrink the avatar beside the name and use one column for pins. Visual order ≡ reading order.
+- Show the selected count while editing and allow deselection at the limit. During drag, keep the card under the pointer and preview the insertion point. Offer keyboard actions to move earlier or later and announce the new position. Test six mixed pins, Esc restoring the original order, and a failed save retaining the pending order.
 
 ## organization
 
-> 受众变化 ⇒ 先清旧内容、再查权限并更新置顶与说明。公开视图¬泄露成员专属信息。
+> Audience change ⇒ clear old content first, then check permissions and update pins and descriptions. Public view ¬ expose member-only data.
 
-- [G] [组织概览](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile)可为公众与成员分别配置 README 和置顶仓库，已登录成员能切换两种视图。
-- 顶部方形标志 + 组织名 + 简介，紧接横向分区导航。概览主栏按简介文档 → 置顶仓库 → 可筛选仓库列表排列。侧栏放可见成员头像与查看全部链接，视图选择器标明当前受众，窄屏移到概览正文前。
-- Δ 受众 ⇒ 立即撤下旧视图专属内容，加载新数据时≡选择器焦点。空分区收起，失败给本视图重试。测试快速来回切换与退出登录，核对迟到响应、可访问名称和空态计数均未透露受限项目。
+- [G] [Organization profiles](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile) can have separate READMEs and pinned repositories for public and member views. Signed-in members can switch between them.
+- Start with a square logo + organization name + description, followed by horizontal section navigation. Main overview ≔ profile README → pinned repositories → filterable repository list. Use the sidebar for visible member avatars and a “View all” link. Label the current audience in the selector and move it above the overview content on narrow screens.
+- Δ audience ⇒ immediately remove content exclusive to the previous view. During loading, ≡ selector focus. Collapse empty sections and offer retry for this view on failure. Test rapid switching and sign-out. Check that late responses, accessible names, and empty-state counts reveal no restricted projects.
 
 ## discussions
 
-> 类别 + 标题 + 回应 → 明确是否可采纳。跳转答案先展开上级回复，回执后同步全部状态。
+> Category + title + replies → show whether answers can be marked. Expand ancestors before jumping to an answer. Sync all states after acknowledgment.
 
-- [G] [讨论答复](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/participating-in-a-discussion)仅在接受答案的分类中可被采纳，嵌套回复也可采纳，最小化的评论除外。
-- 左栏类别用图标 + 名称，主栏筛选下逐行排赞成票按钮、讨论标题、回复数，作者与最近活动用次色。窄屏收起类别列表，保留当前类别与清除筛选。有采纳答案 ⇒ 详情页首帖下给「查看答案」，被采纳的回复用绿色细框 + 勾形图标 + 状态文字。
-- 跳转答案 → 展开祖先回复 → 聚焦目标，提供回首帖链接。类别接受答案 ∧ 具备权限 ∧ 评论可采纳 ⇒ 显示采纳操作。测试取消采纳和请求失败，首帖入口、列表状态与原回复标记须一致。
+- [G] [Discussion replies](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/participating-in-a-discussion) can be marked as answers only in categories that accept answers. Nested replies qualify. Minimized comments are ineligible.
+- Show category icons + names on the left. Under the main filters, give each row an upvote button, discussion title, and reply count. Mute the author and recent activity. On narrow screens, collapse categories but retain the current category and “Clear filters.” Answer marked ⇒ show “View answer” below the original post and give the answer a thin green border + check icon + status text.
+- Jump to answer → expand ancestor replies → focus the target. Link back to the original post. Category accepts answers ∧ user has permission ∧ comment qualifies ⇒ offer “Mark as answer.” Test unmarking an answer and request failure. Keep the original post's link, list status, and reply marker consistent.
 
 ## wiki
 
-> 页面名 + 修订信息 → 正文 + 页面树 + 标题目录。换页≠页内定位。冲突保留草稿。
+> Page name + revision details → article + page tree + table of contents. Page change ≠ in-page navigation. Preserve drafts on conflict.
 
-- [G] [仓库 Wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/creating-a-footer-or-sidebar-for-your-wiki)支持自定义侧栏与页脚。
-- 页面名占主行，编辑和新建按权限放右侧，最近编辑者、修订时间与历史链接置次行。正文占宽栏，右栏把「所有页面」与「本页目录」分组，前者切页，后者跳标题。自定义导航保留链接顺序，页脚在文章之后。当前页加粗，当前章节用侧边线。
-- 窄屏 ⇒ 目录合为带分组的折叠区。键盘选锚点后收起并聚焦对应标题。用重复标题、已改名页面及超宽表格检查锚点唯一、失效链接可回页面列表、横向滚动仅限表格。编辑冲突时≡本地草稿并提供差异查看。
+- [G] [Repository wikis](https://docs.github.com/en/communities/documenting-your-project-with-wikis/creating-a-footer-or-sidebar-for-your-wiki) support custom sidebars and footers.
+- Put the page name on the main line, with Edit and New page on the right as permissions allow. Show the last editor, revision time, and history link below. Give the article the wide column. In the right column, group “All pages” for navigation separately from “On this page” for heading jumps. Preserve custom link order and place the footer after the article. Bold the current page and mark the current section with a side rule.
+- Narrow screen ⇒ combine navigation groups in one collapsible region. On keyboard anchor selection, collapse it and focus the target heading. Test repeated headings, renamed pages, and wide tables. Confirm unique anchors, a way back to the page list from broken links, and horizontal scrolling confined to tables. Edit conflict ⇒ ≡ local draft and offer a diff.
 
 ## packages
 
-> 命名空间 × 包 × 版本 × 权限 → 命令与链接同步。撤回版本¬静默改用最新版。
+> Namespace × package × version × permissions → synchronized commands and links. Withdrawn version ⇒ ¬ silently switch to latest.
 
-- [G] [GitHub Packages 权限](https://docs.github.com/en/packages/learn-github-packages/about-permissions-for-github-packages)随作用域变化。仓库级包继承仓库权限和可见性，支持细粒度权限的包可单独设置。
-- 页首 ≔ 包类型图标 + 完整命名空间与包名 + 可见性。主栏优先展示所选版本、安装命令与复制按钮，接用法说明。侧栏放关联仓库、版本列表与发布时间。窄屏版本选择移至命令上方，长命令局部横滚，复制按钮保持可达。
-- 切换版本 ⇒ 同步命令、摘要与深链接。无访问权限时显示申请途径，禁止嵌入真实凭据。键盘复制后播报结果，剪贴板失败给手选文本。用已撤回版本验证不会悄然改为复制最新版本命令。
+- [G] [GitHub Packages permissions](https://docs.github.com/en/packages/learn-github-packages/about-permissions-for-github-packages) vary by scope. Repository-scoped packages inherit repository permissions and visibility. Packages with granular permissions can be configured independently.
+- Header ≔ package type icon + full namespace and package name + visibility. Lead the main column with the selected version, install command, and copy button, then usage instructions. Put linked repository, version list, and publication times in the sidebar. On narrow screens, move version selection above the command, scroll long commands locally, and keep Copy reachable.
+- Version change ⇒ update command, summary, and deep link together. For denied access, show how to request it. Never embed real credentials. Announce keyboard copy results and offer manual selection on clipboard failure. Test a withdrawn version and verify that copying never silently substitutes the latest version's command.

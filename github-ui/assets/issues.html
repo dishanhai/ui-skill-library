@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-ghui="light">
+<html lang="en" data-ghui="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>议题 · folio-labs / atlas</title>
+<title>Issues · folio-labs / atlas</title>
 <script>
 const media = matchMedia('(prefers-color-scheme: dark)');
 document.documentElement.dataset.ghui = media.matches ? 'dark' : 'light';
@@ -117,49 +117,49 @@ textarea{resize:vertical;min-height:108px}
 </svg>
 <header>
  <div class="top">
-  <div class="trail"><span class="logo"><svg aria-hidden="true"><use href="#stack"/></svg></span><span class="brand">folio-labs <span class="sub">/</span> <strong>atlas</strong></span><span class="offline">离线示例</span></div>
-  <button id="theme" aria-label="切换主题"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+  <div class="trail"><span class="logo"><svg aria-hidden="true"><use href="#stack"/></svg></span><span class="brand">folio-labs <span class="sub">/</span> <strong>atlas</strong></span><span class="offline">Offline demo</span></div>
+  <button id="theme" aria-label="Switch theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
  </div>
- <div class="wrap scope" role="group" aria-label="议题视图">
-  <button id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#issue"/></svg>全部议题 <span class="num">10</span></button>
-  <button id="mine" aria-pressed="false"><svg aria-hidden="true"><use href="#person"/></svg>分配给我 <span class="num"></span></button>
-  <button id="written" aria-pressed="false"><svg aria-hidden="true"><use href="#pen"/></svg>我创建的 <span class="num"></span></button>
+ <div class="wrap scope" role="group" aria-label="Issue views">
+  <button id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#issue"/></svg>All issues <span class="num">10</span></button>
+  <button id="mine" aria-pressed="false"><svg aria-hidden="true"><use href="#person"/></svg>Assigned to me <span class="num"></span></button>
+  <button id="written" aria-pressed="false"><svg aria-hidden="true"><use href="#pen"/></svg>Created by me <span class="num"></span></button>
  </div>
 </header>
 <main class="wrap">
- <div class="head"><h1>议题</h1><button class="primary" id="new"><svg aria-hidden="true"><use href="#plus"/></svg>新建议题</button></div>
+ <div class="head"><h1>Issues</h1><button class="primary" id="new"><svg aria-hidden="true"><use href="#plus"/></svg>New issue</button></div>
  <div class="tools">
-  <label class="search"><svg aria-hidden="true"><use href="#glass"/></svg><input type="search" id="q" aria-label="搜索标题、编号或作者" placeholder="搜索标题、编号或作者" autocomplete="off"></label>
-  <select id="tag" aria-label="按标签筛选"><option value="">所有标签</option><option>缺陷</option><option>功能</option><option>体验</option><option>文档</option><option>性能</option></select>
-  <select id="sort" aria-label="排序"><option value="new">最新创建</option><option value="old">最早创建</option><option value="popular">最多评论</option></select>
+  <label class="search"><svg aria-hidden="true"><use href="#glass"/></svg><input type="search" id="q" aria-label="Search title, number or author" placeholder="Search title, number or author" autocomplete="off"></label>
+  <select id="tag" aria-label="Filter by label"><option value="">All labels</option><option>Bug</option><option>Feature</option><option>UX</option><option>Docs</option><option>Performance</option></select>
+  <select id="sort" aria-label="Sort by"><option value="new">Newest</option><option value="old">Oldest</option><option value="popular">Most comments</option></select>
  </div>
- <section class="frame" aria-label="议题结果">
+ <section class="frame" aria-label="Issue results">
   <div class="bar">
-   <div class="filters" role="group" aria-label="按状态筛选">
-    <button id="opened" class="plain" aria-pressed="true"><svg aria-hidden="true"><use href="#issue"/></svg>开放 <span></span></button>
-    <button id="closed" class="plain" aria-pressed="false"><svg aria-hidden="true"><use href="#check"/></svg>已关闭 <span></span></button>
+   <div class="filters" role="group" aria-label="Filter by state">
+    <button id="opened" class="plain" aria-pressed="true"><svg aria-hidden="true"><use href="#issue"/></svg>Open <span></span></button>
+    <button id="closed" class="plain" aria-pressed="false"><svg aria-hidden="true"><use href="#check"/></svg>Closed <span></span></button>
    </div>
    <span id="result" role="status"></span>
   </div>
   <ul id="items"></ul>
-  <div id="empty" hidden><h2></h2><p class="sub"></p><button id="reset">清除筛选</button></div>
+  <div id="empty" hidden><h2></h2><p class="sub"></p><button id="reset">Clear filters</button></div>
  </section>
- <footer><span>本地演示 · 数据仅在本页有效，刷新后复原</span><span>GitHub UI · Issues</span></footer>
+ <footer><span>Local demo · Reload to reset the sample data</span><span>GitHub UI · Issues</span></footer>
 </main>
 <dialog id="detail" aria-labelledby="subject">
- <div class="head"><h2 id="number"></h2><button id="dismiss" aria-label="关闭详情" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <div class="head"><h2 id="number"></h2><button id="dismiss" aria-label="Close details" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
  <div class="body"><h3 id="subject"></h3><div class="info sub" id="info"></div><p id="body"></p></div>
 </dialog>
 <dialog id="composer" aria-labelledby="compose-title" aria-describedby="notice">
  <form id="form">
-  <div class="head"><h2 id="compose-title">新建议题</h2><button type="button" id="cancel" aria-label="关闭并保留草稿"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div class="head"><h2 id="compose-title">New issue</h2><button type="button" id="cancel" aria-label="Close and keep draft"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
   <div class="body">
-   <p class="sub" id="notice">仅在本页创建，关闭窗口可保留草稿。</p>
-   <label class="field">标题<input id="name" required autofocus maxlength="160"></label>
-   <label class="field">说明<textarea id="desc" maxlength="6000" placeholder="描述现象和预期结果"></textarea></label>
-   <label class="check"><input type="checkbox" id="simulate">模拟下一次创建失败</label>
+   <p class="sub" id="notice">Issues exist only on this page. Closing this dialog keeps your draft.</p>
+   <label class="field">Title<input id="name" required autofocus maxlength="160"></label>
+   <label class="field">Description<textarea id="desc" maxlength="6000" placeholder="Describe what happened and what you expected"></textarea></label>
+   <label class="check"><input type="checkbox" id="simulate">Simulate a failed submission</label>
    <p id="problem" role="alert" hidden></p>
-   <div class="action"><button type="button" id="later">以后再写</button><button class="primary" id="create">创建议题</button></div>
+   <div class="action"><button type="button" id="later">Save for later</button><button class="primary" id="create">Create issue</button></div>
   </div>
  </form>
 </dialog>

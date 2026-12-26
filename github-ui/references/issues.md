@@ -1,46 +1,46 @@
-# 议题列表与讨论
+# Issue lists and conversations
 
 ## list
 
-> 查询 → 共用表头 → 复选 + 状态 + 标题与元数据 + 尾列。窄屏尾列下移。行内动作互不触发。
+> Query → shared header → checkbox + state + title and metadata + trailing columns. Stack trailing data on narrow screens. Keep row actions independent.
 
-- [G] 仓库的议题列表上方提供筛选、搜索和排序入口。[筛选与排序](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests)
-- ≡ 现有侧栏与仓库导航。主区首行放可伸缩查询框 + 「创建议题」主按钮。列表共用细边框，浅底表头左列开放与已关闭数量，右列标签、负责人、排序菜单。换状态 ⇒ 同步查询与当前项标记。长列表分页，页尾给范围与前后页。
-- 行首复选框 + 状态图标，绿色圆点环表示开放，紫色圆勾表示已完成，均有可读名称。中间用高对比半粗标题，后接紧凑标签，次行弱化编号、作者和时间。尾列头像 + 评论数对齐。移植到更新列表 ⇒ 次行写当前版本 → 目标版本，尾列显示更新结果。
-- 细线分行，悬停淡底，键盘焦点描边落在具体控件上。点标题进详情，点标签筛选，按空格切换复选框，互不连带。320px ⇒ 搜索独占一行，次要筛选收进菜单，标题与长版本串可断行，尾列下移，保留状态与操作。
+- [G] Repository issue lists offer filtering, search and sorting above the list. [Filter and sort](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests)
+- ≡ Existing sidebar and repository navigation. Lead with a flexible query field + primary “New issue” button. Use one thin border and a tinted header with Open and Closed counts on the left and Label, Assignee and Sort menus on the right. State change ⇒ sync query and active marker. Paginate long lists with a range and Previous/Next at the foot.
+- Start each row with a checkbox and named state icon. Use a green ring with a dot for open and a purple circled check for completed. Follow a high-contrast semibold title with compact labels. Mute the number, author and time below. Align avatars and comment counts at the end. For updates ⇒ show current version → target version below and the outcome at the end.
+- Use hairline dividers, subtle hover fills and focus outlines on individual controls. Title opens details, label filters and Space toggles the checkbox independently. At 320px ⇒ give search a full row, tuck secondary filters into a menu, wrap titles and version strings, stack trailing data and keep state and actions visible.
 
 ## selection
 
-> 本页可选三态框≠全部匹配。全选 ≔ ID 快照扣除排除项。改筛选先处理已选，新增项¬自动加入。
+> Page tri-state checkbox ≠ all matches. Select all ≔ ID snapshot minus exclusions. Resolve selection before filtering. New matches ⇒ ¬ auto-select.
 
-- [G] 议题列表支持在左侧勾选多项，再从右上方批量指派。[批量指派](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users)
-- 表头三态框只计本页可选项，空格切换。选满后另给「选择全部 235 个匹配项」。工具条显示已选总数 + 清空 + 批量动作，窄屏折行。翻页或重排 ⇒ 按稳定 ID 保留，禁用行说明原因。
-- 已选 ∧（改筛选 ∨ 切换范围）⇒ 明示「清空 12 项并切换」与取消。取消 ⇒ 原查询、勾选和焦点不变。全选集合 ≔ 选择时的 ID 快照扣除手动排除项。服务端可用快照令牌，无法固定集合 ⇒ 只开放显式选择。
-- 执行前列出范围、数量及后果，允许取消。服务端逐项复核权限、版本与适用性，跳过冲突并解释。新增匹配项 ⇒ ¬ 自动入选。按回执更新，失败项保留勾选，重试仅含失败项。超时先核对任务。235 项排除 2 项后新增 1 项 ⇒ 最多处理原 233 项。
+- [G] Check multiple issues on the left, then assign them together from the upper right. [Bulk assignment](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users)
+- The tri-state header checkbox counts only selectable rows on this page. Space toggles it. Once all are checked, offer “Select all 235 matches” separately. Toolbar ≔ total selected + Clear + bulk actions. Wrap on narrow screens. Paging or reordering ⇒ retain selection by stable ID. Explain disabled rows.
+- Selection ∧ (filter change ∨ scope switch) ⇒ offer “Clear 12 selections and switch” and Cancel. Cancel ⇒ keep query, checks and focus. Select all ≔ IDs at selection time minus manual exclusions. A server snapshot token works. If membership cannot be frozen, allow explicit selection only.
+- Before running, show scope, count and consequences. Allow cancellation. Have the server recheck permissions, version and eligibility per item, skipping and explaining conflicts. New matches ⇒ ¬ auto-select. Apply confirmed results, keep failures selected and retry only failures. On timeout, check job status first. Select 235, exclude 2, then add 1 match ⇒ process at most the original 233.
 
 ## detail
 
-> 标题 + 编号 + 状态 → 主讨论与右侧属性。窄屏属性收进摘要。返回恢复查询、位置和焦点。
+> Title + number + state → discussion and right-hand fields. Collapse fields into a summary on narrow screens. Back restores query, position and focus.
 
-- [G] 议题右栏并列显示负责人、标签、类型与议题字段。[管理议题字段](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-and-managing-issue-fields)
-- 标题跨栏，编号同排弱化，长题自然换行。下一行放图标 + 文字状态徽标、发起人、时间和评论计数。分隔线下主栏先放首帖，再接讨论。右栏 ≈ 280px，各组只用小标题与分隔线，空字段写「未指派」等具体状态。
-- 可编辑 ⇒ 组标题旁放带字段名的编辑按钮，打开可搜索的选择面板。只读 ⇒ 保留字段值与权限说明。Esc 关闭并回到触发器。保存中标记该字段，成功后同步列表，冲突时并列显示当前值与拟改值。
-- 窄屏 ⇒ 状态下给「查看属性」摘要入口，单栏阅读，面板关闭后回原处。自列表进入再返回 ⇒ 恢复查询、页码、原行与焦点。原行已移出结果 ⇒ 落到相邻行并说明。
+- [G] The issue sidebar shows assignees, labels, type and issue fields together. [Manage issue fields](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-and-managing-issue-fields)
+- Span both columns with a wrapping title and muted inline number. Below, show a state badge with icon + text, author, time and comment count. After a divider, lead the main column with the opening post, then discussion. Right rail ≈ 280px. Use small headings and dividers between groups. Name empty states precisely, e.g. “Unassigned.”
+- Editable ⇒ add a field-specific Edit button beside the group title to open a searchable picker. Read-only ⇒ keep values and explain permissions. Esc closes and returns focus to the trigger. Mark the field while saving. Sync the list on success. Show current and proposed values side by side on conflict.
+- Narrow screens ⇒ put “View properties” below the state, read in one column and return to the same spot on close. Back to list ⇒ restore query, page, row and focus. Row no longer matches ⇒ focus a neighbor and explain why.
 
 ## compose
 
-> 目标与可见性 → 模板 → 标题正文附件 → 提交。组字¬提交，超时先核对，确认后清稿。
+> Target and visibility → template → title, body and attachments → submit. IME composition ⇒ ¬ submit. Check for creation after timeouts. Clear drafts on confirmation.
 
-- [G] 仓库可提供议题模板，填写时可能提示已有相似议题，仍可继续提交。[创建议题](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue)
-- 先显示目标仓库与可见范围，再选模板。单行标题 → 正文或结构化必填项 → 附件 → 提交。标签、负责人放右栏，窄屏移至提交前。切换模板会丢内容 ⇒ 提供保留草稿或取消。
-- 正文框顶放撰写与预览，切换往返 ≡ 原文、选区、滚动位置。旧预览迟到 ⇒ 丢弃。附件逐个显示上传、移除与重试。中文输入法组字时 Enter 只确认候选，正文普通回车换行。
-- 校验失败 ⇒ 聚焦首个错误，字段下写修正方法。上传未完或提交中阻止重复发送。草稿按账号、仓库和模板隔离。网络中断保留内容，先核对是否已创建，收到新编号后再清稿并进入详情。
+- [G] Repositories may offer issue templates. Suggestions for similar issues still allow submission. [Create an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue)
+- Show the destination repository and audience before template selection. Single-line title → body or required structured fields → attachments → submit. Keep labels and assignees on the right, moving them above Submit on narrow screens. Template switch would lose content ⇒ offer Keep draft or Cancel.
+- Put Write and Preview above the body. Switching back and forth ≡ source, selection and scroll position. Discard late previews. Show upload status, Remove and Retry per file. In a Chinese IME, Enter confirms only the active candidate. Otherwise Enter in the body inserts a newline.
+- Validation failure ⇒ focus the first error and explain fixes below each field. Prevent duplicate sends during upload or submission. Isolate drafts by account, repository and template. On disconnect, retain content and check whether the issue exists. Wait for the new number before clearing the draft and opening details.
 
 ## timeline
 
-> 有序事件 + 稳定锚点。深链先展开目标，插入旧记录≡阅读位置。新回复¬抢光标。
+> Ordered events + stable anchors. Expand deep-link targets first. Inserting older events ≡ reading position. New replies ⇒ ¬ steal the caret.
 
-- [G] Primer 时间线以竖线串联事件，分隔元素只作装饰，目标高亮与键盘焦点分开。[Timeline](https://primer.style/product/components/timeline/)
-- 左轨对齐头像与小事件图标。评论用细边框，淡底头部放作者、身份、时间链接和更多菜单。正文可换行，代码块局部横滚。改标签、改负责人、关闭等事件用紧凑短句写清谁将何值改为何值。
-- 按时间顺序组织为有序列表，同刻事件顺序稳定。重复事件可折叠，按钮写数量与展开状态。深链 ⇒ 先加载并展开目标，再定位高亮，避开固定页头。键盘聚焦时间链接时可读精确时间。
-- 加载更早记录 ⇒ 以前一可见事件为锚，保持阅读位置。编辑中有新回复 ⇒ 提示新增数量，保留光标。窄屏缩短左轨，保留作者和事件含义。验展开后重载同一链接仍定位原评论。
+- [G] Primer connects events with a vertical line. Separators are decorative. Target highlighting is independent of keyboard focus. [Timeline](https://primer.style/product/components/timeline/)
+- Align avatars and small event icons on the left rail. Give comments a thin border and a tinted header with author, role, timestamp link and More menu. Wrap prose and scroll code horizontally within its block. For label, assignee or state changes such as closing, briefly name the actor and previous and new values.
+- Use a chronological ordered list with stable ties. Repeated events may collapse. Include count and expansion state on the toggle. Deep link ⇒ load and expand the target, then position and highlight it clear of sticky headers. Expose the exact time when its link receives focus.
+- Loading older events ⇒ anchor to a previously visible event to hold the reading position. New replies while editing ⇒ show the count and retain the caret. On narrow screens, trim the rail while preserving authors and event meaning. Expand, reload the same link and verify it lands on the original comment.

@@ -1,22 +1,22 @@
 'use strict';
 // Fixture records only. All mutable state is scoped to this page.
 const $ = id => document.getElementById(id);
-const tagColor = {'缺陷':'#e55754','功能':'#3383e8','体验':'#9963df','文档':'#199990','性能':'#cf871b'};
-const people = {'Mira':'#9662d3','yuqi':'#087e84','Noah':'#3b73c9','我':'#287c48','Rin':'#a66024','Kai':'#ba4d73'};
+const tagColor = {'Bug':'#e55754','Feature':'#3383e8','UX':'#9963df','Docs':'#199990','Performance':'#cf871b'};
+const people = {'Mira':'#9662d3','yuqi':'#087e84','Noah':'#3b73c9','Me':'#287c48','Rin':'#a66024','Kai':'#ba4d73'};
 const rows = [
- [248,'快速切换工作区时，侧栏仍显示上一个目录','缺陷','Mira','我',8,'12 分钟前','从「书稿」快速切换到「档案」，目录树会短暂显示旧文件。需要在切换时保留新工作区的选择，忽略旧请求的返回。'],
- [247,'支持在命令面板中搜索最近打开的文件','功能','yuqi','Noah',14,'46 分钟前','在搜索建议上方显示最近访问的文件，并用父路径区分同名内容。'],
- [246,'优化大文件的 Markdown 预览速度','性能','Noah','yuqi',5,'2 小时前','超过一万行的文档首次进入预览时，编辑器会短暂停顿。希望先显示可见段落，再完成代码高亮。'],
- [245,'补充 Windows 下的本地构建说明','文档','我','Mira',3,'4 小时前','在贡献指南补充路径含空格时的命令示例，并列出常用构建环境。'],
- [244,'深色模式下，选中文字的背景与搜索命中过于接近','体验','Rin','我',6,'昨天','同时选中文字与搜索时，需要从底色之外识别当前命中。增加轮廓后再测试高对比主题。'],
- [243,'导出 PDF 时保留章节目录和内部链接','功能','Kai','Rin',11,'昨天','目录中的章节标题应能跳到对应页。重复标题各自使用唯一锚点。'],
- [242,'中文输入法选词时会误触发快捷键','缺陷','我','Kai',2,'2 天前','输入拼音并按回车选择候选项，搜索浮层不应提前打开文件。'],
- [241,'为初次使用者增加键盘导航示例','文档','Mira','Noah',4,'3 天前','增加不用鼠标就可以切换文件、打开预览和返回列表的步骤。'],
- [240,'恢复上一次阅读位置','体验','yuqi','我',7,'4 天前','打开文档时恢复当前段落与相对偏移。'],
- [239,'修复文件重命名后标签页重复的问题','缺陷','Noah','Rin',9,'6 天前','文件使用稳定标识，重命名只更新标签文字。']
+ [248,'Sidebar shows the previous folder after a quick workspace switch','Bug','Mira','Me',8,'12 minutes ago','Switch quickly from Manuscripts to Archive. The tree briefly shows stale files. Keep the selection in the new workspace and ignore stale responses.'],
+ [247,'Search recent files in the command palette','Feature','yuqi','Noah',14,'46 minutes ago','Show recent files above suggestions. Include the parent path to distinguish files with the same name.'],
+ [246,'Speed up Markdown previews for large files','Performance','Noah','yuqi',5,'2 hours ago','The editor stalls when opening a preview over 10,000 lines long. Render visible paragraphs first, then finish syntax highlighting.'],
+ [245,'Document local builds on Windows','Docs','Me','Mira',3,'4 hours ago','Add command examples for paths containing spaces to the contributor guide and list common build environments.'],
+ [244,'Selection and search highlights look alike in dark mode','UX','Rin','Me',6,'yesterday','When searching selected text, mark the current match with more than a fill. Add an outline and retest high contrast themes.'],
+ [243,'Preserve the table of contents and internal links in PDF exports','Feature','Kai','Rin',11,'yesterday','Link chapter titles to the correct pages. Assign a unique anchor to each repeated title.'],
+ [242,'Chinese IME candidate selection triggers a shortcut','Bug','Me','Kai',2,'2 days ago','Enter Pinyin and press Enter to choose a candidate. The search overlay should wait before opening a file.'],
+ [241,'Add keyboard navigation examples for new users','Docs','Mira','Noah',4,'3 days ago','Explain how to switch files, open a preview and return to the list using the keyboard.'],
+ [240,'Restore the last reading position','UX','yuqi','Me',7,'4 days ago','Restore the paragraph and its relative offset when reopening a document.'],
+ [239,'Prevent duplicate tabs after a file rename','Bug','Noah','Rin',9,'6 days ago','Use a stable file ID. Renaming should update only the tab label.']
 ].map(([id,title,tag,author,owner,comments,time,body])=>({id,title,tag,author,owner,comments,time,body,closed:id<=240}));
 let scope='all', closed=false, composing=false, manualTheme=false;
-const scopes={all:()=>true,mine:r=>r.owner==='我',written:r=>r.author==='我'};
+const scopes={all:()=>true,mine:r=>r.owner==='Me',written:r=>r.author==='Me'};
 const icon=(name,cls='')=>{
   const node=document.createElementNS('http://www.w3.org/2000/svg','svg');
   node.setAttribute('aria-hidden','true');
@@ -34,9 +34,9 @@ function el(tag,cls='',text=''){
 }
 function avatar(name){
   const root=el('span','avatar');
-  root.title='负责人 · '+name;
+  root.title='Assignee · '+name;
   root.setAttribute('role','img');
-  root.setAttribute('aria-label','负责人 '+name);
+  root.setAttribute('aria-label','Assignee '+name);
   const image=document.createElementNS('http://www.w3.org/2000/svg','svg');
   image.setAttribute('viewBox','0 0 7 7');
   image.setAttribute('aria-hidden','true');
@@ -52,10 +52,10 @@ function avatar(name){
   root.append(image);return root;
 }
 function showDetails(r){
-  $('number').textContent='议题 #'+r.id;
+  $('number').textContent='Issue #'+r.id;
   $('subject').textContent=r.title;
-  $('info').textContent=[r.closed?'已关闭':'开放',r.author+' 创建于'+r.time,'负责人 '+(r.owner||'未分配'),r.comments+' 条评论'].join(' · ');
-  $('body').textContent=r.body||'未填写说明';
+  $('info').textContent=[r.closed?'Closed':'Open',r.author+' opened this '+r.time,'Assignee '+(r.owner||'Unassigned'),r.comments+' comments'].join(' · ');
+  $('body').textContent=r.body||'No description provided.';
   $('detail').showModal();
 }
 function renderRow(r){
@@ -72,12 +72,12 @@ function renderRow(r){
     heading.append(label);
   }
   const center=el('div'),meta=el('div','meta');
-  meta.append(el('span','sr',r.closed?'已关闭 ':'开放 '),'#'+r.id+' · '+r.author+' · '+r.time);
+  meta.append(el('span','sr',r.closed?'Closed ':'Open '),'#'+r.id+' · '+r.author+' · '+r.time);
   center.append(heading,meta);
   const end=el('div','author');
   if(r.owner)end.append(avatar(r.owner));
   const replies=el('span','replies');
-  replies.append(icon('bubble'),String(r.comments),el('span','sr',' 条评论'));
+  replies.append(icon('bubble'),String(r.comments),el('span','sr',' comments'));
   end.append(replies);
   li.append(icon(r.closed?'check':'issue',r.closed?'state done':'state'),center,end);
   return li;
@@ -98,15 +98,15 @@ function render(note=''){
   const visible=filtered.filter(r=>r.closed===closed);
   const order=$('sort').value;
   visible.sort((a,b)=>order==='popular'?b.comments-a.comments:order==='old'?a.id-b.id:b.id-a.id);
-  $('result').textContent=note+'共 '+visible.length+' 项';
+  $('result').textContent=note+visible.length+(visible.length===1?' issue':' issues');
   $('items').replaceChildren(...visible.map(renderRow));
   $('empty').hidden=visible.length!==0;
   if(!visible.length){
-    const other=closed?'开放':'已关闭';
-    $('empty').querySelector('h2').textContent='没有符合条件的'+(closed?'已关闭':'开放')+'议题';
+    const other=closed?'Open':'Closed';
+    $('empty').querySelector('h2').textContent='No matching '+(closed?'closed':'open')+' issues';
     $('empty').querySelector('p').textContent=filtered.length
-      ? '切换到「'+other+'」可查看 '+filtered.length+' 条匹配结果。'
-      : '试试其他关键词，或清除筛选查看全部开放议题。';
+      ? 'Switch to '+other+' to see '+filtered.length+(filtered.length===1?' match.':' matches.')
+      : 'Try other keywords or clear the filters to see all open issues.';
   }
 }
 function reset(){
@@ -116,7 +116,7 @@ function reset(){
 function setTheme(dark){
   document.documentElement.dataset.ghui=dark?'dark':'light';
   const button=$('theme');
-  button.setAttribute('aria-label',button.title=dark?'切换到浅色':'切换到深色');
+  button.setAttribute('aria-label',button.title=dark?'Switch to light mode':'Switch to dark mode');
   button.replaceChildren(icon(dark?'sun':'moon'));
 }
 setTheme(media.matches);
@@ -136,7 +136,7 @@ $('cancel').onclick=$('later').onclick=()=>$('composer').close();
 let timer=null;
 function pending(active){
   $('create').disabled=active;
-  $('create').textContent=active?'正在创建…':'创建议题';
+  $('create').textContent=active?'Creating…':'Create issue';
   $('name').readOnly=$('desc').readOnly=active;
   $('simulate').disabled=active;
 }
@@ -151,7 +151,7 @@ $('form').onsubmit=event=>{
   if(timer!==null)return;
   const title=$('name').value.trim(),body=$('desc').value;
   if(!title){
-    $('name').setCustomValidity('请输入议题标题');
+    $('name').setCustomValidity('Enter an issue title.');
     $('name').reportValidity();return;
   }
   $('problem').hidden=true;
@@ -163,16 +163,16 @@ $('form').onsubmit=event=>{
     if(fail){
       $('simulate').checked=false;
       $('problem').hidden=false;
-      $('problem').textContent='模拟创建失败。内容已保留，请重试。';
-      $('create').textContent='重试创建';$('create').focus();return;
+      $('problem').textContent='Simulated failure. Your draft is safe. Try again.';
+      $('create').textContent='Try again';$('create').focus();return;
     }
     const id=rows[0].id+1;
-    rows.unshift({id,title,body,closed:false,author:'我',owner:'',comments:0,time:'刚刚',tag:''});
+    rows.unshift({id,title,body,closed:false,author:'Me',owner:'',comments:0,time:'just now',tag:''});
     $('form').reset();$('composer').close();
-    render('已创建 #'+id+' · ');
+    render('Created #'+id+' · ');
     const created=$('items').querySelector('[data-issue="'+id+'"]');
     if(created)created.focus();
-    else $('result').textContent='已创建 #'+id+'，当前筛选未包含此项。';
+    else $('result').textContent='Created #'+id+'. The current filters hide this issue.';
   },420);
 };
 render();

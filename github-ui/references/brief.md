@@ -1,10 +1,10 @@
-# 任务解析、映射与输出
+# Interpreting briefs, mapping patterns, and delivering results
 
 ## resolve
 
-> 任务 × 对象 × 宿主 × 证据 → Δ 与 ≡。工作区用 Product，宣传页用 Brand，仿 GitHub Desktop 才用 Desktop。
+> Task × object × host × evidence → Δ and ≡. Use Product for workspaces, Brand for marketing, and Desktop only when matching GitHub Desktop.
 
-最小描述 ≔ 谁 × 正在处理的对象 × 当前状态 × 目标动作 × 成功可见证据。先从现有界面、需求与输入找答案。仅当未知项改变交付、交互或兼容性且不能合理推断时询问。
+Minimum brief ≔ who × object in use × current state × intended action × visible evidence of success. Look first in the current UI, requirements, and supplied inputs. Ask only if an unknown affects delivery, interaction, or compatibility and cannot be reasonably inferred.
 
 ```text
 mode  ≔ prompt / spec / build / patch / audit / explain
@@ -16,49 +16,49 @@ rule  ≔ condition ⇒ action → observable result
 check ≔ fixture × trigger × expected × observed × gap
 ```
 
-- 「像 GitHub」且是高频工作面 ⇒ Product UI。明确官网宣传、品牌首屏 ⇒ Brand。明确桌面客户端 ⇒ Desktop。只提源代码托管、网页里有 GitHub 图标、要修 Actions 配置 ⇒ 不扩成视觉任务。
-- 「照截图」⇒ 固定画面中的顺序、留白、相对尺寸、裁切与色相。交互靠原型、录屏或实现。未提供图片也能按风格设计，但不能宣称像素一致。
-- 「全部重做」⇒ 按用户要求重排授权层并保持业务契约。「更像」⇒ 先找差异最大的结构，再改色。指定只改颜色 ⇒ 其余差异记为范围外。现有组件可表达目标就复用。
-- 需求中的页面数量与交付类型优先。小任务内部作判断即可，不输出整份表格。正式规格说明重要假设、取舍和已验证范围。
+- “Like GitHub” for a frequently used workspace ⇒ Product UI. Explicit marketing site or brand hero ⇒ Brand. Explicit GitHub desktop client ⇒ Desktop. A mention of source hosting, a GitHub icon on a page, or an Actions configuration fix alone has no visual scope.
+- “Match the screenshot” ⇒ preserve visible order, spacing, relative sizes, cropping, and hues. Use a prototype, recording, or implementation to establish interactions. Without an image, design in the style and avoid claiming pixel accuracy.
+- “Redo everything” ⇒ rearrange authorized layers as requested and preserve business contracts. “Make it closer” ⇒ address the largest structural difference before color. Color only ⇒ mark other differences out of scope. Reuse existing components where they can express the design.
+- Honor the requested page count and deliverable type first. For small tasks, make routine judgments internally and omit the full table. Formal specs should state material assumptions, tradeoffs, and verified scope.
 
 ## map
 
-> 宿主对象 → 判断依据 → GitHub 结构 → 原有动作。≡ 业务与品牌，¬附赠仓库功能。
+> Host object → decision criteria → GitHub pattern → existing action. ≡ business behavior and brand, ¬ extra repository features.
 
-迁移关系 ≔ 原对象 → 操作者要判断的信息 → GitHub 中对应的交互 → 宿主可执行动作。只借需要的一层。
+Mapping ≔ original object → information needed to decide → corresponding GitHub interaction → action the host supports. Borrow only the layer needed.
 
-|宿主案例|借用的结构|必须由宿主给出|
+|Host scenario|Borrowed structure|Host must supply|
 |---|---|---|
-|模组更新|Issues 查询、成组列表、批量条|当前与目标版本、依赖冲突、更新回执|
-|构建监视器|Actions 运行、步骤、日志深链|作业 ID、真实依赖、时间、是否允许重跑|
-|文档比较|PR 文件树、行差异、待处理评论|比较双方、原文锚点、可采纳范围|
-|设备配置|Settings 分组与危险区|设备在线状态、生效时点、恢复方式|
-|团队收件箱|通知原因、未读、稍后处理|谁能看到、读过和完成各自代表什么|
-|资源库|仓库路径、文件表、版本资产|资源类型、版本兼容、预览和下载能力|
-|多人任务板|Projects 视图与列|列代表哪个字段、改列权限、并发写规则|
+|Mod updates|Issues query, grouped list, bulk action bar|Current and target versions, dependency conflicts, update acknowledgments|
+|Build monitor|Actions runs, steps, deep links to logs|Job IDs, actual dependencies, times, permission to rerun|
+|Document comparison|PR file tree, line diffs, pending comments|Both versions, source anchors, scope of changes that can be accepted|
+|Device configuration|Settings groups and danger zone|Online status, when changes take effect, recovery method|
+|Team inbox|Notification reasons, unread status, snoozing|Who has access and what read and done each mean|
+|Asset library|Repository paths, file table, release assets|Asset types, version compatibility, preview and download support|
+|Shared task board|Projects views and columns|Field represented by each column, column edit permissions, concurrent write rules|
 
-结构混合 ⇒ 为每层选择单一来源。例「原有编辑器 + GitHub 审阅」≔ 编辑区 ≡ 字体、快捷键、选区，Δ 仅差异边栏与评论。接入游戏 UI ⇒ 优先使用其主题、焦点、缩放与语言系统。不要自动移植网站顶栏、品牌标识、Star、Fork 和虚假计数。
+Mixed structures ⇒ choose one source per layer. “Existing editor + GitHub review” ≔ editor ≡ fonts, shortcuts, selection. Limit Δ to the diff sidebar and comments. For game UI, prefer the host's theme, focus, scaling, and language systems. Avoid importing website headers, branding, Star, Fork, or invented counts by default.
 
 ## output
 
-> 提示词给单帧约束，规格给状态与边界，实现给可用变更和验证，评审给证据。按交付类型定形。
+> Match the deliverable. Prompts constrain a frame, specs define states and boundaries, implementation delivers working changes and tests, and reviews supply evidence.
 
-- 提示词 ⇒ 直接给可复制的单段指令。顺序 ≔ 画面比例与宿主 → 真实目标 → 布局和阅读顺序 → 关键视觉量 → 一组具体数据与状态 → 保留项。静态图只指定同一时刻。多帧明确不变量与变化。交互另列，不让单张图同时表现互斥状态。
-- 设计规格 ⇒ 用短段或表格给区域、尺寸起点、可变项、交互状态与验收。标出关键路径和窄屏变化。需要对照时给同一数据的两种方案和选择理由。屏幕多时先定义共享规则，逐屏写差异。
-- 实现或修复 ⇒ 找现有入口与控件所有者，复用真实来源，按请求交付可用变更。无后端的本地示例明确标明模拟和重置方式。测试后写改了什么、哪些输入已验证、尚缺什么。
-- 截图评审 ⇒ 先结论，逐项给可见位置、影响、调整方向和验收动作。不要从静帧推定键盘、性能、服务端或无障碍树。只读请求不顺手改文件。
-- 解释规范 ⇒ 区分官方原则、特定版本数值和当前产品建议，给原始来源。普通用户不需要看到检索轨迹、整套符号或内部检查表。
+- Prompt ⇒ one copy-ready paragraph. Order ≔ aspect ratio and host → actual goal → layout and reading order → key visual measurements → one concrete dataset and state → items to preserve. Describe one moment per static image. Across frames, identify constants and changes. Specify interaction separately and keep mutually exclusive states out of the same frame.
+- Design spec ⇒ short paragraphs or tables covering regions, starting dimensions, variables, interaction states, and acceptance checks. Highlight the main path and narrow-screen changes. For comparisons, give two options using the same data and explain the choice. For multiple screens, establish shared rules first, then describe differences per screen.
+- Implementation or fix ⇒ locate the existing entry point and control owner, reuse authoritative sources, and deliver the requested working change. For local demos without a backend, label simulated behavior and explain how to reset. Report changes, tested inputs, and gaps after testing.
+- Screenshot review ⇒ lead with the conclusion, then give visible location, impact, proposed adjustment, and acceptance check for each finding. A still frame cannot establish keyboard behavior, performance, server behavior, or the accessibility tree. Keep read-only requests free of edits.
+- Explain a standard ⇒ distinguish official principles, version-specific values, and current product recommendations. Cite original sources. Omit retrieval traces, full notation keys, and internal checklists for general audiences.
 
 ## examples
 
-> 同一列表 × 不同目标 ⇒ 绘图定帧、前端定布局与行为、评审定风险。CI 维护不触发 UI。
+> Same list × different goals ⇒ image prompts define a frame, frontend rules define layout and behavior, and reviews identify risks. CI maintenance alone stays outside UI scope.
 
-**同一目标的三个粒度**
+**Three levels of detail for one goal**
 
-输入「把插件列表做成 GitHub Issues 风格，已有侧栏，支持批量更新」。取 `issues/list + issues/selection + feedback/batch`。Δ ≔ 行、表头、批量条。≡ ≔ 侧栏、命令、版本数据。版式 ≔ 复选 + 状态 + 标题和版本 + 结果。验 ≔ 冻结选择 → 新增匹配项 → 部分失败 → 仅重试失败。
+Input “Style the plugin list like GitHub Issues. Keep the existing sidebar and support bulk updates.” Select `issues/list + issues/selection + feedback/batch`. Δ ≔ rows, header, bulk action bar. ≡ ≔ sidebar, commands, version data. Layout ≔ checkbox + status + title and version + outcome. Test ≔ freeze selection → add a matching item → partial failure → retry failures only.
 
-- 给绘图的提示词片段「浅色桌面插件管理器，保留左侧目录。主栏上沿为筛选框、可更新 12 和单个绿色『更新所选 3 项』。白底列表以 1px 灰线分行，第一行『结构预览』半粗体，下方等宽 2.8.1 → 2.9.0。第三行用红色叉与『依赖版本不兼容』。所有复选框、名称和结果各自纵向对齐。」
-- 给前端的窄屏规则「320px 下保留原导航入口。查询独占一行，三态选择和已选数同排，版本和结果移至标题下，底部操作条为内容留出等高空间。返回后恢复筛选和焦点。」
-- 给评审的发现「筛选后仍显示『更新全部』，看不出覆盖当前页还是全部结果。改成『更新所选 3 项』并列出对象。验证换页、改筛选和新结果到达时执行集合不扩大。」
+- Image prompt excerpt. “Light desktop plugin manager with the existing directory on the left. At the top of the main column, show a filter field, ‘12 updates available,’ and one green ‘Update 3 selected’ button. Separate white rows with 1px gray lines. The first row shows ‘Structure preview’ in semibold over monospaced 2.8.1 → 2.9.0. The third shows a red cross and ‘Incompatible dependency version.’ Align checkboxes, names, and outcomes in their own columns.”
+- Narrow-screen frontend rule. “At 320px, keep access to the original navigation. Give the query a full row, place the tri-state selector and selected count together, and move versions and results below titles. Reserve content space equal to the bottom action bar's height. Restore filters and focus on return.”
+- Review finding. “After filtering, ‘Update all’ leaves the scope unclear. It could cover this page or every result. Use ‘Update 3 selected’ and list the targets. Verify that paging, changing filters, and receiving new results never expand the execution set.”
 
-另例「只修 GitHub Action 的缓存键」⇒ 交给 CI 工作流。即使仓库名和本技能相同，也没有 UI 输出。
+“Just fix the GitHub Action cache key” ⇒ route to the CI workflow. Even if the repository shares this skill's name, this task needs no UI deliverable.

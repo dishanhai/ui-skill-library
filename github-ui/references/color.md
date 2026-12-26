@@ -1,23 +1,23 @@
-# 颜色、语义与主题
+# Color roles and themes
 
 ## roles
 
-> 表面 × 前景 × 边界 × 状态 → 语义色。组件令牌 ≻ 功能角色 ≻ 基础色阶。焦点≠选中。
+> Surface × foreground × boundary × state → semantic color. Component tokens ≻ functional roles ≻ base scales. Focus ≠ selection.
 
-[G] [颜色用法](https://primer.style/product/getting-started/foundations/color-usage/)把前景、背景、边界分开。强底配 onEmphasis。组件态优先查组件变量，功能语义次之，基础色阶用于构造主题。[命名](https://primer.style/product/primitives/token-names/)
+[G] [Color usage](https://primer.style/product/getting-started/foundations/color-usage/) separates foreground, background, and border roles. Pair strong backgrounds with onEmphasis. For component states, check component variables first, then functional roles. Use base scales to construct themes. [Token names](https://primer.style/product/primitives/token-names/)
 
-- 页面 ≔ 默认底 + 默认前景。仓库头、表头、代码块或次层工具区用 muted 底。行分隔用 default 或更弱，靠边界才能识别的输入框需单测。浮层用独立 overlay 底、边与阴影。深色浮层也可能更暗。
-- 导航当前项 ≔ 半粗文字 + 细短下划线或侧线，可加淡底。珊瑚色只作方向提示。聚焦环、选中、错误三者可叠加。悬停改变局部底色或链接下划线，不能挪动文字。
-- 链接用 accent 并按环境提供下划线。标题链接可常态正文色，须能从结构认出。主按钮绿色留给推进任务的动作，产品主题另有规定则沿用。禁用与低优先级分开，说明文字仍须可读。
-- 验证时去掉颜色，仍能分辨选中行、打开项、错误、链接与当前页。把颜色值落在角色层，避免每行内联一组十六进制数。
+- Page ≔ default background + default foreground. Use muted backgrounds for repository headers, table headers, code blocks, or secondary tool areas. Use default or subtler row separators. Test fields that rely on their boundaries for identification separately. Give overlays their own background, border, and shadow. Dark-mode overlays may be darker.
+- Current navigation item ≔ semibold text + a short, thin underline or side rule, optionally with a faint fill. Reserve coral for orientation. Focus rings, selection, and errors can coexist. On hover, change the local background or link underline without moving text.
+- Use accent for links and underline them as context requires. Title links may use body text color at rest if structure makes them recognizable. Reserve primary green buttons for actions that advance the task, following existing product theme rules where specified. Distinguish disabled from low priority. Keep supporting text legible.
+- Remove color and check that selected rows, open items, errors, links, and the current page remain identifiable. Define color values by role and avoid inline hex sets on every row.
 
 ## pairs
 
-> 11.10.1 浅/深 · 底 ffffff/0d1117，字 1f2328/f0f6fc，链接 0969da/4493f8。换底重测，完整值展开本节。
+> 11.10.1 light/dark · background ffffff/0d1117, text 1f2328/f0f6fc, link 0969da/4493f8. Retest on background changes. Expand this section for full values.
 
-[G] [Primer 色值表](https://primer.style/product/primitives/color/)显示网站当前主题。下表按 [@primer/primitives 11.10.1](https://github.com/primer/primitives/blob/e484b61007d251589f298829ab5a817707023072/package.json) 的 `dist/css/functional/themes/{light,dark}.css` 解析，列为浅 / 深，省略变量前缀 `--` 和色号前缀 `#`。用于核对或无依赖的适配。项目装有其他版本 ⇒ 以该版为准。
+[G] The [Primer color table](https://primer.style/product/primitives/color/) reflects the site's current theme. The light / dark values below resolve `dist/css/functional/themes/{light,dark}.css` from [@primer/primitives 11.10.1](https://github.com/primer/primitives/blob/e484b61007d251589f298829ab5a817707023072/package.json). Variable prefix `--` and hex prefix `#` are omitted. Use these for checks or dependency-free adaptations. Another version installed ⇒ use that version.
 
-|角色|light|dark|
+|Role|light|dark|
 |---|---|---|
 |bgColor-default|ffffff|0d1117|
 |bgColor-muted|f6f8fa|151b23|
@@ -39,29 +39,29 @@
 |button-primary-bgColor-hover|1c8139|29903b|
 |button-primary-bgColor-active|197935|2e9a40|
 
-组合会改变结果。深色 danger 在默认底可读，落在 212830 上约 4.44∶1。白字在 29903b 上约 4.08∶1。示例暗色主按钮 hover 改为 1f7c33、按下 196c2c，重要状态放在正文底。均属局部适配。刻意要求原值时保留并报告适用性，颜色本身不承诺通过。
+Contrast depends on the pairing. Dark-mode danger is legible on the default background and measures ≈4.44∶1 on 212830. White on 29903b measures ≈4.08∶1. The example adapts dark primary buttons locally with 1f7c33 on hover and 196c2c on press, and places important statuses on the body background. If exact original values are required, preserve them and report suitability. No color alone guarantees a pass.
 
 ## states
 
-> 对象 × 真实状态 → 图形 + 文字 + 颜色。已关闭≠失败，入队≠合并，暂停≠等待。
+> Object × actual state → shape + text + color. Closed ≠ failed, queued ≠ merged, paused ≠ waiting.
 
-同一色相可代表不同事实，先分对象，再选角色。以下是产品映射起点，实际状态枚举与宿主图标优先。
+A hue can convey different facts. Identify the object before choosing a role. Start with these mappings and defer to actual state enums and host icons.
 
-|对象|组合|容易误报的情况|
+|Object|Mapping|Common misinterpretation|
 |---|---|---|
-|Issue|开放 绿圆点，已完成 紫勾，未计划 中性斜杠|未计划也可关闭。不能把所有关闭都画成失败|
-|PR|开放 绿分支，草稿 灰虚线，已合并 紫合流，未合并关闭 红分支|批准、检查通过、排队、实际合并分别显示|
-|运行|等待 时钟，执行中 进度弧，成功 勾，失败 叉，取消 禁止，跳过 跳过符号|暂停 ≠ 排队。上游失败导致下游未运行，不计两次失败|
-|差异|新增 淡绿 + 加号，删除 淡红 + 减号，修改词段加深|高亮选择和搜索时仍保留增删前缀|
-|任务面板|运行 accent + 动作，暂停 attention + 双竖线，失败 danger + 错因，跳过 muted + 原因|命令已发出不等于状态已变化|
+|Issue|Open green dot, completed purple check, not planned neutral slash|An issue can close as not planned. Avoid treating every closure as a failure|
+|PR|Open green branch, draft gray dashed line, merged purple merge icon, closed unmerged red branch|Show approval, passing checks, queueing, and actual merge separately|
+|Run|Waiting clock, running progress arc, success check, failure cross, canceled prohibition sign, skipped skip icon|Paused ≠ queued. A downstream job left unrun by an upstream failure adds no second failure|
+|Diff|Addition pale green + plus sign, deletion pale red + minus sign, changed words darker|Preserve addition and deletion prefixes under selection and search highlights|
+|Task panel|Running accent + action, paused attention + two vertical bars, failed danger + cause, skipped muted + reason|Sending a command does not confirm a state change|
 
-行内状态只选一条主轴。锁定、未读、评论数、权限作为独立维度，避免用一个红点承载多个原因。禁用动画后仍能认出执行中。测浅色、深色、灰阶、强制颜色四种表现。
+Choose one primary status per row. Show lock, unread state, comment count, and permissions independently. Avoid making one red dot stand for several causes. Keep running states recognizable with animation disabled. Test light, dark, grayscale, and forced colors.
 
 ## themes
 
-> 用户选择 ≻ 宿主 ≻ 系统。换肤 ≡ 几何与焦点。核对浮层、选区、代码和强制色。
+> User choice ≻ host ≻ system. Theme switch ≡ geometry and focus. Check overlays, selection, code, and forced colors.
 
-- 主题输入 ≔ 用户明确选择 ≻ 宿主当前主题 ≻ 系统偏好 ≻ 本地默认。切换改角色映射，≡ 尺寸、滚动、焦点与选择。自动模式才跟随系统更改。预览只覆盖预览根和它拥有的浮层。
-- 保留现有浅、深、暗淡、高对比、色觉辅助主题。不要在系统强制色下全局禁用映射。图标随文字颜色，边框和焦点有真实轮廓。图表辅以纹理、线型与文字。自定义标签色按实际底重新配字色或退回中性文字 + 色点。
-- 主题首帧先确定根属性，避免亮屏闪烁。检查原生输入、滚动条、选区、代码高亮、图像透明区、跨根弹层、阴影及遮罩。半透明先合成到底再算对比。换肤期间不全局过渡所有属性。
-- 示例 `assets/theme.css` 使用 `data-ghui="light"` 或 `"dark"`，局部别名 `--gh-*` 独立于 Primer。`--gh-line` 作分隔，`--gh-edge` 作必要轮廓。`scripts/contrast.py` 无参数只检内置两块纯色及声明组合，有参数时输出比值和各阈值，退出 0 仅代表计算成功。
+- Theme input ≔ explicit user choice ≻ current host theme ≻ system preference ≻ local default. Switch role mappings, ≡ dimensions, scroll position, focus, and selection. Follow system changes only in automatic mode. Limit a preview to its root and the overlays it owns.
+- Preserve existing light, dark, dimmed, high-contrast, and color vision accessibility themes. Keep system forced-color mapping enabled globally. Let icons inherit text color and use actual outlines for borders and focus. Supplement charts with textures, line styles, and text. Recompute custom label text colors against the actual fill or fall back to neutral text + a color dot.
+- Set root theme attributes before the first frame to prevent bright flashes. Check native inputs, scrollbars, selection, code highlighting, image transparency, cross-root overlays, shadows, and backdrops. Composite translucent colors before measuring contrast. Avoid global transitions on every property during theme changes.
+- The example `assets/theme.css` uses `data-ghui="light"` or `"dark"`. Local `--gh-*` aliases are independent of Primer. Use `--gh-line` for separators and `--gh-edge` for essential outlines. With no arguments, `scripts/contrast.py` checks only its two built-in solid palettes and declared pairs. With arguments, it reports the ratio and thresholds. Exit 0 indicates only that calculation succeeded.
