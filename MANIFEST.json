@@ -762,13 +762,18 @@
     },
     {
       "path": "oil-painting/SKILL.md",
-      "bytes": 3256,
-      "sha256": "2ef980f815fc4e154fd011778631a10bd42f6d0c656acbfc9f60fa0f42b6b8ba"
+      "bytes": 3554,
+      "sha256": "26874ee4d1f049bc6430c248d13182a78fadf3ea4701ff534ba4964d062ac4fc"
     },
     {
       "path": "oil-painting/agents/openai.yaml",
       "bytes": 358,
       "sha256": "abe5f3a1b2e5d78c783dac30a70f384c7bd07a5042da10343580844ceb47fa72"
+    },
+    {
+      "path": "oil-painting/assets/study.html",
+      "bytes": 23685,
+      "sha256": "8fc95b16623d1f01ff3816a06ccbda5630cf00c15aeeff7898bb84369a3268d7"
     },
     {
       "path": "oil-painting/references/paint.md",
@@ -1907,13 +1912,18 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/oil-painting/SKILL.md",
-      "bytes": 3256,
-      "sha256": "2ef980f815fc4e154fd011778631a10bd42f6d0c656acbfc9f60fa0f42b6b8ba"
+      "bytes": 3554,
+      "sha256": "26874ee4d1f049bc6430c248d13182a78fadf3ea4701ff534ba4964d062ac4fc"
     },
     {
       "path": "plugins/ui-skill-library/skills/oil-painting/agents/openai.yaml",
       "bytes": 375,
       "sha256": "752561e9d0acde14918ff5e5f63c771561ef91bcc37d3303b5162a1b9e7583d5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/oil-painting/assets/study.html",
+      "bytes": 23685,
+      "sha256": "8fc95b16623d1f01ff3816a06ccbda5630cf00c15aeeff7898bb84369a3268d7"
     },
     {
       "path": "plugins/ui-skill-library/skills/oil-painting/references/paint.md",

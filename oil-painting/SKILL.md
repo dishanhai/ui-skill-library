@@ -29,3 +29,5 @@ For standalone art keep the requested format. For UI, paint only the requested l
 2. **Lay out the marks.** Trace one path through each major form. Change length or curvature where a surface turns. A long sweep can be made of many short touches. Let a stable plane interrupt the motion.
 3. **Choose the paint.** Reserve broken color for a vibrating light, a translucent layer for depth or opaque ridges for a tactile accent. Use [paint handling and digital transfer](references/paint.md) to resolve the actual question. A reference artist can inform one choice without dictating the scene.
 4. **Test the result.** Inspect a close crop for repeated stamps, the full composition for the path of the eye, and a thumbnail for hierarchy. Compare grayscale and color. Report the views checked, remaining uncertainty and any difference between the preview and the target.
+
+For a local demonstration open [Wind at the Headland](assets/study.html). Switch between ink, flat color, broken color and impasto. Slide in the comparison, then check grayscale and the 50 px sail. The study simulates relief. With only the text guides, trace the same changes on the user's motif.

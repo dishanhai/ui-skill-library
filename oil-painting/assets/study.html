@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>岬角的风 · Wind at the Headland</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#242a2c;--paper:#faf7ef;--rust:#963d24;--soft:#5e5b52;--line:#c9c4b7}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(92%,1260px);margin:0 auto 2rem;overflow-wrap:anywhere}
+header,.toolbar,.choice,.thumbs,.legend{display:flex;align-items:center;gap:1rem}
+header,.toolbar,.legend{justify-content:space-between;flex-wrap:wrap}
+header{padding:.92rem 0;border-bottom:1px solid var(--ink)}
+header div{display:flex;align-items:center;gap:1rem}
+h1,h2,figure,p,fieldset{margin:0}
+h1{font:400 clamp(2.1rem,4.2vw,4rem)/1.2 Georgia,"Songti SC",SimSun,serif;letter-spacing:-.02em;margin:.5em 0 .36em}
+main:lang(zh) h1{letter-spacing:.09em}
+header b,.meta,legend,.legend span{font:600 .78rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em}
+header b,.number{color:var(--rust)}
+header b{font-size:.85rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.25em;min-height:44px;padding:0 .4rem}
+button:hover,.choice:hover,.toolbar label:hover{color:var(--rust)}
+button,.choice{-webkit-tap-highlight-color:transparent}
+button:active,.choice:active{background:#ece4d3}
+button:focus-visible,input:focus-visible,.choice:has(:focus-visible){outline:3px solid #166383;outline-offset:3px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,24%);gap:clamp(1.25rem,4vw,3.5rem)}
+fieldset{border:0;padding:0;min-width:0}
+legend{color:var(--soft);padding:0 0 .55rem}
+.choice{border-top:1px solid var(--line);padding:.7rem 0;cursor:pointer;gap:.75rem;position:relative;line-height:1.3}
+input{accent-color:var(--rust);cursor:pointer}
+.choice:has(:checked){font-weight:650;color:var(--rust)}
+.choice input{width:1.1rem;height:1.1rem;margin:0 2px 0 auto;flex-shrink:0}
+.choice canvas{width:26%;max-width:82px}
+#view{display:block;width:100%;height:auto;background:#e6decf}
+.mono canvas{filter:grayscale(1)}
+.legend{font-size:.91rem;line-height:1.5;margin-top:.8rem;color:var(--soft);gap:.25rem 1rem}
+.legend span{max-width:100%}
+.toolbar{border-top:1px solid var(--line);margin-top:1rem;padding-top:.6rem;gap:.6rem 1.25rem;font-size:.94rem}
+.toolbar label{display:flex;align-items:center;min-height:44px;gap:.55rem;cursor:pointer}
+.toolbar label:first-child{flex:1 1 14rem;flex-wrap:wrap}
+input[type=checkbox]{margin:0;width:1.12rem;height:1.12rem}
+input[type=range]{flex:1 1 6rem;min-width:5rem;width:7rem;height:2.5rem;margin:0}
+output{min-width:4ch;font-variant-numeric:tabular-nums}
+.notes{border-top:1px solid var(--ink);padding-top:1.25rem}
+h2{font-size:1.13rem;font-weight:600;margin-bottom:.45rem}
+.notes p{font-size:.94rem;line-height:1.7;color:var(--soft)}
+.thumbs{align-items:flex-end;flex-wrap:wrap;gap:.75rem 1.4rem;margin:1.15rem 0 0}
+.thumbs canvas{display:block;margin-bottom:.28em}
+.thumbs span{font:.75rem/1.3 ui-monospace,Consolas,monospace;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:1.35rem;padding-top:.8rem;color:var(--soft);font-size:.84rem}
+@media(max-width:850px){
+  article{display:flex;flex-direction:column;gap:1rem}
+  aside{display:contents}
+  fieldset{order:-1}
+  legend{position:absolute;clip-path:inset(50%)}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.8rem),1fr));gap:.35rem .75rem}
+  .choice{flex-wrap:wrap;gap:.3rem;font-size:.92rem;align-content:flex-start;padding:.55rem 0 0}
+  .choice canvas{width:100%;max-width:none;max-height:62px;object-fit:cover}
+  .choice input{margin:.15rem 2px 0 0;order:1}
+  .choice span{order:2}
+  .notes{display:flex;gap:1.25rem;justify-content:space-between;flex-wrap:wrap}
+  .notes div:first-child{flex:1 1 17rem}
+  .thumbs{margin:0}
+}
+@media(max-width:560px){
+  .options{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(7.8rem,45%)),1fr))}
+  .choice{flex-wrap:nowrap;align-items:center;gap:.35rem;min-height:46px;padding:.5rem 0}
+  .choice canvas{width:26%}
+  .choice input{width:.95rem;height:.95rem;order:3;margin:0 1px 0 auto}
+  header{gap:0;padding:.3rem 0}
+  header div{gap:.55rem}
+  header .meta{display:none}
+  header b{font-size:.76rem}
+  .toolbar label:first-child{flex-basis:100%}
+}
+@media(forced-colors:active){
+  button,button:hover{forced-color-adjust:none;color:ButtonText;background:ButtonFace;border:1px solid ButtonText}
+  button:active{color:HighlightText;background:Highlight}
+  button:active,.choice:active{outline:2px solid Highlight}
+  button:focus-visible,input:focus-visible,.choice:has(:focus-visible){outline-color:Highlight}
+  .choice:has(:checked){border-top:3px solid Highlight}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><svg aria-hidden="true" width="37" height="31" viewBox="0 0 37 31" fill="none" stroke="#a34928" stroke-width="2" stroke-linecap="round">
+    <path d="M3 16 Q12 16 18 7 T34 5 M2 22 Q13 22 21 13 Q26 7 34 11 M7 26 Q15 26 24 18 Q29 14 34 17 M19 28 Q27 22 31 23"/>
+  </svg><b>UI SKILL LIBRARY</b><span class="meta" data-label="edition"></span></div>
+  <button id="language" type="button" lang="en">English</button>
+</header>
+<h1 data-label="title">岬角的风</h1>
+<article>
+  <figure>
+    <canvas id="view" width="1600" height="960" role="img"></canvas>
+    <figcaption class="legend"><span class="number" id="plate"></span><em data-label="caption"></em></figcaption>
+    <div class="toolbar">
+      <label><span id="compare"></span><input id="split" type="range" min="0" max="100" value="0" aria-labelledby="compare"><output for="split" id="amount">0%</output></label>
+      <label><input type="checkbox" id="gray"><span data-label="gray"></span></label>
+      <button type="button" id="reset" data-label="reset"></button>
+    </div>
+  </figure>
+  <aside>
+    <fieldset>
+      <legend data-label="choose"></legend>
+      <div class="options"></div>
+    </fieldset>
+    <section class="notes">
+      <div aria-live="polite" aria-atomic="true"><h2 id="question"></h2><p id="tip"></p></div>
+      <div class="thumbs">
+        <span><canvas width="100" height="60" aria-hidden="true"></canvas>100 px</span>
+        <span><canvas width="50" height="30" aria-hidden="true"></canvas>50 px</span>
+      </div>
+    </section>
+  </aside>
+</article>
+<footer data-label="foot"></footer>
+<noscript>启用 JavaScript 查看本地绘画对照。 Enable JavaScript for the offline comparison.</noscript>
+</main>
+<script>
+'use strict'
+const copy = {
+  zh: {
+    title:'岬角的风', edition:'笔触研究   /   01', choose:'选择画法', gray:'灰度观察', reset:'重置',
+    caption:'拖动滑杆或按方向键，调节左侧画法的占比。', ink:'左侧墨线', flat:'左侧平涂',
+    alt:'落日下，白帆驶过海湾，红顶灯塔立在右侧的山崖上。',
+    foot:'同一幅原创构图，四种数字画法。小图显示当前画法的完整缩略图。所有笔触均由本页离线绘制，明暗起伏模拟颜料厚度。',
+    modes:[
+      ['钢笔排线','白纸在哪儿发光？','看海面的留白。船帆只靠一条暗边就能显形。缩到 50 px 时，注意它是否还和浪花分得开。'],
+      ['平面色块','颜色相近时，形还在吗？','关掉颜色看塔身和远山。对比落在外轮廓上，灯室和屋顶只需要很少的细节。'],
+      ['碎色短笔','哪里最有风？','天空的短笔沿弧线接续，海面用短横笔打断倒影。看看色块从多远开始连成一片。'],
+      ['油彩厚涂','哪一笔应该最厚？','顺着浪尖看明暗相邻的笔脊，再看沉静的塔身。缩小后，亮边应当引向灯塔，不能淹没它。']
+    ]
+  },
+  en: {
+    title:'Wind at the Headland', edition:'BRUSH STUDIES   /   01', choose:'Choose a treatment', gray:'Grayscale', reset:'Reset',
+    caption:'Move the slider or use its arrow keys to reveal the other study.', ink:'Ink at left', flat:'Flat at left',
+    alt:'A white sail crosses the bay beneath a setting sun. A red-roofed lighthouse stands on the cliff at right.',
+    foot:'Four digital treatments of one original scene. Thumbnails show the full selected treatment. Marks are drawn offline on this page. Edge lighting simulates relief.',
+    modes:[
+      ['Pen & hatch','Where does the paper shine?','Follow the gaps on the water. One dark edge holds the sail. Can you separate it from the foam at 50 px?'],
+      ['Flat color','Will the outline hold?','Remove the color and compare the tower with the distant ridge. A strong silhouette leaves little work for the roof and lantern.'],
+      ['Broken color','Where is the wind?','Short sky marks join in arcs. Shorter horizontal touches break the reflection. Step back until the colors start to group.'],
+      ['Impasto','Which marks need relief?','Follow the light and dark ridges on the waves. Compare the quiet tower. In miniature, do the accents lead you toward it or bury it?']
+    ]
+  }
+}
+// All treatments share the silhouettes. Material changes are local to a surface.
+const view = document.getElementById('view')
+function study(mode) {
+  const sheet = document.createElement('canvas')
+  sheet.width = view.width
+  sheet.height = view.height
+  const g = sheet.getContext('2d')
+  const ink = mode === 0, flat = mode === 1, oil = mode === 3
+  const paper = '#f6edd8', dark = ink ? '#243540' : '#122e40'
+  g.scale(sheet.width/1000, sheet.height/600)
+  g.lineCap = g.lineJoin = 'round'
+  let seed = 19231
+  const rand = () => ((seed = (1664525*seed + 1013904223) >>> 0) / 4294967296)
+  const pick = a => a[Math.floor(rand()*a.length)]
+  const wave = Math.sin
+  function path(d, color, edge, size = 1) {
+    const p = typeof d === 'string' ? new Path2D(d) : d
+    if (color) {g.fillStyle = color; g.fill(p)}
+    if (edge) {g.strokeStyle = edge; g.lineWidth = size; g.stroke(p)}
+    return p
+  }
+  function circle(x,y,r,color,edge,width) {
+    const p = new Path2D()
+    p.arc(x,y,r,0,2*Math.PI)
+    return path(p,color,edge,width)
+  }
+  function within(p,paint) {
+    g.save()
+    g.clip(p)
+    paint()
+    g.restore()
+  }
+  // One tapered stroke. Its two ridges share the same curve and light direction.
+  function dab(x,y,angle,len,w,color,bend=0) {
+    const dx=Math.cos(angle), dy=wave(angle)
+    const ax=x-len*dx*.5, ay=y-len*dy*.5, bx=x+len*dx*.5, by=y+len*dy*.5
+    const cx=x-dy*bend, cy=y+dx*bend
+    if (ink) {
+      g.beginPath()
+      g.moveTo(ax,ay)
+      g.quadraticCurveTo(cx,cy,bx,by)
+      g.lineWidth=w
+      g.strokeStyle=dark
+      g.stroke()
+      return
+    }
+    g.fillStyle=color
+    g.beginPath()
+    g.moveTo(ax,ay)
+    g.quadraticCurveTo(cx-dy*w,cy+dx*w,bx,by)
+    g.quadraticCurveTo(cx+dy*w,cy-dx*w,ax,ay)
+    g.fill()
+    if (!oil || w<2.2) return
+    const side = dx-dy>0 ? 1 : -1
+    for (const k of [-side,side]) {
+      const ox=-dy*w*k, oy=dx*w*k
+      g.strokeStyle = k<0 ? 'rgba(255,249,195,.42)' : 'rgba(11,28,47,.34)'
+      g.lineWidth = Math.max(.5,w*.13)
+      g.beginPath()
+      g.moveTo(ax,ay)
+      g.quadraticCurveTo(cx+ox*.69,cy+oy*.69,bx,by)
+      g.stroke()
+    }
+  }
+  function ground(d,color,shade=false) {
+    return path(d,ink?(shade?dark:paper):color,ink?dark:null,1.8)
+  }
+  const sx=255, sy=195
+  const sky=g.createLinearGradient(0,0,0,346)
+  sky.addColorStop(0,'#1f526a')
+  sky.addColorStop(.54,'#71a69c')
+  sky.addColorStop(.88,'#f0be76')
+  sky.addColorStop(1,'#e17e51')
+  g.fillStyle=ink?paper:flat?'#7baaa6':sky
+  g.fillRect(0,0,1000,600)
+  if (!ink && !flat) {
+    const light=g.createRadialGradient(sx,sy,26,sx,sy,204)
+    light.addColorStop(0,'#ffce68')
+    light.addColorStop(.55,'#f7d69793')
+    light.addColorStop(1,'#f6d9b700')
+    g.fillStyle=light
+    g.fillRect(0,0,1000,350)
+  }
+  const blue=['#2d6080','#417c8c','#478c98','#89b8ad','#458698']
+  const peach=['#eab978','#f4d48d','#f8deb0','#faa360','#ffc166']
+  if (!flat) {
+    g.globalAlpha=ink?.46:.72
+    for(let i=0;i<(ink?840:4600);i++){
+      const x=rand()*1030-15, y=rand()*350, r=Math.hypot(x-sx,y-sy)
+      if(ink && y>150 && r>164) continue
+      const turn = Math.atan2(y-sy,x-sx)+Math.PI/2
+      const halo = r < 111 + 68*rand() + 12*wave(y/23)
+      const a = halo ? turn : .26*wave(x/92+y/56)+.14*wave(x/63)
+      const color=pick(halo||y>250+42*rand()?peach:blue)
+      dab(x,y,a,ink?12+rand()*27:oil?22+rand()*44:6+rand()*13,
+        ink?.45+rand()*.7:oil?2+rand()*6:3+rand()*6,color,halo?-10:3*wave(x/72))
+    }
+    g.globalAlpha=1
+  }
+  // Wind ribbons curve independently of the rings of light around the sun.
+  function cloud(x0,y0,length,rise,amp,width,colors) {
+    const yAt=t=>y0+rise*t+amp*wave(t*Math.PI*2)
+    if(flat){
+      const p=new Path2D()
+      for(let i=0;i<=60;i++) p.lineTo(x0+length*i/60,yAt(i/60)-width*wave(Math.PI*i/60))
+      for(let i=60;i>=0;i--) p.lineTo(x0+length*i/60,yAt(i/60)+width*wave(Math.PI*i/60))
+      path(p,colors[0])
+      return
+    }
+    for(let row=-width;row<=width;row+=ink?3:2.5){
+      for(let x=rand()*12;x<length;){
+        const t=x/length, y=yAt(t)+row*wave(Math.PI*t)+1.7*rand()
+        const a=Math.atan((yAt(t+.01)-yAt(t-.01))/(length*.02))
+        const l=mode===2?6+12*rand():22+rand()*45
+        dab(x+x0,y,a,l,ink?.5+rand()*.55:1.8+rand()*5,pick(colors),wave(6.28*t)*-1.7)
+        x+=l*(.5+.6*rand())
+      }
+    }
+  }
+  const gold=['#f8d794','#edd09b','#ffeeaf','#d49e65']
+  const mist=['#c9dabb','#bed5c4','#a4c7b6','#f2deb1']
+  cloud(-48,60,415,19,13,10,mist)
+  cloud(322,137,750,-93,-27,23,mist)
+  cloud(420,173,650,-60,-29,7,gold)
+  cloud(451,221,589,-25,-12,14,peach)
+  cloud(-64,260,262,-11,7,6,gold)
+  if(!flat) for(let i=0;i<320;i++){
+    const a=rand()*Math.PI*2,r=52+rand()*45
+    dab(sx+r*Math.cos(a),sy+r*wave(a),a+Math.PI/2,5+rand()*22,ink?.75:1.5+rand()*4,pick(gold),-2.5)
+  }
+  const sun=circle(sx,sy,48,ink?paper:'#fff1b1',ink?dark:'#f4af49',ink?1.4:4)
+  if(mode>=2) within(sun,()=>{
+    for(let i=0;i<126;i++){
+      const a=rand()*6.28,r=rand()*50
+      dab(sx+r*Math.cos(a),sy+r*wave(a),a+1.57,9+rand()*22,2+rand()*4,pick(['#fff3af','#ffdf7c','#fff6be']),-3)
+    }
+  })
+  // Distant shores and the sea.
+  ground('M0 260L71 272L145 303L217 310L241 329H0Z','#62868b')
+  ground('M0 288L30 287L86 311L136 322L150 329H0Z','#355571')
+  const ridge=ground('M383 330L437 307L497 306L525 289L564 282L588 267L640 275L748 293L874 184L920 173L1000 202V340Z','#68888a')
+  if(!flat) within(ridge,()=>{
+    g.globalAlpha=ink?.38:.55
+    for(let i=0;i<970;i++){
+      const x=420+rand()*600,y=168+rand()*164
+      dab(x,y,-.42+.3*wave(x/24+y/13),8+rand()*(oil?44:16),ink?.6:2+rand()*5,
+        pick(['#89b4a6','#47637a','#64909a','#2b6476']),-1.8)
+    }
+  })
+  const sea=ground('M0 328H1000V600H0Z','#115572')
+  if(!flat) within(sea,()=>{
+    const teal=['#367f8c','#326981','#143e62','#177890','#569599','#163b55','#95c7b9']
+    for(let i=0;i<(ink?1300:5200);i++){
+      const y=329+rand()*278, x=rand()*940-24
+      const z=(y-320)/280
+      const a=wave(x/65+y/24)*(.016+.16*z)
+      const l=(mode===2?6:13)+rand()*(mode===2?15:35)*(1+z)
+      const w=ink?.45+rand()*(.6+z):1.1+(2+8*z)*rand()
+      dab(x,y,a,l,w,pick(teal),wave(x/63)*z*6)
+    }
+  })
+  for(let i=0;i<(flat?52:330);i++){
+    const y=330+rand()*271,z=(y-330)/271
+    const x=sx+wave(y/25)*10+(rand()+rand()-1)*(52+z*135)
+    if(ink){
+      g.fillStyle=paper
+      g.fillRect(x-10,y,23+27*z,3)
+    } else dab(x,y,wave(y/19)*.08,9+rand()*48,1+rand()*(2+z*6),pick(gold))
+  }
+  if(oil){
+    for(let i=0;i<10;i++){
+      const y=363+24*i+rand()*14
+      for(let j=0;j<26;j++){
+        const x=35*rand()+22*j
+        const bend=wave(x/38+y)*4
+        dab(x,y+bend,-.1*Math.cos(x/38+y),15+rand()*34,1.2+rand()*3,
+          pick(['#b7d8ca','#f8e1a6','#93c2b1']),-2)
+      }
+    }
+  }
+const cliff=ground('M1005 242L924 269L843 322L756 328L667 324L590 357L568 383L542 391L533 439L485 454L469 490L416 506L394 545L349 561L315 605H1005Z','#233d4b')
+  const rocks=[
+    ['M590 356L630 355L603 434L555 449L583 394L552 418Z','#ab6542'],
+    ['M623 376L698 361L637 462L576 479Z','#426060'],
+    ['M470 488L530 445L562 445L511 503L440 518Z','#947058'],
+    ['M417 535L508 520L473 548L367 583Z','#c6814e'],
+    ['M645 454L737 401L797 416L650 515L567 517Z','#15313d'],
+    ['M528 568L567 493L673 479L601 544Z','#537068']
+  ]
+  for(const [shape,tint] of rocks) ground(shape,tint)
+  if(!flat) within(cliff,()=>{
+    for(let i=0;i<1380;i++){
+      const x=340+rand()*530,y=318+rand()*295
+      dab(x,y,-1.06+.23*wave(y/23+x/46),9+rand()*(oil?48:22),ink?.4+rand()*1.5:rand()*9,
+        pick(['#152f40','#2c4753','#445868','#8e6351','#1b3442']),2)
+    }
+  })
+  const grass=ground('M569 367Q615 339 667 326Q771 318 850 286Q919 262 1002 239V604H512Q545 557 597 537L708 489L767 446L702 411L748 380Q690 349 569 367Z','#b87135')
+  ground('M573 362Q639 334 690 330Q823 311 886 275L1000 246V293Q854 333 808 344L714 359Z','#e9b552')
+  ground('M533 600Q658 529 722 509Q883 435 826 399L752 351L716 342Q961 389 846 480L710 603Z','#f5c873')
+  if(!flat) within(grass,()=>{
+    const colors=['#dfa13e','#ffcb61','#c77f36','#bd5e2f','#f0b452','#765936']
+    for(let i=0;i<3400;i++){
+      const x=490+rand()*540,y=204+rand()*412
+      const a= -.26+.39*wave(x/54+y/23)
+      const route=Math.abs(x-724-133*wave((y-345)/72)) < 9+(y-318)*.23
+      if(route && rand()<.75)continue
+      dab(x,y,a,(mode===2?5:14)+rand()*(mode===2?13:36),ink?.35+rand()*.95:1+rand()*6,pick(colors),-5)
+    }
+  })
+  // Keep architectural edges stable as the land changes direction.
+  const red='#bc4729', white='#ffedc1', shadow='#a0b4ad'
+  function house(x,y,k){
+    g.save()
+    g.translate(x,y)
+    g.scale(k,k)
+    ground('M0 0V-37L29 -66L59 -36V0Z',white)
+    ground('M59 -36H122V0H59Z',shadow)
+    ground('M-5 -34L28 -72H101L129 -34H56L27 -62L0 -29Z',red,ink)
+    path('M20 0V-23H35V0ZM70 -25H82V-10H70ZM98 -25H110V-10H98Z',dark)
+    g.restore()
+  }
+  house(768,318,.69)
+  house(854,305,.46)
+  const wall=ground('M665 340L683 160H737L756 340Z',white)
+  within(wall,()=>{
+    ground('M714 149L730 356H760V145Z',shadow)
+    ground('M663 205L755 205V243H660Z',red,ink)
+    if(mode>=2) for(let i=0;i<92;i++){
+      const x=657+rand()*96, y=167+rand()*180
+      const colors=y>=206&&y<=242?['#ff7230','#a73923']:x<718?['#f7d191','#fff7d8']:['#7b999d','#abc4b6']
+      dab(x,y,.02,9+rand()*12,1+rand()*3,pick(colors))
+    }
+  })
+  path('M663 163V152H755V163ZM679 150V108H739V150ZM703 281V261Q710 253 717 261V281ZM694 340V309Q707 301 718 309V340Z',dark)
+  path('M686 143V116H732V143Z',ink?paper:'#ffb334')
+  path('M696 116V143M718 116V143M709 80V60M658 153V137H679M739 137H760V153',null,dark,3)
+  ground('M669 108L709 78L750 108Z',red,ink)
+  circle(709,62,4,dark)
+  circle(707,128,7,ink?paper:'#fffbd7')
+  path('M653 342Q692 334 760 342L744 349L671 347Z',dark)
+  // Sail and seabirds remain small accents.
+  path('M365 407L458 407L438 417H384Z',dark)
+  path('M411 404L411 322',null,dark,2)
+  ground('M405 330Q373 369 373 399H406Z',white)
+  ground('M416 341L447 400L418 397Z','#ffd181')
+  for(let i=0;i<18;i++) dab(410+rand()*41-20,419+i*1.45,0,5+rand()*24,ink?.75:2,dark)
+  for(const [x,y,k] of [[107,148,1],[154,169,.65],[137,111,.56],[502,240,.62]]){
+    g.save()
+    g.translate(x,y)
+    g.scale(k,k)
+    path('M-20 -8Q-7 -8 0 1Q6 -9 25 -12Q10 -6 0 6Q-10 -4 -20 -8Z',dark)
+    g.restore()
+  }
+  const bluff=ground('M704 600Q810 506 881 503Q938 462 1002 390V604Z','#253f3e')
+  if(!flat)within(bluff,()=>{
+    for(let i=0;i<1350;i++)dab(729+rand()*285,397+rand()*221,-1+rand()*.7,
+      4+rand()*(oil?36:17),ink?.8:1+rand()*5,pick(['#1a3237','#43635a','#576133','#d18832']),3)
+  })
+  for(let i=0;i<62;i++){
+    const x=828+rand()*187,y=608-(x-720)*.53+rand()*50
+    path('M'+x+' '+y+'q8 -31 -5 -53',null,dark,1.5)
+    circle(x-5,y-53,1.3+rand()*4,ink?dark:pick(['#f3732e','#ea4924','#f8b135']))
+  }
+  return sheet
+}
+
+const byId = id => document.getElementById(id)
+let locale = 'zh'
+const sheets = copy.zh.modes.map((_,i) => study(i))
+const controls = sheets.map((sheet,i)=>{
+  const label=document.createElement('label')
+  label.className='choice'
+  const input=document.createElement('input')
+  input.type='radio'
+  input.name='treatment'
+  input.value=String(i)
+  input.checked=i===3
+  const preview=document.createElement('canvas')
+  preview.width=140
+  preview.height=84
+  preview.setAttribute('aria-hidden','true')
+  preview.getContext('2d').drawImage(sheet,0,0,140,84)
+  label.append(preview,document.createElement('span'),input)
+  document.querySelector('.options').append(label)
+  input.addEventListener('change',()=>{
+    if(split.value==='100') split.value='0'
+    refresh()
+  })
+  return input
+})
+const split=byId('split'), gray=byId('gray')
+const selected=()=>controls.findIndex(c=>c.checked)
+function draw(){
+  const index=selected(), base=index===0?1:0, pct=Number(split.value)
+  const ctx=view.getContext('2d')
+  const width=Math.round(view.width*pct/100)
+  ctx.drawImage(sheets[index],0,0)
+  if(width) ctx.drawImage(sheets[base],0,0,width,view.height,0,0,width,view.height)
+  if(pct>0 && pct<100){
+    ctx.fillStyle='#fef7e1'
+    ctx.fillRect(width-3,0,6,view.height)
+    ctx.fillStyle='#382f25'
+    ctx.fillRect(width,0,2,view.height)
+  }
+  const words=copy[locale]
+  const side=i=>words.modes[i][0]
+  const desc = pct===0 ? side(index) : pct===100 ? side(base) :
+    side(base)+' '+pct+'% / '+side(index)+' '+(100-pct)+'%'
+  view.setAttribute('aria-label',words.alt+' '+desc+(gray.checked?' · '+words.gray:''))
+  byId('amount').textContent=pct+'%'
+}
+function refresh(){
+  const words=copy[locale], index=selected(), mode=words.modes[index]
+  document.documentElement.lang=locale==='zh'?'zh-CN':'en'
+  document.title=words.title+' · UI Skill Library'
+  byId('language').textContent=locale==='zh'?'English':'中文'
+  byId('language').lang=locale==='zh'?'en':'zh-CN'
+  document.querySelectorAll('[data-label]').forEach(el=>el.textContent=words[el.dataset.label])
+  controls.forEach((input,i)=>input.previousElementSibling.textContent=words.modes[i][0])
+  byId('compare').textContent=index===0?words.flat:words.ink
+  byId('plate').textContent='0'+(index+1)+' / 04   '+mode[0]
+  byId('question').textContent=mode[1]
+  byId('tip').textContent=mode[2]
+  document.querySelectorAll('.thumbs canvas').forEach(c=>{
+    const ctx=c.getContext('2d')
+    ctx.imageSmoothingQuality='high'
+    ctx.drawImage(sheets[index],0,0,c.width,c.height)
+  })
+  document.body.classList.toggle('mono',gray.checked)
+  draw()
+}
+// Native range input handles arrows, Home/End and pointer capture.
+let startValue = null
+let cancelled = false
+split.addEventListener('pointerdown',()=>{
+  startValue = split.value
+  cancelled = false
+})
+function cancelDrag() {
+  if(startValue === null) return
+  cancelled = true
+  split.value = startValue
+  draw()
+}
+window.addEventListener('keydown',event=>{
+  if(event.key==='Escape') cancelDrag()
+})
+function endDrag(){
+  startValue = null
+  cancelled = false
+}
+window.addEventListener('pointerup',endDrag)
+window.addEventListener('pointercancel',()=>{cancelDrag(); endDrag()})
+window.addEventListener('blur',()=>{cancelDrag(); endDrag()})
+split.addEventListener('input',()=>{
+  if(cancelled) split.value = startValue
+  draw()
+})
+gray.addEventListener('change',refresh)
+byId('language').addEventListener('click',()=>{locale=locale==='zh'?'en':'zh';refresh()})
+byId('reset').addEventListener('click',()=>{
+  controls[3].checked=true
+  split.value='0'
+  gray.checked=false
+  refresh()
+})
+refresh()
+</script>
+</body>
+</html>
