@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.1.0",
-  "description": "Design and review logos, product identities and interfaces for games, native apps, embedded panels and the web.",
+  "version": "1.2.0",
+  "description": "Design and review hand-drawn illustrations, oil paintings, logos and interfaces for games, native apps, embedded panels and the web.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
-  "keywords": ["ui-design", "logo-design", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
+  "keywords": ["ui-design", "hand-drawn", "oil-painting", "van-gogh", "logo-design", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "UI Skill Library",
-        "shortDescription": "品牌标志与游戏、桌面、移动、设备和网页界面设计",
-        "longDescription": "设计和评审原创标志、双语字标与系列图标，用离线校样页对照尺寸和底色。按实际使用场景组合交互规则和视觉风格，含全库技能、参考指南、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "shortDescription": "手绘、油画、品牌标志与跨平台界面设计",
+        "longDescription": "从馆藏作品研究手绘技法与梵高的笔触，在离线对照页比较排线、色块、碎色和厚涂。设计标志、双语字标与系列图标，校验小尺寸和深浅底效果。为游戏、桌面、移动、设备和网页界面分别选择控件风格与插画画法。含全库指南、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],
