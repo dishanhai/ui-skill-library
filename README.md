@@ -1,6 +1,6 @@
 # UI Skill Library
 
-A portable Codex skill bundle for Apple, Google, Microsoft, and GitHub UI design and GTSH interface work.
+Eight portable Codex skills with English instructions, reference guides and offline examples for UI design, implementation and review.
 
 - [`apple-ui/`](apple-ui/SKILL.md) — standalone English rules for Apple platform design, implementation and review. Includes a [HIG reference](apple-ui/references/hig.md) and [worked examples](apple-ui/references/examples.md) for native and other hosts.
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
@@ -8,7 +8,7 @@ A portable Codex skill bundle for Apple, Google, Microsoft, and GitHub UI design
 - [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 37 reusable presets, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
 - [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes five reference guides, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
-- `star-lifter-ui/` — Star Lifter machine-terminal, observation, recipe, and diagnostic language (copied from the local skill source without edits).
+- `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
 - `artwork/` — two completed long-form PNG references and provenance notes. Artwork is optional reference material, not a claim of live-runtime acceptance.
 
@@ -20,7 +20,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 ## Install
 
-For Apple UI, Google UI, Microsoft Fluent, GitHub UI or Vibe UI/UX, copy the respective `apple-ui/`, `google-ui/`, `microsoft-fluent/` `github-ui/` or `vibe-ui-ux/` folder into `.codex/skills/`. For the GTSH router, install the other three skill folders together. A complete install has this layout.
+For Apple UI, Google UI, Microsoft Fluent, GitHub UI or Vibe UI/UX, copy the corresponding `apple-ui/`, `google-ui/`, `microsoft-fluent/`, `github-ui/` or `vibe-ui-ux/` folder into `.codex/skills/`. For the GTSH router, install the other three skill folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/

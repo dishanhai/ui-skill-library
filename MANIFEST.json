@@ -17,8 +17,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 5474,
-      "sha256": "44cc426b294729d755af6f48293cc83a4797e70d17ac0eba8b11caead919d9cb"
+      "bytes": 5449,
+      "sha256": "a58c22adfa41c34a9847b05d3ba0222f9c05f88f9313f0958263017733418cd5"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -112,8 +112,8 @@
     },
     {
       "path": "artwork/SOURCES.md",
-      "bytes": 792,
-      "sha256": "9c2d260df899a36085fc512e17294ba1e096637ce5179234910b2874173f0a37"
+      "bytes": 839,
+      "sha256": "3ea55ca393f23e88d59e2ba42be3434d886c0e6e316d56b5e56c3f3e582293b4"
     },
     {
       "path": "artwork/asteria-long-form.png",
