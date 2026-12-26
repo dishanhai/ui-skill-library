@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" class="gu">
+<html lang="en" class="gu">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>界面图鉴 · Google UI 设计练习</title>
+<title>UI studies · Google UI exercises</title>
 <style>
 /* INSERT_THEME */
 *{box-sizing:border-box}
@@ -89,62 +89,62 @@ dialog .try{background:var(--gu-low);border-radius:16px;padding:18px;margin:20px
 </svg>
 <div id="frame">
 <header>
-<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3h17v17H3Z" fill="#4C80EF"/><path d="M22 3q15 0 15 17H22Z" fill="#E75B4D"/><circle cx="11.5" cy="29.5" r="8.5" fill="#F7BC36"/><path d="M22 22h15q0 15-15 15Z" fill="#409F62"/></svg>界面图鉴</div>
-<div class="find" role="search"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input id="q" aria-label="搜索设计条目" placeholder="搜索设计条目" autocomplete="off"><button type="button" id="clear" class="round" aria-label="清空搜索" hidden><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
-<button class="round" id="theme" type="button" aria-label="切换主题"></button>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3h17v17H3Z" fill="#4C80EF"/><path d="M22 3q15 0 15 17H22Z" fill="#E75B4D"/><circle cx="11.5" cy="29.5" r="8.5" fill="#F7BC36"/><path d="M22 22h15q0 15-15 15Z" fill="#409F62"/></svg>UI studies</div>
+<div class="find" role="search"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input id="q" aria-label="Search exercises" placeholder="Search exercises" autocomplete="off"><button type="button" id="clear" class="round" aria-label="Clear search" hidden><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+<button class="round" id="theme" type="button" aria-label="Switch theme"></button>
 </header>
-<nav aria-label="选择范围">
-<button id="all" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#book"/></svg>全部条目<small id="total"></small></button>
-<button id="saved" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#star"/></svg>收藏<small id="n">0</small></button>
+<nav aria-label="Choose a scope">
+<button id="all" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#book"/></svg>All exercises<small id="total"></small></button>
+<button id="saved" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#star"/></svg>Saved<small id="n">0</small></button>
 </nav>
 <main>
-<h1>Google UI 设计练习</h1>
-<p id="intro">选择一个方向，打开条目查看做法和验证步骤。收藏仅在本页保留。</p>
-<div class="tiles" role="group" aria-label="按方向筛选，再次选择可取消">
+<h1>Google UI exercises</h1>
+<p id="intro">Pick a topic, then open an exercise to see what to try and how to test it. Saved items last until you reload this page.</p>
+<div class="tiles" role="group" aria-label="Filter by topic. Select again to clear.">
 <button class="tile" aria-pressed="false">
 <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="220" height="150" fill="#D4E5FF"/><circle cx="88" cy="59" r="56" fill="#B5D1FF"/><path d="M119 85l44 41" stroke="#153C86" stroke-width="19" stroke-linecap="round"/><circle cx="97" cy="66" r="40" fill="#F6FAFF" stroke="#3977E5" stroke-width="15"/><circle cx="85" cy="57" r="10" fill="#F9B532"/><path d="M168 20v28m-14-14h28" stroke="#4575D2" stroke-width="6" stroke-linecap="round"/></svg>
-<strong>Search</strong><span>检索与建议</span></button>
+<strong>Search</strong><span>Queries and suggestions</span></button>
 <button class="tile" aria-pressed="false">
 <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="220" height="150" fill="#D5EEDB"/><path d="M44 44q0-10 10-10h39l16 13h58q10 0 10 10v60H44Z" fill="#17684A"/><g transform="rotate(-10 110 65)"><rect x="73" y="20" width="78" height="82" rx="7" fill="#FFF"/><path d="M88 37h44M88 50h31" stroke="#89BAA2" stroke-width="6" stroke-linecap="round"/></g><path d="M40 72q-1-9 9-9h124q10 0 8 11l-6 44q-2 10-12 10H60q-12 0-13-10Z" fill="#38A16B"/><circle cx="147" cy="95" r="13" fill="#FCE19F"/></svg>
-<strong>Workspace</strong><span>布局与协作</span></button>
+<strong>Workspace</strong><span>Layout and teamwork</span></button>
 <button class="tile" aria-pressed="false">
 <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="220" height="150" fill="#FFE8C3"/><g transform="translate(110 75)" fill="#F7983E"><rect x="-25" y="-61" width="50" height="122" rx="25"/><rect x="-25" y="-61" width="50" height="122" rx="25" transform="rotate(45)"/><rect x="-25" y="-61" width="50" height="122" rx="25" transform="rotate(90)"/><rect x="-25" y="-61" width="50" height="122" rx="25" transform="rotate(135)"/></g><circle cx="110" cy="75" r="35" fill="#FFF4D9"/><path d="M110 51v24l19 8" stroke="#753A27" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="75" r="6" fill="#B95324"/></svg>
-<strong>Pixel</strong><span>形状与动效</span></button>
+<strong>Pixel</strong><span>Shape and motion</span></button>
 <button class="tile" aria-pressed="false">
 <svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="wave" x1="0" y1=".3" x2="1" y2=".7"><stop stop-color="#396FF4"/><stop offset=".57" stop-color="#9552D9"/><stop offset="1" stop-color="#DA6992"/></linearGradient></defs>
 <rect width="220" height="150" fill="#E8DFFF"/><path d="M-12 123Q50 23 109 75T233 24" stroke="#CAB6FD" fill="none" stroke-width="42"/><path d="M-10 91Q40 147 105 82T230 71" stroke="url(#wave)" fill="none" stroke-width="26"/><path d="M96 17Q99 61 139 66Q99 69 96 114Q92 70 52 66Q92 61 96 17" fill="#FFF"/><circle cx="155" cy="102" r="8" fill="#754CD5"/></svg>
-<strong>Gemini</strong><span>对话与反馈</span></button>
+<strong>Gemini</strong><span>Chat and feedback</span></button>
 </div>
-<div class="bar"><h2 id="scope">全部条目</h2><span class="count" id="count" role="status"></span></div>
+<div class="bar"><h2 id="scope">All exercises</h2><span class="count" id="count" role="status"></span></div>
 <div id="rows" aria-labelledby="scope" role="list"></div>
-<div id="nothing" hidden><p id="why"></p><button class="solid" id="reset">查看全部条目</button></div>
+<div id="nothing" hidden><p id="why"></p><button class="solid" id="reset">Show all exercises</button></div>
 </main>
 </div>
 <dialog aria-labelledby="subject" id="detail">
-<div class="actions"><span id="kind"></span><button class="round" id="exit" aria-label="关闭详情" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
-<h2 id="subject"></h2><p id="lesson"></p><div class="try"><strong>动手验证</strong><p id="test"></p></div>
-<div class="actions"><button id="keep" aria-label="收藏当前条目"></button><button class="solid" id="done">完成</button></div>
+<div class="actions"><span id="kind"></span><button class="round" id="exit" aria-label="Close details" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+<h2 id="subject"></h2><p id="lesson"></p><div class="try"><strong>Try it</strong><p id="test"></p></div>
+<div class="actions"><button id="keep" aria-label="Save this exercise"></button><button class="solid" id="done">Done</button></div>
 </dialog>
 <script>
 const $=id=>document.getElementById(id), tiles=[...document.querySelectorAll('.tile')];
 const topics=['Search','Workspace','Pixel','Gemini'], glyphs=['search','grid','motion','chat'];
 const data=[
-[0,'让搜索范围一眼可见','在输入旁保留当前目录或全局范围。切换时保留关键词，只更新范围和匹配结果。','输入一个关键词，再切换目录。检查搜索词、范围提示和最后一组结果是否对应。'],
-[1,'给当前任务留下完整的工作面','用浅色环境承托主工作面。列表共享底色，让列对齐和间距承担分组。','把窗口从宽屏缩到 360 像素。检查标题、当前对象和主要操作是否仍能找到。'],
-[2,'让形状解释选中状态','同组按钮共享外边缘，内侧接缝更直。选中后改变底色并添加勾选或文字。','把界面调成灰阶，检查选中状态是否仍然可辨。'],
-[3,'流式回答时保留阅读位置','先判断读者是否停留在底部。读者上翻后暂停自动跟随，新内容从原位置继续追加。','生成长回答时上翻两屏，再选中一句话。检查滚动位置和选区是否保持。'],
-[0,'处理输入法与联想建议','在中文组词结束后发起检索。建议列表只接纳最新输入和范围的结果。','用回车确认候选词，再按一次回车检索。第一下不应直接提交。'],
-[1,'说明批量操作的对象','工具栏展示已选数量，主动说明全选影响当前页还是全部匹配项。排序时依据稳定标识保持选择。','选中两条记录后排序。确认工具栏计数和实际选中的对象一致。'],
-[2,'让动画可以中途反向','面板在展开中收到关闭操作时，从当前位置返回。减少动态模式直接呈现终态。','连续开关三次，再切换减少动态偏好。焦点、命中区域与可见内容应一致。'],
-[3,'让等待提示在首段到达后退场','处理时只在输入边缘或头像旁保留一处轻量提示。文字出现后减少动效，避免干扰阅读。','切换到减少动态模式。只读状态文字也应能分辨等待、接收和完成。'],
-[0,'区分没有结果与加载失败','筛选为空时保留查询，提供清除筛选的操作。网络中断时说明未能取得结果并保留输入。','用无匹配词测试，再断网测试。两种场景需要不同的恢复动作。'],
-[1,'保存状态跟随真实版本','保存过程中允许继续编辑。较早版本的成功回执不能把后续修改标记为已保存。','连续修改两次，让第一次保存晚到。检查最新修改是否仍有准确的保存提示。'],
-[2,'把触控区域和图标分开','小图标可以保留视觉尺寸，外层交互区域留出手指空间。相邻按钮之间的命中范围不能重叠。','分别触碰两个按钮的相邻边缘。检查是否触发了错误动作。'],
-[3,'保留失败的附件和新草稿','附件逐项展示状态。只重试出错的文件，保留已经准备好的附件和输入中的文字。','同时上传两份文件，让一份失败。修改草稿后仅重试失败项，核对其他内容。']
+[0,"Keep search scope visible","Show the current folder or global scope beside the input. When the scope changes, keep the query and update the scope and matches.","Enter a keyword and switch folders. Check that the query, scope and latest results agree."],
+[1,"Give the task room","Set the main workspace against a subtle background. Group list items on a shared surface with aligned columns and spacing.","Narrow the window to 360 pixels. Can you still find the title, current object and primary action?"],
+[2,"Use shape to show selection","Give grouped buttons a shared outline and straighter inner edges. Pair a new fill with a checkmark or text when selected.","Switch to grayscale. Can you still identify the selection?"],
+[3,"Keep your place as text streams","Check whether the reader is at the bottom. Stop following when they scroll up, but keep appending new text at the end.","Scroll up two screens during a long reply and select a sentence. Verify that the position and text selection hold."],
+[0,"Handle IME composition and suggestions","Wait for Chinese text composition to end before searching. Accept suggestions only for the latest query and scope.","Press Enter to accept a candidate and again to search. The first press must not submit."],
+[1,"Make bulk actions explicit","Show the selection count in the toolbar. State whether Select all covers this page or every match. Preserve selection by stable ID during sorting.","Select two records and sort. Compare the toolbar count with the actual selection."],
+[2,"Reverse an animation in progress","If the user closes a panel as it opens, reverse from the current position. With reduced motion, go straight to the final state.","Toggle the panel three times, then switch the reduced motion setting. Check focus, hit areas and visible content together."],
+[3,"Retire the waiting indicator as text arrives","Use one subtle indicator beside the input or avatar. Reduce motion once the first text appears so the reader can concentrate.","Enable reduced motion. Distinguish waiting, receiving and complete from the status text alone."],
+[0,"Distinguish no results from failure","If filters exclude every result, preserve the query and offer to clear the filters. If the network fails, explain that results are unavailable and keep the input.","Try a query with no matches, then try going offline. Verify that each state offers the right recovery action."],
+[1,"Tie save status to the revision","Allow editing during a save. A reply for an earlier revision cannot mark later changes as saved.","Make two edits and delay the first save response. Check the status of the latest edit."],
+[2,"Separate touch area from icon size","Keep the icon small and give its outer control room for a finger. Avoid overlapping the hit areas of adjacent buttons.","Tap the facing edges of two buttons. Check which action fires each time."],
+[3,"Keep failed attachments and new drafts","Show progress per file. Retry only the failed upload and keep ready files and text intact.","Upload two files and fail one. Edit the draft, retry the failed file and verify everything else is still there."]
 ];
 const marks=new Set(),rows=$('rows'),modal=$('detail'),input=$('q'),system=matchMedia('(prefers-color-scheme: dark)');
 let group=-1, saved=false, current=-1;
@@ -153,17 +153,17 @@ function isDark(){return document.documentElement.dataset.theme?document.documen
 function theme(){
  const dark=isDark();
  $('theme').innerHTML=icon(dark?'sun':'moon');
- $('theme').title=dark?'切换到浅色':'切换到深色';
+ $('theme').title=dark?'Switch to light mode':'Switch to dark mode';
  $('theme').setAttribute('aria-label',$('theme').title);
 }
 $('theme').onclick=()=>{document.documentElement.dataset.theme=isDark()?'light':'dark';theme()};
 system.addEventListener('change',theme);theme();
 data.forEach(([g,title],i)=>{
  const row=document.createElement('div');row.className='row';row.setAttribute('role','listitem');
- row.innerHTML='<button class="open" aria-haspopup="dialog"><span class="badge b'+g+'">'+icon(glyphs[g])+'</span><span class="txt"></span><span class="tag"></span></button><button class="round mark" aria-label="收藏"></button>';
+ row.innerHTML='<button class="open" aria-haspopup="dialog"><span class="badge b'+g+'">'+icon(glyphs[g])+'</span><span class="txt"></span><span class="tag"></span></button><button class="round mark" aria-label="Save"></button>';
  row.querySelector('.txt').textContent=title;row.querySelector('.tag').textContent=topics[g];
  row.firstElementChild.onclick=()=>show(i);
- const b=row.lastElementChild;b.innerHTML=icon('star');b.setAttribute('aria-label','收藏《'+title+'》');b.onclick=()=>toggle(i);rows.append(row)
+ const b=row.lastElementChild;b.innerHTML=icon('star');b.setAttribute('aria-label','Save “'+title+'”');b.onclick=()=>toggle(i);rows.append(row)
 });
 function matches(query, category, favoriteOnly, isFavorite, itemGroup, words){
  return (!favoriteOnly||isFavorite)&&(category===-1||category===itemGroup)&&words.join(' ').toLowerCase().includes(query.trim().toLowerCase());
@@ -174,15 +174,15 @@ function render(){
  $('clear').hidden=!input.value;$('n').textContent=marks.size;
  $('all').setAttribute('aria-pressed',!saved);$('saved').setAttribute('aria-pressed',saved);
  tiles.forEach((t,j)=>t.setAttribute('aria-pressed',j===group));
- $('scope').textContent=(group===-1?'':topics[group]+' · ')+(saved?'收藏':query?'搜索结果':'全部条目');
+ $('scope').textContent=(group===-1?'':topics[group]+' · ')+(saved?'Saved':query?'Search results':'All exercises');
  let n=0;
  data.forEach(([g,...words],i)=>{
  const row=rows.children[i];row.hidden=!matches(query,group,saved,marks.has(i),g,[...words,topics[g],tiles[g].textContent]);
  if(!row.hidden)n++;
  row.lastElementChild.setAttribute('aria-pressed',marks.has(i))
  });
- $('count').textContent=n+' 条';$('nothing').hidden=n!==0;
- $('why').textContent=saved&&!marks.size?'还没有收藏。点击条目旁的星标即可收藏。':'没有符合当前条件的条目。';
+ $('count').textContent=n+(n===1?' exercise':' exercises');$('nothing').hidden=n!==0;
+ $('why').textContent=saved&&!marks.size?'No saved exercises yet. Select the star next to an exercise to save it.':'No exercises match these filters.';
 }
 function restore(i){
  const visible=[...rows.children].filter(r=>!r.hidden);
@@ -195,7 +195,7 @@ function toggle(i){
  if(modal.open){detailState()}else if(rows.children[i].hidden){restore(i)}
 }
 function detailState(){
- $('keep').innerHTML=icon('star')+(marks.has(current)?'已收藏，点击取消':'加入收藏');
+ $('keep').innerHTML=icon('star')+(marks.has(current)?'Remove from saved':'Save');
  $('keep').setAttribute('aria-pressed',marks.has(current))
 }
 function show(i){

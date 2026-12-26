@@ -1,19 +1,19 @@
-# Access · 可验证的界面
+# Access · Testable accessibility
 
-## measure · 量化检查
-[W] 下列是 WCAG 2.2 A/AA 部分要点。完整合规仍需按实际范围逐项审查。Android 的 dp 与 Web 的 CSS px 分开评估。
-- 1.4.3 普通文字对比 ≥4.5:1。大字 ≥3:1，大字指至少 18pt 常规或 14pt 粗体，约 24 或 18.67 CSS px。注意适用例外。不得四舍五入后宣称通过。
-- 1.4.11 必要的控件识别、状态和图形与相邻颜色 ≥3:1，适用例外另核对。1.4.1 意义不只靠颜色。截图与主题实测包括 hover、focus、selected、error、渐变和半透明合成。
-- 2.5.8 AA 的指针目标通常至少 24×24 CSS px，有间距、等效控件、行内、用户代理和必要性等条件例外。2.5.5 的 44×44 属于 AAA。 [D] Web 触控优先 44–48，紧凑鼠标可 36–40。 [G] Android 建议热区至少 48×48dp。相邻热区不能重叠。
-- 1.4.4 文字可放大 200%。1.4.10 常规纵向阅读核对 320 CSS px 宽的回流，横向阅读核对 256 CSS px 高。必要二维内容可局部例外。400% 缩放与 200% 文字测试各有用途。
-- 1.4.12 试行高 1.5 倍字号、段后 2 倍字号、字距 .12em、词距 .16em 等用户覆盖，按文字系统适用性判断。调大默认字体后按钮不裁字。
-- 2.4.7 焦点可见。2.4.11 焦点不可完全被作者内容遮挡。[D] 尽量完整可见，建议 2px 轮廓和 2–3px 间隙并复核邻色。检查 sticky、抽屉、滚动裁剪与虚拟键盘。
-- 2.5.7 拖动有非拖动单指替代，必要等例外按原文判断。检查连续动画暂停条件和闪烁风险，优先避免闪烁。减少动态时功能保持。
+## measure · Quantitative checks
+[W] Selected WCAG 2.2 A/AA criteria follow. Full conformance needs a criterion-by-criterion review of the actual scope. Assess Android dp and web CSS px separately.
+- 1.4.3 Normal text contrast ≥4.5:1. Large text ≥3:1 at ≥18pt regular or ≥14pt bold, about 24 or 18.67 CSS px. Check applicable exceptions. Never round up to pass.
+- 1.4.11 Essential visual cues for controls, states and graphics need ≥3:1 against adjacent colors, subject to exceptions. 1.4.1 Convey meaning beyond color. Measure screenshots and themes across hover, focus, selected, error, gradients and composited transparency.
+- 2.5.8 AA pointer targets generally need ≥24×24 CSS px. Check spacing, equivalent controls, inline, user agent and essential exceptions. 2.5.5 sets 44×44 at AAA. [D] Prefer 44–48 on touch web, 36–40 for compact mouse UI. [G] Android recommends ≥48×48dp hit areas. Keep adjacent targets disjoint.
+- 1.4.4 Support 200% text resizing. 1.4.10 Test reflow at 320 CSS px wide for vertical scrolling and 256 CSS px high for horizontal scrolling. Essential two-dimensional content may qualify locally. Test 400% zoom and 200% text separately.
+- 1.4.12 Try user overrides of 1.5× font size for line height, 2× after paragraphs, .12em letter spacing and .16em word spacing where applicable to the script. Larger default fonts must fit buttons.
+- 2.4.7 Make focus visible. 2.4.11 Author content must never fully obscure focus. [D] Aim for full visibility. Try a 2px outline with a 2–3px gap and recheck adjacent colors. Test sticky elements, drawers, scroll clipping and virtual keyboards.
+- 2.5.7 Provide a single-pointer alternative to dragging. Check the standard for essential and other exceptions. Check pause requirements for continuous animation and risks from flashing. Avoid flashes. Keep all functions with reduced motion.
 
-## keyboard · 检查路径
-1. 不用鼠标从页面入口到目标再返回，Tab/Shift+Tab 顺序与语义一致。主体前可跳过重复导航。焦点不因加载跳到顶部。键盘快捷键不能劫持编辑、系统、输入法和读屏命令。
-2. 首选原生语义。链接导航，button 动作，checkbox 独立选择，radio 互斥，表格呈现数据。自定义复合组件采用完整 APG 模式。避免可点击 div、正 tabindex、无名称图标和可聚焦的隐藏后代。
-3. 模态把背景设 inert，Esc 退出最上层，Tab 环绕，关闭返回合理位置。非模态提示不圈住焦点。列表删除后移至相邻可见对象。折叠含焦点区域前迁回控制项。
-4. 选中/展开/排序/错误/忙碌等向辅助技术公开真实值。aria-disabled 本身不阻止事件。live region 预先存在，简短播报重要结果，流式文本不逐字播报。
-5. 触屏、键盘和鼠标都能到达帮助与次操作。悬浮内容可关闭、可移入、持续到用户移开或关闭。手势有可见替代。校验失败可定位且保留输入。
-6. 实机用对应读屏检查名称、角色、值、顺序和重复播报。浏览器 DOM 快照、脚本和静态截图只能证明各自观察到的部分。未实测项单列。
+## keyboard · Test path
+1. Reach the target and return without a mouse. Match Tab/Shift+Tab order to semantics. Allow skipping repeated navigation before main content. Loading must keep focus in place. Preserve editing, system, IME and screen reader shortcuts.
+2. Prefer native semantics. Links navigate, buttons act, checkboxes toggle independently, radios select one, tables present data. Follow full APG patterns for custom composites. Avoid clickable divs, positive tabindex, unnamed icons and focusable hidden descendants.
+3. Modals make the background inert, cycle Tab and restore logical focus on close. Esc dismisses the top layer. Keep nonmodal hints free of focus traps. After deletion focus a visible neighbor. Move focus back to the control before collapsing its focused region.
+4. Expose actual selected, expanded, sorted, invalid and busy states to assistive technology. aria-disabled alone cannot block events. Create live regions in advance. Announce important results briefly and avoid narrating streams character by character.
+5. Make help and secondary actions reachable by touch, keyboard and mouse. Keep hover content dismissible, hoverable and open until departure or dismissal. Provide visible gesture alternatives. Preserve invalid input and make errors easy to locate.
+6. On a real device check names, roles, values, order and duplicate speech with the target screen reader. DOM snapshots, scripts and stills prove only what each observes. List untested items separately.

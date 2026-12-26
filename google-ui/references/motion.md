@@ -1,31 +1,31 @@
-# Motion · 运动与中断
+# Motion · Animation and interruption
 
-## choose · 按空间关系选动效
-[G] 高频、工具性操作优先标准运动。关键动作、明确的情绪反馈才考虑更具表现力的空间弹簧。
-[D] 每处只指定 trigger → target → property → end state → interruption → reduced。动画不参与业务完成判定。
+## choose · Match motion to spatial relationships
+[G] Prefer standard motion for frequent utility actions. Consider more expressive spatial springs for key actions or clear emotional feedback.
+[D] Specify only trigger → target → property → end state → interruption → reduced per change. Keep task completion independent of animation.
 
-|关系|技术|开始与结束|减弱动态|
+|Relationship|Technique|Start and end|Reduced motion|
 |---|---|---|---|
-|同对象展开|container transform|起始轮廓过渡到目标，内容后显|直接切布局，保持锚点|
-|同级切换|shared axis / indicator|按实际方向移动指示器，内容短淡入|直接标选中|
-|无空间连续性|fade through|旧内容先退，新内容再现|直接替换|
-|菜单、提示|anchor scale + fade|锚点附近轻微放大到原尺寸|直接显隐|
-|按压|state layer / ripple|反馈从指针或中心扩散，取消可退|静态底色|
-|开关、勾选|thumb / shape morph|位置和图标对应真实值|终态加读屏状态|
-|删除、排序|reflow|周围项补位，焦点移至邻项|直接排版|
-|长运行|progress|与真实事件绑定，未知则无定|静态文字，可取消才显示取消|
-|AI 收到首段|局部渐变退场|文字出现时退让，正文保持稳定|保留状态与正文|
+|Same object expands|container transform|Morph outline to target, then reveal content|Switch layout directly, retain anchor|
+|Peer switch|shared axis / indicator|Move indicator in actual direction, fade content in briefly|Mark selection directly|
+|No spatial continuity|fade through|Old content exits before new appears|Replace directly|
+|Menu, hint|anchor scale + fade|Grow slightly from anchor to full size|Show/hide directly|
+|Press|state layer / ripple|Spread from pointer or center, reverse on cancel|Static fill|
+|Switch, checkbox|thumb / shape morph|Match position and icon to actual value|Final state and screen reader status|
+|Delete, sort|reflow|Neighbors fill gap, focus moves to adjacent item|Lay out directly|
+|Long task|progress|Bind to real events, indeterminate if unknown|Static text, Cancel only if supported|
+|First AI chunk|local gradient exit|Fade as text arrives, keep body stable|Retain status and body|
 
-## tune · 时间、曲线与物理
-- [D] 标准时间键见 assets/theme.json。短距离优先 100–160ms，菜单 160–220，面板 220–320，强调约 400。离开短于进入，连贯操作允许立即反向。数值按设备和距离试调。
-- 空间变化用按距离收敛的曲线或原生弹簧。透明度、颜色、裁剪和进度不可过冲。过阻尼/临界阻尼给精密工具，轻欠阻尼给单次强调。对正文、长列表、进度和警报禁持续摇摆。
-- 自绘物理可用 x'' + 2ζω x' + ω²(x−target) = 0。时间单位为秒，ζ 为阻尼比，ω 为角频率。例 ζ≈0.85，ω≈20/s。优先平台求解器，勿把角频率直接填进 stiffness。质量 m 时 k=mω²，c=2mζω。过长帧用解析式或受控子步，收敛后吸附终值。
-- 反向操作复用当前位置与速度。手势阶段跟手，释放阶段才插值。跨屏距离过大时淡入替代飞行。避免为每一行设置累加等待。
-- 选择同一视觉载体做一处强调。停止、失败、后台或离屏时取消循环。系统减少动态变化即时生效，无动效路径也能提交、回焦、关闭和清理。
+## tune · Timing, easing and physics
+- [D] See assets/theme.json for standard timing keys. Try 100–160ms for short moves, 160–220 for menus, 220–320 for panels and ≈400 for emphasis. Exit faster than entry. Allow immediate reversal during continuous actions. Tune by device and distance.
+- Use distance-aware easing or native springs for spatial changes. Prevent overshoot in opacity, color, clipping and progress. Use overdamping or critical damping for precision tools and slight underdamping for one-off emphasis. Avoid sustained oscillation in text, long lists, progress and alerts.
+- For custom physics use x'' + 2ζω x' + ω²(x−target) = 0. Time is in seconds, ζ is the damping ratio and ω is angular frequency. Try ζ≈0.85, ω≈20/s. Prefer platform solvers. Never pass angular frequency directly as stiffness. With mass m, k=mω² and c=2mζω. Use analytic solutions or bounded substeps for long frames. Snap to target on convergence.
+- Reverse from current position and velocity. Track the pointer throughout gestures. Interpolate only on release. Fade across excessive distances. Avoid cumulative delays per row.
+- Emphasize one visual element at a time. Cancel loops on stop, failure, backgrounding or leaving the viewport. Apply system reduced-motion changes immediately. Support submit, focus restoration, dismissal and cleanup without motion.
 
-## runtime · 实现和性能
-- 先写终态和无动画流程，再加过渡。避免 transition:all。局部 transform/opacity 优先，别为动画把真实输入复制成两个焦点。固定文本宽度，防止逐帧换行。
-- FLIP ≔ 读起点框 → 一次应用最终布局 → 读终点框 → 将视觉层逆变换再回到单位矩阵。先批量读后批量写，检查文字缩放失真与焦点位置。重排成本高时只动画面板外壳。
-- 中途 resize、快速重复、路由销毁、重复提交、后台恢复必须结算到真实 UI 状态。用版本号丢弃旧完成回调。缺少 transitionend 也要清理临时样式和 inert。
-- 背景滚动、字形动画、阴影和滤镜可能引起绘制。测布局、合成层和长帧，60Hz 每帧总预算约 16.7ms，120Hz 约 8.3ms，应用只占其中一部分。报告实测设备、交互、样本与分位，缺测不宣称流畅。
-- 录制对比静止/触发/途中/完成/反向。若变化妨碍识别、导致点击位移或抢读，减行程、去过冲或直接切换。
+## runtime · Implementation and performance
+- Build final states and the unanimated flow first. Avoid transition:all. Prefer local transform/opacity. Keep one focusable input during animation. Hold text width stable to prevent per-frame wrapping.
+- FLIP ≔ read initial bounds → apply final layout once → read final bounds → invert the visual layer and animate to identity. Batch reads before writes. Check text scaling distortion and focus position. For costly reflow animate only the panel shell.
+- Settle to actual UI state after mid-animation resize, rapid repeats, route teardown, duplicate submission or foreground return. Discard stale completion callbacks by version. Clear temporary styles and inert even without transitionend.
+- Background scrolling, glyph animation, shadows and filters may trigger paint. Measure layout, compositor layers and long frames. At 60Hz a frame has about 16.7ms total, at 120Hz about 8.3ms. The app gets only a share. Report device, interaction, samples and percentiles. Require measurements for smoothness claims.
+- Record and compare idle/trigger/midway/complete/reverse. If motion impairs recognition, shifts targets or distracts readers, shorten travel, remove overshoot or switch directly.

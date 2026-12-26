@@ -1,33 +1,33 @@
-# Gemini · 对话、附件与生成过程
+# Gemini · Chat, attachments and generation
 
-## shell · 从空态到会话
-[G] 用局部方向性渐变、圆形关系与响应式容器提示状态。把最强变化放到正在发生的事件上。
-[D] 新对话 ≔ 平静问候 + 立即可输入的 composer + 少量能执行的建议。长会话 ≔ 稳定可选正文 + 锚定输入 + 按需工具结果。避免问候卡长期占位。
-- 桌面内容列可从 720–840px 起调。阅读段落单独控制行长，大表格/代码允许占满内容列。会话标题、导航和帐号区服从既有产品。
-- 用户消息可用轻色块靠末端，长消息保持可读宽。回答沿阅读基线，无需每段独立卡片。作者与时间只在有助辨认时显示。
-- 从居中输入迁移至底部时复用同一编辑器节点或保留草稿、选区、IME、焦点与附件 ID。别用重挂载制造动画。窄屏键盘打开后仍看到发送和末行。
-- 主题切换保留滚动与生成。侧栏展开不挤丢当前代码位置。多面板共享同一会话状态，隐藏区不参与 Tab。
+## shell · From empty state to conversation
+[G] Use local directional gradients, rounded forms and responsive containers to signal state. Give the active event the strongest change.
+[D] New chat ≔ quiet greeting + ready composer + a few working suggestions. Long chat ≔ stable, selectable text + anchored input + tool results on demand. Retire the greeting once the chat starts.
+- Start with a 720–840px desktop column. Limit paragraph length separately. Wide tables and code can fill the column. Follow the product's title, navigation and account conventions.
+- Lightly tint and end-align user messages. Keep long ones readable. Align replies to the reading grid without boxing each paragraph. Show author and time only when they help identification.
+- When moving the composer from center to bottom, reuse the editor node or preserve draft, selection, IME, focus and attachment IDs. Avoid remounting for animation. Keep Send and the last line visible above narrow-screen keyboards.
+- Preserve scroll and generation across theme changes and code position when the sidebar opens. Share one conversation state across panes. Exclude hidden areas from Tab order.
 
-## composer · 输入与上传
-- 结构 ≔ 可删除附件区 → 自动增长的多行输入 → 附加/工具/模式/提交。窄屏优先保留编辑面积和提交按钮，低频工具归入具名菜单。
-- 宽高变化依真实行高，约 6–10 行后局部滚动。超长词换行。发送放逻辑末端，录音与停止互斥且名称随功能改变。保持产品已有发送键约定。
-- 提交守卫 ≔ 有有效载荷 ∧ 会话允许 ∧ 必需附件 ready ∧ 非组词 ∧ 非重复请求。空白规则取自实际接口。键盘与点击走同一入口。按住 Enter 避免重复，保留换行与选词。
-- 文件逐个记录 id、name、size、status、可执行操作。dragenter 首次有效进入提示，嵌套计数避免闪烁。drop/leave/cancel 清理。拖拽有按钮替代。
-- queued → uploading → ready | failed | removed。removed 后到达的完成事件不得复活条目。进度不明用无定指示，失败保留其他成功项，明确类型/体积限制及修复。
-- 草稿何时消失取决于提交可靠性。保留发送快照直至可恢复。失败时若用户已有新输入，把旧稿作为可重试对象，禁止覆盖新稿。附件上传不等于消息送达。
+## composer · Input and uploads
+- Structure ≔ removable attachments → growing multiline field → attach/tools/mode/submit. On narrow screens keep editing space and Submit. Move rare tools to a named menu.
+- Size from measured line height. Scroll locally after ≈6–10 lines. Wrap long words. Put Send at the logical end. Show Record or Stop exclusively and update its name. Keep existing send shortcuts.
+- Submit guard ≔ valid payload ∧ session permits ∧ required attachments ready ∧ outside IME composition ∧ unique request. Follow API whitespace rules. Route keys and clicks together. Ignore held Enter repeats while preserving newlines and IME choices.
+- Track id, name, size, status and available actions per file. Highlight on first valid dragenter. Count nested entries to avoid flicker. Reset on drop/leave/cancel. Offer a button alternative.
+- queued → uploading → ready | failed | removed. Late completion cannot revive removed files. Use indeterminate progress for unknown totals. Keep successful files on failure. Explain type/size limits and remedies.
+- Clear drafts only when delivery guarantees allow. Keep a recoverable send snapshot. If new input exists on failure, offer the old draft for retry without overwriting the new one. Upload alone cannot confirm delivery.
 
-## stream · 事件与滚动
-令 key ≔ (conversationId, turnId, attempt)，cursor ≔ 已确认的事件位置。先对照真实事件契约，缺失字段按本地请求实例隔离，不向服务端杜撰字段。
-- submit → pending → streaming → completed | failed | cancelled | interrupted。仅收到可靠完成事件才显示完成。连接断开与已取消分开，停止请求未确认时保留准确措辞。
-- 只向 key 的消息归并。delta 追加，snapshot 替换，重放按可靠序号去重。没有序号时不按字符串去重。旧 attempt 迟到不能覆盖重试。换页不把新 token 注入其他会话。
-- 分帧合并渲染，复用已完成段落。半截围栏、公式、链接先显示可读文本或安全占位，闭合后局部升级。转义不可信 HTML，禁主动脚本。复制取真实源文。
-- follow ≔ 更新前接近底部 ∧ 未主动向上阅读。follow 时每帧至多一次跟随。用户上翻或选中文字 ⇒ 固定阅读锚点 + 新内容入口。重新到底部恢复。图片加载、键盘高度变化复核锚点。
-- 不逐 token 宣读。用独立礼貌状态播报“开始生成”“回答已停止”“可以重试”。流式更新不抢焦点。切换停止→发送时焦点留在合理位置。
-- 工具卡只描述可观察事件、来源和结果。无耗时、百分比、内部推理或工具事件数据 ⇒ 不编造。中断后保留已产生内容，继续、重试、复制只提供真实支持项。
+## stream · Events and scrolling
+Set key ≔ (conversationId, turnId, attempt), cursor ≔ acknowledged event position. Check the event contract first. Isolate missing IDs by local request instance. Never invent server fields.
+- submit → pending → streaming → completed | failed | cancelled | interrupted. Require reliable completion. Distinguish disconnects from cancellation. Label unconfirmed stop requests accurately.
+- Merge only into the keyed message. Append delta, replace snapshot, deduplicate replays by reliable sequence number only. Never deduplicate by text. Ignore stale attempts on retry. Keep tokens in their own chat across navigation.
+- Batch renders by frame and reuse completed paragraphs. Show incomplete fences, math and links as readable text or safe placeholders. Upgrade locally on closure. Escape untrusted HTML, block scripts and copy actual source.
+- follow ≔ near bottom before update ∧ user hasn't scrolled up to read. Follow at most once per frame. Upward scroll or text selection ⇒ retain reading anchor + offer a jump to new content. Resume at bottom. Recheck after image loads or keyboard resizing.
+- Avoid per-token speech. Use a separate polite status for “Generating”, “Response stopped” or “Retry available”. Preserve focus while streaming and place it predictably during Stop → Send.
+- Tool cards show observable events, sources and results only. Missing timing, percentage, internal reasoning or tool event data ⇒ never invent it. Keep partial output on interruption. Offer Continue, Retry or Copy only where supported.
 
-## evidence · 引用、编辑与结果
-- 引用紧邻对应断言，来自返回的来源标识。弹层展示来源名、支持片段与可访问链接。Esc 返回引用，触屏可显式关闭。无来源不创建仿真脚注。
-- 代码块标题语言和复制确认不随滚动漂移。长行局部滚动，制表和换行保留。表格可聚焦横滚，标题与表头清晰。外部内容与模型回答边界可辨。
-- 重新生成保留旧版本或遵循既有覆盖规则。涉及真实文档改写时先保护原文，按产品能力提供差异与撤销。不能伪造版本管理。
-- 工具调用需要用户决策 ⇒ 描述目标、范围、影响和允许/拒绝。等待不冒充成功。失败说明受影响对象，支持时提供局部重试。
-- 验收 ≔ 输入中文 → 两份附件一份失败 → 修复 → 发送 → 上翻 → 收到长代码 → 停止 → 重试 → 旧回包 → 切换会话。草稿、版本、滚动、焦点和附件归属分别核对。
+## evidence · Citations, edits and results
+- Place citations beside the claims they support, using returned source IDs. Show source name, supporting excerpt and accessible link in a popover. Esc returns to the citation. Offer explicit dismissal on touch. Omit unsourced footnotes.
+- Keep code language labels and copy confirmation stable while scrolling. Scroll long lines locally. Preserve tabs and newlines. Make horizontal table scrolling focusable and headings and column headers clear. Distinguish external content from model replies.
+- Keep previous generations or follow existing overwrite rules. Protect original documents before rewriting. Offer diffs and undo where supported. Never simulate version control.
+- Tool calls requiring a decision ⇒ explain target, scope and impact. Offer Allow/Deny. Keep waiting distinct from success. Identify affected objects on failure and offer local retry where supported.
+- Test ≔ type Chinese → attach two files, one fails → fix → send → scroll up → receive long code → stop → retry → receive stale reply → switch chats. Check drafts, versions, scroll, focus and attachment ownership separately.

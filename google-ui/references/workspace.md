@@ -1,32 +1,32 @@
-# Workspace · 文档与生产力
+# Workspace · Documents and productivity
 
-## shell · 先划分工作面
-[G] 让常用操作靠近对象，借工具栏、筛选项和浅色表面组织高密度内容。先列当前任务的一组动词，再决定按钮位置。
-[D] 桌面 ≔ 顶栏(产品名/当前范围、搜索、全局动作) + 侧栏(目的地、新建) + 连续工作面 + 按需检查器。只有功能真实存在的区域才占位。
-- canvas 承载导航，sheet 承载可读内容，low 承载工具区。工作面只有一层大圆角，内部列表按行对齐。删除不必要的双边框和重阴影。
-- 目的地选中 ⇒ accent 胶囊 + 图标填充/字重 + aria-current。折叠时保留名称、焦点提示与展开按钮。工具栏的选中与导航的当前位置分开表达。
-- 新建为高频入口时给图标和动词，避免同一视野再放同权重悬浮按钮。对象选择后临时提高批量操作层级。
-- 压缩顺序 ≔ 让次要元数据换行 → 次操作进有名称的菜单 → 检查器改为覆盖或子页 → 收导航。主任务、状态和撤销通路保留。
-- 可改主题但不可改变范围 ⇒ 仅映射表面与状态，不移动导航，不加“智能推荐”区域。
+## shell · Define work surfaces first
+[G] Keep frequent actions near their objects. Organize dense content with toolbars, filters and pale surfaces. List verbs for the current task before placing buttons.
+[D] Desktop ≔ top bar (product/current scope, search, global actions) + sidebar (destinations, Create) + continuous work surface + optional inspector. Reserve space only for working features.
+- Use canvas for navigation, sheet for readable content and low for tools. Give the work surface one large rounded perimeter. Align interior lists by row. Remove redundant double borders and heavy shadows.
+- Selected destination ⇒ accent pill + icon fill/type weight + aria-current. When collapsed retain names, focus cues and an expand button. Distinguish toolbar selection from current location.
+- Frequent creation deserves an icon and verb. Avoid a competing floating button for the same action in view. Temporarily promote bulk actions after selection.
+- Compression order ≔ wrap secondary metadata → move secondary actions to a named menu → move inspector to overlay or subpage → collapse navigation. Preserve the main task, status and undo path.
+- Theme-only scope ⇒ map surfaces and states. Keep navigation in place and omit new “Smart recommendations” sections.
 
-## list · Drive / Gmail 类列表
-- 最小信息行 ≔ 选择控件 | 对象图标 | 标题与次行 | 关键状态 | 最有用的元数据 | 更多。行密度按输入方式调整，保留点击热区。
-- 只有可比较字段需要表格。普通列表优先真实链接、复选框和独立操作按钮，避免整行 button 内嵌 button。鼠标悬停可显辅助动作，键盘、触屏提供等价路径。
-- 名称溢出保留有意义后缀，显示完整名称的路径支持焦点与触屏。排序字段标 aria-sort，排序后保留对象 ID。日期本地化，用可访问文本给出精确时间。
-- 选中集合 S 始终以稳定 ID 表示。|S|=0 → 普通工具栏。|S|>0 → 数量、对选中项可用的动作、取消。全选明确“本页/全部匹配”。筛选隐藏已选对象 ⇒ 明示范围或清除并告知。
-- 批量删除前列对象数量与影响。部分失败 ⇒ 仅保留失败项为选中，显示原因和可重试子集。撤销只在真实可回滚时给出。
-- 邮件类未读用字重和语义标签，时间靠尾部，预览降低权重。不要把“未读”“选中”“当前打开”压成一种蓝色。
-- 路径 ≔ 文件夹 → 筛选 → 多选 → 改排序 → 打开详情 → 返回。核对计数、焦点、滚动、筛选和真实文件身份。
+## list · Drive / Gmail lists
+- Minimal row ≔ selection control | object icon | title and subline | key state | most useful metadata | More. Adjust density by input mode and preserve hit areas.
+- Reserve tables for comparable fields. Prefer real links, checkboxes and separate action buttons in ordinary lists. Avoid nesting a button inside a row button. Provide keyboard and touch equivalents for hover actions.
+- Preserve meaningful suffixes on overflow. Reveal full names on focus and touch. Mark the sorted field with aria-sort and keep object IDs after sorting. Localize dates and expose exact times in accessible text.
+- Represent selection S with stable IDs. |S|=0 → standard toolbar. |S|>0 → count, applicable actions and Cancel. Specify “This page/All matches” for Select all. Filters hide selected items ⇒ show the scope or clear selection and notify.
+- Before bulk deletion show count and impact. Partial failure ⇒ keep only failed items selected. Show causes and retryable subset. Offer Undo only when reversible.
+- Mark unread mail through weight and semantic labels. Put time at the trailing edge and soften previews. Distinguish unread, selected and open beyond one blue highlight.
+- Path ≔ folder → filter → multiselect → sort → open detail → return. Check counts, focus, scroll, filters and actual file identity.
 
-## editor · Docs / Sheets 类编辑器
-- 第一行保留文件标题、已知同步状态与共享入口。第二行浅色工具面，按撤销/格式/插入分组。工作区把字数和页宽交给内容。
-- 工具组内共用外轮廓与短分隔，按键只在 hover/focus/active 时着色。键盘工具栏采用完整方向键模型，否则保留自然 Tab。
-- 保存状态 ≔ dirty → saving(revision) → saved(revision) | offline | conflict | failed。ack(r) 且 r 早于最后编辑 ⇒ 保留未保存。失焦或关闭前保护本地修改。
-- 协作冲突给比较、另存或合并通路。权限改变 ⇒ 保持可读范围，清晰解释禁用原因。分享与导出仅在授权和实现存在时可用。
-- 评论锚定到稳定文本范围或对象。展开详情不挡选区，关闭恢复焦点。编辑器优先组合输入与文本快捷键，避免劫持。
-- 网格按真实二维数据保留局部滚动，冻结表头避让焦点。切换视图保留选择和编辑缓冲。窄屏只折叠非关键列，并提供行详情。
+## editor · Docs / Sheets editors
+- First row holds filename, known sync state and sharing. Second row is a pale toolbar grouped by undo/format/insert. Let content determine text capacity and page width in the workspace.
+- Share an outer outline and short dividers within tool groups. Tint buttons only on hover/focus/active. Implement full toolbar arrow navigation or retain natural Tab order.
+- Save state ≔ dirty → saving(revision) → saved(revision) | offline | conflict | failed. ack(r) with r older than the latest edit ⇒ stay unsaved. Protect local changes before blur or close.
+- Offer comparison, Save As or merge for collaboration conflicts. Permission changes ⇒ preserve allowed reading and explain disabled actions. Enable sharing and export only where authorized and implemented.
+- Anchor comments to stable text ranges or objects. Keep selections visible when expanding details and restore focus on close. Prioritize composition and text shortcuts in editors.
+- Retain local scrolling for true two-dimensional grids. Keep frozen headers clear of focus. Preserve selection and edit buffers across views. On narrow screens collapse only noncritical columns and provide row details.
 
-## settings · 设置与管理
-- 同主题条目聚为一个边界，标题直说影响范围。每行 label + 当前值/后果说明 + 一种主控件。跳转行用箭头，即时切换用开关，待提交选择用复选框。
-- 即时设置 ⇒ pending 防重入、成功更新、失败还原或显示未同步。整页提交 ⇒ sticky 保存与取消，对应离开保护。两种生命周期不要混写。
-- 危险区与日常偏好分开，确认用具体动作。管理表格的只读字段不画成禁用输入。不可用原因与获得权限的真实路径相邻。
+## settings · Settings and administration
+- Group related settings within one boundary. Name the affected scope in the heading. Each row holds a label + current value/consequence + one primary control. Use arrows for navigation, switches for instant changes and checkboxes for deferred selection.
+- Instant setting ⇒ block reentry while pending, update on success, revert or show unsynced on failure. Page submission ⇒ sticky Save and Cancel with leave protection. Keep these lifecycles distinct.
+- Separate danger zones from routine preferences. Confirm with specific verbs. Show read-only admin fields as plain data. Place unavailable reasons beside a real path to request access.

@@ -282,18 +282,18 @@
     },
     {
       "path": "google-ui/SKILL.md",
-      "bytes": 6256,
-      "sha256": "4a5c6cb64b69ec131b701fcfea61cb7632a809c3b0402488f49e33a278dc7059"
+      "bytes": 6670,
+      "sha256": "5fa15139e3a7a62247369f57d9c08e58346eaef939002debb78ff7868cc7f4d0"
     },
     {
       "path": "google-ui/agents/openai.yaml",
-      "bytes": 425,
-      "sha256": "ce628cff102e2cda811cd13b5520000e5268a7b038f359e4da4fc86196c017ae"
+      "bytes": 430,
+      "sha256": "8bdde705a839c80645a367841df822b2c28965ec4133d33ed1f5f8afb9f981eb"
     },
     {
       "path": "google-ui/assets/Google-UI-Study.html",
-      "bytes": 24277,
-      "sha256": "35ca0ffde99cb1ce515d6ec2e6a70296ebf8d157ffe0d0eb34ac6bf4b9e2ca81"
+      "bytes": 24524,
+      "sha256": "26ca155afcc2d71ee651ff3c7e43429e359ea42930582e0d435c094c1b197442"
     },
     {
       "path": "google-ui/assets/icon.svg",
@@ -307,88 +307,88 @@
     },
     {
       "path": "google-ui/assets/workspace.html",
-      "bytes": 20387,
-      "sha256": "77059378eefe4c5b3c4409d345d3459b893a2a2c0d07b85e895599438ccdc6ca"
+      "bytes": 20634,
+      "sha256": "b82f9831856afb5d5538101c8b333255ac453f4063c596fbe218edaf05d5f253"
     },
     {
       "path": "google-ui/references/access.md",
-      "bytes": 2941,
-      "sha256": "9cb4091897c269c28373b4bfe3452fd587ef39a6cb825df3e60ebd6169288ed2"
+      "bytes": 3412,
+      "sha256": "c3cdb9c3f79aabd8427ede142d817a336cee8b28d0cc6f2d3be4cb30a4ad9aba"
     },
     {
       "path": "google-ui/references/art.md",
-      "bytes": 3187,
-      "sha256": "8d45aea584b792e3c234f3e508c0058794396012f2502f26784714c68a9aa0de"
+      "bytes": 3483,
+      "sha256": "102e3d1e06e7173950035c72d0fee32642403ab80362922efaab288b59715719"
     },
     {
       "path": "google-ui/references/audit.md",
-      "bytes": 3572,
-      "sha256": "bd860635a0a602938c00c97f36bd16e4d4fb6ec1093253a7bc0958125a8a6e50"
+      "bytes": 4086,
+      "sha256": "a868fdf036094b574e2edff7b3e3fc931a227296eb0f73ae8d503ea75f927429"
     },
     {
       "path": "google-ui/references/brief.md",
-      "bytes": 4293,
-      "sha256": "6e85c49700dcd2ea4cbd3d543890e9f19f970cf1f70e418b9d3d5042099c7761"
+      "bytes": 4707,
+      "sha256": "41df04eba453dffab932abde6a3017347e494a5ce0f126f4dbbb4919d04673e5"
     },
     {
       "path": "google-ui/references/contracts.md",
-      "bytes": 4582,
-      "sha256": "2559281f7bb902904ae4154a6661557d439ed746160500ba4b935d2c66d3da7a"
+      "bytes": 4696,
+      "sha256": "1f475e2c66737e6b9407c509ab79188a8a8ba48ace10496b67f77d0709e4309a"
     },
     {
       "path": "google-ui/references/controls.md",
-      "bytes": 4862,
-      "sha256": "f0e61b8cf0db9b5d5e9f0c8edb359ce5889cf5b5fe447b1583be4dfcb2bdcca7"
+      "bytes": 5484,
+      "sha256": "410c9e6738f28314123ab6c2269d1b2df96c79fc9a3667b06500feca280de444"
     },
     {
       "path": "google-ui/references/feedback.md",
-      "bytes": 3506,
-      "sha256": "fee267b25973032bcaf80e36815e81e279a39d3a4c87786ec187b354010f38b2"
+      "bytes": 3808,
+      "sha256": "1ec82332a35195103557eb5f906367858621d99ca4cdda4f1809292f821a7faa"
     },
     {
       "path": "google-ui/references/foundation.md",
-      "bytes": 5506,
-      "sha256": "440eb62f1e192f47b31da5887d1b757871361d26e6effecab1709a5fb1b953de"
+      "bytes": 6180,
+      "sha256": "050d6e0ca2043cf66f730956f3ed26874cbd4b9c41d71c421bf80452802b1202"
     },
     {
       "path": "google-ui/references/gemini.md",
-      "bytes": 4796,
-      "sha256": "b139909263a15e80e6144134f414bdc27358cab6036794561ebfe6c8991af161"
+      "bytes": 5277,
+      "sha256": "86e58422a5c31c26392bceb58db72c7cac1d0cbfdcdfde8ceff62d798f8ed14b"
     },
     {
       "path": "google-ui/references/layout.md",
-      "bytes": 3154,
-      "sha256": "4609d97fafb9b50ca7018198a357146dd92de7e03d36cf8a04bf0b921e0be9b1"
+      "bytes": 3653,
+      "sha256": "bcc3106121599cab25bb941ae4ef8ca13fb2057a664abf9444903c7740a6940b"
     },
     {
       "path": "google-ui/references/motion.md",
-      "bytes": 3466,
-      "sha256": "4bd6d08c156b16c18d424f40fd502bd550215dec4270a9acd4ce7c790c69c9e9"
+      "bytes": 4005,
+      "sha256": "4d0296990bf4e1e6dc2c3a42ceb04039d6d037ef6a7d574faefe1cc9faba81b4"
     },
     {
       "path": "google-ui/references/pixel.md",
-      "bytes": 2904,
-      "sha256": "0bedc5bbda3fda64f2b907ec5522db376a81619b82baf40bcc4a98821b8f8e4a"
+      "bytes": 3280,
+      "sha256": "8a42f4a38d33a000711c3a8413959c5fd0354d93ad9fd05099d3800829a4d938"
     },
     {
       "path": "google-ui/references/platform.md",
-      "bytes": 4204,
-      "sha256": "5b5d445863acd50b527c9cc7fb9581e58e481891aad3c6723c0714f11359293f"
+      "bytes": 4683,
+      "sha256": "ad6f78d41b6294692f30afc5c48cd849c75d821d516c8ac5094ecde893d0b884"
     },
     {
       "path": "google-ui/references/search.md",
-      "bytes": 3417,
-      "sha256": "e0ce9fac702fb57c8d5ea85a3d3b28a858332ddc2592a6e612a6211ec98eca69"
+      "bytes": 3767,
+      "sha256": "6af47f140a4f90bc59f1d95ac8c5574b86d9ee2de6b6afe5fe5e38a98ac0d356"
     },
     {
       "path": "google-ui/references/sources.md",
-      "bytes": 2750,
-      "sha256": "07f192292a4d07e35a1db11d023e0e7770567e01cd102579b13ba46fc8500ec6"
+      "bytes": 2880,
+      "sha256": "ee7e3f9068d35eeb05904cff2a85a2922d3f7d99ecf0d5fd0f2f619dd54c0b38"
     },
     {
       "path": "google-ui/references/workspace.md",
-      "bytes": 4176,
-      "sha256": "b5512b2619f744e1a0c28bae4b995adec9e681aef0cd451d40fdc04370ec9f49"
+      "bytes": 4582,
+      "sha256": "2278cf180b6caeba3e3fbb50e018d80ea73211db0f6c487703439fcf62246425"
     },
     {
       "path": "google-ui/scripts/guide.py",

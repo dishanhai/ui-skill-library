@@ -1,23 +1,23 @@
 # Pixel · Material 3 Expressive
 
-## hierarchy · 表现力分配
-[G] 用颜色、形状、尺寸、运动和包围关系强化任务。表达强度由操作的语义决定。Material 3 Expressive 是 Material 3 的扩展。
-[D] 选一个时刻 ≔ first-use | primary | transition | completion。其余重复操作使用常规节奏。以灰阶、静帧和大字体再看一遍。
-- 首屏 ≔ 易读的大标题或关键数值 + 一个清晰动作 + 一组低噪声选项。计时器适合强调数字，长文适合强调结构，设置适合强调当前值。
-- 视觉动词配位置。常用拇指操作靠近操作区，文字说明与控制相邻。底部动作避开系统手势区、输入法和 Snackbar。
-- 形变有含义 ≔ 展开后与内容接合，按下时降低圆角，完成时图标切为勾。若形变削弱识别或导致操作对象移动，改为填充与权重变化。
-- 系统随机主题配色不等于随机彩虹。优先取动态配色的成对角色，受品牌约束时保留指定主色并验证浅深方案。警告状态有文字和图标。
+## hierarchy · Where to use expression
+[G] Use color, shape, scale, motion and containment to highlight the task. Match intensity to the action’s meaning. Material 3 Expressive extends Material 3.
+[D] Choose one moment ≔ first-use | primary | transition | completion. Keep repeated actions at a regular pace. Recheck in grayscale, stills and large text.
+- First view ≔ readable large title or key value + one clear action + quiet options. Emphasize numbers in timers, structure in long text and current values in settings.
+- Match action placement to purpose. Keep frequent thumb actions within reach and explanations beside controls. Keep bottom actions clear of system gestures, IME and Snackbar.
+- Meaningful morph ≔ join expanded content, reduce radius on press or switch to a check on completion. If the change hurts recognition or shifts targets, vary fill and weight instead.
+- Use paired dynamic color roles even when the system palette varies. Avoid arbitrary rainbow effects. Keep required brand colors and verify light and dark schemes. Give warnings text and icons.
 
-## cluster · 控件组与形状
-- 组外侧大圆角，组内邻接角更小，留 2–4dp 间隔。单行独立块保留四角，首尾按逻辑方向决定圆角，换行后重新判定。
-- 单选与多选须可辨。已选 ∧ 启用 ⇒ 底色 + 勾选/实心图标 + 语义值。禁用 ∧ 已选 ⇒ 仍可理解现值。长标签与大字 ⇒ 垂直组或独立页。
-- 按住一项时可改变外形，邻项仅作轻微视觉反馈。点击框、文本基线和顺序稳定，手指移出可取消。滚动中取消涟漪，禁止误触提交。
-- 异形容器适合封面、头像、短暂进度或完成图形。正文、数据列、错误提示、精确手柄保持可预测。裁剪装饰不能裁掉焦点环。
-- 悬浮工具栏只承载与当前对象相关的少量动作。沉浸阅读可收缩，焦点进入、重新选择或反向滚动时立即恢复。
+## cluster · Control groups and shapes
+- Round outer corners more than touching inner corners. Leave 2–4dp gaps. Keep all four corners on standalone rows. Determine first and last by logical direction and recalculate after wrapping.
+- Distinguish single and multiple selection. Selected ∧ enabled ⇒ fill + check/filled icon + semantic value. Disabled ∧ selected ⇒ keep current value legible. Long labels or large text ⇒ vertical group or separate page.
+- A held item may morph with slight visual feedback on neighbors. Keep hit boxes, text baselines and order stable. Allow cancellation when the finger leaves. Cancel ripples during scrolling and prevent accidental submission.
+- Reserve unusual shapes for covers, avatars, brief progress or completion graphics. Keep text, data columns, errors and precision handles predictable. Clip decoration without cutting focus rings.
+- Limit floating toolbars to a few actions for the current object. Collapse during immersive reading and restore immediately on focus entry, reselection or reverse scrolling.
 
-## scenes · 具体交互
-1. 播放器 ≔ 封面形状与播放状态呼应，曲名与时间可读，播放/暂停对位，进度条可拖且可键盘微调。未知时长不填虚构比例。暂停同时停止装饰动画。
-2. 闹钟 ≔ 时间最突出，日期与重复规则在附近。响铃时“稍后提醒”和“停止”用位置、形状、文字区分。拖动可提供点按替代，防误触保留原产品规则。
-3. 状态面板 ≔ 真实当前值 + 易读单位 + 更新时刻。相邻控制项成组。触控尺寸优先于同屏数量。断连时保留最后一次值并标明过期。
-4. 通知栈 ≔ 拖动一项相邻项轻微跟随，释放后恢复或补位。支持无拖动操作，撤销取决于后端。减少动态效果时直接更新状态与位置。
-5. 折叠屏 ≔ 根据可用窗口与铰链调整主从面板，避免主要控件跨铰链。旋转不重置选择、计时模型或媒体状态。
+## scenes · Interaction examples
+1. Player ≔ cover shape reflects playback, title and time stay readable, Play/Pause share position and the scrubber supports dragging and fine keyboard adjustments. Omit ratios for unknown duration. Pause decoration with playback.
+2. Alarm ≔ feature the time, with date and repeat rules nearby. While ringing distinguish “Snooze” and “Stop” by placement, shape and text. Offer a tap alternative to dragging and retain existing accidental-touch safeguards.
+3. Status panel ≔ current actual value + readable unit + update time. Group related controls. Prioritize touch size over visible count. On disconnect retain the last value and mark it stale.
+4. Notification stack ≔ neighbors follow a dragged item slightly, then restore or fill the gap on release. Offer a drag-free action. Undo depends on backend support. With reduced motion update state and position directly.
+5. Foldable ≔ adapt list and detail panes to available window and hinge. Keep main controls clear of the hinge. Preserve selection, timer model and media state on rotation.

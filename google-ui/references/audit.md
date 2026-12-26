@@ -1,33 +1,33 @@
-# Audit · 根据证据验收
+# Audit · Evidence-based acceptance
 
-## inspect · 输入与证据边界
-- 截图只支持可见结构、相对大小、遮挡和当下状态。没有标尺时用比例和约值。截图不能证明键盘、读屏、时延、按钮功能或精确设计 token。
-- 录像记录事件时间点、输入、界面响应和结局。先核帧率与剪辑。无法确认真实数据、延迟来源或后端行为时标为待测。
-- 代码能证明实现路径，不代表用户可完成任务。运行环境能验证则复现一条完整路径，明确窗口、主题、语言和输入方式。对比图保持同数据同尺寸同位置。
-- 评审按任务损失排序。P0 错对象、丢数据、误执行或主流程被阻断。P1 功能难发现、焦点不可达、状态误导、严重溢出。P2 不一致、有干扰、低影响排版。按后果调整，不拿主观偏好伪造分数。
-- 输出每条 ≔ 位置/触发 → 观察证据 → 后果 → 最小修复 → 可复验条件。没有问题就写检查范围和剩余盲区。审查请求不直接改文件。
+## inspect · What each input can establish
+- Screenshots show visible structure, relative size, occlusion and captured state. Without a scale use proportions and estimates. They cannot prove keyboard or screen reader support, latency, button behavior or exact tokens.
+- For video, check frame rate and edits first. Record event times, inputs, UI responses and outcomes. Flag uncertain data authenticity, latency sources or backend behavior for testing.
+- Code establishes implementation paths. Verify task completion in a runnable environment by reproducing a full path when possible. Specify window, theme, language and input. Match data, dimensions and position in comparison images.
+- Rank by task impact. P0 covers wrong target, data loss, unintended action or blocked main flow. P1 covers poor discoverability, unreachable focus, misleading state or severe overflow. P2 covers inconsistency, distraction or minor layout issues. Adjust by consequence. Avoid scoring personal preferences.
+- Each finding ≔ location/trigger → observation → consequence → smallest fix → retest condition. If none, state coverage and blind spots. Keep audits read-only.
 
-## matrix · 风险驱动的覆盖
-选择有因果关系的组合，无需无差别笛卡尔积。最低覆盖随交付面变化。
+## matrix · Risk-based coverage
+Test combinations with a causal link. Avoid a full Cartesian product. Minimum coverage depends on the deliverable.
 
-|风险|测试组合|通过条件|
+|Risk|Test combination|Pass condition|
 |---|---|---|
-|层级|首屏静态、灰阶、快速扫读|能指出页面、对象状态和主动作。未做用户测试只给设计判断|
-|布局|最窄宽、每个断点前后 1 单位、正常宽、短高|无主体横溢、遮挡、重复导航和焦点丢失|
-|文本|中文、长文件名、数字、200% 字体、RTL|否定词、单位和关键动词完整，身份不混淆|
-|颜色|亮 / 暗 / 强制色，常态、选中、错误、键盘焦点|必要信息多通道，文字和控件满足相邻色要求|
-|输入|键盘往返、触屏、鼠标、IME、粘贴、连击|可达一次且仅执行一次，编辑不被打断|
-|状态|首次空、过滤空、慢、离线、无权限、失败、重试|原因准确、数据可保留、修复通路真实|
-|并发|A 后发 B，B 先返回，切对象，再收到 A|结果归属正确，旧尝试不覆盖新结果|
-|运动|打开中关闭，拖动中取消，过渡中改宽与减少动态|最终语义、可见性、命中、滚动和焦点一致|
-|性能|长列表、持续生成、反复开关、离屏|无失控计时器和重复订阅，按实测报告|
-|保真|改前后同一业务路径和请求记录|行为、权限、存档、快捷键和数据契约未越界|
+|Hierarchy|Still first view, grayscale, quick scan|Page, object state and primary action identifiable. Label as design judgment without user tests|
+|Layout|Minimum width, ±1 unit at each breakpoint, normal width, short height|No main overflow, occlusion, duplicate navigation or lost focus|
+|Text|Chinese, long filenames, numbers, 200% text, RTL|Negatives, units and key verbs intact. Identities distinct|
+|Color|Light / dark / forced colors, default, selected, error, keyboard focus|Multiple cues for essential information. Text and controls meet adjacent contrast requirements|
+|Input|Keyboard round trip, touch, mouse, IME, paste, rapid repeats|Target reachable, one execution per action, editing uninterrupted|
+|State|Initially empty, filtered empty, slow, offline, denied, failure, retry|Accurate causes, data retained, real recovery path|
+|Concurrency|Send A then B, receive B, switch object, receive A|Correct ownership. Earlier attempts cannot overwrite newer results|
+|Motion|Close while opening, cancel drag, resize and reduce motion mid-transition|Final semantics, visibility, hit areas, scroll and focus agree|
+|Performance|Long lists, continuous generation, repeated toggles, offscreen|No runaway timers or duplicate subscriptions. Report measured results|
+|Fidelity|Same business path and request logs before and after|Behavior, permissions, saved data, shortcuts and data contracts stay in scope|
 
-## triage · 失败模式 → 最小修复
-- “像彩色后台模板” → 保留一个工作面，移除不必要的多层卡片，强化一处当前任务。复查去色后导航与动作是否可辨。
-- “只有圆角像 Google” → 先调角色配对、字阶、主次操作和状态，不继续加圆角。检查三个状态而非只看静帧。
-- “Pixel 太闹” → 把最强形变留给唯一有意义的变化，列表与数字停止弹跳。验证快速切换。
-- “Gemini 闪烁或抢滚动” → 稳定消息 key，局部更新已闭合块，预留图片比例，按更新前阅读位置决定跟随。复现上翻时流式追加。
-- “深色模式糊成一片” → 查表面顺序与前景角色，再加必要边界。避免堆阴影。截图测实际合成色。
-- “窄窗切换时焦点丢失” → 先保存选中 ID 与焦点意图，在新布局仅恢复一次。验证重排和用户主动转焦同时发生时不抢焦点。
-- “仅滚动才掉帧” → 分离布局读取与写入，避免离屏动画和整列滤镜。对同数据与手势做改前后测量。
+## triage · Failure → smallest fix
+- “Looks like a colorful admin template” → keep one work surface, remove redundant card layers and emphasize the current task once. Check navigation and actions in grayscale.
+- “Only the corners look Google-like” → adjust role pairs, type scale, action priority and states before adding more rounding. Check three states beyond a single still.
+- “Pixel feels too busy” → reserve the strongest morph for one meaningful change. Stop bouncing lists and numbers. Test rapid toggles.
+- “Gemini flickers or steals scroll” → stabilize message keys, update completed blocks locally, reserve image ratios and follow based on pre-update reading position. Reproduce streaming while scrolling up.
+- “Dark mode blends together” → check surface order and foreground roles, then add necessary boundaries. Avoid stacked shadows. Measure composited screenshot colors.
+- “Narrow layouts lose focus” → save selected ID and focus intent. Restore once after reflow. Test simultaneous user focus changes to prevent focus theft.
+- “Frames drop only while scrolling” → separate layout reads and writes, stop offscreen motion and remove column-wide filters. Measure identical data and gestures before and after.

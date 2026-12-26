@@ -1,23 +1,23 @@
-# Art · 图标、插画与 AI 信号
+# Art · Icons, illustrations and AI signals
 
-## icons · 小尺寸符号
-[G] Material Symbols 提供 Outlined、Rounded、Sharp。FILL、wght、GRAD、opsz 控制实心、笔画、等级与光学尺寸。不同图标库不一定具备所有轴。
-[D] 同一功能域用一个图标族。24 逻辑单位作常用绘制框，18–20 适合密工具栏。显示尺寸与 40–48 的点击区域分开。按光学重心微调，不能靠绝对定位掩盖基线问题。
-- 默认轻快 rounded 或克制 outlined 按项目选。当前页可切实心，仍需选中底与语义。ink 随文字，sub 用于元数据。图标密集时先调 grade，再试 weight。
-- 使用已有资源或可信授权的矢量。字体失败时回退到 SVG 或文字。自绘用一致视口、圆角端点、统一笔重和负空间，避免用 emoji 混代工具图标。
-- 方向敏感的返回与前进按语言镜像。商标、时间轴、播放键、代码和数字按实际含义判断。独立操作有名称，纯装饰从可访问树隐藏。
-- 按钮表达动作，图标表达对象或状态。工具栏暂时空位不可变成假功能。验证 16/20/24/32、明暗、缩放和缺字体状态。
+## icons · Small symbols
+[G] Material Symbols offers Outlined, Rounded and Sharp. FILL, wght, GRAD and opsz control fill, weight, grade and optical size. Axis support varies by icon library.
+[D] Use one family per functional area. Start with a 24-unit canvas or 18–20 for dense toolbars. Size hit areas separately at 40–48. Adjust optical centers and fix baseline issues at their source. Avoid absolute positioning as a workaround.
+- Choose friendly rounded or restrained outlined forms to match the project. Current pages may use fill alongside a selected background and semantics. Match ink to text and use sub for metadata. In dense groups try grade before weight.
+- Use existing assets or reliably licensed vectors. Fall back to SVG or text on font failure. For custom icons keep viewport, rounded caps, stroke weight and negative space consistent. Avoid emoji substitutes for tool icons.
+- Mirror directional Back and Forward for the locale. Judge logos, timelines, playback, code and numbers by meaning. Name standalone actions and hide pure decoration from the accessibility tree.
+- Buttons express actions. Icons convey objects or states. Keep unused toolbar slots free of fake controls. Test at 16/20/24/32, in light and dark, zoomed and without fonts.
 
-## illustration · 空状态与品牌语言
-- 用与用户任务相关的单个对象和简单几何关系。例如未归档 → 打开的文件夹与待放入的纸页。搜索为空 → 放大镜与稀疏点阵。完成 → 对齐的条目与勾。
-- 建议一个主形体、两三个辅助形、清晰负空间。共享圆弧半径与边缘节奏。品牌色控制面积，暗色重新配重，插画亮度不得压过动作。错误场景压低装饰，避免庆祝元素。
-- 空态组合 ≔ 小图形 + 说清现状的标题 + 必要原因 + 一个真实可行动作。窄屏或短高先减插图，保住动作和文字。复杂工作台不必每个空槽都配插图。
-- 图标或插画请求只改请求对象。设计稿注明比例、裁剪、留白、安全区域、明暗和最小显示尺寸。避免无授权的身份暗示、官方徽章或精确品牌标记。
+## illustration · Empty states and brand language
+- Choose one task-related object and simple geometry. Unfiled items → open folder with an incoming sheet. No results → magnifier and sparse dots. Complete → aligned rows and a check.
+- Try one main form, two or three supporting shapes and clear negative space. Share arc radii and edge rhythm. Limit brand color coverage. Rebalance dark themes. Keep actions brighter than illustrations. Reduce decoration and avoid celebration on errors.
+- Empty state ≔ small graphic + title describing the situation + necessary cause + one working action. On narrow or short screens reduce art first, preserving actions and text. Complex workspaces can leave empty slots unillustrated.
+- For icon or illustration requests change only the named asset. Specify proportions, crop, whitespace, safe area, light/dark and minimum size. Avoid unauthorized affiliation cues, official badges or exact brand marks.
 
-## signal · Gemini 风格的动态提示
-[G] 借圆弧、负形和有方向的浓淡变化表达输入、处理与输出的关系。清晰的前缘确定运动方向，柔和尾部减少干扰。
-[D] 选一个载体 ≔ 头像旁标记 | 输入容器局部边缘 | 语音波形 | 结果占位。避免四处同动。正文基底保持实色。
-- idle ⇒ 低对比静态几何。listening ⇒ 有音频授权与真实信号才映射音量，缺数据用静态“正在听”。processing ⇒ 局部移动高光或无定进度。streaming ⇒ 动态减弱，阅读区稳定。
-- done ⇒ 停止动画并保留结果。cancel ⇒ 明示停止。error ⇒ 清晰原因与恢复。reduced ⇒ 全部换为静态图标与状态字。未知状态不猜测。
-- 可用 signal-a → signal-b → signal-c 的短色带，沿局部遮罩平移。用低复杂度 SVG 或 CSS，禁全屏逐帧大模糊。背景色和混合模式变化时验证最差文字对比。
-- 图像提示词需写清正向结构、材质、边缘、主题、限制与文字区。精确图标、精确标注和界面文字交给实际布局或矢量实现。
+## signal · Gemini-style motion cues
+[G] Use arcs, negative space and directional tonal shifts to connect input, processing and output. A clear leading edge shows direction. A soft tail limits distraction.
+[D] Choose one carrier ≔ avatar marker | local input edge | voice waveform | result placeholder. Avoid simultaneous motion elsewhere. Keep a solid reading surface.
+- idle ⇒ quiet static geometry. listening ⇒ map volume only with audio permission and a real signal, otherwise show static “Listening”. processing ⇒ local moving highlight or indeterminate progress. streaming ⇒ reduce motion and stabilize reading.
+- done ⇒ stop motion and retain the result. cancel ⇒ state that work stopped. error ⇒ give cause and remedy. reduced ⇒ replace motion with static icons and status text. Never guess unknown states.
+- A short signal-a → signal-b → signal-c band can slide through a local mask. Use simple SVG or CSS. Avoid large full-screen blurs per frame. Verify worst-case text contrast across background and blend mode changes.
+- Image prompts specify desired structure, material, edges, theme, constraints and text areas. Use actual layout or vectors for exact icons, labels and UI text.

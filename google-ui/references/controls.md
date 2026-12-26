@@ -1,44 +1,44 @@
-# Controls · 组件选择与交互条件
+# Controls · Component choice and interaction
 
-## actions · 动作与开关
-[D] 先判断动作的后果、频率和范围。视觉优先级随当前上下文变化。
+## actions · Actions and toggles
+[D] Assess consequence, frequency and scope first. Visual priority depends on context.
 
-|意图|优先控件|状态或约束|
+|Intent|Preferred control|State or constraint|
 |---|---|---|
-|提交当前主要任务|filled button|动词明确，pending 保持宽度并防重|
-|高频新建、开始|扩展 FAB 或带字按钮|同范围不重复，避让固定内容|
-|次级动作|tonal / outlined|有独立边界才加描边|
-|取消、返回、展开说明|text button / link|区分执行与导航|
-|常见快捷操作|icon button|可访问名称、焦点提示、热区与手指路径|
-|同一对象互斥状态|radio / 单选段|当前值可读，方向键能切换|
-|独立即时设置|switch|标签描述属性，状态来自值，变化失败可恢复|
-|待提交勾选、多选|checkbox|混合态有真实部分选择语义|
-|筛选|filter chip|可取消，有勾或压下态和可读条件|
-|连续范围|slider + 数值|方向键、步长、单位和范围可懂，有精确替代|
-|高风险操作|明确危险动词|影响对象与撤销能力匹配，确认避免默认焦点落在破坏项|
+|Submit primary task|filled button|Clear verb, stable width and duplicate protection while pending|
+|Frequent create/start|extended FAB or labeled button|One per scope, clear of fixed content|
+|Secondary action|tonal / outlined|Outline only where a distinct boundary helps|
+|Cancel, return, expand help|text button / link|Distinguish actions from navigation|
+|Common shortcut|icon button|Accessible name, focus cue, hit area and finger path|
+|Exclusive states of one object|radio / single-select segments|Readable value and arrow-key changes|
+|Independent immediate setting|switch|Label the property, reflect its value and recover on failure|
+|Deferred selection or multiselect|checkbox|Mixed state represents actual partial selection|
+|Filter|filter chip|Reversible, check or pressed state and readable condition|
+|Continuous range|slider + value|Clear arrows, step, unit and range with a precise alternative|
+|High-risk action|specific destructive verb|Match affected scope and reversibility. Default confirmation focus to a safe choice|
 
-- 状态模型 ≔ base × {enabled,disabled,busy} × {hover,focus-visible,press} × {selected,unselected} × {valid,invalid}。只生成可达组合。focus 与 selected 共存，错误不遮输入，disabled 不响应 hover 动作。
-- hover 轻色层，pressed 快速压暗或内收，focus 独立轮廓，selected 长驻标志。只做一种主要按压反馈。禁用原因靠近控件，悬浮提示不能是唯一解释。
-- 长按、右击、滑动可作为捷径，另给可见操作。动作名称包含对象，避免多个无差别“更多”。确认后仍等真实结果。
+- State model ≔ base × {enabled,disabled,busy} × {hover,focus-visible,press} × {selected,unselected} × {valid,invalid}. Generate only reachable combinations. Allow focus and selection together. Keep errors clear of input. Disable hover actions on disabled controls.
+- Use a light layer for hover, quick darkening or contraction for pressed, a separate outline for focus and a persistent mark for selected. Choose one main press cue. Explain disabled states nearby, even without tooltips.
+- Offer visible equivalents for long press, right click and swipe shortcuts. Name the object in actions instead of repeating “More”. Wait for actual results after confirmation.
 
-## fields · 输入与表单
-- 文本框选 filled 或 outlined 后按区域统一。label 长驻，placeholder 仅给样例，支持文字和错误有稳定位置。输入前告知单位、格式和刚性限制。
-- field ≔ pristine → editing → touched → validating → valid | invalid。初次输入避免过早红字，失焦或提交校验，错误出现后按实际输入修复。异步校验绑定最新值。
-- 原生 label、input 类型、autocomplete、inputmode、maxlength 与真实后端一致。密码和验证码遵循平台能力，允许粘贴与辅助输入。不要擅自清空或改写。
-- 多项失败 ⇒ 顶部错误摘要链接到相应字段，或定位首个错误。说明对象、问题与下一步，例如“结束时间要晚于开始时间”。保留已填项与光标。aria-invalid 和描述关联随状态更新。
-- 短枚举可见单选，长枚举用原生选择或具备键盘模型的搜索列表。多选用列表与批量清除。日期给区域格式和可输入替代，时区影响结果时明确展示。
-- 步骤流保存合法中间值，返回不重置。进度仅在步骤总数已知时给百分比。不可跳过条件说明如何满足。
+## fields · Input and forms
+- Use filled or outlined fields consistently per area. Keep labels visible and placeholders for examples. Reserve stable positions for help and errors. Show units, format and hard limits before entry.
+- field ≔ pristine → editing → touched → validating → valid | invalid. Avoid early red warnings. Validate on blur or submit. Once errors appear update them as input changes. Bind async checks to the latest value.
+- Match native label, input type, autocomplete, inputmode and maxlength to the actual backend. Follow platform password and verification code support. Allow paste and assisted input. Avoid unsolicited clearing or rewriting.
+- Multiple errors ⇒ link a top summary to fields or focus the first error. State object, problem and next step, e.g. “End time must be after start time.” Preserve values and caret. Update aria-invalid and description associations with state.
+- Use visible radios for short enumerations, native selects or keyboard-accessible searchable lists for long ones. For multiselect use a list with bulk clearing. Show local date format and allow typing. Show time zone when consequential.
+- Save valid intermediate steps. Back preserves values. Show percentages only with known step totals. Explain how to meet mandatory conditions.
 
-## overlays · 临时层
-- 菜单放当前对象的短命令，焦点管理按平台模式。一般网页导航优先披露按钮与链接列表。不要给普通链接容器套 menu 角色却缺少方向键操作。
-- tooltip 只补简短说明，hover 与 focus 都能触发，Esc 可关，指针可移入。含按钮或链接则改非模态弹层或对话框。触控有其他路径。
-- 模态含标题、可见退出和聚焦内容。复杂文本先聚焦标题，表单可聚焦首输入，危险确认优先安全项。背景不可操作，Tab 循环，关闭恢复触发器。未保存内容提供保护。
-- 底部 sheet 适合移动端短选择，长流程或软键盘占高时切全页。拖动把手不能成为唯一关闭方法。Popover 靠锚点，边缘翻转并设置可用高度。
-- snackbar 适合非阻塞结果和短动作。一次一个，处理新事件合并或排队。关键信息留在对象旁，撤销提供足够时间与持久替代，读屏播报不抢焦点。
+## overlays · Temporary layers
+- Put short object-specific commands in menus with platform focus rules. Prefer disclosure buttons and link lists for ordinary web navigation. A menu role requires arrow-key handling.
+- Keep tooltips short. Trigger on hover and focus, dismiss on Esc and allow pointer entry. Use a nonmodal popup or dialog for buttons and links. Provide a touch alternative.
+- Give modals a title, visible exit and focused content. Start on the heading for complex text, first input for forms or safe choice for destructive confirmation. Make background inert, cycle Tab, restore trigger on close and protect unsaved work.
+- Use bottom sheets for short mobile choices. Switch to a full page for long flows or tall keyboards. Provide dismissal beyond dragging. Anchor popovers, flip near edges and cap height to available space.
+- Use one snackbar at a time for nonblocking results and short actions. Merge or queue new events. Keep essential details near the object. Give Undo enough time and a persistent alternative. Announce without moving focus.
 
-## content · 内容组件
-- 卡片需要独立对象、明确边界或可单独操作。连续文档用标题与段落，设置项共面，比较数据用行列。每组建议先尝试移除一层卡片。
-- Tabs 用于同级局部视图。选中与焦点区分，方向键移动，慢加载用手动激活，面板关联标签。窄屏优先横滚并显示当前项，避免隐藏当前位置。
-- 进度指示有范围才设值，任务名靠近。圆形适合局部，线性适合流程或顶部。骨架保留最终尺寸，不能被当成真实控件聚焦。
-- 数据图先回答比较、趋势或分布，选条、线或点。单位、来源、时间范围、缺失与零分开。实际值可访问表格，悬停详情有键盘替代。避免把颜色作为唯一编码。
-- 图片预留比例，意义图给语境化替代文本，纯装饰不读。大列表按需虚拟化，保留焦点对象、位置语义和滚动恢复。
+## content · Content components
+- Use cards for distinct objects, clear boundaries or independent actions. Structure continuous documents with headings and paragraphs. Group settings on one surface. Compare data in rows and columns. Try removing one card layer per group.
+- Tabs switch peer views locally. Separate selection from focus, move with arrows, activate manually for slow panels and associate labels with panels. On narrow screens scroll horizontally and keep the current tab visible.
+- Set progress values only with a known range. Place task names nearby. Prefer circular indicators locally and linear ones for flows or headers. Reserve final dimensions in skeletons and keep placeholders unfocusable.
+- Choose bars, lines or dots for comparison, trends or distribution. Show units, source and time range. Distinguish missing data from zero. Offer actual values in an accessible table, keyboard access to hover details and cues beyond color.
+- Reserve image proportions. Give meaningful images contextual alt text and silence decoration. Virtualize long lists as needed while preserving the focused object, position semantics and scroll restoration.

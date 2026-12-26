@@ -1,26 +1,26 @@
-# Search · 让人从问题抵达可信结果
+# Search · From question to trusted results
 
-## entry · 首次输入
-[G] 以单个高权重检索入口聚焦任务。首屏、结果页、详情共用 query + scope + filters + sort，入口可迁移，语义与光标保持。
-[D] 空首页 ⇒ 垂直偏上放输入与少量近期内容。宽度 ≈ min(720px, 可用宽−2×边距)，高度 52–60，长查询允许增长。工具型筛选 ⇒ 直接放列表上方，省去欢迎屏。
-- leading ≔ 放大镜或返回，trailing ≔ 有内容才显示清除，语音和图片按钮仅接入实际能力。避免输入旁并列多个实心按钮。
-- placeholder 说明范围，持久 label/可访问名称独立存在。切换全局/当前文件夹时让范围可见，搜索词原样保留。
-- 焦点 ⇒ 保持轮廓，必要时上层浮出建议。弹层与输入框等宽、接缝小圆角。窄屏且键盘占高 ⇒ 允许全屏检索，关闭后恢复原位置。
-- 首屏无查询 ⇒ 区分“没有历史”“历史关闭”“无权限”。不展示虚构热搜或用户行为。
+## entry · First input
+[G] Focus the task on one prominent search entry. Share query + scope + filters + sort across home, results and detail. Preserve meaning and caret when moving the entry.
+[D] Empty home ⇒ place input just above center with a few recent items. Width ≈ min(720px, available width−2×margin), height 52–60. Grow for long queries. Utility filters ⇒ place directly above the list and skip the welcome screen.
+- leading ≔ magnifier or Back, trailing ≔ Clear only with content. Show voice and image buttons only for working features. Avoid multiple filled buttons beside the field.
+- Explain scope in the placeholder and provide a persistent label/accessible name separately. Show global/current folder scope when switching and preserve query text verbatim.
+- Focus ⇒ keep an outline. Float suggestions above content as needed. Match popup and input widths with small radii at the seam. Narrow screen with tall keyboard ⇒ allow full-screen search and restore the prior location on close.
+- No initial query ⇒ distinguish “No history”, “History off” and “Access denied”. Never invent trends or user activity.
 
-## suggest · 联想与键盘
-令 q ≔ 原始输入，v ≔ 查询代号，active ≔ 当前建议 ID 或 ∅。只对检索副本规范化空白，保留原文与引号。
-1. 本地小数据立即筛选。远程建议可取 120–250ms 防抖，显式提交跳过等待。输入法组词期间保留编辑态，compositionend 后单次刷新，去重紧随的 input。
-2. 每次变化含清空、作用域变更都递增 v。旧请求可取消，回包仅在 v 与范围都匹配时应用。取消失败也不能覆盖新结果。
-3. 选普通 search input 或真正的可编辑 combobox。后者 ⇒ aria-expanded、aria-controls、aria-autocomplete=list、listbox、带稳定 ID 的 option。焦点留输入，用 aria-activedescendant 指向可见选项，关闭时移除。
-4. ↓/↑ 逐项移动并滚入视口，Enter 接受当前项，否则提交原文。Esc 先关建议并保留 q。Tab 按自然顺序离开。允许原生编辑、复制和选择，IME Enter 不提交。
-5. 点击建议须先完成选取再收起，防止 blur 吞点击。建议含独立删除按钮 ⇒ 改用普通历史列表，勿把可交互子项套进 option。
-6. 异步空结果与服务不可用分别提示，允许直接提交搜索。记录与删除历史须符合产品的隐私边界。
+## suggest · Suggestions and keyboard
+Set q ≔ raw input, v ≔ query version, active ≔ current suggestion ID or ∅. Normalize whitespace only in a search copy. Preserve original text and quotes.
+1. Filter small local sets immediately. Debounce remote suggestions by 120–250ms, bypassing delay on explicit submit. Keep editing during IME composition. Refresh once after compositionend and deduplicate the following input.
+2. Increment v on every change including clear and scope changes. Optionally cancel old requests. Accept replies only if v and scope both match, even if cancellation fails.
+3. Choose a plain search input or a true editable combobox. The latter ⇒ aria-expanded, aria-controls, aria-autocomplete=list, listbox and stable option IDs. Keep input focus, point aria-activedescendant to a visible option and remove it on close.
+4. ↓/↑ move one item and scroll it into view. Enter accepts the active item or submits raw text. Esc first closes suggestions and keeps q. Tab exits naturally. Allow native editing, copying and selection. IME Enter must never submit.
+5. Complete pointer selection before dismissal so blur cannot swallow clicks. Separate Delete buttons ⇒ use an ordinary history list. Keep interactive children out of option.
+6. Distinguish async empty results from service failure. Allow direct search submission. Follow product privacy rules for recording and deleting history.
 
-## results · 结果页
-- 查询栏缩至顶端。filters ≔ 有标签的切换项，已选有勾和 pressed 状态。条件多时保留数量与“清除筛选”，不要清空 q。
-- 每条顺序 ≔ 可核验来源/路径 → 链接标题 → 命中的短片段 → 必要的日期或操作。统一左基线。连续内容用留白，富媒体需要独立操作时再用卡片。
-- 标出真正命中的词，片段按文本转义。长网址可视觉截断，保留复制和完整名称。付费、外部和生成内容给出显式标识。
-- 新查询提交 ⇒ 在产品允许时同步历史状态。私密输入不写可分享 URL。返回 ⇒ 恢复页面、筛选、焦点与滚动锚点。
-- 空且有筛选 → “没有符合这些条件的结果” + 清除条件。空且无筛选 → 可编辑检索词。超时 → 保留 q + 重试。结果数未知 ⇒ 省略总数。
-- 验收轨迹 ≔ 中文组合输入 → 选建议 → 修改范围 → 旧包晚到 → 打开条目 → 返回。标题、位置、输入和建议必须与最后一次提交一致。
+## results · Results page
+- Compact the search field at the top. filters ≔ labeled toggles with a check and pressed state when selected. With many conditions retain a count and “Clear filters”, preserving q.
+- Each result ≔ verifiable source/path → linked title → short matching excerpt → needed date or action. Align left edges. Separate continuous content with space. Reserve cards for rich media with independent actions.
+- Highlight actual matches and escape snippets as text. Visually truncate long URLs only while retaining copy and full names. Label paid, external and generated content explicitly.
+- New query ⇒ sync history where permitted. Keep private input out of shareable URLs. Back ⇒ restore page, filters, focus and scroll anchor.
+- Empty with filters → “No results match these filters” + clear filters. Empty without filters → editable query. Timeout → retain q + retry. Unknown result count ⇒ omit total.
+- Test ≔ compose Chinese → select suggestion → change scope → receive late reply → open result → return. Match title, position, input and suggestions to the latest submission.

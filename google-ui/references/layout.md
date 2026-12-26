@@ -1,23 +1,23 @@
-# Layout · 响应式决策
+# Layout · Responsive decisions
 
-## fit · 先算可用空间
-令 W,H 为当前窗口或嵌入容器的可用逻辑尺寸，扣除尚未处理的安全区、软键盘和宿主固定区域。已由系统扣除的部分不能重复扣减。
-- [D] 可并排 ⇔ W ≥ Σ各栏最小可用宽 + Σ间隙 + 外边距 ∧ H 可容纳核心操作。最小宽来自最长关键文本、操作热区、字级与内容类型。先测量再选阈值。
-- 例 ≔ 248 导航 + 560 任务面 + 320 检查器 + 2×16 间隙 + 2×24 边距 = 1208 CSS px。1120 时用 80 轨道后需 1040。窄于 1040 时检查器改子页或临时浮层。任务面仍不足则单列重新排，不维持 560 的硬下限。
-- [G] Android 常用宽度分界 600/840/1200/1600 dp，紧凑高度 <480dp。按项目可用的窗口类 API 读取，web 容器单独量。分界只提供候选，不能直接决定栏数。
-- 断点选择保持状态机单一事实源，切换布局只替换投影。拖拽改宽避免来回闪动，容器测量不能与自身展示模式形成循环。
-- 窄且矮 ⇒ 允许正常纵向滚动，把底部辅助项并入菜单，重要动作仍可达。嵌套滚动提供可见边界与退出路径。宽屏上限约束阅读列，额外宽度给上下文或留白。
+## fit · Measure available space first
+Let W,H be usable logical dimensions of the current window or embedded container. Subtract safe areas, soft keyboards and fixed host regions only where the system has yet to account for them.
+- [D] Side by side ⇔ W ≥ Σ minimum usable column widths + Σ gaps + outer margins ∧ H fits core actions. Derive minima from the longest essential text, hit targets, type scale and content. Measure before choosing thresholds.
+- Example ≔ 248 navigation + 560 task area + 320 inspector + 2×16 gaps + 2×24 margins = 1208 CSS px. At 1120 an 80 rail reduces the need to 1040. Below 1040 move the inspector to a subpage or overlay. If the task still lacks space, reflow into one column and release the 560 minimum.
+- [G] Common Android width thresholds are 600/840/1200/1600 dp. Compact height is <480dp. Use the project's available window class API. Measure web containers separately. Treat thresholds as candidates and verify how many panes actually fit.
+- Keep one state machine across breakpoints. Change only how state is presented. Avoid flicker during drag resizing and feedback loops between container measurements and display mode.
+- Narrow and short ⇒ allow vertical scrolling, move secondary footer items to a menu and keep key actions reachable. Give nested scrolling visible boundaries and exits. Cap reading width on wide screens. Use extra space for context or margins.
 
-## nav · 导航与详情
-- 少量并列目的地 ⇒ 紧凑底栏或宽屏侧轨。层级多且名称长 ⇒ 抽屉/侧栏。单一线性流程 ⇒ 返回与步骤状态。不要同时暴露两套同等导航。
-- selection ≠ focus ≠ hover ≠ expanded。当前目的地用位置语义，标签页切本地面板，筛选只改集合，按钮执行动作。每类按自身键盘模型实现。
-- 列表→详情保持选中 ID、排序、筛选、锚点。宽屏并排，窄屏单页返回。正在编辑时窄化不能丢草稿。原项已删除 ⇒ 恢复相邻项或父标题。
-- 检查器持续共用时保持非模态并可回主面。遮住大部分工作面时改成显式模态或全页。抽屉关闭后恢复触发器。多层 Esc 每次只退出最上层。
-- 当前标题、搜索范围和检查器标题需对应同一对象。切换对象中旧结果不可显示为新对象的详情。
+## nav · Navigation and detail
+- Few peer destinations ⇒ compact bottom bar or wide-screen rail. Deep hierarchy and long names ⇒ drawer/sidebar. Linear flow ⇒ Back and step status. Avoid duplicate navigation at the same level.
+- selection ≠ focus ≠ hover ≠ expanded. Mark the current destination semantically. Tabs switch local panels, filters change collections and buttons act. Give each its own keyboard model.
+- List → detail preserves selected ID, sort, filters and anchor. Use side-by-side panes when wide and single-page navigation with Back when narrow. Preserve drafts while shrinking. Removed item ⇒ restore a neighbor or parent heading.
+- Keep a persistent inspector nonmodal with a path to the main surface. If it covers most of the work area, use an explicit modal or full page. Restore the trigger on drawer close. Each Esc exits only the top layer.
+- Keep page title, search scope and inspector title on the same object. While switching, prevent stale details from appearing under a new identity.
 
-## viewport · 固定区域与输入法
-- Web 用 minmax(0,1fr)、min-inline-size:0、max-inline-size:100%，弹性列内允许断行。优先实际可用视口，100dvh 有回退。横向滚动只属于图表、代码、表格等局部。
-- 底部编辑栏高度按内容变。通过正常流布局或同步实测高度预留末项位置，配置 scroll-padding。固定页头与底栏不能遮焦点、最后一行或错误提示。
-- 移动端检查虚拟键盘、手势区、横屏和浏览器栏收起。软键盘改变高度时不触发页面重置。拖动分栏给键盘和重置途径。
-- 宿主游戏/画布，使用逻辑 GUI 尺寸，命中区域与裁剪同坐标，先测真实字宽。≤480×270 可改单栏/抽屉。320×240 保住标题、状态、主操作与返回，次项滚动可达。不要自动更改业务、网络或刷新频率。
-- 验收靠临界宽度两侧而非固定设备型号。加测短高、放大字、两倍行数、RTL 和慢字体。
+## viewport · Fixed regions and input methods
+- On the web use minmax(0,1fr), min-inline-size:0 and max-inline-size:100%. Allow wrapping in flex columns. Use the actual viewport with a fallback for 100dvh. Limit horizontal scrolling to local charts, code, tables and similar content.
+- Let the bottom editor grow with content. Reserve room for the last item through normal flow or synchronized height measurements. Set scroll-padding. Keep fixed headers and footers clear of focus, the last line and errors.
+- On mobile check virtual keyboards, gesture areas, landscape and collapsing browser bars. Preserve page state through keyboard height changes. Provide keyboard and reset options for draggable splitters.
+- In games/canvas use logical GUI dimensions, a shared coordinate system for hits and clipping, and measured text widths. At ≤480×270 try a single column/drawer. At 320×240 retain title, status, primary action and Back. Make secondary items scrollable. Preserve business logic, networking and refresh rate.
+- Test both sides of each breakpoint independent of device models. Add short heights, larger text, doubled line counts, RTL and slow fonts.
