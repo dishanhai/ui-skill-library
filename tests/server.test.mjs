@@ -62,6 +62,26 @@ test('unknown context leaves structure open and never picks a brand', async () =
   assert.doesNotMatch(text, /## web\b|## game\b|github-ui|star-lifter-ui/)
 })
 
+test('game briefs add exactly the matching playbook section independently of the skin', async () => {
+  const skill = 'game-terminal-ui'
+  const guide = await call('read_ui_guide', { skill, guide: 'playbook' })
+  const rules = new Map(guide.split(/^## /m).slice(1).map(section => {
+    const [id, ...lines] = section.split('\n')
+    return [id, lines.join('\n').trim()]
+  }))
+  const games = ['game', 'game-hud', 'game-menu', 'game-inventory', 'game-terminal', 'game-world']
+  assert.deepEqual([...rules.keys()].sort(), games.sort())
+  for (const surface of [...games, 'web', 'desktop', 'mobile', 'embedded', 'unknown']) {
+    for (const style of [undefined, 'ore-ui', 'star-lifter-ui', 'github-ui', skill]) {
+      const brief = await call('get_ui_brief', { surface, style })
+      for (const [id, rule] of rules) {
+        assert.ok(rule.length > 0)
+        assert.equal(brief.split(rule).length - 1, Number(surface === id), [surface, style, id].join(' / '))
+      }
+    }
+  }
+})
+
 test('each surface selects its own rules, shared game checks only when applicable, and no duplicate inputs', async () => {
   for (const surface of ['game', 'game-hud', 'game-menu', 'game-inventory', 'game-terminal', 'game-world',
     'desktop', 'mobile', 'embedded', 'web', 'unknown']) {

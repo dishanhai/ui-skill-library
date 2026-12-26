@@ -15,16 +15,22 @@ for (const { path } of manifest.files) {
   documents.set(path, readFileSync(file, 'utf8').replaceAll('\r\n', '\n'))
 }
 
-// Lowercase H2 IDs are also the public MCP enum values. Prose headings stay in the guide.
-const rules = documents.get('vibe-ui-ux/references/surfaces.md')
-const [intro, ...parts] = rules.split(/^## /m)
-const sections = new Map()
-for (const part of parts) {
-  const id = part.split('\n', 1)[0]
-  if (!/^[a-z-]+$/.test(id)) continue
-  if (sections.has(id)) throw new Error('Duplicate surface section ' + id)
-  sections.set(id, '## ' + part.trim())
+// Only the surface guide defines public IDs. The playbook supplies a matching exercise.
+function readSections(path) {
+  const [intro, ...parts] = documents.get(path).split(/^## /m)
+  const sections = new Map()
+  for (const part of parts) {
+    const [id, ...lines] = part.split('\n')
+    if (!/^[a-z-]+$/.test(id)) continue
+    const body = lines.join('\n').trim()
+    if (!body || sections.has(id)) throw new Error('Empty or duplicate section ' + id + ' in ' + path)
+    sections.set(id, body)
+  }
+  return { intro: intro.trim(), sections }
 }
+const { intro, sections } = readSections('vibe-ui-ux/references/surfaces.md')
+const { sections: playbook } = readSections('game-terminal-ui/references/playbook.md')
+const surfaceSection = id => '## ' + id + '\n\n' + sections.get(id)
 export const surfaces = [...sections.keys()].filter(id => !id.startsWith('input-'))
 export const inputs = [...sections.keys()].filter(id => id.startsWith('input-')).map(id => id.slice(6))
 
@@ -50,10 +56,11 @@ export function catalog() {
 }
 
 export function brief({ surface, style = 'vibe-ui-ux', inputs = [] }) {
-  const result = [intro.trim(), 'Selected surface · ' + surface]
-  if (surface.startsWith('game-')) result.push(sections.get('game'))
-  result.push(sections.get(surface))
-  for (const input of new Set(inputs)) result.push(sections.get('input-' + input))
+  const result = [intro, 'Selected surface · ' + surface]
+  if (surface.startsWith('game-')) result.push(surfaceSection('game'))
+  result.push(surfaceSection(surface))
+  if (playbook.has(surface)) result.push(playbook.get(surface))
+  for (const input of new Set(inputs)) result.push(surfaceSection('input-' + input))
   result.push(
     '## ' + style + ' · Adapt only examples that fit ' + surface,
     directions.get(style),

@@ -19,7 +19,7 @@ server.registerTool('list_ui_skills', {
 }, () => text(catalog()))
 
 server.registerTool('get_ui_brief', {
-  description: 'Start UI design or review here. Combine target layout, input checks and optional style guidance. For HTML demos of game UI choose the actual game surface.',
+  description: 'Start UI design or review here. Combine layout, input checks and optional style guidance. Game surfaces include gameplay checks for any skin. Pick game-terminal for in-game machines, even in HTML demos.',
   inputSchema: {
     surface: z.enum(surfaces).describe('Where the action happens. Use game for unspecified game screens or unknown if the host is unclear.'),
     style: z.enum(skills).optional().describe('Requested style ID. Omit to keep existing visuals.'),

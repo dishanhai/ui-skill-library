@@ -52,6 +52,8 @@ For clients using `mcpServers`, merge this entry with your existing configuratio
 
 ## Choose the surface before the style
 
+For each game surface, `get_ui_brief` includes the matching [gameplay guidance](game-terminal-ui/references/playbook.md) alongside the chosen visual style. Leave `style` out to preserve the project's theme. For an in-game terminal try `{"surface":"game-terminal","inputs":["keyboard","pointer"]}`. For a deeper review call `read_ui_guide` with `{"skill":"game-terminal-ui","guide":"terminals"}` or choose `minecraft` for slot mapping, overlays and scale. Public websites about machines use `web`.
+
 Try **“Use GitHub styling for a Minecraft recipe selector. Give me an interactive React preview for keyboard and mouse.”**
 
 ```json
@@ -138,7 +140,7 @@ Game Terminal UI covers gameplay and operator decisions across themes. Ore UI su
 
 ## Validation
 
-Run `npm ci --ignore-scripts` and `npm test` in the checkout. Tests launch the server over stdio, exercise the public tools, compare resources against source documents and decode the installation links. Keep the `Target surface` section in each skill and the lowercase section IDs in the surface guide stable. The server reads them directly.
+Run `npm ci --ignore-scripts` and `npm test` in the checkout. Tests launch the server over stdio, exercise the public tools, compare resources against source documents and decode the installation links. Keep the `Target surface` section in each skill and the lowercase section IDs in the surface guide stable. Match each game ID in the playbook. The server reads those sections directly.
 
 For behavior checks, replay the [paired design briefs](tests/design-briefs.md) in fresh sessions. Protocol tests alone cannot establish the quality of an assistant's design.
 
