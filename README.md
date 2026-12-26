@@ -1,10 +1,10 @@
 # UI Skill Library
 
-Eleven portable skills for logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
+Thirteen portable skills for illustration, painting, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
 
 ## UI Skill Library for Codex
 
-Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all eleven skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all thirteen skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
 
 With a Codex CLI that supports plugins, register this repository once and install the full package.
 
@@ -20,11 +20,13 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 | Try | Expected behavior |
 | --- | --- |
 | `$ui-skill-library:ui-design 用 Fluent 做桌面配方编辑器和游戏内配方选择器的 HTML 原型。` | Keep window commands in the editor and playable slots in the selector. |
+| `$ui-skill-library:hand-drawn 给观鸟图鉴画水彩扉页和 20 px 地图图标。` | Keep the pose recognizable and redraw the gaps in the small silhouette. |
+| `$ui-skill-library:oil-painting 比较梵高《星夜》的油画和墨水素描，再为海港试写一段笔触说明。` | Trace the direction of the marks in both works and apply the finding to a new subject. |
 | `$ui-skill-library:logo-design 为「山径 Ridgeway」设计双语字标和 16 px 图标，比较深浅底表现。` | Balance both names and test which detail survives in the small symbol. |
 | `$ui-skill-library:google-ui 评审这个手机文件列表的触控和返回行为。` | Apply Google conventions to the app's existing navigation. |
 | `$ui-skill-library:ore-terminal 用 Industrial Ore 设计一台能定位堵塞出口的机器。` | Combine the two game skills and try the local three-theme study. |
 
-For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the eleven bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the thirteen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
 
 ### Maintain the full package
 
@@ -93,8 +95,8 @@ For clients using `mcpServers`, merge this entry with your existing configuratio
 
 | Tool | When to use it |
 | --- | --- |
-| `get_ui_brief` | Start with the final `surface`. Optionally specify a `style` ID and `inputs`. Omit style to keep the existing design. |
-| `list_ui_skills` | Discover surface, input, skill and guide IDs. |
+| `get_ui_brief` | Start with the final `surface`. Add `inputs`, `style` and `art` independently. Omit `style` to keep the existing theme. |
+| `list_ui_skills` | Discover surface, input, skill, artwork and guide IDs. |
 | `read_ui_guide` | Read a full skill by `skill` ID, or supply a `guide` such as `surfaces` for `vibe-ui-ux`. The same documents are available as MCP resources. |
 
 ## Choose the surface before the style
@@ -122,6 +124,8 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 
 ## Skills
 
+- [`hand-drawn/`](hand-drawn/SKILL.md) — choose a [medium and scale](hand-drawn/references/media.md) for illustrations, patterns and icons. Compare [five groups of works](hand-drawn/references/cases.md) through water, negative space, birds, borders and gesture.
+- [`oil-painting/`](oil-painting/SKILL.md) — plan light, edges, brush direction and relief. Study [paint handling and digital brushes](oil-painting/references/paint.md) or [five Van Gogh comparisons](oil-painting/references/van-gogh.md).
 - [`logo-design/`](logo-design/SKILL.md) — original marks, bilingual wordmarks, brand refreshes and product icon families. Compare [26 visual cases and a sound example](logo-design/references/cases.md), check [production constraints](logo-design/references/production.md) or open the [offline proof page](logo-design/assets/proof.html).
 - [`apple-ui/`](apple-ui/SKILL.md) — standalone English rules for Apple platform design, implementation and review. Includes a [HIG reference](apple-ui/references/hig.md) and [worked examples](apple-ui/references/examples.md) for native and other hosts.
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
@@ -134,6 +138,14 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
 - `artwork/` — two completed long-form PNG references and provenance notes. Artwork is optional reference material, not a claim of live-runtime acceptance.
+
+### Illustration · Can you still see the sail?
+
+Open a local copy of [Wind at the Headland](oil-painting/assets/study.html). Keep the same lighthouse and bay while switching between ink, flat color, broken color and simulated impasto. Move the divider, switch to grayscale and look for the sail in the 50 px thumbnail. The bilingual page runs offline in a browser.
+
+For standalone research call `read_ui_guide` with `{"skill":"hand-drawn","guide":"cases"}` or `{"skill":"oil-painting","guide":"van-gogh"}`. The interactive page ships with the oil painting folder and the full plugin. MCP serves the written guides.
+
+For a game menu with Fluent controls and an oil-painted background, try `get_ui_brief` with `{"surface":"game-menu","style":"microsoft-fluent","art":"oil-painting","inputs":["gamepad"]}`. Keep text, focus and controller prompts live. For a mobile field guide with an existing theme, use `{"surface":"mobile","art":"hand-drawn","inputs":["touch"]}`. If an older server lacks `art`, use the bundled specialist alongside the host brief.
 
 ### Logo Design · Which detail survives?
 
@@ -161,7 +173,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-Copy any of the first eight folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
+Copy any of the first ten folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -172,6 +184,8 @@ Copy any of the first eight folders below into `.codex/skills/` to use that skil
 .codex/skills/ore-ui/
 .codex/skills/game-terminal-ui/
 .codex/skills/logo-design/
+.codex/skills/hand-drawn/
+.codex/skills/oil-painting/
 .codex/skills/gtsh-ui-style-library/
 .codex/skills/star-lifter-ui/
 .codex/skills/humanistic-editorial-ui/
@@ -192,6 +206,8 @@ Try `Use $ore-ui to review a Minecraft furnace. Check slot hits, cancellation an
 Invoke `$gtsh-ui-style-library`, `$star-lifter-ui`, or `$humanistic-editorial-ui` for GTSH work. The combined skill routes a task to Star Lifter, Humanistic Editorial, or a deliberate shell/content composition.
 
 ## Style boundary
+
+Hand-drawn and Oil Painting guide the requested artwork. The host keeps its layout, input and feedback. Use Logo Design for the identifying form of a mark. A reference to a painting in a catalog leaves the catalog's theme intact.
 
 Game Terminal UI covers gameplay and operator decisions across themes. Ore UI supplies tactile, block-based controls when requested. Within GTSH, Star Lifter owns machine-terminal hierarchy, 3D observation, production data, recipes, diagnostics and operator actions. Humanistic Editorial owns warm-dark editorial content, hand-drawn/ink assets, long-form announcements, image-text composition and quiet organic motion. Explicit user direction wins. The GTSH defaults use deep-space silver-blue and cold white, restrained lavender, amber warnings only, no new green or cyan, native host fonts, no fake glass or full-screen blur, and no invented telemetry.
 
