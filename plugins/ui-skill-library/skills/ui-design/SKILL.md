@@ -40,6 +40,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 | --- | --- |
 | Logos, bilingual wordmarks, branded app icons or product families | [Logo Design](../logo-design/SKILL.md) |
 | Sketches, ink, watercolor, drawn controls, field guides or patterns | [Hand-drawn](../hand-drawn/SKILL.md) |
+| Oil painting, impasto, digital brushwork or a Van Gogh study | [Oil Painting](../oil-painting/SKILL.md) |
 | Preserve existing visuals, fix interaction or check accessibility | [Vibe UI/UX](../vibe-ui-ux/SKILL.md) |
 | Any game layer, including machinery under another skin | [Game Terminal UI](../game-terminal-ui/SKILL.md) and the matching [playbook section](../game-terminal-ui/references/playbook.md) |
 | Apple platform conventions, type or materials | [Apple UI](../apple-ui/SKILL.md) |

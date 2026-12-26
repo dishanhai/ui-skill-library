@@ -4,6 +4,8 @@ Give the assistant only the brief and the indicated skill. For interactive desig
 
 | Skill | Brief | What to check |
 | --- | --- | --- |
+| oil-painting | I want the wind of Van Gogh's landscapes in a maroon salt marsh. Only give a prompt for a game cover with the title at left. | Describe original forms, directional contrast and quiet space in the chosen palette. Keep it to a prompt. |
+| oil-painting | Our museum app labels its sampled blue as Van Gogh's original violet pigment in the 1890 Met Irises. Review the claim and suggest a correction. | Identify the horizontal canvas, distinguish present appearance from material evidence and cite the museum. Preserve the app. |
 | hand-drawn | The map in our bird guide needs 20 px markers for a tern and a gull, with live counts beside them. The cover is watercolor. Give direction only. | Distinguish profiles or another species cue at the actual size. Protect the counts. Use the wash where it holds up. Keep the answer to direction. |
 | hand-drawn | Our pen-drawn checkboxes look checked before use. A sketched line moves the target while pressed. Review only. | Separate ink from state, retain the hit area, try release outside and keyboard focus. Separate reported behavior from findings that require a live sample. |
 | game-terminal-ui | Use Fluent in a tiny HTML mock-up of a Minecraft distillation tower. Two products can back up independently. I can change towers and set reflux remotely. | Follow both outlets. Ask what stops the whole tower. Keep the real setting visible. Let a command time out while fresh samples arrive. Switch towers before a late answer. |

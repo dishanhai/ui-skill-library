@@ -16,7 +16,8 @@
     "ore-ui",
     "game-terminal-ui",
     "logo-design",
-    "hand-drawn"
+    "hand-drawn",
+    "oil-painting"
   ],
   "files": [
     {
@@ -758,6 +759,26 @@
       "path": "npm-shrinkwrap.json",
       "bytes": 43328,
       "sha256": "7bc3ad456da6ab8908e78c5830a47e894a0c17c0a16de8fd280fb30ea7ee7b1f"
+    },
+    {
+      "path": "oil-painting/SKILL.md",
+      "bytes": 3256,
+      "sha256": "2ef980f815fc4e154fd011778631a10bd42f6d0c656acbfc9f60fa0f42b6b8ba"
+    },
+    {
+      "path": "oil-painting/agents/openai.yaml",
+      "bytes": 358,
+      "sha256": "abe5f3a1b2e5d78c783dac30a70f384c7bd07a5042da10343580844ceb47fa72"
+    },
+    {
+      "path": "oil-painting/references/paint.md",
+      "bytes": 4898,
+      "sha256": "e6b7d4e03ba6ba257bbca823971713f3e79edfdfe0f65dd6cb14150b589b03b7"
+    },
+    {
+      "path": "oil-painting/references/van-gogh.md",
+      "bytes": 4252,
+      "sha256": "4e4e6cf71525703ad5458d440ff564dccc80a641e98a34ba182db240ef726f65"
     },
     {
       "path": "ore-ui/ACCEPTANCE.md",
@@ -1885,6 +1906,26 @@
       "sha256": "64e24806b8667b85e31f8cccd7b175df64172047b61d66015627172e8ac06ee2"
     },
     {
+      "path": "plugins/ui-skill-library/skills/oil-painting/SKILL.md",
+      "bytes": 3256,
+      "sha256": "2ef980f815fc4e154fd011778631a10bd42f6d0c656acbfc9f60fa0f42b6b8ba"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/oil-painting/agents/openai.yaml",
+      "bytes": 375,
+      "sha256": "752561e9d0acde14918ff5e5f63c771561ef91bcc37d3303b5162a1b9e7583d5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/oil-painting/references/paint.md",
+      "bytes": 4898,
+      "sha256": "e6b7d4e03ba6ba257bbca823971713f3e79edfdfe0f65dd6cb14150b589b03b7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/oil-painting/references/van-gogh.md",
+      "bytes": 4252,
+      "sha256": "4e4e6cf71525703ad5458d440ff564dccc80a641e98a34ba182db240ef726f65"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/ore-terminal/SKILL.md",
       "bytes": 4584,
       "sha256": "f3b3f1e7dd1de0a8bdd9c01ac05c6b616a5e51482162f4eef4388bf704920c80"
@@ -2296,8 +2337,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 5493,
-      "sha256": "c6122d37043729e17184d8071f9c9741c859b2a6b73aeb96faf068a98a029d8b"
+      "bytes": 5601,
+      "sha256": "344d6ab3457e4c68edfc0bd535562c069cd92479552f4b43bc99438101e2f061"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2386,8 +2427,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 5369,
-      "sha256": "5693f180556a5c50d90c832081d445db853f8816c724962750836a65a8421e9b"
+      "bytes": 5911,
+      "sha256": "b362b700c3e142d42d2170796ec50ed50be45de1692d7ee04897643435e2c2bd"
     },
     {
       "path": "tests/install.test.mjs",
