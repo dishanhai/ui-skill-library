@@ -29,12 +29,12 @@
     {
       "path": "Install-Codex.cmd",
       "bytes": 1852,
-      "sha256": "d2b0b5b612aa028c0676b496f9276add8119521eced0b540c1ed2edd861ed2ca"
+      "sha256": "d07a7084102f8653f6740c2197e3db635c9ace54d7b9f6b16774a3ac2c1faa93"
     },
     {
       "path": "README.md",
       "bytes": 11794,
-      "sha256": "ce2ddfe251b3e545477deb62d9aaec0e2bf096314f05e8214fefd57946361a8c"
+      "sha256": "378c35736821f028c3c3ad229d48507a86f3e4489566f1d4e278f3d04357428c"
     },
     {
       "path": "apple-ui/SKILL.md",

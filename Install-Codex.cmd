@@ -2,7 +2,7 @@
 setlocal EnableExtensions DisableDelayedExpansion
 rem Avoid resolving executable names from the Downloads folder.
 cd /d "%SystemRoot%\System32" || goto failed
-echo UI Skill Library 1.1.0 for Codex
+echo UI Skill Library 1.2.0 for Codex
 echo This downloads the pinned GitHub package and its dependencies to the npm cache.
 echo It registers one read-only stdio server in your Codex user configuration.
 where node >nul 2>&1 || goto missing
@@ -15,9 +15,9 @@ if not errorlevel 1 goto exists
 choice /C YN /M "Install ui-skill-library"
 if errorlevel 2 exit /b 0
 if not errorlevel 1 exit /b 1
-call npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/1955f4d20c95e1d925e894b1c021f974d1d3e775 ui-skill-library-mcp --check
+call npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/aed41439d16450a39964bcf0be231c5bc1fdea9e ui-skill-library-mcp --check
 if errorlevel 1 goto failed
-call codex mcp add ui-skill-library -- npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/1955f4d20c95e1d925e894b1c021f974d1d3e775 ui-skill-library-mcp
+call codex mcp add ui-skill-library -- npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/aed41439d16450a39964bcf0be231c5bc1fdea9e ui-skill-library-mcp
 if errorlevel 1 goto failed
 call codex mcp get ui-skill-library --json >nul
 if errorlevel 1 goto failed
