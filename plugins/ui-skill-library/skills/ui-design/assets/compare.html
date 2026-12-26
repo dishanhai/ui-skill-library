@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面对照 · UI Skill Library</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#182138;background:#f5f6f9;--rule:#d3d8e1;--quiet:#516078}
+body,fieldset,h1,h2,h3,p{margin:0}button,input{font:inherit}button,label,a{cursor:pointer;touch-action:manipulation}
+a{color:inherit;text-underline-offset:.25em;text-decoration:none}nav a:hover{text-decoration:underline}
+button,a,label{transition:background-color .16s}button:active,a:active{opacity:.78}
+:focus-visible,label:has(input:focus-visible){outline:3px solid #5249c8;outline-offset:4px}
+header,footer,.row,.actions,.title,.ratio,label,nav,.rail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.title,.ratio,footer{justify-content:space-between}
+header{padding:14px max(5vw,16px);background:white;border-bottom:1px solid var(--rule)}
+header strong{display:flex;align-items:center;gap:10px;font-size:1.06rem;letter-spacing:-.035em}
+header small,footer{color:var(--quiet)}
+main{width:min(1320px,91%);margin:34px auto}
+h1{font-size:clamp(1.68rem,3.2vw,2.7rem);line-height:1.25;letter-spacing:-.045em}
+h1 span{font-weight:400;color:var(--quiet);margin-left:.4em}
+.row>div p{margin-top:.55rem;font-size:.94rem;color:var(--quiet)}
+.rail{gap:10px}
+fieldset{display:flex;flex-wrap:wrap;gap:3px;min-width:0;border-radius:10px;padding:4px;background:#e5e8ee;border:0}
+label{position:relative;font-size:.9rem;gap:8px}
+fieldset label{padding:9px 14px;border-radius:7px;justify-content:center;flex:1 1 auto}
+fieldset input,legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+fieldset label:has(:checked){background:#fff;box-shadow:0 1px 4px #1821381f;font-weight:650}
+fieldset label:hover{background:#f5f7fa}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.rog{--main:#cc000e;--hover:#b20012;--second:#ff1929;--panel:#181818;--ink:white;--ring:#00d5ff;--r:0;--scale:1.2;--speed:.4s}
+.asus{--main:#006ce1;--hover:#0051a8;--second:var(--main);--panel:white;--ink:#181818;--ring:#006ce1;--r:8px;--scale:1.1;--speed:1s}
+section{min-width:0}
+.title{gap:6px;padding:0 2px 12px}
+h2{font-weight:680;letter-spacing:-.03em;font-size:1.1rem}
+.title span{font: .84rem Consolas,monospace;color:var(--quiet)}
+.preview{padding:clamp(15px,2.6vw,42px);min-height:325px;display:grid;place-items:center;border-radius:14px;color:var(--ink)}
+.rog .preview{background:radial-gradient(ellipse at top left,#3c4059,transparent 70%),#090b13}
+.asus .preview{background:linear-gradient(138deg,#d7e2ed,#eef2f6 55%,#ced9e6)}
+.campaign{display:block;width:100%;max-width:480px;position:relative;background:var(--panel);color:var(--ink)}
+.campaign:focus-visible,.primary:focus-visible,.secondary:focus-visible,
+body:has([value=focus]:checked) #studies:not(:has(:focus-visible)) :is(.primary,.campaign){outline:3px solid var(--ring);outline-offset:4px}
+.art{display:block;width:100%;height:auto;transition:transform var(--speed) ease}
+.crop{display:block;overflow:hidden}
+.caption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 20px;background:var(--panel)}
+.caption b{font-size:1.02rem}.caption span{font-size:.9rem}
+.caption>*,.title{position:relative;z-index:1}
+.rog .caption{font-family:"Arial Narrow",sans-serif}
+.rog .crop:after{
+ content:"";pointer-events:none;position:absolute;inset:0;opacity:0;
+ --line:linear-gradient(white,white);
+ background:var(--line) left top,var(--line) right top,var(--line) left bottom,var(--line) right bottom,
+            var(--line) left top,var(--line) right top,var(--line) left bottom,var(--line) right bottom;
+ background-size:16px 2px,16px 2px,16px 2px,16px 2px,2px 16px,2px 16px,2px 16px,2px 16px;
+ background-repeat:no-repeat
+}
+body:has([value=hover]:checked) .art{transform:scale(var(--scale))}
+body:has([value=hover]:checked) .rog .crop:after{opacity:1}
+body:has([value=hover]:checked) .caption span{text-decoration:underline}
+.region{display:none;width:100%;background:var(--panel);color:var(--ink);padding:clamp(20px,3.5vw,48px);border-radius:calc(var(--r)*2)}
+body:has([value=region]:checked) .campaign{display:none}
+body:has([value=region]:checked) .region{display:block}
+.region h3{font-size:1.25rem}
+.region p{margin:10px 0 24px;line-height:1.55}
+.actions{gap:14px}
+button{border-radius:var(--r);min-height:42px;padding:7px 18px;font-weight:600}
+.secondary{background:none;color:var(--second);border:2px solid currentColor}
+.primary{background:var(--main);color:white;border:2px solid transparent}
+body:has([value=hover]:checked) .primary{background:var(--hover)}
+@media(hover:hover){
+ body:has([value=default]:checked) .campaign:hover .art{transform:scale(var(--scale))}
+ body:has([value=default]:checked) .rog .campaign:hover .crop:after{opacity:1}
+ body:has([value=default]:checked) .primary:hover{background:var(--hover)}
+ body:has([value=default]:checked) :is(.secondary:hover,.campaign:hover .caption span){text-decoration:underline}
+}
+.info{margin:14px 0;color:#414f66;font-size:.9rem;line-height:1.65}
+nav{gap:10px 20px;font-size:.94rem;font-weight:600}
+nav a{padding:.35em 0;color:#1a477e}
+nav a:after{content:" ↗";font-size:.86em}
+.readout{border-top:1px solid var(--rule);margin-top:24px;padding-top:20px}
+.readout .grid{margin:14px 0 10px}
+.ratio{border-radius:10px;padding:15px 20px;gap:8px;background:white;border:1px solid var(--rule)}
+.sample{background:var(--main);color:white;padding:7px 14px;border-radius:4px;font-weight:650}
+body:has(#ink:checked) .sample{color:var(--main);background:#181818}
+.ratio strong{font:600 1rem Consolas,monospace}.ratio small{color:var(--quiet)}
+#ink{width:1.15rem;height:1.15rem;accent-color:#182138}
+footer{margin-top:20px;font-size:.83rem;line-height:1.6}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.preview{min-height:0}.rail{margin-top:6px}.ratio{padding:13px}.readout .grid{gap:10px}main{margin-top:22px}}
+@media(max-width:490px){.rail,fieldset{width:100%}fieldset label{padding:9px 5px}.caption{padding:12px}button{flex:1 1 130px}.region{padding:18px}.preview{padding:14px}h1 span{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.campaign .art{transform:none!important}}
+@media(forced-colors:active){
+ fieldset label:has(:checked),.preview,.campaign,.sample,.region{border:2px solid CanvasText}
+ .primary{border-color:Highlight}
+ body :focus-visible{outline:3px solid Highlight!important}
+ body:has([value=hover]:checked) .primary,body:has([value=default]:checked) .primary:hover{text-decoration:underline}
+}
+</style>
+<header>
+<strong><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="8" fill="#182138"/><path stroke="#fff6dc" d="M8 6v22" stroke-width="6"/><path stroke="#90beff" d="M16 10v18" stroke-width="5"/><path stroke="#ff9668" d="M22 7l5 20" stroke-width="5"/></svg>UI Skill Library</strong>
+<small>设计研究　/　离线交互样例</small>
+</header>
+<main>
+<div class="row">
+ <div><h1>界面对照<span>ROG / ASUS</span></h1><p>用同一项任务比较两种风格。可直接悬停，也可锁定预览状态。</p></div>
+ <div class="rail">
+  <fieldset><legend>比较场景</legend>
+   <label><input type="radio" name="scene" value="campaign" checked>活动卡片</label>
+   <label><input type="radio" name="scene" value="region">地区选择</label>
+  </fieldset>
+  <fieldset><legend>预览状态</legend>
+   <label><input type="radio" name="state" value="default" checked>默认</label>
+   <label><input type="radio" name="state" value="hover">悬停</label>
+   <label><input type="radio" name="state" value="focus">焦点</label>
+  </fieldset>
+ </div>
+</div>
+<div class="grid" id="studies"></div>
+<div class="readout">
+ <div class="row"><h2>普通文字对比度</h2><label><input type="checkbox" id="ink">将默认按钮底色用作深底文字色</label></div>
+ <div class="grid" id="pairs" aria-live="polite"></div>
+ <footer>按 WCAG 2.2 AA 的 4.5∶1 阈值计算纯色组合。低对比样本仅供比较。<br>数据取自两站 1280 × 720 桌面组件。插画、文字、焦点与地区切换为本地演示，选择不会写入系统。</footer>
+</div>
+</main>
+<template>
+ <section>
+  <div class="title"><h2></h2><span></span></div>
+  <div class="preview">
+   <a class="campaign">
+    <span class="crop"><svg class="art" aria-hidden="true" width="480" height="212" viewBox="0 0 480 212"></svg></span>
+    <span class="caption"><b>AERIS 14 系列</b><span>探索产品 →</span></span>
+   </a>
+   <div class="region">
+    <h3>选择服务地区</h3><p>按所在地区查看产品、活动与支持信息。</p>
+    <div class="actions"><button class="secondary">保留当前地区</button><button class="primary">切换地区</button></div>
+    <p role="status" style="margin:16px 0 0;font-size:.9rem">当前为全球站</p>
+   </div>
+  </div>
+  <p class="info"></p>
+  <nav></nav>
+ </section>
+</template>
+<template id="rog-links">
+ <nav aria-label="ROG 离线示例">
+  <a href="../../rog-ui/assets/console.html#showcase">产品展示</a>
+  <a href="../../rog-ui/assets/console.html#controls">性能控制</a>
+  <a href="../../rog-ui/assets/handheld.html">掌机游戏库</a>
+ </nav>
+</template>
+<template id="asus-links">
+ <nav aria-label="ASUS 离线示例">
+  <a href="../../asus-ui/assets/studio.html#showcase">产品展示</a>
+  <a href="../../asus-ui/assets/studio.html#controls">设备设置</a>
+ </nav>
+</template>
+<script>
+const profiles = [
+  {brand:'ROG',id:'rog',caption:'斜线与金属光带',detail:'0.4 秒放大至 1.2 倍，裁切范围保持不变。',prompt:'面板与按钮均为直角，主按钮由 #CC000E 加深至 #B20012。'},
+  {brand:'ASUS',id:'asus',caption:'光影与曲面',detail:'1 秒放大至 1.1 倍，标题与操作位置保持不变。',prompt:'面板圆角 16 px，按钮圆角 8 px。主按钮由 #006CE1 加深至 #0051A8。'}
+]
+const ink=document.querySelector('#ink')
+function draw(svg,dark){
+  const strips=Array.from({length:dark?31:56},(_,i)=>{
+    const x=i*(dark?24:11)-130
+    if(dark) return '<path d="M'+x+' 240l238 -268h'+(i%4===0?36:16)+'l-175 192 94 -37 -169 113z" fill="url(#alloy)" opacity="'+(.34+.62*Math.sin(i*.76)**2)+'"/>'
+    return '<path d="M-10 '+(290-i*2.6)+'C155 '+(304-i*5.3)+' 227 '+(-16+i*6.5)+' 508 '+(-124+i*4.6)+'" stroke="url(#sky)" fill="none" stroke-width="5"/>'
+  }).join('')
+  svg.innerHTML=dark?
+    '<defs><linearGradient id="alloy" x1="0" x2=".7" y1=".9" y2=".2"><stop stop-color="#140421"/><stop offset=".58" stop-color="#ed123b"/><stop offset=".64" stop-color="#ff9464"/><stop offset=".65" stop-color="#ac0028"/><stop offset="1" stop-color="#180c28"/></linearGradient></defs><rect width="480" height="212" fill="#101024"/>'+strips:
+    '<defs><linearGradient id="sky"><stop stop-color="#52738f"/><stop offset=".33" stop-color="#cbdbe3"/><stop offset=".57" stop-color="#5b7d99"/><stop offset=".86" stop-color="#f5efdd"/><stop offset="1" stop-color="#aec7d8"/></linearGradient></defs><rect width="480" height="212" fill="#e9f2f9"/>'+strips
+}
+for(const model of profiles){
+  const section=document.querySelector('template').content.cloneNode(true).querySelector('section')
+  section.className=model.id
+  section.querySelector('h2').textContent=model.brand
+  const nav=document.querySelector('#'+model.id+'-links').content.querySelector('nav').cloneNode(true)
+  section.querySelector('nav').replaceWith(nav)
+  section.querySelector('.campaign').setAttribute('href',nav.querySelector('a').getAttribute('href'))
+  draw(section.querySelector('.art'),model.id==='rog')
+  const status=section.querySelector('[role=status]')
+  let globalSite=true
+  section.querySelector('.primary').onclick=()=>{
+    globalSite=!globalSite
+    status.textContent='已切换到'+(globalSite?'全球站':'地区站')
+  }
+  section.querySelector('.secondary').onclick=()=>status.textContent='已保留'+(globalSite?'全球站':'地区站')
+  document.querySelector('#studies').append(section)
+  const pair=document.createElement('div')
+  pair.className=model.id+' ratio'
+  pair.innerHTML='<span aria-hidden="true" class="sample">Aa 字</span><b>'+model.brand+'</b><strong></strong><small></small>'
+  document.querySelector('#pairs').append(pair)
+  model.section=section
+  model.pair=pair
+}
+function luminance(color){
+  const channels=color.slice(1).match(/../g).map(hex=>parseInt(hex,16)/255)
+  const [r,g,b]=channels.map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+  return r*.2126+g*.7152+b*.0722
+}
+function render(){
+  const prompt=document.querySelector('[name=scene]:checked').value==='region'
+  for(const {section,pair,caption,detail,prompt:description} of profiles){
+    const main=getComputedStyle(section).getPropertyValue('--main').trim()
+    section.querySelector('.title span').textContent=prompt?'官网样本宽 640 px':caption
+    section.querySelector('.info').textContent=prompt?description:detail
+    const value=ink.checked?(luminance(main)+.05)/(luminance('#181818')+.05):1.05/(luminance(main)+.05)
+    pair.querySelector('strong').textContent=main.toUpperCase()+' · '+value.toFixed(2)+'∶1'
+    pair.querySelector('small').textContent=value>=4.5?'达到 AA':'低于 AA'
+  }
+}
+document.querySelectorAll('[name=scene],#ink').forEach(el=>el.addEventListener('change',render))
+window.addEventListener('pageshow',render)
+render()
+</script>
+</html>

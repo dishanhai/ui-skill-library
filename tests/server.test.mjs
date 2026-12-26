@@ -60,7 +60,25 @@ test('a game in a browser and a website for players have different layout constr
 test('unknown context leaves structure open and never picks a brand', async () => {
   const text = await call('get_ui_brief', { surface: 'unknown' })
   assert.match(text, /## unknown\b/)
-  assert.doesNotMatch(text, /## web\b|## game\b|github-ui|star-lifter-ui/)
+  assert.doesNotMatch(text, /## web\b|## game\b|github-ui|star-lifter-ui|rog-ui|asus-ui/)
+})
+
+test('both laptop styles keep the chosen host and resolve their own named guides', async () => {
+  for (const skill of ['rog-ui', 'asus-ui']) {
+    for (const [surface, input] of [['web', 'touch'], ['desktop', 'gamepad'], ['game-menu', 'keyboard']]) {
+      const body = await call('get_ui_brief', { surface, style: skill, inputs: [input] })
+      const headings = body.split('\n').filter(line => line.startsWith('## '))
+      assert.ok(headings.includes('## ' + surface))
+      assert.ok(headings.includes('## input-' + input))
+      assert.equal(headings.includes('## game'), surface === 'game-menu')
+      assert.ok(headings.some(line => line.startsWith('## ' + skill + ' ·')))
+    }
+    for (const guide of ['showcase', 'controls', 'sources']) {
+      assert.equal(await call('read_ui_guide', { skill, guide }), read(skill + '/references/' + guide + '.md'))
+    }
+    const composition = await call('get_ui_brief', { surface: 'web', style: skill, art: 'hand-drawn' })
+    assert.ok(composition.includes(target(skill)) && composition.includes(target('hand-drawn')))
+  }
 })
 
 test('art direction composes with host guidance without changing the controls or repeating a skill', async () => {

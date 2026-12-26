@@ -17,7 +17,7 @@ test('the full plugin is self-contained and mirrors published sources, including
   const files = libraryFiles()
   const expected = [
     ...files.keys(), plugin + 'assets/icon.svg', plugin + 'plugin.json', plugin + 'mcp.json',
-    entry + 'SKILL.md', entry + 'agents/openai.yaml'
+    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html'
   ]
   const actual = []
   for (const file of readdirSync(join(root, plugin), { recursive: true, withFileTypes: true })) {
@@ -70,6 +70,8 @@ test('all specialist entries can be selected directly and reached from the gener
 
 for (const [skill, guides, page] of [
   ['logo-design', ['cases', 'production'], 'proof'],
+  ['rog-ui', ['showcase', 'controls', 'sources'], 'console'],
+  ['asus-ui', ['showcase', 'controls', 'sources'], 'studio'],
   ['hand-drawn', ['media', 'cases']],
   ['oil-painting', ['paint', 'van-gogh'], 'study']
 ]) {
@@ -110,4 +112,25 @@ test('the marketplace offers both plugins and the full package uses the pinned C
   const args = read('README.md').match(/^codex mcp add ui-skill-library -- npx (.+)$/m)[1].trim().split(' ')
   assert.deepEqual(mcp.mcpServers, { 'ui-skill-library': { type: 'stdio', command: 'npx', args } })
   assert.ok(read('README.md').includes('codex plugin add ' + pkg.name + '@' + market.name))
+})
+
+test('the comparison and all three studies work as local plugin entry points', () => {
+  const folder = plugin + 'skills/'
+  const comparison = entry + 'assets/compare.html'
+  assert.ok(read(entry + 'SKILL.md').includes('](assets/compare.html)'))
+  assert.ok(read('rog-ui/SKILL.md').includes('](assets/handheld.html)'))
+  const html = read(comparison)
+  const links = [...html.matchAll(/href="([^"]+)"/g)].map(m => m[1])
+  const studies = ['rog-ui/assets/console.html', 'asus-ui/assets/studio.html']
+  for (const path of studies) {
+    for (const view of ['showcase', 'controls']) assert.ok(links.includes('../../' + path + '#' + view))
+  }
+  assert.ok(links.includes('../../rog-ui/assets/handheld.html'))
+  const destinations = new Set(links.map(link => resolve(root, entry, 'assets', link.split('#')[0])))
+  assert.equal(destinations.size, 3)
+  for (const path of [comparison, ...destinations]) {
+    const file = resolve(root, path)
+    assert.ok(file.startsWith(resolve(root, folder) + sep), path)
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /(?:src|href)=["'](?:https?:)?\/\/|@import\s|url\(["']?https?:/i)
+  }
 })

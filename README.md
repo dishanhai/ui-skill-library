@@ -1,10 +1,10 @@
 # UI Skill Library
 
-Thirteen portable skills for illustration, painting, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
+Fifteen portable skills for illustration, painting, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
 
 ## UI Skill Library for Codex
 
-Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all thirteen skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all fifteen skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
 
 With a Codex CLI that supports plugins, register this repository once and install the full package.
 
@@ -23,14 +23,16 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 | `$ui-skill-library:hand-drawn 给观鸟图鉴画水彩扉页和 20 px 地图图标。` | Keep the pose recognizable and redraw the gaps in the small silhouette. |
 | `$ui-skill-library:oil-painting 比较梵高《星夜》的油画和墨水素描，再为海港试写一段笔触说明。` | Trace the direction of the marks in both works and apply the finding to a new subject. |
 | `$ui-skill-library:logo-design 为「山径 Ridgeway」设计双语字标和 16 px 图标，比较深浅底表现。` | Balance both names and test which detail survives in the small symbol. |
+| `$ui-skill-library:rog-ui 给掌机游戏库加收藏筛选，手柄按 B 返回时恢复焦点。` | Keep the selected game in reach as the list changes. |
+| `$ui-skill-library:asus-ui 用 MyASUS 的方式设计设备诊断，演示取消和重试。` | Keep device status visible and ignore late results from an earlier run. |
 | `$ui-skill-library:google-ui 评审这个手机文件列表的触控和返回行为。` | Apply Google conventions to the app's existing navigation. |
 | `$ui-skill-library:ore-terminal 用 Industrial Ore 设计一台能定位堵塞出口的机器。` | Combine the two game skills and try the local three-theme study. |
 
-For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the thirteen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the fifteen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
 
 ### Maintain the full package
 
-Edit the top-level skills, artwork and specialist plugin at their source. Keep the published source paths and skill IDs current in `MANIFEST.json`. When the Ore study changes, regenerate it first with `node scripts/build-ore-terminal.mjs`. Then run `node scripts/build-library-plugin.mjs` and `npm test`. The builder preserves sibling paths, qualifies prompts and omits the legacy all-products list in plugin copies. Review stale files reported by the tests before removing them. Maintain only the general workflow, plugin icon and manifests directly inside [the full plugin](plugins/ui-skill-library/). Bump its plugin version when shipping changes and refresh the tracked file hashes. The standalone MCP version is independent.
+Edit the top-level skills, artwork and specialist plugin at their source. Keep the published source paths and skill IDs current in `MANIFEST.json`. When the Ore study changes, regenerate it first with `node scripts/build-ore-terminal.mjs`. Then run `node scripts/build-library-plugin.mjs` and `npm test`. The builder preserves sibling paths, qualifies prompts and omits the legacy all-products list in plugin copies. Review stale files reported by the tests before removing them. Maintain only the general workflow and its comparison page, plugin icon and manifests directly inside [the full plugin](plugins/ui-skill-library/). Bump its plugin version when shipping changes and refresh the tracked file hashes. The standalone MCP version is independent.
 
 ## Ore Terminal for Codex
 
@@ -127,6 +129,8 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - [`hand-drawn/`](hand-drawn/SKILL.md) — choose a [medium and scale](hand-drawn/references/media.md) for illustrations, patterns and icons. Compare [five groups of works](hand-drawn/references/cases.md) through water, negative space, birds, borders and gesture.
 - [`oil-painting/`](oil-painting/SKILL.md) — plan light, edges, brush direction and relief. Study [paint handling and digital brushes](oil-painting/references/paint.md) or [five Van Gogh comparisons](oil-painting/references/van-gogh.md).
 - [`logo-design/`](logo-design/SKILL.md) — original marks, bilingual wordmarks, brand refreshes and product icon families. Compare [28 visual cases and a sound example](logo-design/references/cases.md), check [production constraints](logo-design/references/production.md) or open the [offline proof page](logo-design/assets/proof.html).
+- [`rog-ui/`](rog-ui/SKILL.md) — ROG product pages, Armoury Crate performance controls and handheld navigation. Try the [console](rog-ui/assets/console.html#controls) and [controller library](rog-ui/assets/handheld.html).
+- [`asus-ui/`](asus-ui/SKILL.md) — ASUS product pages, Zenbook materials, MyASUS settings and diagnosis. Switch between the [product](asus-ui/assets/studio.html#showcase) and [device controls](asus-ui/assets/studio.html#controls).
 - [`apple-ui/`](apple-ui/SKILL.md) — standalone English rules for Apple platform design, implementation and review. Includes a [HIG reference](apple-ui/references/hig.md) and [worked examples](apple-ui/references/examples.md) for native and other hosts.
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
@@ -146,6 +150,14 @@ Open a local copy of [Wind at the Headland](oil-painting/assets/study.html). Kee
 For standalone research call `read_ui_guide` with `{"skill":"hand-drawn","guide":"cases"}` or `{"skill":"oil-painting","guide":"van-gogh"}`. The interactive page ships with the oil painting folder and the full plugin. MCP serves the written guides.
 
 For a game menu with Fluent controls and an oil-painted background, try `get_ui_brief` with `{"surface":"game-menu","style":"microsoft-fluent","art":"oil-painting","inputs":["gamepad"]}`. Keep text, focus and controller prompts live. For a mobile field guide with an existing theme, use `{"surface":"mobile","art":"hand-drawn","inputs":["touch"]}`. If an older server lacks `art`, use the bundled specialist alongside the host brief.
+
+### ROG and ASUS · Compare a product family
+
+Open the [comparison](plugins/ui-skill-library/skills/ui-design/assets/compare.html) in a local copy of the full plugin. Switch between campaign cards and a region prompt, lock hover or focus, then try each button color as small text on charcoal. The [ROG](rog-ui/references/sources.md) and [ASUS](asus-ui/references/sources.md) notes separate observed desktop values from the original artwork and simulated hardware.
+
+Follow the same fictional laptop from a [ROG launch page](rog-ui/assets/console.html#showcase) into performance controls. Try a rejected change and a retry. In the ASUS study, switch finishes and cancel a diagnostic. In the handheld library, remove the last favorite with the filter active and check where focus lands. The studies work offline and leave device settings untouched.
+
+With MCP, use `get_ui_brief` with `{"surface":"desktop","style":"rog-ui","inputs":["gamepad"]}` for a Windows launcher. For MyASUS on a ROG motherboard, choose `asus-ui`. Use `read_ui_guide` with `{"skill":"asus-ui","guide":"controls"}` for device behavior. Both styles also support `showcase` and `sources`. The interactive pages ship with the files, while MCP serves the Markdown.
 
 ### Logo Design · Which detail survives?
 
@@ -173,7 +185,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-Copy any of the first ten folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
+Copy any of the first twelve folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -186,6 +198,8 @@ Copy any of the first ten folders below into `.codex/skills/` to use that skill 
 .codex/skills/logo-design/
 .codex/skills/hand-drawn/
 .codex/skills/oil-painting/
+.codex/skills/rog-ui/
+.codex/skills/asus-ui/
 .codex/skills/gtsh-ui-style-library/
 .codex/skills/star-lifter-ui/
 .codex/skills/humanistic-editorial-ui/

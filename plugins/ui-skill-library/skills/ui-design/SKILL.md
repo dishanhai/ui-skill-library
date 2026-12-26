@@ -60,6 +60,14 @@ For GTSH, keep operating data and actions in the Star Lifter shell and editorial
 
 For a hand-drawn field guide, keep wash behind the text and redraw map symbols at their smallest size. For oil-painted art select the [Van Gogh studies](../oil-painting/references/van-gogh.md) only when relevant. An illustrative background in a game menu must leave selection, errors and return prompts readable through every crop. Use the [offline comparison](../oil-painting/assets/study.html) to separate silhouettes, color and relief.
 
+## Compare a product family
+
+When a request spans ROG and ASUS, keep the same action, copy and viewport for the first comparison. Follow the requested application even when the hardware carries the other badge. For example, MyASUS managing a ROG board uses `asus-ui`. For an Ally launcher use `rog-ui` on `desktop` with `gamepad`. An in-game menu still needs `game-menu`.
+
+For each style, read only the relevant guide. Choose `showcase` for presentation, `controls` for a working utility or `sources` for observed site measurements and their limits. For identity work, compare the [header and lid cases](../logo-design/references/cases.md) before drafting an original silhouette. Keep the user's own name legible at its actual size.
+
+Open the [ROG and ASUS comparison](assets/compare.html) when a visual example helps. It links to independent studies of each product, its controls and a handheld library. Use the Markdown guides alone if a browser is unavailable.
+
 ## Use the read-only MCP when available
 
 Use `get_ui_brief` per surface. Omit `style` when keeping an existing theme. Use the bare IDs from `list_ui_skills` for style and guide calls. The plugin prefix, `ui-design` and `ore-terminal` are invocation names outside that catalog. Use actual supported inputs from `keyboard`, `pointer`, `touch` and `gamepad`. Describe other devices separately.
