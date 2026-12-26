@@ -1,7 +1,7 @@
 {
   "name": "GTSH UI Skill Library",
   "slug": "ui-skill-library",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
   "purpose": "Portable UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
@@ -13,7 +13,8 @@
     "microsoft-fluent",
     "github-ui",
     "vibe-ui-ux",
-    "ore-ui"
+    "ore-ui",
+    "game-terminal-ui"
   ],
   "files": [
     {
@@ -33,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11794,
-      "sha256": "378c35736821f028c3c3ad229d48507a86f3e4489566f1d4e278f3d04357428c"
+      "bytes": 13069,
+      "sha256": "244a71e823c9bd39f76fabbf9203330ee89ce2d0a3a290327f5cf954e0b59962"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -140,6 +141,56 @@
       "path": "artwork/millennium-long-form.png",
       "bytes": 866595,
       "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
+    },
+    {
+      "path": "game-terminal-ui/SKILL.md",
+      "bytes": 3933,
+      "sha256": "26cf89f5ff12136d3491ab716091bd36d7edfc9e1d6c9a598d06ad479c447c58"
+    },
+    {
+      "path": "game-terminal-ui/agents/openai.yaml",
+      "bytes": 297,
+      "sha256": "9aead6320c9038523f69bc6f31072c26b37adc93fadd6ac32ada0c1f565d5c30"
+    },
+    {
+      "path": "game-terminal-ui/examples/column.css",
+      "bytes": 6222,
+      "sha256": "829f6c84433bb55928d70461911f1d1115f64262b38081f69f4febf67df04e50"
+    },
+    {
+      "path": "game-terminal-ui/examples/column.html",
+      "bytes": 3167,
+      "sha256": "b0b958d7296baaf2131ca702656d16d3d17433efa9e4a895564c2ec16ab944c4"
+    },
+    {
+      "path": "game-terminal-ui/examples/column.js",
+      "bytes": 6273,
+      "sha256": "ae0ea1bfd12e1211671a04b0f457dbee8ff1d64604b1760d9916e205b1501d29"
+    },
+    {
+      "path": "game-terminal-ui/examples/column.svg",
+      "bytes": 7520,
+      "sha256": "c7e60a86fa63ae57381faafaab3cffeaf6d9071286d48928a13df6fcb1134970"
+    },
+    {
+      "path": "game-terminal-ui/examples/preview.png",
+      "bytes": 258175,
+      "sha256": "f91329dcf3f1902c035db58e11f38a8f4a4e7eaac5bc7e91a15d79eb233e2b5c"
+    },
+    {
+      "path": "game-terminal-ui/references/minecraft.md",
+      "bytes": 4083,
+      "sha256": "341bd594d3e743fd0086995f3eefea684b5123b706ebf0dbf239da802c107e03"
+    },
+    {
+      "path": "game-terminal-ui/references/playbook.md",
+      "bytes": 3994,
+      "sha256": "e774455e185ff500678ffdbc5959bcb2a68cdaee9b00c21ec100e033434842ff"
+    },
+    {
+      "path": "game-terminal-ui/references/terminals.md",
+      "bytes": 6700,
+      "sha256": "69882fe2a98fc8dffa83dcdd94745894d2d14104f613217edc02334addc5e97b"
     },
     {
       "path": "github-ui/SKILL.md",
@@ -654,7 +705,7 @@
     {
       "path": "npm-shrinkwrap.json",
       "bytes": 43328,
-      "sha256": "2354a98455f35335f0c0b7a6f0d19212e0d74e5d2d6bf02dbe4d733b6a97024b"
+      "sha256": "7069a8b6b5717c2b17a6ddacb1769ec44df783ffaeb935f0382036add178cc6c"
     },
     {
       "path": "ore-ui/ACCEPTANCE.md",
@@ -1034,7 +1085,7 @@
     {
       "path": "package.json",
       "bytes": 640,
-      "sha256": "91be94625092892fc1c585d0ba8850e273fcac993bd97848f6823019c5b3365a"
+      "sha256": "20c59b7078040557f5d104f14b8f42f23005e34257d354083e0265c6e9bd2265"
     },
     {
       "path": "star-lifter-ui/SKILL.md",
@@ -1053,8 +1104,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 2821,
-      "sha256": "09d5de2e7f28b257e09f085217daed4e073c5c3d3b0b9ab7f97a69001e979c59"
+      "bytes": 3706,
+      "sha256": "0dfbdbecc903ec36634c152c67032ed4e4731ad053208b9b6dbbcf793ac5e3d4"
     },
     {
       "path": "tests/install.test.mjs",

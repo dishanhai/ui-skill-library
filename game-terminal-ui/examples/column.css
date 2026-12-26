@@ -1,0 +1,125 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  color-scheme: dark;
+  --paper: #e4eefc;
+  --blue: #b8d6fa;
+  --dim: #aec0d5;
+  --warn: #ffca77;
+  --edge: #52657d;
+  --vessel: min(35vw, 42vh, 330px);
+  --key: 40px;
+  --pad: 24px;
+  --gap: 16px;
+  font: 16px/1.35 "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--paper);
+  background: #0c1622;
+}
+body { margin: 0; min-height: 100dvh; display: grid; grid-template-rows: 1fr auto }
+#horizon { width: 100%; height: 100%; position: fixed; inset: 0; z-index: -1; image-rendering: pixelated }
+main { display: grid; place-items: center; padding: 10px 0 }
+button, select {
+  font: inherit; height: var(--key); border: 1px solid #627890;
+  border-bottom: 3px solid #0a121f; padding: 0 14px; color: inherit;
+  background: linear-gradient(#354961, #293a51); cursor: pointer;
+}
+button:hover { border-color: var(--blue); color: white }
+button:active { padding-top: 3px; background: #1f3046; border-bottom-width: 1px }
+button[aria-disabled=true] { cursor: default; background: #293649; color: var(--dim); border-color: var(--edge) }
+:focus-visible { outline: 2px solid #f6faff; outline-offset: 2px }
+#panel, dialog {
+  background: #192638; border: 2px solid #8597ad;
+  box-shadow: inset 0 0 0 4px #0d1624, 0 0 0 2px #0b1322, 0 8px 0 2px #080e19, 0 22px 65px #020816a1;
+  padding: 6px;
+}
+#panel { width: min(850px, 100vw - 28px); margin-bottom: 8px }
+header, footer, .controls, .edit, #toolbar, label {
+  display: flex; align-items: center; gap: var(--gap);
+}
+header, footer, .controls { padding: var(--gap) var(--pad) }
+header { background: linear-gradient(112deg,#2d3d53,#182436); border-bottom: 1px solid var(--edge) }
+header svg { color: var(--blue); width: 2.2rem; margin-right: -6px }
+h1, h2 { margin: 0; font-size: 1.45rem; letter-spacing: .05em }
+#unit { font-family: Consolas, monospace; color: var(--blue) }
+#switch, #close { height: calc(var(--key) - 4px); padding-inline: .55rem; font-size: .92rem }
+#close { width: calc(var(--key) - 4px); padding-inline: 0; font: 1.5rem/1 Arial }
+#state { margin-left: auto; color: var(--blue) }
+.fault #state, .fault .bottom i { color: var(--warn) }
+#process {
+  position: relative; display: grid; grid-template-columns: 1fr var(--vessel) 1fr;
+  align-items: center; padding: var(--gap) var(--pad);
+  background-color: #101a29;
+  background-image: linear-gradient(90deg,#718bba0d 1px,transparent 1px),
+    linear-gradient(#718bba0d 1px,transparent 1px), radial-gradient(ellipse at 50% 45%,#29426390,transparent 65%);
+  background-size: 24px 24px,24px 24px,100% 100%;
+  background-position: center; border-bottom: 1px solid var(--edge); box-shadow: inset 0 1px 7px #030710;
+}
+#process img { width: var(--vessel); grid-column: 2; grid-row: 1 }
+.port { display: grid; align-content: center; position: relative; grid-row: 1; color: var(--dim) }
+.input { grid-column: 1; justify-self: end; padding-right: min(3.8vw,52px); text-align: right }
+.top,.bottom { grid-column: 3; justify-self: start; padding-left: min(3.8vw,52px) }
+.top { bottom: calc(var(--vessel) * .36923) }
+.bottom { top: calc(var(--vessel) * .36923) }
+.port::before { content: ""; position: absolute; top: 50%; left: 0; width: min(3vw,40px); border-top: 2px solid #899fbc }
+.input::before { left: auto; right: 0 }
+.port i {
+  font: bold 1rem/1.1 Consolas, monospace; display: inline-block; text-align: center;
+  color: var(--blue); min-width: 1.3em; border: 1px solid currentColor;
+}
+.rate { margin-top: 3px; font: 1rem/1.2 Consolas, monospace }
+.rate b { font-size: 1.65rem; color: var(--paper) }
+#inspect { margin-top: 4px; font-size: .9rem; height: calc(var(--key) - 6px); padding-inline: .6rem }
+.fault #inspect { background: #352b20; border: 1px solid #c59959; color: var(--warn) }
+.fault .bottom::before { border-color: var(--warn); border-top-style: dashed }
+.controls { background: #213149; justify-content: space-between }
+#confirmed, #draft { font: bold 1.25rem/1 Consolas, monospace; min-width: 3ch; text-align: center }
+#confirmed { color: var(--blue); margin-left: .3rem }
+.edit { gap: .65rem }
+.edit button { width: var(--key); padding-inline: 0; font-size: 1.3rem }
+#apply:not([aria-disabled=true]), #reconcile {
+  background: var(--blue); color: #102036; font-weight: bold; border-color: white; border-bottom-color: #6b89a9;
+}
+footer { font-size: .9rem; color: var(--dim); justify-content: space-between; padding-block: .7em }
+#notice { color: var(--paper) }
+#reconcile { height: auto; padding-inline: .45rem }
+kbd { font: bold .9rem Consolas, monospace; border: 1px solid #718198; padding-inline: 4px }
+dialog { width: min(360px, 90vw); padding: 1.4rem; color: inherit }
+dialog::backdrop { background: #050911a6 }
+meter { width: 100%; height: 1.3rem; display: block }
+meter::-webkit-meter-optimum-value { background: #91b6d6 }
+meter.full::-webkit-meter-optimum-value { background: var(--warn) }
+#toolbar {
+  background: #0b1421f2; justify-content: center; gap: 6px 24px; flex-wrap: wrap;
+  padding: 7px 6px; font-size: 14px; color: #cedeef;
+}
+label { gap: 6px }
+input { accent-color: var(--blue); width: 16px; height: 16px; margin: 0 }
+select { height: 28px; padding-inline: 5px; border-width: 1px }
+@media (max-width: 720px), (max-height: 620px) {
+  :root { font-size: 14px; --key: 34px; --pad: 16px; --gap: 10px; --vessel: min(34vw,40vh) }
+  #process { padding-block: 15px }
+  #toolbar { padding-block: 4px; font-size: 13px }
+}
+@media (max-width: 520px) {
+  :root { --gap: 8px; --pad: 8px; --vessel: 34vw }
+  #panel { width: calc(100vw - 16px); padding: 4px }
+  header svg, .secondary { display: none }
+  h1 { font-size: 1.14rem }
+  #process { padding-block: 30px }
+  .port, .rate { font-size: .9rem }
+  .rate b { font-size: 1.2rem }
+  #inspect { padding-inline: .3rem }
+  .controls { flex-wrap: wrap }
+  #apply { width: 100% }
+  #toolbar { column-gap: 14px }
+}
+@media (max-height: 460px) {
+  :root { --pad: 12px; --gap: 6px; --key: 30px; --vessel: min(32vw,38vh); font-size: 13px }
+  #panel { margin-bottom: 4px; padding: 4px }
+  #process { padding-block: 12px }
+  .rate b { font-size: 1.3rem }
+  .rate, #inspect { margin-top: 1px }
+  footer { padding-block: 4px }
+  main { padding-block: 5px }
+  select { height: 24px }
+}

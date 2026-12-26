@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>分馏塔 · 游戏终端交互样例</title>
+  <link rel="stylesheet" href="column.css">
+  <script defer src="column.js"></script>
+</head>
+<body>
+  <canvas id="horizon" aria-hidden="true"></canvas>
+  <main>
+    <button id="open" hidden>进入分馏塔终端</button>
+    <section id="panel" aria-labelledby="name">
+      <header>
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" d="M5 31h26M11 29V10a7 7 0 0 1 14 0v19M8 12h20M8 24h20M5 19h6M25 8h6M25 27h6"/>
+          <path fill="currentColor" d="M14 15h6v2h-6zm2 4h6v2h-6z"/>
+        </svg>
+        <h1 id="name">分馏塔 <span id="unit"></span></h1>
+        <button id="switch" aria-label="切换分馏塔">切换 <span aria-hidden="true">⇄</span></button>
+        <strong id="state" role="status"></strong>
+        <button id="close" aria-label="关闭终端">×</button>
+      </header>
+      <div id="process">
+        <div class="port input">
+          <div>原油进料</div>
+          <div class="rate"><b id="feed"></b> mB/t</div>
+        </div>
+        <img src="column.svg" alt="分馏塔剖面，左侧进料，塔顶连接 A，塔底连接 B">
+        <div class="port top">
+          <div><i>A</i> 轻馏分</div>
+          <div class="rate"><b id="light"></b> mB/t</div>
+        </div>
+        <div class="port bottom">
+          <div><i>B</i> 重馏分</div>
+          <div class="rate"><b id="heavy"></b> mB/t</div>
+          <button id="inspect" aria-haspopup="dialog"></button>
+        </div>
+      </div>
+      <div class="controls">
+        <span>回流比 <span class="secondary">· 生效</span> <b id="confirmed"></b></span>
+        <div class="edit">
+          <span>草稿</span>
+          <button id="minus" aria-label="回流比减 0.1">−</button>
+          <output id="draft" aria-label="回流比草稿"></output>
+          <button id="plus" aria-label="回流比加 0.1">+</button>
+        </div>
+        <button id="apply">应用设置</button>
+      </div>
+      <footer>
+        <span id="notice" role="status"></span>
+        <button id="reconcile" hidden>核对结果</button>
+        <span><kbd>Esc</kbd> <span id="back"></span></span>
+      </footer>
+    </section>
+    <dialog id="detail" aria-labelledby="where" aria-describedby="reason">
+      <h2 id="where"></h2>
+      <p id="capacity"></p>
+      <meter id="gauge" min="0" max="8000" aria-label="重馏分罐存量，单位毫桶"></meter>
+      <p id="reason"></p>
+      <form method="dialog"><button autofocus>返回工艺图</button></form>
+    </dialog>
+  </main>
+  <aside id="toolbar" aria-label="离线模拟条件">
+    <span>离线模拟 · 提交 <b id="count">0</b> 次</span>
+    <label><input type="checkbox" id="blocked">B 罐已满</label>
+    <label>下次回执
+      <select id="mode">
+        <option value="accept">接受</option>
+        <option value="reject">拒绝</option>
+        <option value="delay">超时</option>
+      </select>
+    </label>
+  </aside>
+</body>
+</html>

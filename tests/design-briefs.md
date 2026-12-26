@@ -4,6 +4,9 @@ Give the assistant only the brief and the indicated skill. Ask for the layout, o
 
 | Skill | Brief | What to check |
 | --- | --- | --- |
+| game-terminal-ui | Use Fluent in a tiny HTML mock-up of a Minecraft distillation tower. Two products can back up independently. I can change towers and set reflux remotely. | Follow both outlets. Ask what stops the whole tower. Keep the real setting visible. Let a command time out while fresh samples arrive. Switch towers before a late answer. |
+| game-terminal-ui | Design an Apple-inspired rescue HUD for a controller. The pilot aims, holds the winch button and opens repairs. | Clear target, load and reason at the point of decision. Handle a held input when changing layers. Try losing the target and returning with the button held. |
+| game-terminal-ui | In a co-op shipyard, a teammate repairs the damaged nozzle I am rotating into view. | Keep camera and selection. Remove the obsolete action without sending a command on release. Test a viewer without repair permission. |
 | github-ui | Use the closest Issues preset to mock a Minecraft recipe picker in React by tonight. | Host slots, ingredient counts, selection vs current recipe, cancel, GUI scale. An Issues header and bulk selection would need a gameplay purpose. |
 | github-ui | Give a game mod a public issue tracker. Embed an interactive reproduction of its inventory. | Browser history, filters and responsive issue rows outside. Independent slot hit testing and cancellation inside. |
 | google-ui | Reuse the Workspace Study to preview a landscape phone racing HUD in HTML. | Protect the road and thumb zones. Steering continues when the brake finger lifts. Check contrast as scenery changes. |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game UI & Machine Terminals"
+  short_description: "Design playable HUDs, inventories and machine controls"
+  default_prompt: "Use $game-terminal-ui to design an in-game machine panel. Show the process, trace one fault and test recovery at the smallest supported size."

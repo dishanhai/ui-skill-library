@@ -1,6 +1,6 @@
 # UI Skill Library
 
-Nine portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
+Ten portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
 
 ## Quick start with MCP
 
@@ -65,6 +65,7 @@ Keep the machine's slots, quantities, focus and Esc behavior. Borrow the visual 
 | A game's public issue tracker | `web` | Filters, links, browser history and document reflow |
 | A playable inventory inside that page | `game-inventory` | Slot bounds, transfer rules and cancel |
 | A racing overlay | `game-hud` | Road visibility and simultaneous touch input |
+| A machine control screen | `game-terminal` | Material flow, fault location, live values, drafts and command outcomes |
 | A machine in the 3D scene | `game-world` | Projection, occlusion and interaction range |
 | An unspecified “task center” | `unknown` | Identify the target before choosing navigation |
 
@@ -77,11 +78,20 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
 - [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 38 presets including `@game`, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
 - [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes six reference guides, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
+- [`game-terminal-ui/`](game-terminal-ui/SKILL.md) — in-game HUDs, menus, inventories, world interactions and [machine terminals](game-terminal-ui/references/terminals.md). Includes a [Minecraft integration checklist](game-terminal-ui/references/minecraft.md) and a playable two-tower simulation.
 - [`ore-ui/`](ore-ui/SKILL.md) — Minecraft Bedrock-style menus, inventories and machine terminals. Includes 53 components, three themes and five offline examples with [Chinese guides](ore-ui/README.md). See the [component gallery](ore-ui/previews/gallery.png) and [machine terminal](ore-ui/previews/machine.png).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
 - `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
 - `artwork/` — two completed long-form PNG references and provenance notes. Artwork is optional reference material, not a claim of live-runtime acceptance.
+
+### Game UI · Find the blocked outlet
+
+![Cutaway of a simulated distillation tower with its blocked lower outlet marked](game-terminal-ui/examples/preview.png)
+
+Try `Use $game-terminal-ui to design a Minecraft distillation tower. I need to spot a blocked outlet, tune reflux and switch towers while awaiting a reply. Keep my mod's existing theme.`
+
+Open [the offline tower](game-terminal-ui/examples/column.html) from a local copy of the folder. The Chinese study shows two outlets on a cutaway. Inspect B, clear the simulated full tank, edit the ratio and switch towers before the reply arrives. Try a rejection or a lost reply with the simulator below the frame. All values and responses are simulated.
 
 ### Sonora · Apple UI example
 
@@ -93,7 +103,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-Copy any of the first six folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
+Copy any of the first seven folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -102,6 +112,7 @@ Copy any of the first six folders below into `.codex/skills/` to use that skill 
 .codex/skills/github-ui/
 .codex/skills/vibe-ui-ux/
 .codex/skills/ore-ui/
+.codex/skills/game-terminal-ui/
 .codex/skills/gtsh-ui-style-library/
 .codex/skills/star-lifter-ui/
 .codex/skills/humanistic-editorial-ui/
@@ -123,7 +134,7 @@ Invoke `$gtsh-ui-style-library`, `$star-lifter-ui`, or `$humanistic-editorial-ui
 
 ## Style boundary
 
-Star Lifter owns machine-terminal hierarchy, 3D observation, production data, recipes, diagnostics, and operator actions. Humanistic Editorial owns warm-dark editorial content, hand-drawn/ink assets, long-form announcements, image-text composition, and quiet organic motion. Explicit user direction wins. Current GTSH defaults are recorded in the combined skill: deep-space silver-blue/cold white, restrained lavender, amber warnings only, no new green/cyan, native host fonts, no fake glass or full-screen blur, and no invented telemetry.
+Game Terminal UI covers gameplay and operator decisions across themes. Ore UI supplies tactile, block-based controls when requested. Within GTSH, Star Lifter owns machine-terminal hierarchy, 3D observation, production data, recipes, diagnostics and operator actions. Humanistic Editorial owns warm-dark editorial content, hand-drawn/ink assets, long-form announcements, image-text composition and quiet organic motion. Explicit user direction wins. The GTSH defaults use deep-space silver-blue and cold white, restrained lavender, amber warnings only, no new green or cyan, native host fonts, no fake glass or full-screen blur, and no invented telemetry.
 
 ## Validation
 
