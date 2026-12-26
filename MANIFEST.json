@@ -140,8 +140,8 @@
     },
     {
       "path": "artwork/asteria-long-form.png",
-      "bytes": 5923518,
-      "sha256": "93dab9893dc5b7220fd4459a5a967989e064648e16274722e6458350d23da8d3"
+      "bytes": 5923425,
+      "sha256": "d012ea11b2f0791dcfa40ba4654befa63bdbb377ce9f4ab50a9f5a9b64094059"
     },
     {
       "path": "artwork/millennium-long-form.png",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/artwork/asteria-long-form.png",
-      "bytes": 5923518,
-      "sha256": "93dab9893dc5b7220fd4459a5a967989e064648e16274722e6458350d23da8d3"
+      "bytes": 5923425,
+      "sha256": "d012ea11b2f0791dcfa40ba4654befa63bdbb377ce9f4ab50a9f5a9b64094059"
     },
     {
       "path": "plugins/ui-skill-library/skills/artwork/millennium-long-form.png",
