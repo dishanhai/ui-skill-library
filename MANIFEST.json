@@ -30,12 +30,12 @@
     {
       "path": "Install-Codex.cmd",
       "bytes": 1852,
-      "sha256": "d07a7084102f8653f6740c2197e3db635c9ace54d7b9f6b16774a3ac2c1faa93"
+      "sha256": "0239957458d9f202eb2d887b39b221aa3c60e92e1afa024c209456a007f576f5"
     },
     {
       "path": "README.md",
       "bytes": 13613,
-      "sha256": "15ddb0aabbeb26c74e31608b3c99d35d5358bed432f324939f1ea3edb287fb7f"
+      "sha256": "fd7ae26f9a37898faee330beec4182dc9755e918ca7cbf9f29d29327d51c36e2"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -1109,8 +1109,8 @@
     },
     {
       "path": "tests/install.test.mjs",
-      "bytes": 1541,
-      "sha256": "e0c97fbd12e6ab095a08b57d7fa484953979b46cd5b34249693e94824eee03fd"
+      "bytes": 1923,
+      "sha256": "348d1385b71787c8aade819def094f641792fa91b7670c5bd692ba5b01af4131"
     },
     {
       "path": "tests/server.test.mjs",

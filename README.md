@@ -4,17 +4,17 @@ Ten portable UI skills and a read-only MCP server for games, desktop apps, mobil
 
 ## Quick start with MCP
 
-**[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=ui-skill-library&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22--yes%22%2C%22--ignore-scripts%22%2C%22--prefer-offline%22%2C%22--package%3Dhttps%3A%2F%2Fcodeload.github.com%2Fdishanhai%2Fui-skill-library%2Ftar.gz%2Faed41439d16450a39964bcf0be231c5bc1fdea9e%22%2C%22ui-skill-library-mcp%22%5D%7D)** · **[Install in Cursor](https://cursor.com/en/install-mcp?name=ui-skill-library&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCItLXByZWZlci1vZmZsaW5lIiwiLS1wYWNrYWdlPWh0dHBzOi8vY29kZWxvYWQuZ2l0aHViLmNvbS9kaXNoYW5oYWkvdWktc2tpbGwtbGlicmFyeS90YXIuZ3ovYWVkNDE0MzlkMTY0NTBhMzk5NjRiY2YwYmUyMzFjNWJjMWZkZWE5ZSIsInVpLXNraWxsLWxpYnJhcnktbWNwIl19)** · **[Download Windows setup for Codex](https://github.com/dishanhai/ui-skill-library/raw/refs/heads/main/Install-Codex.cmd)**
+**[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=ui-skill-library&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22--yes%22%2C%22--ignore-scripts%22%2C%22--prefer-offline%22%2C%22--package%3Dhttps%3A%2F%2Fcodeload.github.com%2Fdishanhai%2Fui-skill-library%2Ftar.gz%2Fe2409c359ae5ceb03934df12655178252b31c224%22%2C%22ui-skill-library-mcp%22%5D%7D)** · **[Install in Cursor](https://cursor.com/en/install-mcp?name=ui-skill-library&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCItLXByZWZlci1vZmZsaW5lIiwiLS1wYWNrYWdlPWh0dHBzOi8vY29kZWxvYWQuZ2l0aHViLmNvbS9kaXNoYW5oYWkvdWktc2tpbGwtbGlicmFyeS90YXIuZ3ovZTI0MDljMzU5YWU1Y2ViMDM5MzRkZjEyNjU1MTc4MjUyYjMxYzIyNCIsInVpLXNraWxsLWxpYnJhcnktbWNwIl19)** · **[Download Windows setup for Codex](https://github.com/dishanhai/ui-skill-library/raw/refs/heads/main/Install-Codex.cmd)**
 
-Requires Node.js 22.12+ with npm. Review the command before confirming. These options start a local stdio server from [the pinned 1.2.0 source](https://github.com/dishanhai/ui-skill-library/commit/aed41439d16450a39964bcf0be231c5bc1fdea9e). First use downloads the GitHub archive and dependencies to the npm cache. The server itself reads only bundled Markdown, needs no key and opens no network listener. It does not install skill folders or run the example scripts.
+Requires Node.js 22.12+ with npm. Review the command before confirming. These options start a local stdio server from [the pinned 1.3.0 source](https://github.com/dishanhai/ui-skill-library/commit/e2409c359ae5ceb03934df12655178252b31c224). First use downloads the GitHub archive and dependencies to the npm cache. The server itself reads only bundled Markdown, needs no key and opens no network listener. It does not install skill folders or run the example scripts.
 
 **Codex on Windows.** With the Codex CLI on PATH, review [Install-Codex.cmd](Install-Codex.cmd), then double-click the downloaded file and confirm. It checks the package before registering it and leaves an existing entry alone.
 
 **Codex CLI on any platform.** Check for an existing name with `codex mcp list`. Run the first line once to download and check the package, then register it. If the name is already in use, review the existing entry before replacing it.
 
 ```sh
-npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/aed41439d16450a39964bcf0be231c5bc1fdea9e ui-skill-library-mcp --check
-codex mcp add ui-skill-library -- npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/aed41439d16450a39964bcf0be231c5bc1fdea9e ui-skill-library-mcp
+npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/e2409c359ae5ceb03934df12655178252b31c224 ui-skill-library-mcp --check
+codex mcp add ui-skill-library -- npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/e2409c359ae5ceb03934df12655178252b31c224 ui-skill-library-mcp
 codex mcp get ui-skill-library
 ```
 
@@ -34,7 +34,7 @@ For clients using `mcpServers`, merge this entry with your existing configuratio
         "--yes",
         "--ignore-scripts",
         "--prefer-offline",
-        "--package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/aed41439d16450a39964bcf0be231c5bc1fdea9e",
+        "--package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/e2409c359ae5ceb03934df12655178252b31c224",
         "ui-skill-library-mcp"
       ]
     }

@@ -23,6 +23,11 @@ test('one-click links and Windows setup use the same pinned server as the CLI', 
     assert.deepEqual(JSON.parse(decoded), config)
   }
   const setup = read('Install-Codex.cmd')
+  const { version } = JSON.parse(read('package.json'))
+  const revision = args[3].split('/').at(-1)
+  assert.ok(readme.includes('[the pinned ' + version + ' source](https://github.com/dishanhai/ui-skill-library/commit/' + revision + ')'))
+  assert.ok(readme.includes('\nnpx ' + args.join(' ') + ' --check'))
+  assert.ok(setup.includes('UI Skill Library ' + version + ' for Codex'))
   assert.ok(setup.includes(cli[0].trim()))
   assert.ok(setup.includes('npx ' + args.join(' ') + ' --check'))
 })
