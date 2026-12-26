@@ -31,6 +31,7 @@ test('clients discover the catalog, the brief and the read tool', async () => {
   assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.annotations.openWorldHint))
   const index = await call('list_ui_skills')
   for (const id of library.skills) assert.ok(index.includes(id))
+  assert.match(index, /^- vibe-ui-ux .*\baudit\b/m)
   assert.match(index, /game-world/)
   assert.match(index, /surfaces/)
 })
@@ -79,6 +80,33 @@ test('both laptop styles keep the chosen host and resolve their own named guides
     const composition = await call('get_ui_brief', { surface: 'web', style: skill, art: 'hand-drawn' })
     assert.ok(composition.includes(target(skill)) && composition.includes(target('hand-drawn')))
   }
+})
+
+test('a review adds the shared audit once and keeps the original host, input, style and art', async () => {
+  const { tools } = await client.listTools()
+  const schema = tools.find(t => t.name === 'get_ui_brief').inputSchema
+  assert.equal(schema.properties.review?.type, 'boolean')
+  assert.ok(!schema.required.includes('review'))
+  const guide = await call('read_ui_guide', { skill: 'vibe-ui-ux', guide: 'audit' })
+  assert.deepEqual([...guide.matchAll(/^## (\d+)\. /gm)].map(m => Number(m[1])), [1, 2, 3, 4, 5, 6, 7, 8])
+  for (const args of [
+    { surface: 'web' },
+    { surface: 'game-inventory', style: 'github-ui', inputs: ['keyboard'], art: 'hand-drawn' },
+    { surface: 'desktop', style: 'microsoft-fluent' },
+    { surface: 'mobile', style: 'google-ui', inputs: ['touch'] },
+    { surface: 'desktop', style: 'rog-ui', inputs: ['gamepad'] },
+    { surface: 'web', style: 'asus-ui', art: 'oil-painting' },
+    { surface: 'embedded' }, { surface: 'unknown' }
+  ]) {
+    const design = await call('get_ui_brief', args)
+    assert.equal(await call('get_ui_brief', { ...args, review: false }), design)
+    assert.ok(!design.includes(guide.trim()))
+    const review = await call('get_ui_brief', { ...args, review: true })
+    assert.equal(review.split(guide.trim()).length, 2)
+    assert.ok(review.includes(design), args.surface)
+  }
+  const invalid = await client.callTool({ name: 'get_ui_brief', arguments: { surface: 'web', review: 'false' } })
+  assert.equal(invalid.isError, true)
 })
 
 test('art direction composes with host guidance without changing the controls or repeating a skill', async () => {

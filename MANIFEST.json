@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 25373,
-      "sha256": "b46bfde07e3902a7c83d4e05ba2d86bf34a51e79774a9ad3088c375caaa57e2d"
+      "bytes": 25835,
+      "sha256": "258f0ca5f0ade3a70cc4dcf55a09a6ca07c5e5f36cd2ddc6ad5222191ca01bb0"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -629,13 +629,13 @@
     },
     {
       "path": "mcp/library.mjs",
-      "bytes": 3683,
-      "sha256": "8fdce5d7af8aa953345f6bb6f3db611b9634383853d515f3974f5e22424a2660"
+      "bytes": 3908,
+      "sha256": "88f876f6c8a0570174403cf7e7ee09a8fcae49a7d50fe2f89cc3d7c40b90b106"
     },
     {
       "path": "mcp/server.mjs",
-      "bytes": 3056,
-      "sha256": "5fb7a0e6b5f43fb1a97129f870c8ae267a1e85935caa4ffbabebc531c0fcd637"
+      "bytes": 3200,
+      "sha256": "ab2fd626dc9aa194f0145484fee55b4a504baf9176886e72ca6257f54bb92da8"
     },
     {
       "path": "microsoft-fluent/SKILL.md",
@@ -2599,8 +2599,8 @@
     },
     {
       "path": "tests/server.test.mjs",
-      "bytes": 8493,
-      "sha256": "9ef19d5e2e3298bb2cc285c224cbd14b9e673b22445ca50ec47d373896731215"
+      "bytes": 10041,
+      "sha256": "0743f19c5d6c61eac0f223586f60773c296741b049349ee4288c3673222ac58a"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",

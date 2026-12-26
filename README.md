@@ -104,9 +104,11 @@ For clients using `mcpServers`, merge this entry with your existing configuratio
 
 | Tool | When to use it |
 | --- | --- |
-| `get_ui_brief` | Start with the final `surface`. Add `inputs`, `style` and `art` independently. Omit `style` to keep the existing theme. |
+| `get_ui_brief` | Start with the final `surface`. Add `inputs`, `style` and `art` independently. Omit `style` to keep the existing theme. Set `review` to `true` for the eight-step UI/UX audit. |
 | `list_ui_skills` | Discover surface, input, skill, artwork and guide IDs. |
 | `read_ui_guide` | Read a full skill by `skill` ID, or supply a `guide` such as `surfaces` for `vibe-ui-ux`. The same documents are available as MCP resources. |
+
+For an audit of a game inventory, use `get_ui_brief` with `{"surface":"game-inventory","inputs":["keyboard","pointer"],"review":true}`. The response includes the host checks and the shared standard. For multiple surfaces, include the standard once. To read it separately, use `read_ui_guide` with `{"skill":"vibe-ui-ux","guide":"audit"}`. If an older server lacks the guide, use the plugin’s local copy.
 
 ## Choose the surface before the style
 

@@ -19,9 +19,10 @@ server.registerTool('list_ui_skills', {
 }, () => text(catalog()))
 
 server.registerTool('get_ui_brief', {
-  description: 'Start UI design or review here. Combine layout, input checks, visual style and optional artwork. Game surfaces include gameplay checks for any skin. Pick game-terminal for in-game machines, even in HTML demos.',
+  description: 'Start UI design or review here. Set review to true for the eight-step UI/UX audit. Combine layout, input checks, visual style and optional artwork. Pick game-terminal for in-game machines, even in HTML demos.',
   inputSchema: {
     surface: z.enum(surfaces).describe('Where the action happens. Use game for unspecified game screens or unknown if the host is unclear.'),
+    review: z.boolean().optional().describe('Include the shared UI/UX audit for reviews, cleanup or acceptance. Request once across surfaces.'),
     style: z.enum(skills).optional().describe('Requested style ID. Omit to keep existing visuals.'),
     art: z.enum(artStyles).optional().describe('Optional illustration layer, independent of the interface style. Omit when no artwork is requested.'),
     inputs: z.array(z.enum(inputs)).max(inputs.length).optional().describe('Supported input methods to verify, e.g. keyboard and pointer.')

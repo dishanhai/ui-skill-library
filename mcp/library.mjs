@@ -31,6 +31,8 @@ function readSections(path) {
 }
 const { intro, sections } = readSections('vibe-ui-ux/references/surfaces.md')
 const { sections: playbook } = readSections('game-terminal-ui/references/playbook.md')
+const audit = documents.get('vibe-ui-ux/references/audit.md')
+if (!audit?.trim()) throw new Error('Missing UI/UX audit in the library catalog')
 const surfaceSection = id => '## ' + id + '\n\n' + sections.get(id)
 export const surfaces = [...sections.keys()].filter(id => !id.startsWith('input-'))
 export const inputs = [...sections.keys()].filter(id => id.startsWith('input-')).map(id => id.slice(6))
@@ -57,7 +59,7 @@ export function catalog() {
   ].join('\n')
 }
 
-export function brief({ surface, style = 'vibe-ui-ux', art, inputs = [] }) {
+export function brief({ surface, style = 'vibe-ui-ux', art, inputs = [], review = false }) {
   const result = [intro, 'Selected surface · ' + surface]
   if (surface.startsWith('game-')) result.push(surfaceSection('game'))
   result.push(surfaceSection(surface))
@@ -76,5 +78,6 @@ export function brief({ surface, style = 'vibe-ui-ux', art, inputs = [] }) {
       'Use read_ui_guide with skill "' + art + '" for the relevant techniques.'
     )
   }
-  return result.join('\n\n') + ' Preserve the target interaction and verify it with the requested inputs. State what was simulated.'
+  const guidance = result.join('\n\n') + ' Preserve the target interaction and verify it with the requested inputs. State what was simulated.'
+  return review ? guidance + '\n\n' + audit : guidance
 }
