@@ -17,7 +17,8 @@
     "game-terminal-ui",
     "logo-design",
     "hand-drawn",
-    "oil-painting"
+    "oil-painting",
+    "rog-ui"
   ],
   "files": [
     {
@@ -2331,6 +2332,41 @@
       "sha256": "48004281aa368de25510d0f7afa3eb015619d6eac0b38b5f59fc340dc2fedbd5"
     },
     {
+      "path": "plugins/ui-skill-library/skills/rog-ui/SKILL.md",
+      "bytes": 2939,
+      "sha256": "6d4590eb0feb9930ffb6233783bb4a8e1c5089af9c79fd2a1a86891adb47f69e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/rog-ui/agents/openai.yaml",
+      "bytes": 323,
+      "sha256": "6908d18aef8c87d013b0a538b85b0753435124673f6ee611dce7b1eca1ca87d5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/rog-ui/assets/console.html",
+      "bytes": 34959,
+      "sha256": "a50e9abc9770f0c18651762ef2c836fa6cb5de3fd40481b95d2d8e4e769805c5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/rog-ui/assets/handheld.html",
+      "bytes": 15271,
+      "sha256": "3ab3db60781f6526c4114809bdc8dbc7105447cbe748b5fccd3cb5f55ec81aad"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/rog-ui/references/controls.md",
+      "bytes": 3802,
+      "sha256": "d7f38454c636bbf0cb9cd4121ef1faf5e0cc527236bb1d528befbd7182344e43"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/rog-ui/references/showcase.md",
+      "bytes": 3433,
+      "sha256": "963bb7cec1a7fb470fecdc10dacfe5aa54e513a838d3876595564cf2365f2716"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/rog-ui/references/sources.md",
+      "bytes": 3585,
+      "sha256": "4f6605397563434176f97e1acdd9418c419b35e1313c40bda711669cfdfe4d65"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/SKILL.md",
       "bytes": 8354,
       "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"
@@ -2347,8 +2383,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 6557,
-      "sha256": "384f44708f8e4d88b7fb4c50feb4d08d57de03a32539e5f33d9d929cdc74b173"
+      "bytes": 6681,
+      "sha256": "4ac4301f7f56d6ef3e18456af5c38a9b47d4aa5cf79a0c3378dbfb056d33a2d6"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2409,6 +2445,41 @@
       "path": "plugins/ui-skill-library/skills/vibe-ui-ux/scripts/inspect-ui.js",
       "bytes": 4022,
       "sha256": "b490125b34bc16fffce1aa5f0280a578f23689c61a2649cadfc56a32eb587ea6"
+    },
+    {
+      "path": "rog-ui/SKILL.md",
+      "bytes": 2939,
+      "sha256": "6d4590eb0feb9930ffb6233783bb4a8e1c5089af9c79fd2a1a86891adb47f69e"
+    },
+    {
+      "path": "rog-ui/agents/openai.yaml",
+      "bytes": 306,
+      "sha256": "ae026d3f6ec546288f44d4879b049af344a64ce1be4dc49f25783768b5089e41"
+    },
+    {
+      "path": "rog-ui/assets/console.html",
+      "bytes": 34959,
+      "sha256": "a50e9abc9770f0c18651762ef2c836fa6cb5de3fd40481b95d2d8e4e769805c5"
+    },
+    {
+      "path": "rog-ui/assets/handheld.html",
+      "bytes": 15271,
+      "sha256": "3ab3db60781f6526c4114809bdc8dbc7105447cbe748b5fccd3cb5f55ec81aad"
+    },
+    {
+      "path": "rog-ui/references/controls.md",
+      "bytes": 3802,
+      "sha256": "d7f38454c636bbf0cb9cd4121ef1faf5e0cc527236bb1d528befbd7182344e43"
+    },
+    {
+      "path": "rog-ui/references/showcase.md",
+      "bytes": 3433,
+      "sha256": "963bb7cec1a7fb470fecdc10dacfe5aa54e513a838d3876595564cf2365f2716"
+    },
+    {
+      "path": "rog-ui/references/sources.md",
+      "bytes": 3585,
+      "sha256": "4f6605397563434176f97e1acdd9418c419b35e1313c40bda711669cfdfe4d65"
     },
     {
       "path": "scripts/build-library-plugin.mjs",

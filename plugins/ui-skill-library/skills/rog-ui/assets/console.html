@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>性能控制 · AERIS 14 / R</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0c10;
+    --panel: #16181e;
+    --line: #353840;
+    --ink: #f8f8fa;
+    --muted: #adb1bb;
+    --hot: #ff4051;
+    --cold: #5ee0ff;
+    --gutter: clamp(18px, 5vw, 80px);
+    --mono: Consolas, "Cascadia Mono", monospace;
+    font: 100%/1.5 "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body, h1, h2, p, figure, fieldset, legend { margin: 0; padding: 0; border: 0 }
+  a { text-decoration: none; color: inherit }
+  button, input { font: inherit }
+  a, button, .mode, .feature, .simulate { touch-action: manipulation; cursor: pointer }
+  :focus-visible { outline: 3px solid var(--cold); outline-offset: 4px }
+  svg { vertical-align: middle }
+  h1:focus { outline: 0 }
+  .defs { position: absolute; width: 0; height: 0 }
+  .shell { width: min(calc(100% - var(--gutter) * 2), 1240px); margin-inline: auto }
+  header { border-bottom: 1px solid #303139; background: #08090c }
+  header .shell { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(1.6rem, 5vw, 5rem) }
+  .brand { display: flex; align-items: center; gap: .65rem; font: italic 900 1.32rem/1 "Arial Black",Arial,sans-serif; letter-spacing: .12em }
+  .brand svg { width: 2.6rem; color: var(--hot) }
+  nav { display: flex; gap: 2.45rem }
+  nav a { display: grid; place-items: center; min-height: 4.25rem; padding-inline: 3px; position: relative; font-size: .92rem; font-weight: 600; color: var(--muted) }
+  nav a[aria-current] { color: var(--ink) }
+  nav a[aria-current]::after { content: ""; background: var(--hot); width: 100%; height: 3px; position: absolute; bottom: -1px; transform: skewX(-30deg) }
+  nav a:focus-visible { outline-offset: -2px }
+  .offline { display: flex; align-items: center; gap: .53rem; margin-left: auto; color: var(--muted); font-size: .82rem }
+  .offline::before { content: ""; width: 7px; height: 7px; background: var(--cold); box-shadow: 0 0 11px #50d4ff88; transform: skew(-18deg) }
+  main > section { scroll-margin-top: 12rem }
+  .work { padding-bottom: 2rem }
+  .work > .shell { container-type: inline-size }
+  .stage { isolation: isolate; position: relative; display: grid; align-items: center; background: radial-gradient(ellipse 44% 120% at 69% 32%,#30242a99,transparent),linear-gradient(120deg,#16181e,#0b0c10 59%) }
+  .stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(#fbc7d035 1px, transparent 1.1px) 0 0/9px 9px; mask-image: linear-gradient(120deg,transparent 25%,#0008 56%,transparent 85%) }
+  .stage::after { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(124deg,transparent 48%,#fff2 48.1%,transparent 48.2% 54%,#ff2c4520 54%,#ff203211 66%,transparent 66.1% 71%,#ff435426 71% 72%,transparent 72.1% 78%,#fff2 78.1%,transparent 78.2%); mask-image: linear-gradient(#0004,#000 45%,transparent) }
+  .mast { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-width: 0; min-height: clamp(250px,22vw,337px); padding-block: 1.8rem }
+  .kicker { color: var(--muted); font-size: .79rem; font-weight: 600; letter-spacing: .18em; display: flex; gap: .8rem; align-items: center }
+  .kicker::before { content: ""; width: 23px; height: 12px; transform: skew(-26deg); background: repeating-linear-gradient(90deg,var(--hot) 0 5px, transparent 5px 9px) }
+  .model { width: max-content; max-width: 100%; margin: .17em 0 .27em; font: italic 900 clamp(2.6rem,6.1vw,5.65rem)/1 "Arial Black", Arial,sans-serif; letter-spacing: -.065em }
+  .model em { color: var(--hot); font-style: inherit; white-space: nowrap }
+  .system { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; align-items: center; color: #c9cbd1; font-size: .9rem }
+  .system svg { width: 1.2rem; height: 1.2rem; margin-right: .45rem; vertical-align: -.23em }
+  .system strong { margin-left: .32rem; color: var(--ink) }
+  .device { position: absolute; pointer-events: none; height: 99%; width: 53%; right: 3%; top: 1.5% }
+  .monitor { position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); background: linear-gradient(110deg,#1d2027,#14161b 90%); padding-block: clamp(1rem,2vw,1.75rem); border: 1px solid var(--line) }
+  .reading { display: flex; gap: clamp(.65rem,1.5vw,1.4rem); align-items: center; justify-content: center; padding-inline: .55rem }
+  .reading + .reading { border-left: 1px solid var(--line) }
+  .dial { position: relative; width: clamp(68px,7.1vw,102px); flex: none; aspect-ratio: 1 }
+  .dial svg { width: 100%; height: 100%; overflow: visible }
+  .dial .track,.dial .active { fill: none; stroke-width: 6 }
+  .dial .active { stroke: currentColor; transition: stroke-dashoffset .35s ease }
+  .dial .track { stroke: #393d46 }
+  .dial .symbol { position: absolute; inset: 31%; width: 38%; height: 38%; color: currentColor }
+  .dial::after { content: ""; position: absolute; left: 41%; right: 41%; bottom: 9%; height: 6%; background: repeating-linear-gradient(90deg,currentColor 0 15%,transparent 15% 30%); transform: skew(-24deg); opacity: .82 }
+  .readout { display: grid; gap: .22rem; font-variant-numeric: tabular-nums }
+  .readout .name { color: #e3e5ea; font-size: .87rem; font-weight: 600; letter-spacing: .03em }
+  .readout strong { display: flex; gap: .3rem; align-items: baseline; font: 700 clamp(1.5rem,2.45vw,2.55rem)/1.14 Arial,sans-serif; letter-spacing: -.035em }
+  .readout small { color: #d3d5da; font: 600 .82rem/1 var(--mono); letter-spacing: 0 }
+  .readout .sub { font: .81rem/1.35 var(--mono); color: var(--muted) }
+  .modes { margin-top: clamp(1.25rem,2vw,2rem); min-inline-size: 0 }
+  .modes legend { font-size: 1.16rem; font-weight: 700; margin-bottom: .9rem; letter-spacing: .04em }
+  .choices { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem }
+  .mode { position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 0 1.05rem; align-items: center; padding: 1.05rem clamp(1rem,1.8vw,1.65rem); min-width: 0; scroll-margin-block: .5rem; background: #15171c; border: 1px solid var(--line); transition: background-color .16s, border-color .16s }
+  .mode svg { width: 1.85rem; height: 1.85rem; color: #c4c8d1; grid-row: 1/3 }
+  .mode b { font-size: 1.02rem; font-weight: 650 }
+  .mode .detail { color: var(--muted); font-size: .82rem; margin-top: .2rem }
+  .mode input { margin: 0; grid-column: 3; grid-row: 1/3; appearance: none; border: 1.5px solid #828692; border-radius: 50%; width: 1.1rem; height: 1.1rem; cursor: inherit }
+  .mode input:checked { border-color: var(--hot); background: radial-gradient(var(--hot) 0 42%,transparent 45%) }
+  .mode:has(:checked) { border-color: var(--hot); background: linear-gradient(105deg,#3d151e,#21151b 92%) }
+  .mode:has(:checked) svg { color: var(--hot) }
+  .mode:has(:checked)::before { content: ""; position: absolute; top: -1px; left:-1px; width: .84rem; height: .84rem; background: linear-gradient(135deg,var(--hot) 50%,transparent 52%) }
+  .mode:has(:focus-visible), .feature:has(:focus-visible) { outline: 3px solid var(--cold); outline-offset: 3px }
+  :is(.mode,.feature) input:focus-visible { outline: none }
+  .modes:disabled .mode, .simulate:has(:disabled) { cursor: wait }
+  .command { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1rem; padding-top: 1.35rem; margin-top: 1.35rem; border-top: 1px solid #282b32 }
+  #feedback { flex: 1 1 12rem; font-size: .9rem; color: #ced0d7 }
+  #feedback[data-level="error"] { color: #ff9ba3 }
+  #feedback[data-level="new"] { color: var(--cold) }
+  .simulate { display: flex; gap: .57rem; align-items: center; min-height: 44px; font-size: .83rem; color: #bbbfca; margin-right: .75rem }
+  .simulate input { width: 1rem; height: 1rem; margin: 0; accent-color: #d4001a }
+  .actions { display: flex; gap: .7rem }
+  .action { position: relative; display: inline-flex; gap: 1rem; flex-shrink: 0; align-items: center; justify-content: center; min-height: 46px; padding: .65rem 1.4rem; color: #fff; background: transparent; border: 1px solid #5e626d; font-weight: 600; font-size: .9rem; isolation: isolate; transition: background-color .16s }
+  .primary { border: none; min-width: 9.75rem }
+  .primary::before { content: ""; z-index: -1; position: absolute; inset: 0; background: linear-gradient(110deg,#ed1631,#cc0016); clip-path: polygon(0 0,100% 0,100% 100%,12px 100%,0 calc(100% - 12px)); transition: filter .14s }
+  .primary svg { width: 1.1rem; height: 1.1rem }
+  .action:is(:disabled,[aria-disabled="true"]) { color: #acafb9; cursor: default; border-color: #454850 }
+  .primary[aria-disabled="true"]::before { background: #343740 }
+  .primary[aria-busy="true"] { color: white; cursor: wait }
+  .primary[aria-busy="true"]::before { background: #822334 }
+  /* The product view shares only the drawing and device identity. */
+  .poster { min-height: calc(100svh - 4.3rem); position: relative; isolation: isolate; display: flex; flex-direction: column; background: radial-gradient(ellipse 60% 74% at 83% 38%,#5d1726,transparent),linear-gradient(125deg,#090a0e 31%,#260e18 67%,#08090b) }
+  .poster::before { content:""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(127deg,transparent 44%,#bb2238 44.07%,transparent 44.15% 50%,#d10d2f55 50.1%,#fb2245ab 51%,#80052011 68%,transparent 68.1% 72%,#ff174255 72%,#ff3b5822 74%,transparent 74.1%); mask-image: linear-gradient(#0002,#000,transparent) }
+  .splash { display: grid; align-items: center; position: relative; grid-template-columns: 40% 60%; flex: 1; padding-block: 2.8rem }
+  .pitch { z-index: 1 }
+  .pitch h1 { font-size: clamp(2.65rem,5.9vw,5.45rem); line-height: 1.05; letter-spacing: -.07em; font-weight: 900; margin: .33em 0 .45em }
+  .pitch h1 strong { color: var(--hot) }
+  .pitch p { margin-bottom: 2rem; max-width: 23em; color: #d3d5dd; line-height: 1.9; text-wrap: pretty }
+  .gallery { position: relative; aspect-ratio: 1.42; overflow: hidden; mask-image: linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent); mask-composite: intersect }
+  .gallery svg { position: absolute; inset: 4%; width: 92%; height: 92%; transform-origin: 50% 50%; transition: transform .62s cubic-bezier(.2,.75,.22,1) }
+  .gallery[data-view="display"] svg { transform: translate(-6%,12%) scale(1.46) }
+  .gallery[data-view="cooling"] svg { transform: translate(-30%,-34%) scale(2.3) }
+  .features { background: #101117de; border-top: 1px solid var(--line) }
+  .features .shell { display: grid; grid-template-columns: repeat(3,1fr); padding-block: 1.75rem; gap: 1rem }
+  .feature { position: relative; padding: .35rem .9rem; display: grid; gap: .35rem; border-left: 2px solid #444650; color: var(--muted); transition: color .14s, border-color .14s }
+  .feature input { position: absolute; width: 1px; height: 1px; top: 50%; left: 0; margin: 0; opacity: 0 }
+  .feature b { font-size: 1.2rem; font-variant-numeric: tabular-nums }
+  .feature span { font-size: .88rem }
+  .feature:has(:checked) { color: var(--ink); border-color: var(--hot) }
+  .feature:has(:checked) span { color: #ff7a87 }
+  .feature:has(:checked) span::before { content: ""; display: inline-block; width: .45em; height: .45em; margin: 0 .55em .09em 0; transform: skew(-25deg); background: currentColor }
+  @starting-style { .poster .gallery svg { transform: translate(4%, -2%) } }
+  @media (hover:hover) {
+    nav a:hover { color: #ff6775 }
+    .mode:hover:not(:has(:checked,:disabled)) { background: #22252c; border-color: #878a96 }
+    .feature:hover, .simulate:hover { color: white }
+    .action:hover:not(:disabled,.primary) { background: #30333a }
+    .primary:hover:not([aria-disabled="true"])::before { filter: brightness(.84) }
+  }
+  :is(.action:not(:disabled,[aria-disabled="true"]),.feature,.mode:not(:has(:disabled)),nav a):active { filter: brightness(1.38) }
+  @media (max-width: 1060px) {
+    :root { --gutter: 4vw }
+    .reading { gap: .74rem }
+    .mode { column-gap: .8rem }
+    .mode svg { width: 1.55rem }
+    .device { right: 0 }
+  }
+  @media (max-width: 850px) {
+    .monitor { grid-template-columns: 1fr 1fr; padding-block: .3rem }
+    .reading { justify-content: start; gap: 1.1rem; padding: 1rem 2rem }
+    .reading:nth-child(odd) { border-left: 0 }
+    .reading:nth-child(n+3) { border-top: 1px solid var(--line) }
+    .choices { gap: .65rem }
+    .mode { padding: .85rem; gap: .4rem }
+    .mode svg { grid-row: 1 }
+    .mode input { grid-row: 1 }
+    .mode .detail { grid-column: 1/-1; margin-top: 0 }
+    .command { display: grid; grid-template-columns: 1fr auto; gap: .6rem }
+    #feedback { grid-column: 1/-1 }
+    .splash { padding-block: 2rem; grid-template-columns: 44% 56% }
+    .features .shell { gap: .45rem }
+    .feature { padding-inline: .6rem }
+    .feature b { font-size: 1.05rem }
+  }
+  @media (max-width: 640px) {
+    :root { --gutter: 5vw }
+    header .shell { padding-top: .95rem; gap: .35rem 1rem }
+    nav { width: 100%; order: 3; gap: 0 }
+    nav a { flex: 1; min-height: 3.2rem }
+    .brand { font-size: 1.15rem }
+    .brand svg { width: 2.18rem }
+    .mast { display: block; padding-block: 1.35rem .55rem }
+    .model { font-size: clamp(2.5rem,12vw,4rem); margin-block: .25em .32em }
+    .device { position: relative; display: block; width: 100%; height: clamp(158px,48vw,215px); margin: .5rem auto 0 }
+    .system { gap: .5rem 1rem; font-size: .8rem }
+    .reading { gap: .58rem; padding: .75rem .6rem }
+    .dial { width: clamp(42px,13vw,64px) }
+    .readout { gap: .08rem }
+    .readout .name, .readout .sub, .readout small { font-size: .75rem }
+    .readout strong { font-size: 1.27rem; gap: .14rem }
+    .choices { grid-template-columns: 1fr }
+    .mode { grid-template-columns: auto auto 1fr auto; gap: .7rem; padding: .9rem 1rem }
+    .mode .detail { grid-column: 3; justify-self: end; text-wrap: balance }
+    .mode input { grid-column: 4 }
+    .command { grid-template-columns: 1fr; margin-top: 1rem; padding-top: 1rem }
+    .actions .action { flex: 1; padding-inline: .7rem }
+    .actions .primary { flex: 1.7; min-width: 0 }
+    .splash { grid-template-columns: 100%; padding-block: 1.8rem .5rem }
+    .gallery { width: min(100%,420px); margin-inline: auto }
+    .pitch h1 { margin-block: .35em .5em; font-size: clamp(2.4rem,10vw,4.3rem) }
+    .pitch h1 br { display: none }
+    .pitch p { font-size: .92rem; margin-bottom: 1rem }
+    .features .shell { grid-template-columns: 1fr; padding-block: 1rem; gap: .4rem }
+    .feature { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; padding: .63rem .86rem; min-height: 44px }
+    .feature b { font-size: 1rem }
+  }
+  @media (max-width: 375px) {
+    .reading { gap: .4rem; padding-inline: .45rem }
+    .dial { width: 36px }
+    .readout strong { font-size: 1.12rem }
+    .mode { column-gap: .5rem; padding-inline: .65rem }
+    .feature { flex-wrap: wrap }
+  }
+  @container (max-width: 17rem) {
+    .monitor { grid-template-columns: 1fr }
+    .reading + .reading { border-left: 0; border-top: 1px solid var(--line) }
+    .actions { flex-direction: column }
+  }
+  @media (min-width: 851px) and (max-height: 820px) {
+    .work { padding-bottom: 1rem }
+    .mast { min-height: clamp(220px,33svh,265px) }
+    .monitor { padding-block: 1.15rem }
+    .modes { margin-top: 1.15rem }
+    .command { margin-top: 1rem; padding-top: 1rem }
+    .splash { padding-block: 1rem }
+    .gallery { max-height: 67svh }
+    .features .shell { padding-block: 1.25rem }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important }
+  }
+  @media (forced-colors: active) {
+    .primary { border: 1px solid ButtonText }
+    .primary::before, .offline::before, .stage::before, .stage::after, .poster::before { display: none }
+    .mode input, .feature input { appearance: auto; background: none; opacity: 1 }
+    .feature input { position: static; width: 1rem; height: 1rem }
+    .mode:has(:checked),.feature:has(:checked) { border: 2px solid Highlight }
+    :focus-visible,.mode:has(:focus-visible),.feature:has(:focus-visible) { outline-color: Highlight }
+    nav a[aria-current] { text-decoration: underline }
+    .dial .active { stroke: Highlight }
+    .dial .track { stroke: GrayText }
+    .device, .gallery svg { forced-color-adjust: none }
+  }
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 40" fill="currentColor">
+      <path d="M0 36 35 3h13L14 36ZM29 36l20-20 5 8-12 12ZM52 2l12 34H54L45 10Z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M2 12h18m-7-7 7 7-7 7"/>
+    </symbol>
+    <symbol id="quiet" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M6 11h10a4 4 0 1 0-4-4M2 16h24a3 3 0 1 0-3-3M7 21h12a4 4 0 1 1-4 4"/>
+    </symbol>
+    <symbol id="balance" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M6 4v8m0 6v10m10-24v15m0 6v3M26 4v5m0 6v13"/>
+      <circle cx="6" cy="15" r="3"/><circle cx="16" cy="22" r="3"/><circle cx="26" cy="12" r="3"/>
+    </symbol>
+    <symbol id="boost" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M4 24a13 13 0 1 1 24 0M5 20h3m1-8 2 2m5-7v3m8 10h3M18 19l7-9"/>
+      <circle cx="16" cy="21" r="3"/>
+    </symbol>
+    <symbol id="cpu" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65">
+      <path d="M6 6h20v20H6zM11 11h10v10H11zM10 2v4m6-4v4m6-4v4M10 26v4m6-4v4m6-4v4M2 10h4m-4 6h4m-4 6h4m20-12h4m-4 6h4m-4 6h4"/>
+    </symbol>
+    <symbol id="gpu" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65">
+      <path d="M2 5h3v18h24V8H5m0 16v3m5-1h12m0-14h4m-4 4h4m-4 4h4"/><circle cx="14" cy="15.5" r="4.5"/>
+    </symbol>
+    <symbol id="ram" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65">
+      <path d="M2 8h28v14H2zM7 12v6m6-6v6m6-6v6m6-6v6M5 25h6m3 0h13"/>
+    </symbol>
+    <symbol id="fan" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65">
+      <path id="blade" d="M13 14C7 5 18-1 22 5c2 4-4 4-4 9"/>
+      <use href="#blade" transform="rotate(90 16 16)"/><use href="#blade" transform="rotate(180 16 16)"/><use href="#blade" transform="rotate(270 16 16)"/>
+      <circle cx="16" cy="16" r="3.5"/>
+    </symbol>
+    <path id="gauge" d="M21 79A41 41 0 1 1 79 79" pathLength="100"/>
+    <linearGradient id="rim">
+      <stop stop-color="#d0d0d7"/><stop offset=".12" stop-color="#474652"/><stop offset=".59" stop-color="#18171f"/><stop offset=".92" stop-color="#b7b6bb"/><stop offset="1" stop-color="#46464c"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2=".89" y2=".7">
+      <stop stop-color="#484953"/><stop offset=".36" stop-color="#30313b"/><stop offset=".6" stop-color="#1e1e27"/><stop offset=".85" stop-color="#42414a"/><stop offset="1" stop-color="#191921"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#63646f"/><stop offset=".15" stop-color="#292933"/><stop offset=".55" stop-color="#1c1d25"/><stop offset="1" stop-color="#030307"/>
+    </linearGradient>
+    <linearGradient id="wall" x1=".9" y1="0" x2=".3" y2="1">
+      <stop stop-color="#15121e"/><stop offset=".32" stop-color="#251221"/><stop offset=".55" stop-color="#6c0e23"/><stop offset=".83" stop-color="#1a0817"/><stop offset="1" stop-color="#0b0b17"/>
+    </linearGradient>
+    <linearGradient id="flare" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#2f0316"/><stop offset=".32" stop-color="#c20022"/><stop offset=".62" stop-color="#ff203c"/><stop offset=".85" stop-color="#ff6842"/><stop offset="1" stop-color="#ffcf8d"/>
+    </linearGradient>
+    <linearGradient id="neon">
+      <stop stop-color="#892fff"/><stop offset=".44" stop-color="#ff0050"/><stop offset="1" stop-color="#ff5b30"/>
+    </linearGradient>
+    <radialGradient id="shade"><stop stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <pattern id="keys" width="30" height="25" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="28.5" height="23.5" rx="3" fill="#030407"/>
+      <rect x="1.5" y=".5" width="27.5" height="21" rx="3" fill="#16161d" stroke="#654554" stroke-width=".7"/>
+      <path d="M13 10h4v3h-4z" fill="#d08392"/>
+    </pattern>
+    <pattern id="holes" width="5" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#07060b"/>
+    </pattern>
+    <pattern id="streak" width="9" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <path d="M1 0v18" stroke="#ffc9b9" stroke-width="1" opacity=".33"/>
+    </pattern>
+    <clipPath id="glass"><rect x="9" y="10" width="554" height="316" rx="3"/></clipPath>
+    <!-- The same projected lid, keyboard and edge are used at both scales. -->
+    <symbol id="notebook" viewBox="0 -12 882 625">
+      <ellipse cx="459" cy="508" rx="448" ry="70" transform="rotate(-7 459 508)" fill="url(#shade)"/>
+      <g transform="matrix(1 -.14 .29 .95 153 86)">
+        <rect x="5" y="3" width="572" height="345" rx="10" fill="#080809" stroke="url(#rim)" stroke-width="2"/>
+        <rect width="572" height="345" rx="10" fill="#050509" stroke="url(#rim)" stroke-width="3"/>
+        <circle cx="286" cy="5" r="2" fill="#545363"/>
+        <g clip-path="url(#glass)">
+          <path fill="url(#wall)" d="M0 0h572v330H0z"/>
+          <path fill="#280b20" d="M0 32 404 0 0 267Z"/>
+          <path fill="url(#flare)" d="M-5 221 320-12h68L-5 282Z"/>
+          <path fill="url(#streak)" d="M0 110 303 0H0zm251 223L573 86v79L368 333Z"/>
+          <path fill="url(#flare)" d="M-9 339 459-11h68L103 339zm174 0 405-305v19L191 339Zm119 0 285-141v59L401 339Z"/>
+          <path d="M-1 306 447-24 193 193 582-13 322 195 570 71 89 348H0Z" fill="#150817"/>
+          <path d="M-1 306 447-24 193 193 582-13 322 195 570 71 89 348" fill="none" stroke="url(#flare)" stroke-width="2"/>
+          <path d="M16 293 482 58 98 318Z" fill="url(#neon)" opacity=".4"/>
+          <path d="M6 200 339-9M31 350 421 67M155 283 578 8M175 331 611 108M0 244 259 79 M432 310l161-109" stroke="#ff9797" stroke-width="1.4"/>
+          <path d="M103 324 329 158l-83 93 236-107-256 195z" fill="url(#flare)"/>
+          <path d="M0 239 210 81M7 227 230 65M342 334 570 175" stroke="#ffebc5" stroke-width="3"/>
+          <path d="M0 0h572L10 156z" fill="#ffd4e2" opacity=".045"/>
+        </g>
+        <use href="#mark" x="276" y="329" width="20" height="12" color="#a59eab"/>
+      </g>
+      <path d="m63 564 6 12 13 6 549-77 18-7 173-144 3-20-190 150z" fill="url(#edge)" stroke="#292932" stroke-width="1.5"/>
+      <path d="m633 491 186-150-4 12-176 146z" fill="#12121a"/>
+      <path d="m698 443 20-16m12-10 17-14m10-9 12-9" stroke="#000" stroke-width="5.5"/>
+      <path d="m780 375 29-25" stroke="#050408" stroke-width="9" stroke-dasharray="2 1.5"/>
+      <path d="M83 575 627 499" stroke="url(#neon)" stroke-width="3"/>
+      <g transform="matrix(1 -.14 -.72 .57 253 414)">
+        <rect width="572" height="264" rx="9" fill="url(#plate)" stroke="url(#rim)" stroke-width="2"/>
+        <path d="M13 1h546v11H13z" fill="#07080c"/>
+        <rect x="43" width="94" height="16" fill="url(#edge)" rx="3"/>
+        <rect x="431" width="94" height="16" fill="url(#edge)" rx="3"/>
+        <rect x="34" y="20" width="505" height="18" fill="url(#holes)"/>
+        <path d="M23 47h14v130H23zm512 0h14v130h-14z" fill="url(#holes)"/>
+        <rect x="45" y="49" width="480" height="126" rx="4" fill="url(#neon)"/>
+        <rect x="45" y="49" width="480" height="126" rx="4" fill="url(#keys)"/>
+        <path d="M90 88h-28m-3 25H31m89 0H92m-3 0H61" stroke="#ff345d" stroke-width="16" opacity=".28" transform="translate(30)"/>
+        <rect x="151" y="151" width="195" height="22" rx="3" fill="#15151c" stroke="#9c3652"/>
+        <rect x="206" y="185" width="157" height="69" rx="3" fill="#25262e" stroke="#0a0910" stroke-width="2"/>
+        <path d="M208 254h153" stroke="#585763" stroke-width="1.3"/>
+        <path d="M498 211h33v28h-33z" fill="#252730" stroke="#777582" stroke-width=".8"/>
+        <use href="#mark" x="500" y="216" width="28" height="18" color="#888590"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <div class="shell">
+    <div class="brand"><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#mark"/></svg>AERIS</div>
+    <nav aria-label="主导航">
+      <a href="#showcase">产品展示</a>
+      <a href="#controls" aria-current="page">性能控制</a>
+    </nav>
+    <span class="offline">离线模拟</span>
+  </div>
+</header>
+<main>
+  <section id="controls" class="work" aria-labelledby="dashboardTitle">
+    <div class="stage">
+      <div class="shell mast">
+        <div>
+          <p class="kicker">性能控制中心</p>
+          <h1 class="model" tabindex="-1" id="dashboardTitle">AERIS 14 <em>/ R</em></h1>
+          <div class="system">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 1v6m8-6v6M5 7h14v4a7 7 0 0 1-14 0zm7 11v5"/></svg>已接通电源</span>
+            <span>已应用<strong id="applied">均衡</strong></span>
+          </div>
+        </div>
+        <svg class="device" role="img" aria-label="黑色概念笔电，红色斜纹屏幕和背光键盘"><use href="#notebook"/></svg>
+      </div>
+    </div>
+    <div class="shell">
+      <div class="monitor" role="group" aria-label="模拟系统读数"></div>
+      <fieldset class="modes">
+        <legend>运行模式</legend>
+        <div class="choices">
+          <label class="mode">
+            <svg aria-hidden="true"><use href="#quiet"/></svg>
+            <b id="s">静音</b><span class="detail" id="s1">低噪运行 · 35 W</span>
+            <input type="radio" name="mode" value="quiet" aria-labelledby="s" aria-describedby="s1">
+          </label>
+          <label class="mode">
+            <svg aria-hidden="true"><use href="#balance"/></svg>
+            <b id="b">均衡</b><span class="detail" id="b1">日常使用 · 65 W</span>
+            <input type="radio" name="mode" value="balance" aria-labelledby="b" aria-describedby="b1" checked>
+          </label>
+          <label class="mode">
+            <svg aria-hidden="true"><use href="#boost"/></svg>
+            <b id="r">性能</b><span class="detail" id="r1">高负载 · 95 W</span>
+            <input type="radio" name="mode" value="boost" aria-labelledby="r" aria-describedby="r1">
+          </label>
+        </div>
+      </fieldset>
+      <div class="command">
+        <p id="feedback" role="status" aria-atomic="true"></p>
+        <label class="simulate"><input type="checkbox" id="fail">模拟下次拒绝</label>
+        <div class="actions">
+          <button class="action" type="button" id="restore">还原</button>
+          <button class="action primary" type="button" id="apply" aria-disabled="true">
+            <span>应用模式</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" class="poster" aria-labelledby="posterTitle" hidden>
+    <div class="shell splash">
+      <div class="pitch">
+        <div class="kicker">AERIS 14 / R</div>
+        <h1 tabindex="-1" id="posterTitle">薄身，<br><strong>藏锋。</strong></h1>
+        <p id="blurb" aria-live="polite"></p>
+        <a class="action primary" href="#controls">体验性能控制<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="gallery" data-view="body">
+        <svg role="img" aria-label="AERIS 14 / R 概念机外观"><use href="#notebook"/></svg>
+      </figure>
+    </div>
+    <fieldset class="features" aria-label="选择产品细节">
+      <div class="shell">
+        <label class="feature">
+          <input type="radio" name="feature" value="body" aria-labelledby="bodyLabel" checked>
+          <span id="bodyLabel">机身</span><b>1.54 kg · 16.4 mm</b>
+        </label>
+        <label class="feature">
+          <input type="radio" name="feature" value="display" aria-labelledby="displayLabel">
+          <span id="displayLabel">屏幕</span><b>14 英寸 · 240 Hz</b>
+        </label>
+        <label class="feature">
+          <input type="radio" name="feature" value="cooling" aria-labelledby="coolingLabel">
+          <span id="coolingLabel">散热</span><b>双风扇 · 四出风口</b>
+        </label>
+      </div>
+    </fieldset>
+  </section>
+</main>
+<script>
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const modes = document.querySelectorAll('input[name=mode]');
+  const features = document.querySelectorAll('input[name=feature]');
+  const profiles = {
+    quiet:   { name: '静音', cpu: 23, cpuTemp: 42, gpu: 14, gpuTemp: 40, fan: 1480, ram: 12.8 },
+    balance: { name: '均衡', cpu: 46, cpuTemp: 59, gpu: 62, gpuTemp: 64, fan: 2860, ram: 12.8 },
+    boost:   { name: '性能', cpu: 72, cpuTemp: 76, gpu: 87, gpuTemp: 79, fan: 4280, ram: 12.8 }
+  };
+  const meters = [
+    ['cpu', 'CPU', '%', 100, '#b99aff', d => d.cpuTemp + ' °C'],
+    ['gpu', 'GPU', '%', 100, '#59d8f0', d => d.gpuTemp + ' °C'],
+    ['fan', '风扇', 'RPM', 5200, '#ff9871', () => '上限 5200'],
+    ['ram', '内存', 'GB', 32, '#f7cc70', () => '共 32 GB']
+  ];
+  const facts = {
+    body: '从书桌到赛场，轻装出发。16.4 毫米的金属机身里，藏着三档可切换的性能模式。',
+    display: '14 英寸高刷屏，每秒刷新 240 次。高速过弯时，也能看清弯心的每一条标线。',
+    cooling: '双风扇分别照顾处理器与显卡。两侧与机身后方共四个出风口，将热量带离键盘。'
+  };
+  // Illustrative snapshots only. Draft changes never change the readings.
+  const instruments = meters.map(([id, name, unit, max, color, detail]) => {
+    const item = document.createElement('div');
+    item.className = 'reading';
+    item.innerHTML = `
+      <div class="dial" style="color:${color}" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <use href="#gauge" class="track"/>
+          <use href="#gauge" class="active" stroke-dasharray="100"/>
+        </svg>
+        <svg class="symbol"><use href="#${id}"/></svg>
+      </div>
+      <div class="readout">
+        <span class="name">${name}</span>
+        <strong><span></span><small>${unit}</small></strong>
+        <span class="sub"></span>
+      </div>`;
+    $('.monitor').append(item);
+    return profile => {
+      item.querySelector('.active').style.strokeDashoffset = 100 - profile[id] / max * 100;
+      item.querySelector('strong span').textContent = profile[id];
+      item.querySelector('.sub').textContent = detail(profile);
+    };
+  });
+  let applied = 'balance';
+  let draft = applied;
+  let pending = null;
+  let rejected = false;
+  const submit = $('#apply');
+  const restore = $('#restore');
+  const fail = $('#fail');
+
+  function render() {
+    const dirty = draft !== applied;
+    const selected = profiles[draft].name;
+    const confirmed = profiles[applied];
+    $('#applied').textContent = confirmed.name;
+    for (const update of instruments) update(confirmed);
+    for (const mode of modes) mode.checked = mode.value === draft;
+    $('.modes').disabled = fail.disabled = !!pending;
+    restore.disabled = !dirty || !!pending;
+    submit.setAttribute('aria-disabled', String(!dirty || !!pending));
+    submit.setAttribute('aria-busy', String(!!pending));
+    submit.querySelector('span').textContent = pending ? '正在应用' : rejected ? '重试' : '应用模式';
+    const feedback = $('#feedback');
+    feedback.dataset.level = rejected ? 'error' : dirty ? 'new' : 'applied';
+    if (pending) feedback.textContent = '正在应用' + selected + '模式，等候模拟设备响应。';
+    else if (rejected) feedback.textContent = '设备忙，已拒绝切换。保留' + selected + '草稿，可重试。';
+    else if (dirty) feedback.textContent = '待应用 · ' + selected + '，当前仍为' + confirmed.name + '模式。';
+    else feedback.textContent = '已应用' + confirmed.name + '模式。选择其他模式后可应用。';
+  }
+  for (const mode of modes) mode.addEventListener('change', () => {
+    if (pending) return;
+    draft = mode.value;
+    rejected = false;
+    render();
+  });
+
+  function resetDraft() {
+    if (pending || draft === applied) return;
+    draft = applied;
+    rejected = false;
+    render();
+    const selected = $('input[name=mode]:checked');
+    selected.focus({preventScroll:true});
+    selected.closest('.mode').scrollIntoView({block:'nearest'});
+  }
+  restore.addEventListener('click', resetDraft);
+  $('#controls').addEventListener('keydown', event => {
+    if (event.key === 'Escape') resetDraft();
+  });
+
+  // A local simulated device returns exactly one final reply per operation.
+  function simulate(request, refuse) {
+    return new Promise(resolve => setTimeout(() => resolve({ request, ok: !refuse }), 950));
+  }
+  submit.addEventListener('keydown', event => {
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+  });
+  submit.addEventListener('click', async () => {
+    if (pending || draft === applied) return;
+    pending = { mode: draft };
+    const refuse = fail.checked;
+    fail.checked = false;
+    render();
+    const reply = await simulate(pending, refuse);
+    if (reply.request !== pending) return;
+    if (reply.ok) applied = pending.mode;
+    rejected = !reply.ok;
+    pending = null;
+    render();
+  });
+
+  function inspectFeature() {
+    const view = $('input[name=feature]:checked').value;
+    $('.gallery').dataset.view = view;
+    $('#blurb').textContent = facts[view];
+  }
+  for (const feature of features) feature.addEventListener('change', inspectFeature);
+
+  function showView(moveFocus) {
+    const page = location.hash === '#showcase' ? 'showcase' : 'controls';
+    const view = $('#' + page);
+    for (const link of document.querySelectorAll('nav a')) {
+      if (link.hash === '#' + page) {
+        link.setAttribute('aria-current','page');
+        document.title = link.textContent + ' · AERIS 14 / R';
+      } else link.removeAttribute('aria-current');
+    }
+    view.hidden = false;
+    if (moveFocus) view.querySelector('h1').focus({preventScroll:true});
+    for (const section of document.querySelectorAll('main > section')) section.hidden = section !== view;
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', () => showView(true));
+  showView(false);
+  inspectFeature();
+  render();
+</script>
+</body>
+</html>
