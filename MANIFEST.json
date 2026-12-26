@@ -26,9 +26,14 @@
       "sha256": "ba79bbc25fa8951489e77f28f1561c2e9388115cb33f1c606424f8e08169f96b"
     },
     {
+      "path": "Install-Codex.cmd",
+      "bytes": 1852,
+      "sha256": "d2b0b5b612aa028c0676b496f9276add8119521eced0b540c1ed2edd861ed2ca"
+    },
+    {
       "path": "README.md",
-      "bytes": 5449,
-      "sha256": "a58c22adfa41c34a9847b05d3ba0222f9c05f88f9313f0958263017733418cd5"
+      "bytes": 11196,
+      "sha256": "b3ae05b37454bfbbac7db661c37690766ef78c45959804cc57e6e3c3f848fe47"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -669,6 +674,16 @@
       "path": "star-lifter-ui/references/scenes.md",
       "bytes": 7799,
       "sha256": "91a7dec7f9eda8cfe03c02dc07e8c2a4a19b6e1667a75571eab8abdaac94385e"
+    },
+    {
+      "path": "tests/design-briefs.md",
+      "bytes": 2490,
+      "sha256": "00a738aa34914bf69eb57081f754656f2b23fbcf3c5f7079d9b9467dcb649ce3"
+    },
+    {
+      "path": "tests/install.test.mjs",
+      "bytes": 1541,
+      "sha256": "e0c97fbd12e6ab095a08b57d7fa484953979b46cd5b34249693e94824eee03fd"
     },
     {
       "path": "tests/server.test.mjs",

@@ -1,12 +1,82 @@
 # UI Skill Library
 
-Eight portable Codex skills with English instructions, reference guides and offline examples for UI design, implementation and review.
+Eight portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
+
+## Quick start with MCP
+
+**[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=ui-skill-library&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22--yes%22%2C%22--ignore-scripts%22%2C%22--prefer-offline%22%2C%22--package%3Dhttps%3A%2F%2Fcodeload.github.com%2Fdishanhai%2Fui-skill-library%2Ftar.gz%2F1955f4d20c95e1d925e894b1c021f974d1d3e775%22%2C%22ui-skill-library-mcp%22%5D%7D)** · **[Install in Cursor](https://cursor.com/en/install-mcp?name=ui-skill-library&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCItLXByZWZlci1vZmZsaW5lIiwiLS1wYWNrYWdlPWh0dHBzOi8vY29kZWxvYWQuZ2l0aHViLmNvbS9kaXNoYW5oYWkvdWktc2tpbGwtbGlicmFyeS90YXIuZ3ovMTk1NWY0ZDIwYzk1ZTFkOTI1ZTg5NGIxYzAyMWY5NzRkMWQzZTc3NSIsInVpLXNraWxsLWxpYnJhcnktbWNwIl19)** · **[Download Windows setup for Codex](https://github.com/dishanhai/ui-skill-library/raw/refs/heads/main/Install-Codex.cmd)**
+
+Requires Node.js 22.12+ with npm. Review the command before confirming. These options start a local stdio server from [the pinned 1.1.0 source](https://github.com/dishanhai/ui-skill-library/commit/1955f4d20c95e1d925e894b1c021f974d1d3e775). First use downloads the GitHub archive and dependencies to the npm cache. The server itself reads only bundled Markdown, needs no key and opens no network listener. It does not install skill folders or run the example scripts.
+
+**Codex on Windows.** With the Codex CLI on PATH, review [Install-Codex.cmd](Install-Codex.cmd), then double-click the downloaded file and confirm. It checks the package before registering it and leaves an existing entry alone.
+
+**Codex CLI on any platform.** Check for an existing name with `codex mcp list`. Run the first line once to download and check the package, then register it. If the name is already in use, review the existing entry before replacing it.
+
+```sh
+npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/1955f4d20c95e1d925e894b1c021f974d1d3e775 ui-skill-library-mcp --check
+codex mcp add ui-skill-library -- npx --yes --ignore-scripts --prefer-offline --package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/1955f4d20c95e1d925e894b1c021f974d1d3e775 ui-skill-library-mcp
+codex mcp get ui-skill-library
+```
+
+Open a new session and ask the assistant to use `get_ui_brief`. A successful call returns guidance for the selected surface. To uninstall from Codex, run `codex mcp remove ui-skill-library`. For a local checkout without network access at startup, run `npm ci --ignore-scripts` once and configure the client to launch `node` with the absolute path to `mcp/server.mjs`.
+
+<details>
+<summary>Other stdio clients and slow connections</summary>
+
+For clients using `mcpServers`, merge this entry with your existing configuration. If the first connection times out, run the `npx` check above to populate the cache, then reconnect. npm can still contact GitHub on later launches.
+
+```json
+{
+  "mcpServers": {
+    "ui-skill-library": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--ignore-scripts",
+        "--prefer-offline",
+        "--package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/1955f4d20c95e1d925e894b1c021f974d1d3e775",
+        "ui-skill-library-mcp"
+      ]
+    }
+  }
+}
+```
+
+</details>
+
+| Tool | When to use it |
+| --- | --- |
+| `get_ui_brief` | Start with the final `surface`. Optionally specify a `style` ID and `inputs`. Omit style to keep the existing design. |
+| `list_ui_skills` | Discover surface, input, skill and guide IDs. |
+| `read_ui_guide` | Read a full skill by `skill` ID, or supply a `guide` such as `surfaces` for `vibe-ui-ux`. The same documents are available as MCP resources. |
+
+## Choose the surface before the style
+
+Try **“Use GitHub styling for a Minecraft recipe selector. Give me an interactive React preview for keyboard and mouse.”**
+
+```json
+{ "surface": "game-inventory", "style": "github-ui", "inputs": ["keyboard", "pointer"] }
+```
+
+Keep the machine's slots, quantities, focus and Esc behavior. Borrow the visual hierarchy of an Issues row. Check slot hits after GUI scaling. A browser preview can demonstrate cancellation, while only the game client can confirm real input routing.
+
+| The same style request applied to… | Choose | Preserve |
+| --- | --- | --- |
+| A game's public issue tracker | `web` | Filters, links, browser history and document reflow |
+| A playable inventory inside that page | `game-inventory` | Slot bounds, transfer rules and cancel |
+| A racing overlay | `game-hud` | Road visibility and simultaneous touch input |
+| A machine in the 3D scene | `game-world` | Projection, occlusion and interaction range |
+| An unspecified “task center” | `unknown` | Identify the target before choosing navigation |
+
+See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, terminals, desktop, mobile, embedded panels and source notes. The same decisions apply when using a skill directly. An HTML study illustrates a particular task.
+
+## Skills
 
 - [`apple-ui/`](apple-ui/SKILL.md) — standalone English rules for Apple platform design, implementation and review. Includes a [HIG reference](apple-ui/references/hig.md) and [worked examples](apple-ui/references/examples.md) for native and other hosts.
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
-- [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 37 reusable presets, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
-- [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes five reference guides, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
+- [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 38 presets including `@game`, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
+- [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes six reference guides, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
 - `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
@@ -19,6 +89,8 @@ Eight portable Codex skills with English instructions, reference guides and offl
 Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the complete folder. Play a scene, swipe across the photo, or change the toolbar material and text size in settings. The demo uses Web Audio and five local photographs. See the [interaction checks](apple-ui/references/examples.md#sonora) for keyboard, touch and reduced motion.
 
 ## Install
+
+Manual installation lets you use the skills and offline examples independently of MCP.
 
 For Apple UI, Google UI, Microsoft Fluent, GitHub UI or Vibe UI/UX, copy the corresponding `apple-ui/`, `google-ui/`, `microsoft-fluent/`, `github-ui/` or `vibe-ui-ux/` folder into `.codex/skills/`. For the GTSH router, install the other three skill folders together. A complete install has this layout.
 
@@ -51,4 +123,8 @@ Star Lifter owns machine-terminal hierarchy, 3D observation, production data, re
 
 ## Validation
 
-`MANIFEST.json` records the byte size and SHA-256 of each published file except the manifest itself. Verify against Git blobs before checkout line-ending conversion. The package excludes videos, ZIPs, fonts, and large project/build trees.
+Run `npm ci --ignore-scripts` and `npm test` in the checkout. Tests launch the server over stdio, exercise the public tools, compare resources against source documents and decode the installation links. Keep the `Target surface` section in each skill and the lowercase section IDs in the surface guide stable. The server reads them directly.
+
+For behavior checks, replay the [paired design briefs](tests/design-briefs.md) in fresh sessions. Protocol tests alone cannot establish the quality of an assistant's design.
+
+`MANIFEST.json` records the byte size and SHA-256 of each tracked file except the manifest itself. Verify against Git blobs before checkout line-ending conversion. The repository excludes videos, ZIPs, fonts, and large project/build trees.
