@@ -10,10 +10,10 @@ from guide import catalog, SETS, ROOT
 from theme import check, css, DEFAULT
 
 GROUPS={
-    '设计基础':dict(system='设计方向',material='材质与深度',visual='色彩与排版',motion='运动与过渡'),
-    'Windows 桌面':dict(windows='窗口与导航',layout='布局与缩放',command='命令与快捷键',settings='系统设置',explorer='资源管理器'),
-    '生产力场景':dict(office='Microsoft 365',teams='Teams 协作',copilot='Copilot 助手',data='监控与诊断',feedback='反馈与恢复'),
-    '实现与验收':dict(implementation='技术实现',access='无障碍',audit='界面评审',contracts='形式化约束',samples='任务示例',sources='官方资料')
+    'Design foundations':dict(system='Design principles',material='Materials and depth',visual='Color and typography',motion='Motion and transitions'),
+    'Windows desktop':dict(windows='Windows and navigation',layout='Layout and scaling',command='Commands and shortcuts',settings='Settings',explorer='File Explorer'),
+    'Productivity':dict(office='Microsoft 365',teams='Teams',copilot='Copilot',data='Monitoring and diagnostics',feedback='Feedback and recovery'),
+    'Implementation and testing':dict(implementation='Implementation',access='Accessibility',audit='UI review',contracts='Formal constraints',samples='Task examples',sources='Official references')
 }
 INLINE=re.compile(r'\[([^\]]+)\]\((https://[^\s)]+)\)|\x60([^\x60]+)\x60|\[([MWD])\]')
 esc=html.escape
@@ -21,7 +21,7 @@ esc=html.escape
 def inline(line):
     cursor=0
     out=[]
-    labels={'M':'微软资料','W':'Web 标准','D':'设计建议'}
+    labels={'M':'Microsoft guidance','W':'Web standards','D':'Design advice'}
     for match in INLINE.finditer(line):
         out.append(esc(line[cursor:match.start()]))
         if match[2]:
@@ -61,7 +61,7 @@ def body(md):
                 raise ValueError('inconsistent table columns')
             head=''.join('<th scope="col">'+inline(c.strip())+'</th>' for c in parts[0])
             values=''.join('<tr>'+''.join('<td>'+inline(c.strip())+'</td>' for c in r)+'</tr>' for r in parts[1:])
-            out.append('<div class="table" tabindex="0" role="region" aria-label="对照表"><table><thead><tr>'+head+'</tr></thead><tbody>'+values+'</tbody></table></div>')
+            out.append('<div class="table" tabindex="0" role="region" aria-label="Comparison table"><table><thead><tr>'+head+'</tr></thead><tbody>'+values+'</tbody></table></div>')
         elif re.match(r'^(- |\d+\. )',line):
             tag,pat=('ul',r'^- ') if line.startswith('- ') else ('ol',r'^\d+\. ')
             batch=[line]
@@ -94,7 +94,7 @@ def build():
                 heading,_,md=content.partition('\n')
                 heading=heading.split(' · ',1)[1]
                 code=key+'/'+ident
-                articles.append(f'<section id="{key}-{ident}" data-topic="{code}"><h2 tabindex="-1">{esc(heading)}</h2>'+body(md)+f'<button class="copy" data-copy="{code}">复制本节调用指令</button></section>')
+                articles.append(f'<section id="{key}-{ident}" data-topic="{code}"><h2 tabindex="-1">{esc(heading)}</h2>'+body(md)+f'<button class="copy" data-copy="{code}">Copy section prompt</button></section>')
             articles.append('</article>')
     if seen!=set(modules):
         raise ValueError('module index out of sync')

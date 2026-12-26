@@ -1,41 +1,41 @@
-# Implementation · 对应真实宿主
+# Implementation · Match the actual host
 
 ## winui · Windows App SDK / WinUI 3
-[M] 先核对项目 SDK、操作系统、目标框架与窗口类型。支持的版本可通过 Window.SystemBackdrop 设置 MicaBackdrop。Mica Alt 对应 MicaKind.BaseAlt。下例只展示已支持的 WinUI 3 XAML 片段，不能直接复制到 WPF 或 UWP。
+[M] First check the project SDK, operating system, target framework and window type. Supported versions can set MicaBackdrop through Window.SystemBackdrop. Mica Alt corresponds to MicaKind.BaseAlt. This XAML fragment applies only to supported WinUI 3 versions. Do not copy it directly into WPF or UWP.
 ```xml
 <Window.SystemBackdrop>
     <MicaBackdrop Kind="Base"/>
 </Window.SystemBackdrop>
 ```
-- 在有 Microsoft.UI.Xaml 命名空间的 Windows App SDK 窗口上下文中检查类型解析。旧版项目优先已有实现或实色，不能仅为换肤强制升级。使用低层 controller 路径时按官方版本要求检查 IsSupported、配置目标、窗口激活与主题、关闭时资源释放。不要同时使用两条背景路径。
-- 先检查整个视觉树的背景。保留基础层可见的标题/导航区域，主要内容用主题层填充。SystemBackdrop 不负责处理标题拖动、焦点或命中。菜单优先系统控件。应用对比度主题、透明关闭和非激活回退应有效。
-- 可用 NavigationView、Frame、CommandBar、InfoBar、ContentDialog 等真实控件。导航源单一，事件避免回环。多窗口 ContentDialog 指向正确 XamlRoot，按框架约束串行显示。ThemeResource 跟随主题，核对 HighContrast 资源。
-- 最小验证 ≔ 原项目构建 → 打开目标窗口 → 改缩放和主题 → 点击标题栏搜索并拖窗 → 禁透明 → 多窗口退出。非 Windows 环境只报告能验证的部分。
+- Check type resolution in a Windows App SDK window with the Microsoft.UI.Xaml namespace. For older projects, prefer the existing implementation or solid colors. Avoid forcing an upgrade solely for restyling. For a low-level controller, follow official version requirements for IsSupported, target configuration, window activation and theme, and resource cleanup on close. Never use both backdrop paths at once.
+- Check backgrounds throughout the visual tree first. Leave the base visible in title/navigation regions and use theme layer fills for main content. SystemBackdrop leaves title dragging, focus and hit testing to other mechanisms. Prefer system menus. Ensure contrast themes, disabled transparency and inactive-window fallbacks work.
+- Use actual controls such as NavigationView, Frame, CommandBar, InfoBar and ContentDialog where available. Keep one navigation source and avoid event loops. In multiple windows, target the correct XamlRoot for ContentDialog and show dialogs serially as required by the framework. Use ThemeResource for theme changes and verify HighContrast resources.
+- Minimum check ≔ build the existing project → open the target window → change scale and theme → click title-bar search and drag the window → disable transparency → exit multiple windows. Outside Windows, report only what you can verify.
 
 ## wpf · WPF / Win32
-- .NET 9 的 WPF 引入 Fluent 主题，核对实际目标版本和 ThemeMode 能力。支持时可在 Application 或 Window 选择 System/Light/Dark。示意为 <Application ... ThemeMode="System">。旧 WPF 保留现有 ResourceDictionary 与样式，不把 WinUI XAML 资源直接粘贴过来。
-- 动态切换用项目兼容的动态资源或主题机制。ControlTemplate 保留命名部件、焦点、验证、默认按键和 UI Automation。命令沿用 ICommand / CanExecute 与原绑定，避免点击处理器再调用一次业务。
-- Win32 需要原生 backdrop 时查目标系统支持的 DWM 属性、窗口样式和渲染路径。先检测能力与返回值，失败进入中性实色。不能用全局透明窗口换取视觉相似却丢失缩放、命中与无障碍。
-- 自定义 WindowChrome 需测窗口按钮、系统菜单、边缘缩放、最大化保留任务栏、跨 DPI、Alt+Tab 与高对比。已有原生标题可满足时不替换。
+- .NET 9 introduced a Fluent theme for WPF. Check the actual target version and ThemeMode support. Where supported, choose System/Light/Dark on Application or Window, e.g. <Application ... ThemeMode="System">. For older WPF, keep existing ResourceDictionary entries and styles. Avoid copying WinUI XAML resources directly.
+- For dynamic switching, use project-compatible dynamic resources or theming. Preserve named parts, focus, validation, default key handling and UI Automation in ControlTemplate. Reuse ICommand / CanExecute and existing bindings. Avoid calling business logic again in a click handler.
+- For a native Win32 backdrop, check the target OS's DWM attributes, window styles and rendering path. Probe capabilities and return values first. Fall back to a neutral solid color on failure. Avoid global window transparency that sacrifices scaling, hit testing or accessibility for visual similarity.
+- For custom WindowChrome, test caption buttons, system menu, edge resizing, taskbar visibility when maximized, cross-DPI movement, Alt+Tab and high contrast. Keep the native title bar when it meets requirements.
 
-## react · Fluent UI React 与通用 Web
-- 先查依赖清单、样式层级和 provider。Fluent UI React v9 常用 @fluentui/react-components 的 FluentProvider、webLightTheme、webDarkTheme、tokens、makeStyles。v8 的主题和样式 API 有区别，不自动混装两个版本。
+## react · Fluent UI React and general web apps
+- Check dependency manifests, style hierarchy and providers first. Fluent UI React v9 commonly uses FluentProvider, webLightTheme, webDarkTheme, tokens and makeStyles from @fluentui/react-components. Theme and style APIs differ in v8. Avoid automatically installing both versions together.
 ```tsx
 import { Button, FluentProvider, webDarkTheme, webLightTheme } from "@fluentui/react-components"
 function Save({ dark, busy, save }: {dark:boolean, busy:boolean, save:()=>void}) {
   return <FluentProvider theme={dark ? webDarkTheme : webLightTheme}>
     <Button appearance="primary" disabled={busy} onClick={save}>
-      {busy ? "正在保存" : "保存更改"}
+      {busy ? "Saving" : "Save changes"}
     </Button>
   </FluentProvider>
 }
 ```
-- 仅演示主题和控件连接。真实项目把 Provider 放在对应应用根，save 函数持有真实防重、错误、焦点和回执。不要为每个按钮嵌套主题。确认 Portal、菜单与 Dialog 的主题和方向一致。
-- 无组件库时用原生语义与本包 CSS 变量。使用逻辑属性、容器查询、:focus-visible、prefers-reduced-motion 和 forced-colors。避免全局样式污染。高对比下用 outline/border 表达焦点与边界。
-- 页面 Web 版只承诺 Fluent 视觉关系，CSS 背景效果不等于 Windows 系统材质。渲染用户输入用安全文本和经过处理的 Markdown，不能执行输入中的脚本。
+- This example shows only how a theme connects to a control. In production, place the Provider at the corresponding app root. Handle duplicate prevention, errors, focus and acknowledgments in the real save function. Avoid nesting a theme around each button. Confirm that Portal, menus and Dialog share theme and direction.
+- Without a component library, use native semantics and this package's CSS variables. Use logical properties, container queries, :focus-visible, prefers-reduced-motion and forced-colors. Avoid global style leakage. In high contrast, use outline/border for focus and boundaries.
+- For web pages, promise only Fluent visual relationships. CSS background effects cannot establish native Windows materials. Render user input as safe text and sanitized Markdown. Never execute scripts from input.
 
-## desktop · Electron / WebView / 自绘
-- Electron 先核对实际 Electron 版本、Windows 版本和 BackgroundMaterial 能力。宿主负责原生窗口材质，渲染层负责内容层，CSS 的背景若完全不透明会遮盖底面。实际能力不足时用实体回退。保留上下文隔离、权限、CSP 和原有进程边界。
-- 无框窗口拖区与控件交互区互斥，搜索、菜单与按钮排除拖动。保留操作系统手势与标题栏保留宽度。WebView 不默认承担顶层窗口职责。系统主题、DPI 和输入法桥接按现有宿主实现。
-- Qt、游戏 HUD、OpenGL 等自绘按语义角色映射画笔和材质。坐标变换、裁剪、输入与滚动一致。只在允许的局部区域做采样，优先缓存稳定背景。高频工作面保留实体底，不靠整屏模糊建立层次。
-- 读屏、系统材质、字体加载、帧率和键盘行为必须在对应平台验证。浏览器示例不能证明原生效果。
+## desktop · Electron / WebView / custom drawing
+- For Electron, check the actual Electron and Windows versions and BackgroundMaterial support first. The host owns native window materials. The renderer owns content layers. A fully opaque CSS background can hide the base. Use a solid fallback if capabilities fall short. Preserve context isolation, permissions, CSP and existing process boundaries.
+- Keep frameless window drag regions separate from interactive controls. Exclude search, menus and buttons from dragging. Preserve OS gestures and title-bar insets. WebView does not own top-level window duties by default. Follow existing host integration for system themes, DPI and IMEs.
+- For custom drawing in Qt, game HUDs or OpenGL, map brushes and materials by semantic role. Keep coordinate transforms, clipping, input and scrolling consistent. Sample only permitted local regions and prefer caching stable backgrounds. Use solid backgrounds for frequently updated work surfaces. Avoid using full-screen blur to create depth.
+- Verify screen readers, system materials, font loading, frame rate and keyboard behavior on their respective platforms. A browser example cannot establish native effects.

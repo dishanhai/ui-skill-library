@@ -1,34 +1,34 @@
-# Motion · 连续性、方向与性能
+# Motion · Continuity, direction and performance
 
-## flows · 为事件指定运动
-[M] Fluent 的运动强调功能、层级与连续性。时间按距离和对象大小变化。具体参数优先使用当前组件库或平台默认值。
-[D] 每条运动记录 trigger → target → property → progress source → interrupt → reduced。先定义零时长完成路径。
-|触发|表现|中断或低动态|
+## flows · Assign motion to events
+[M] Fluent motion emphasizes function, hierarchy and continuity. Timing varies with distance and object size. Prefer defaults from the current component library or platform.
+[D] Record trigger → target → property → progress source → interrupt → reduced for each motion. Define the zero-duration completion path first.
+|Trigger|Behavior|Interruption or reduced motion|
 |---|---|---|
-|悬停与按下|底色与局部描边，轻微压实|取消后恢复真实状态|
-|切换导航|强调条沿关系移动或收放|立即选中，保持焦点|
-|同级页签切换|短位移或内容淡入|直接替换，内容视口不归零|
-|进入子层级|一致的轴向过渡，返回方向对应|直接换页并恢复原锚点|
-|同一对象列表转详情|可共享缩略图或轮廓|源缺失则改局部淡入|
-|展开详情|内容出现并让位|可反向，焦点不进入折叠区|
-|菜单浮出|由锚点短移并淡入|直接显隐并正确回焦|
-|抽屉进出|从所属边缘短行程进入|关闭时语义和键盘同步|
-|拖放排序|指针跟随、合法位置和补位|取消恢复，提供无拖动替代|
-|后台长任务|阶段文字和真实进度|保留静态反馈|
-|高频读数变动|固定数字基线，只提示重要差异|不逐值跳动，不推算|
-- 同时发生多个变化时选主角，次级内容遵循读序。列表不能每行累加延迟。关键状态和键盘响应不能等动画播放完。
-- 导航跨多个页面快速点击时淘汰过期视觉回调。当前页与指示器都由最终路由驱动。退回时保留搜索词、滚动与选择。
+|Hover and press|Change the fill and local stroke, with slight compression|Restore actual state on cancellation|
+|Navigation change|Move or contract and extend the accent bar to show the relationship|Select immediately and preserve focus|
+|Peer tab switch|Short travel or content fade-in|Swap directly without resetting the content viewport|
+|Enter a child level|Use a consistent axis and reverse direction on return|Switch pages directly and restore the original anchor|
+|List to details for the same object|Share a thumbnail or outline where possible|Use a local fade-in if the source is missing|
+|Expand details|Reveal content and make room for it|Allow reversal and keep focus out of collapsed content|
+|Menu opening|Move a short distance from the anchor and fade in|Show or hide immediately and restore focus correctly|
+|Drawer entry and exit|Enter a short distance from the attached edge|Update semantics and keyboard access together on close|
+|Drag to reorder|Follow the pointer, show valid locations and shift items to fill gaps|Restore on cancellation and provide a non-drag alternative|
+|Long background task|Show stage text and real progress|Keep static feedback|
+|Rapidly changing readings|Fix numeric baselines and highlight only significant differences|Avoid bouncing on each update or extrapolating|
+- When changes coincide, choose one main subject and order secondary content by reading order. Never accumulate delays per list row. Keep key states and keyboard responses independent of animation completion.
+- Discard stale visual callbacks during rapid navigation across pages. Drive the active page and indicator from the final route. Preserve search terms, scroll position and selection on return.
 
-## timing · 节奏与可逆性
-- [D] 短状态 80–120ms，退场约 150ms，常规展开 180–240ms，页面导航约 240–300ms。只作原型起点。系统动画与现有 Fluent 组件优先，不能重复叠加自制运动。
-- 进入可用减速曲线，离开可用加速，持续改变位置用平滑加减速。线性只用于恒速过程。时间变化按行程调节，避免微小悬停用长慢动画。
-- 强调来自位移关系、选中条与局部形变。文字、表格、焦点环和数字减少弹性与缩放。透明度与进度钳制在合法区间。页面主体不反复进出、拉伸或整屏模糊。
-- 反向操作从当前可见值继续，框架能保留速度时保留。拖动阶段跟手，释放后再过渡。路径改变按新目标重定向。完成回调需检查操作身份。
-- 系统偏好减少动态、动画时长 0 或视图销毁时，立即结算目标状态、移除临时层、恢复命中与焦点。禁止仅依赖 animationend 或 transitionend 驱动业务。
+## timing · Pacing and reversibility
+- [D] Try 80–120ms for brief states, about 150ms for exits, 180–240ms for standard expansion and about 240–300ms for page navigation. These are prototype starting points only. System animations and existing Fluent components take priority. Never layer duplicate custom motion on top.
+- Decelerate on entry, accelerate on exit and ease in and out for continuous repositioning. Reserve linear timing for constant speed. Adjust duration to travel distance. Keep small hover changes brief.
+- Use relative movement, selection bars and local shape changes for emphasis. Minimize spring effects and scaling on text, tables, focus rings and numbers. Clamp opacity and progress to valid ranges. Avoid repeated entrances, exits, stretching and full-screen blur on the page body.
+- Reverse from the current visible value. Preserve velocity when the framework allows it. Follow the pointer during dragging and transition only after release. Redirect to the new target when a path changes. Check operation identity in completion callbacks.
+- If the system requests reduced motion, duration is 0 or the view is destroyed, immediately settle the target state, remove temporary layers and restore hit testing and focus. Never drive business logic solely from animationend or transitionend.
 
-## runtime · 成本与验收
-- 优先平台内置导航、重定位与淡入动画。Web 局部 opacity / transform 通常更易合成，仍需实测。只操作所需属性，禁止 transition:all 与长期全局 will-change。
-- 几何变化批量读取起止框，中间只做必要布局。必要时用 FLIP，先更新真实布局，再用视觉逆变换过渡。不要复制两个可聚焦编辑器。避免缩放字体导致模糊。
-- 高 DPI、长列表与大背景优先减滤镜面积、阴影半径和动画数量。单独统计 UI 线程、合成、GPU 和内存。60/120Hz 对应约 16.7/8.3ms 总帧间隔，非该效果独享预算。
-- 离屏、最小化或被遮挡时暂停非必要循环，恢复时按真实状态重建。保留必要的业务订阅。屏幕阅读器无需听到不断变化的动画数值。
-- 回归 ≔ 反复开关 → 中途改宽 → 切主题 → 关闭动画 → 后台恢复。记录静止、峰值、终态、再次触发。报告测试设备、窗口、样本与真实帧时间，未测不写性能结论。
+## runtime · Cost and verification
+- Prefer built-in platform animations for navigation, repositioning and fades. On the web, local opacity / transform changes are often easier to composite. Measure them anyway. Animate only necessary properties. Avoid transition:all and persistent global will-change.
+- For geometry changes, batch reads of start and end bounds and limit intermediate layout work. Use FLIP when needed. Update real layout first, then animate from an inverse visual transform. Never duplicate a focusable editor. Avoid blurring fonts through scaling.
+- At high DPI, in long lists and over large backgrounds, reduce filter area, shadow radius and animation count first. Measure UI thread, compositing, GPU and memory separately. At 60/120Hz the total frame intervals are about 16.7/8.3ms, shared by all effects.
+- Pause nonessential loops offscreen, minimized or occluded. Rebuild from actual state on return. Keep necessary business subscriptions active. Spare screen reader users continuous announcements of changing animation values.
+- Regression sequence ≔ toggle repeatedly → resize mid-transition → switch theme → disable animations → resume from background. Record rest, peak, final state and retriggering. Report test device, window, sample and measured frame times. Avoid performance conclusions without measurements.

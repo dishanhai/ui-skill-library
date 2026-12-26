@@ -1,9 +1,9 @@
 <!doctype html>
-<html class="mf" lang="zh-CN" data-theme="auto">
+<html class="mf" lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fluent 设计手册</title>
+<title>Fluent Handbook</title>
 <style>
 %%CSS%%
 *{box-sizing:border-box}html{color-scheme:light dark}html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
@@ -116,18 +116,18 @@ td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--mf-divider
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol></svg>
 <div id="frame">
 <header>
-<button aria-controls="nav" aria-expanded="false" id="toggle" aria-label="切换目录"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
-<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8 16 2l13 6v10L16 24 3 18Z" fill="#458CFF"/><path d="m3 8 13 6v16L3 24Z" fill="#1A61BF"/><path d="m16 14 13-6v16l-13 6Z" fill="#0C3A79"/><path d="M7 15 16 19l9-4v3l-9 4-9-4Z" fill="#CCEAFF"/></svg>Fluent 设计手册</a>
-<label id="field"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="q" placeholder="搜索规范、组件或关键词" aria-label="在所有章节中搜索"></label>
-<select id="theme" aria-label="界面主题"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+<button aria-controls="nav" aria-expanded="false" id="toggle" aria-label="Toggle contents"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8 16 2l13 6v10L16 24 3 18Z" fill="#458CFF"/><path d="m3 8 13 6v16L3 24Z" fill="#1A61BF"/><path d="m16 14 13-6v16l-13 6Z" fill="#0C3A79"/><path d="M7 15 16 19l9-4v3l-9 4-9-4Z" fill="#CCEAFF"/></svg>Fluent Handbook</a>
+<label id="field"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="q" placeholder="Search guides and components" aria-label="Search all sections"></label>
+<select id="theme" aria-label="Theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
 </header>
-<nav id="nav" aria-label="手册目录"><a href="#home" data-page="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>工作台</a>
+<nav id="nav" aria-label="Handbook contents"><a href="#home" data-page="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Workbench</a>
 %%NAV%%
 </nav>
 <main id="body">
-<article id="home" data-name="工作台" class="page">
+<article id="home" data-name="Workbench" class="page">
 <div class="hero">
-<div><div class="kicker">MICROSOFT FLUENT</div><h1 tabindex="-1">界面设计工作台</h1><p>%%MODULES%% 个专题 · %%SECTIONS%% 个小节 · %%SHORTCUTS%% 个任务预设</p><a class="jump" href="#system">从设计方向开始 →</a></div>
+<div><div class="kicker">MICROSOFT FLUENT</div><h1 tabindex="-1">UI design workbench</h1><p>%%MODULES%% topics · %%SECTIONS%% sections · %%SHORTCUTS%% presets</p><a class="jump" href="#system">Start with design principles →</a></div>
 <svg viewBox="0 0 352 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="a0" x1="0" y1="0" x2=".64" y2="1"><stop stop-color="#91C8FF"/><stop offset=".45" stop-color="#3D8AE6"/><stop offset="1" stop-color="#17489F"/></linearGradient>
@@ -135,30 +135,30 @@ td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--mf-divider
 <linearGradient id="a2" x1=".1" y1=".95" x2="1" y2="0"><stop stop-color="#132666"/><stop offset=".56" stop-color="#306BDA"/><stop offset="1" stop-color="#B1C3FF"/></linearGradient>
 </defs><g transform="translate(13 23)"><g transform="translate(36 107) rotate(-29)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(68 98) rotate(-24.6)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(100 89) rotate(-20.2)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a2)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(132 80) rotate(-15.799999999999999)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(164 71) rotate(-11.399999999999999)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(196 62) rotate(-7)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a2)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(228 53) rotate(-2.599999999999998)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(260 44) rotate(1.8000000000000043)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g></g></svg>
 </div>
-<div class="headrow"><h2>窗口布局</h2><a href="#layout-fit">查看计算规则</a></div>
+<div class="headrow"><h2>Window layout</h2><a href="#layout-fit">How sizing works</a></div>
 <div class="card">
-<div class="flex"><label class="title" for="width">可用宽度</label><output id="readout" for="width">1100 px</output></div>
+<div class="flex"><label class="title" for="width">Available width</label><output id="readout" for="width">1100 px</output></div>
 <input type="range" id="width" aria-describedby="summary" min="320" max="1600" value="1100" step="1">
 <div id="diagram" aria-hidden="true">
-<div id="rail"><span>导航</span><b></b></div><div id="work"><span>主工作区</span><b></b></div><div id="inspector"><span>检查器</span><b></b></div>
+<div id="rail"><span>Nav</span><b></b></div><div id="work"><span>Workspace</span><b></b></div><div id="inspector"><span>Inspector</span><b></b></div>
 </div>
 <div id="summary"></div>
 </div>
-<div class="headrow"><h2>按任务调用</h2><a href="#samples-patch">查看调用示例</a></div>
+<div class="headrow"><h2>Prompts by task</h2><a href="#samples-patch">See examples</a></div>
 <div class="card">
-<div class="flex"><label class="title" for="preset">选择规则预设</label><select id="preset">%%SETS%%</select></div>
+<div class="flex"><label class="title" for="preset">Choose a preset</label><select id="preset">%%SETS%%</select></div>
 <div id="route"></div>
-<textarea aria-label="Codex 调用指令，可编辑" rows="3" id="prompt"></textarea>
-<div class="flex"><div id="live" role="status"></div><button id="copyPrompt" class="primary">复制调用指令</button></div>
+<textarea aria-label="Editable Codex prompt" rows="3" id="prompt"></textarea>
+<div class="flex"><div id="live" role="status"></div><button id="copyPrompt" class="primary">Copy prompt</button></div>
 </div>
-<p id="landing-note">独立设计参考，非微软官方产品。窗口示意使用本套建议值，实际尺寸需按宿主测量。手册可离线阅读，打开官方资料链接时需要联网。</p>
+<p id="landing-note">Independent guide with no Microsoft affiliation. The diagram uses suggested sizes. Measure the actual host before choosing dimensions. The handbook works offline. External references require an internet connection.</p>
 </article>
-<article id="results" class="page" data-name="搜索结果" hidden><h1 tabindex="-1">搜索结果</h1><p id="total" role="status"></p><div id="hits"></div><button id="clear">清除搜索</button></article>
+<article id="results" class="page" data-name="Search results" hidden><h1 tabindex="-1">Search results</h1><p id="total" role="status"></p><div id="hits"></div><button id="clear">Clear search</button></article>
 %%ARTICLES%%
 </main>
 </div>
 <div id="toast" role="status"></div>
-<dialog id="manual" aria-labelledby="manualLabel"><h2 id="manualLabel">请选择并复制指令</h2><textarea id="fallback" rows="4" aria-label="待复制的指令" readonly></textarea><button id="close">关闭</button></dialog>
+<dialog id="manual" aria-labelledby="manualLabel"><h2 id="manualLabel">Select and copy the prompt</h2><textarea id="fallback" rows="4" aria-label="Prompt to copy" readonly></textarea><button id="close">Close</button></dialog>
 <script>
 'use strict';
 const topics=%%INDEX%%, dims=%%GEOMETRY%%;
@@ -186,9 +186,9 @@ function draw(){
    const el=$(id);el.hidden=x===0;el.style.flex=x+' 1 0px';el.querySelector('b').textContent=x;
  }
  $('rail').classList.toggle('mini',n===dims.rail);
- const mode=n===dims.nav?'展开导航 '+n:n?'图标栏 '+n:'导航收进菜单';
- const sentence=mode+'，主区 '+c+'，'+(d?'检查器 '+d:'详情转为子页')+'。两侧各留 '+margin+'，栏间距合计 '+gap+'。'+(c<dims.main?'主区需要单列重排。':'');
- $('summary').textContent=sentence;$('width').setAttribute('aria-valuetext',w+' 像素。'+sentence);
+ const mode=n===dims.nav?'Full navigation '+n:n?'Icon rail '+n:'Navigation in menu';
+ const sentence=mode+' · Workspace '+c+' · '+(d?'Inspector '+d:'Details on a separate page')+'. Side margins '+margin+' each, total gaps '+gap+'.'+(c<dims.main?' Use a single column for the workspace.':'');
+ $('summary').textContent=sentence;$('width').setAttribute('aria-valuetext',w+' pixels. '+sentence);
 }
 function menu(open){nav.classList.toggle('expanded',open);$('toggle').setAttribute('aria-expanded',String(open))}
 function show(kind){
@@ -196,7 +196,7 @@ function show(kind){
  nav.querySelectorAll('[data-page]').forEach(a=>{
   if(a.dataset.page===kind.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
  });
- document.title=kind.dataset.name+' · Fluent 设计手册';$('body').scrollTop=0;
+ document.title=kind.dataset.name+' · Fluent Handbook';$('body').scrollTop=0;
 }
 function route(focus){
  const id=location.hash.slice(1),item=index.find(x=>x.id===id);
@@ -212,7 +212,7 @@ function search(){
  if(!query){const raw=q.value;route(false);q.value=raw;return}
  menu(false);show($('results'));const list=$('hits');list.replaceChildren();
  const found=match(index,query);
- $('total').textContent=found.length?'找到 '+found.length+' 个小节':'没有匹配的小节。可缩短关键词或清除搜索。';
+ $('total').textContent=found.length?found.length+(found.length===1?' matching section':' matching sections'):'No matching sections. Try a shorter term or clear the search.';
  for(const item of found){
   const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.title;
   const s=document.createElement('span');
@@ -222,7 +222,7 @@ function search(){
  }
 }
 function command(value){
- return '使用 $microsoft-fluent，按 '+value+' 读取相关规则。保留现有业务逻辑和权限，适配当前平台。检查窄窗、键盘路径、深色与高对比度，并说明实际测试范围。'
+ return 'Use $microsoft-fluent and read '+value+'. Adapt the UI to the current platform. Preserve business rules and permissions. Check narrow windows, keyboard paths, dark mode and high contrast. Report what you tested.'
 }
 function prepare(){
  const preset=$('preset').value,selected=topics[preset].split(' ');
@@ -231,13 +231,13 @@ function prepare(){
   const row=index.find(item=>item.topic===code);
   const a=document.createElement('a');a.href='#'+row.id;a.textContent=row.title;$('route').append(a)
  }
- $('prompt').value=command(selected.join('、'));
- $('live').textContent=preset+'  ·  '+selected.length+' 个相关小节'
+ $('prompt').value=command(selected.join(', '));
+ $('live').textContent=preset+'  ·  '+selected.length+' relevant sections'
 }
 let timer;
 async function copyText(value){
  try{
-  await navigator.clipboard.writeText(value);$('toast').textContent='指令已复制';
+  await navigator.clipboard.writeText(value);$('toast').textContent='Prompt copied';
   clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',1700)
  }catch(e){
   $('fallback').value=value;$('manual').showModal();$('fallback').focus();$('fallback').select()

@@ -1,46 +1,46 @@
-# Visual · 颜色、字体、几何和图标
+# Visual · Color, type, geometry and icons
 
-## theme · 角色映射
-[M] Fluent 2 以 neutral、brand、shared 分类颜色，以 global、alias 两层 token 分离原始值和使用语义。
-[D] 项目若再设一层组件 token，则 global → alias → 局部控件。按语义映射，不凭相似十六进制替换。assets/theme.json 是本技能的 Web 回退示例，未从微软库导出。
-|本包语义|Fluent React 常见候选，须核当前版本|职责|
+## theme · Map colors by role
+[M] Fluent 2 groups colors into neutral, brand and shared palettes. It separates raw values from usage semantics through two token levels, global and alias.
+[D] If the project adds component tokens, follow global → alias → local control. Match roles by meaning. Similar hex values alone are insufficient. This skill supplies assets/theme.json as a web fallback example, independent of Microsoft library exports.
+|Role in this package|Common Fluent React candidates, subject to version checks|Purpose|
 |---|---|---|
-|base / content / surface / panel|colorNeutralBackground1…6|应用环境、正文、控件、辅助面|
-|text / secondary|colorNeutralForeground1 / 2|主要内容和次级说明|
-|brand / on-brand|colorBrandBackground / colorNeutralForegroundOnBrand|提交、关键入口|
-|link|colorBrandForegroundLink|可导航文字，必要时加下划线|
-|divider / outline|colorNeutralStroke2 / 1|装饰分隔和必要边界要分开测|
-|focus|colorStrokeFocus1 / 2|双层焦点或反差边|
-|success / warning / error|状态前景与同类背景角色|必须有文字、状态语义或图形|
-- 以最常停留的工作面为主基准，浅色背景略深、内容更亮。深色避免把层级仅交给阴影，保留相邻面亮度差和实体边缘。主题翻转要同步前景、链接、焦点、图标、图表、提示与系统表单。
-- Windows 系统强调色、产品品牌色和危险色分别处理。主题品牌不自动替换警告或成功色。用户指定无青色时从宿主允许的蓝、紫、中性选择，保留足够对比。
-- 导出 CSS 后以 .mf 为局部作用域，data-theme=light/dark/auto。Portal 另有根时同步主题。--mf-divider 不能单独承担输入轮廓，--mf-outline 可用于必要边界。实际背景变动后重新测。
+|base / content / surface / panel|colorNeutralBackground1…6|App backdrop, body, controls and auxiliary surfaces|
+|text / secondary|colorNeutralForeground1 / 2|Primary content and supporting descriptions|
+|brand / on-brand|colorBrandBackground / colorNeutralForegroundOnBrand|Submission and key entry points|
+|link|colorBrandForegroundLink|Navigable text, underlined when needed|
+|divider / outline|colorNeutralStroke2 / 1|Test decorative dividers and essential boundaries separately|
+|focus|colorStrokeFocus1 / 2|Two-layer focus indicator or contrasting edge|
+|success / warning / error|Status foregrounds and matching background roles|Include text, status semantics or a graphic|
+- Anchor the palette to the surface where users spend the most time. In light mode, use a slightly darker backdrop and brighter content. In dark mode, preserve luminance differences and solid edges between adjacent surfaces instead of relying on shadows alone. Update foregrounds, links, focus, icons, charts, tooltips and system form controls together when switching themes.
+- Handle the Windows accent, product brand and danger colors separately. Avoid automatically replacing warning or success colors with the theme brand. If the user excludes cyan, choose a host-approved blue, purple or neutral with sufficient contrast.
+- Scope exported CSS locally to .mf with data-theme=light/dark/auto. Sync the theme to separate portal roots. --mf-divider alone cannot define an input outline. Use --mf-outline for essential boundaries. Retest after any change to the actual background.
 
-## type · 两套字阶分开
-[M] 下表取自 Windows 与 Fluent 2 Web 常见文字角色。斜线左右为字号与行高，原生使用有效像素，Web 使用 CSS px。相近角色的名字和数值并不总相同。
-|职责|Windows|Fluent 2 Web|
+## type · Keep the two type scales separate
+[M] This table covers common Windows and Fluent 2 Web text roles. Values show font size/line height in effective pixels for native apps and CSS px for the web. Equivalent roles can differ in name and metrics.
+|Role|Windows|Fluent 2 Web|
 |---|---|---|
-|补充文字|Caption 12/16|Caption 1 12/16|
-|正文与控件|Body 14/20|Body 1 14/20|
-|强正文|Body Strong 14/20|Body 1 Strong 14/20|
-|次级标题|Subtitle 20/28|Subtitle 1 20/26|
-|普通页名|Title 28/36|Title 2 28/36|
-|大标题|Title Large 40/52|Title 1 32/40，可按用途另选|
-- Windows 优先系统 Segoe UI Variable 与系统语言回退。Web 按项目可用字体选 Segoe UI、system-ui、Microsoft YaHei UI、PingFang SC、Noto Sans CJK SC。禁止因缺字体把字形替成图。不随包分发商业字体。
-- 拉丁可变字体的 optical sizing 要在真实字号看。中文小字先检查笔画和基线，必要时适当增加行高与字号。长文主段落可从 16/24 起试。字重一般 regular/semibold，避免整屏粗字。
-- 数字列右对齐、等宽数字、符号与单位不漂移。文件名保扩展名、长路径保当前和父级。等宽体只给代码、键名和必要标识符。
-- 长译文、双向文本、中文标点、emoji、缺字体、200% 文字放大分别测试。Web 用 rem 和无单位行高，原生遵循文本缩放。标签与值能换行，不把自动省略当修复。
+|Supporting text|Caption 12/16|Caption 1 12/16|
+|Body and controls|Body 14/20|Body 1 14/20|
+|Emphasized body|Body Strong 14/20|Body 1 Strong 14/20|
+|Subheading|Subtitle 20/28|Subtitle 1 20/26|
+|Standard page title|Title 28/36|Title 2 28/36|
+|Large title|Title Large 40/52|Title 1 32/40 or another role as needed|
+- On Windows, prefer the system's Segoe UI Variable and language fallbacks. For the web, choose available project fonts from Segoe UI, system-ui, Microsoft YaHei UI, PingFang SC and Noto Sans CJK SC. Never substitute images for missing glyphs or redistribute commercial fonts in the package.
+- Inspect optical sizing in variable Latin fonts at actual sizes. For small Chinese text, check strokes and baselines first. Increase line height and font size as needed. Try 16/24 for long-form paragraphs. Favor regular and semibold weights. Avoid entire screens of bold text.
+- Right-align numeric columns, use tabular figures and keep symbols and units aligned. Preserve filename extensions and the current and parent segments of long paths. Reserve monospace for code, key names and necessary identifiers.
+- Test long translations, bidirectional text, Chinese punctuation, emoji, missing fonts and 200% text enlargement separately. On the web, use rem and unitless line height. Respect native text scaling. Allow labels and values to wrap. Automatic truncation alone cannot fix layout.
 
-## geometry · 间距、半径与密度
-[M] Fluent 2 以 4 为主要间距单位，2、6、10 用于细调。Windows 11 常驻控件与行底常见 4px，浮出层和对话框常见 8px，Tooltip 常见 4px。平台控件主题优先。
-[D] 图标与文字间 6–8，控件组内 8–12，分区 16–24，主页面边距 16–32。外边界与内文字列共享基线。指示条与选择背景独立，状态变化不推挤文本。
-- 直角用于相接面、数据区与窗口边缘。小圆角表达控件边界。连续的整页胶囊会稀释主操作。头像、状态点、开关滑块可保留圆形。
-- 紧凑桌面可从行高 32–36 起，常规 40–44，触控优先 44–48。行高 ≥ max(热区, 实测行高之和 + 上下留白)。两行描述、200% 缩放与菜单分别测量。
-- 每一重分隔先尝试删去。依赖轮廓辨识的控件保留必要描边。重复工作行避免多层卡片与阴影。
+## geometry · Spacing, radii and density
+[M] Fluent 2 uses 4 as the main spacing unit, with 2, 6 and 10 for fine adjustments. Common Windows 11 corner radii are 4px for persistent controls and row backgrounds, 8px for flyouts and dialogs, and 4px for tooltips. Platform control themes take precedence.
+[D] Allow 6–8 between icon and text, 8–12 within control groups, 16–24 between sections and 16–32 for main page margins. Align outer boundaries and inner text columns to a shared baseline. Separate indicator bars from selection backgrounds so state changes leave text in place.
+- Use square corners at adjoining surfaces, data regions and window edges. Small radii mark control boundaries. A page full of pills weakens the primary action. Avatars, status dots and switch thumbs can stay round.
+- Try row heights of 32–36 for compact desktop layouts, 40–44 for regular layouts and 44–48 for touch-first layouts. Row height ≥ max(hit target, sum of measured line heights + vertical padding). Measure two-line descriptions, 200% scaling and menus separately.
+- Try removing each divider in turn. Keep necessary strokes on controls that rely on outlines for recognition. Avoid stacked cards and shadows for repeated work rows.
 
-## icons · Fluent System Icons 风格
-- 优先项目现有 Microsoft Fluent System Icons 或平台 SymbolIcon、FontIcon。确认包版本、字号、变体与授权。没有资源时用同一网格的原创简洁矢量或文字回退，别赌私用区码点。
-- 常用 16/20/24 逻辑尺寸按实际资源选。轮廓为常态，填充可表示当前项。笔画、开口、端点和重心在小像素下复核。图标视觉框与点击热区分离。
-- 图标按钮有可访问动作名，带字图标视为装饰。标志、对象、动作、状态分开。警报用形状与文字，文字按钮避免重复播报。
-- RTL 对返回、前进等方向图标做语义镜像。媒体播放、标志与代码方向按对象判断。彩色插图只放在欢迎或空态的任务焦点，紧密命令区优先中性图标。
-- 需要图形时约定画布、几何轨迹、明暗边界、主题反转与降噪。避免大面积荧光和无关装饰。
+## icons · Fluent System Icons style
+- Prefer the project's existing Microsoft Fluent System Icons or platform SymbolIcon and FontIcon controls. Confirm the package version, font size, variant and license. If assets are missing, use original simple vectors on a shared grid or a text fallback. Avoid relying on private-use code points.
+- Choose common logical sizes of 16/20/24 based on available assets. Use outlines by default and filled icons for the current item when helpful. Inspect strokes, openings, terminals and optical balance at small pixel sizes. Size the visual box and hit target separately.
+- Give icon buttons accessible action names. Treat icons beside text as decorative. Distinguish logos, objects, actions and states. Convey alerts with shape and text. Prevent repeated announcements on labeled buttons.
+- In RTL, mirror directional icons such as Back and Forward according to meaning. Decide separately for media playback, logos and code direction. Reserve colorful illustrations for the focal task in welcome or empty states. Prefer neutral icons in dense command areas.
+- When graphics are needed, specify the canvas, geometric paths, light and dark boundaries, theme inversion and noise reduction. Avoid broad neon areas and unrelated decoration.

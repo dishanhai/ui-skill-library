@@ -1,21 +1,21 @@
-# Microsoft 365 · 内容、命令与协作
+# Microsoft 365 · Content, commands and collaboration
 
-## ribbon · 何时需要功能区
-[D] 只有大量稳定命令需要按任务族快速检索时才考虑功能区。小工具优先单层命令栏。Office 加载项优先遵守宿主允许的命令与任务窗格，不创建第二套宿主外框。
-- 层次 ≔ 文档与文件级操作 → 任务标签 → 命令组 → 控件。按用户语言命名，如“插入”“审阅”。高频简单操作放显眼位，罕用属性放更多或任务窗格。
-- 选择图表、图片、表格才出现关联命令。切换对象时保持基础命令和主编辑位置。上下文失效时禁用或移除，并把已失去作用对象的焦点迁回安全处。
-- 从宽到窄先收文字、合并组、替换为分组菜单，再缩为单行。每次折叠后核对常用命令与键盘路径。展开与收起的偏好按宿主保存。
-- 命令的启用条件依据选择、权限、剪贴板与当前模式。格式按钮显示真实混合态。禁用原因可发现。危险操作写出影响对象与范围。
+## ribbon · When to use a ribbon
+[D] Consider a ribbon only when users need quick access to many stable commands grouped by task. Prefer a single command bar for small tools. Office add-ins should use host-approved commands and task panes. Avoid adding a second host frame.
+- Hierarchy ≔ document and file actions → task tabs → command groups → controls. Use the user's language for names such as “Insert” and “Review”. Keep simple frequent actions prominent and put rare properties in More or a task pane.
+- Show related commands only when a chart, picture or table is selected. Keep core commands and the main editing area in place as objects change. When context expires, disable or remove affected commands and move focus to a safe location if its target disappears.
+- As width shrinks, hide labels first, combine groups, replace them with group menus and finally reduce the ribbon to one row. Check frequent commands and keyboard paths after each collapse. Save expanded or collapsed preferences through the host.
+- Base command availability on selection, permissions, clipboard contents and current mode. Show actual mixed states on formatting buttons. Make reasons for disabled actions discoverable. State which objects a dangerous action affects and how far it reaches.
 
-## editor · 编辑区与任务窗格
-- 文档区稳定居中或按内容布局，分页、标尺、网格线与缩放取决于实际对象。表格的固定表头、冻结列、选区和单元格焦点各自可分辨。正文与外壳密度独立。
-- 右侧可持续查看的工具采用非模态任务窗格，标题描述当前对象，下方提供实际操作。窄宽可换为单页或覆盖面。选择区不得被工具遮挡，返回后恢复光标与滚动。
-- 文本选择在打开菜单、颜色选择器或浮动工具时留存。应用命令后焦点回原选区。组合输入、撤销栈、复制格式和宿主快捷键优先。
-- 保存使用文档 ID 与 revision。localDirty → saving(r) → saved(r) | conflict | offline | failed。回执 r 小于最新编辑版本时只更新对应版本状态。退出和换页保护未提交内容。
-- 新增 AI 或批处理工具先明确选区、预览变更、应用目标和可撤销性。没有回写能力只给可复制结果，不假造“已写入”。
+## editor · Editor and task panes
+- Keep the document area centered or lay it out according to content. Match pagination, rulers, gridlines and zoom to the actual object. Distinguish sticky table headers, frozen columns, selections and cell focus. Set document and shell density independently.
+- Give persistent tools on the right a non-modal task pane. Name the current object in the heading and place usable actions below. At narrow widths, switch to a separate page or overlay. Keep the selection visible and restore the caret and scroll position on return.
+- Retain text selection when opening menus, color pickers or floating tools. Return focus to that selection after applying a command. Give priority to IME composition, the undo stack, format copying and host shortcuts.
+- Save by document ID and revision. localDirty → saving(r) → saved(r) | conflict | offline | failed. When acknowledgment r predates the latest edit, update only the matching revision's status. Protect uncommitted content on exit and page changes.
+- Before adding AI or batch tools, identify the selection, preview changes, specify the target and explain whether users can undo the action. If the tool cannot write back, offer only a copyable result. Never claim “Written” without a real write.
 
-## review · 评论、共享与审阅
-- 评论锚到稳定对象或文本范围。源内容改变时标明定位失效，保留评论本身。线程状态区分未读、待回复、已解决。跳回正文与返回评论互相可达。
-- 协作者头像、输入位置与编辑锁基于真实事件。冲突时显示双方范围、版本与允许动作。禁止自动覆盖用户新版本。离线草稿明确仅在当前设备可见。
-- 共享面板包含对象、接收者、权限与作用范围。默认遵从实际权限，不增加访问范围。提交后以确认结果更新，失败时保留输入。示例界面不能发送实际共享邀请。
-- 审阅差异使用新增/删除标记与位置说明，颜色只作辅助。逐条与全部接受的影响范围要可区分。键盘移到下一处变化时保留上下文。
+## review · Comments, sharing and review
+- Anchor comments to stable objects or text ranges. If source edits invalidate the location, mark it as unavailable and keep the comment. Distinguish unread threads, threads awaiting a reply and resolved threads. Let users move both ways between comments and document content.
+- Base collaborator avatars, typing positions and edit locks on real events. For conflicts, show each party's range, version and permitted actions. Never automatically overwrite the user's newer version. Label offline drafts as visible only on this device.
+- Include the object, recipients, permissions and scope in the sharing pane. Default to actual permissions without expanding access. Update after submission only on confirmation. Preserve input on failure. Sample UIs must never send real sharing invitations.
+- Show review differences with insertion/deletion marks and location descriptions. Use color only as reinforcement. Distinguish the scope of accepting one change from accepting all. Preserve context during keyboard navigation to the next change.

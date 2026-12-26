@@ -1,27 +1,27 @@
-# Layout · 测量、换列与 DPI
+# Layout · Measurement, columns and DPI
 
-## fit · 计算保留多少栏
-[D] 输入 W,H 为宿主已扣除安全区、窗口非客户区和不可用区域后的逻辑可用尺寸。应用的留白再单独计入。先问用户当前要看哪些对象。右侧检查器若承载必要输入应提高其优先级。
+## fit · Calculate how many panes fit
+[D] W,H are the logical dimensions available after the host subtracts safe areas, non-client regions and other unusable space. Account for app margins separately. First ask which objects the user needs to see now. Raise the priority of the right inspector if it contains required inputs.
 ```text
 N ≔ nav.width   C ≔ main.minWidth   D ≔ inspector.width
 M ≔ marginEach   G ≔ gap   n ≔ number of visible panes
 fits ⇔ W ≥ 2M + N + C + D + (n−1)G ∧ heightOK
 C_actual ≔ W − 2M − N − D − (n−1)G
 ```
-- scripts/layout.py 用 assets/theme.json 的 shell 数值给出候选。默认优先详情，尝试展开导航与详情 → 图标轨与详情 → 展开导航无详情 → 轨道无详情 → 单页重排。--priority nav 先保展开导航，hidden 表示不需要详情。仅求水平可行性，H、字体、长标签和实际控件另测。
-- 示例默认全宽需 240+560+320+24+48=1192。轨道并排需 1000。1100 时主面 660。360 时收导航、详情转子页，两边各 12，主面 336，标记 reflow。数字可调，不是 NavigationView 官方阈值。
-- 若任一控件最小宽超出单列，先改文字折行、次字段换行、操作折叠或局部滚动。必要的详情变子页后提供返回。不能仅依 CSS 隐藏入口。
-- 容器测量要含宿主面板，避免用屏幕分辨率替代窗口或侧栏内部宽度。不要让测量对象随着自身响应模式来回变化。分栏拖动设置上下界，有键盘替代和恢复默认值。
+- scripts/layout.py uses the shell values in assets/theme.json to suggest layouts. The default prioritizes details and tries expanded navigation with details → icon rail with details → expanded navigation without details → rail without details → single-page reflow. --priority nav keeps expanded navigation first. Use hidden when details are unnecessary. The script checks horizontal fit only. Test H, fonts, long labels and real controls separately.
+- The full-width default example needs 240+560+320+24+48=1192. A rail alongside details needs 1000. At 1100, the main pane gets 660. At 360, collapse navigation and move details to a subpage. With 12 on each side, the main pane gets 336 and the layout reports reflow. These values are adjustable. NavigationView has its own official thresholds.
+- If a control's minimum width exceeds a single column, first wrap text, move secondary fields to a new line, collapse actions or allow local scrolling. When required details become a subpage, provide a way back. Never rely solely on CSS to hide an entry point.
+- Include host panels in container measurements. Measure the window or sidebar interior directly instead of using screen resolution. Avoid feedback loops where a responsive mode alters its own measurement and repeatedly switches back. Bound splitter dragging and provide keyboard controls and a way to restore defaults.
 
-## reflow · 断点变化保留什么
-- 状态向量 ≔ route + objectId + selection + anchor + sort + filters + draft + focusIntent。改宽只改变投影。原焦点不存在时定位等价入口或父标题，用户刚已转焦则不抢回。
-- 页头拥挤先收低频命令，再隐藏辅助描述，搜索改入口，必要时命令分两行。正文先让元数据换行，保留状态与对象身份。主动作与返回始终可达。
-- 矮窗减少欢迎区与空白。弹层顶部与底部按钮可见，正文独立滚动。固定命令栏与输入栏按实测高度预留空间。小于 480×270 的自绘终端可改为单列或分页，保持主动作、状态和返回路径。
-- Web 给可缩列 min-width:0 或 minmax(0,1fr)，长 ID 可断行，代码、二维表和画布局部滚动。宿主本来已经滚动时避免嵌套同向滚动。
-- 辅助区可同时查看 ⇒ 非模态并排。暂时替代工作面 ⇒ 弹层或详情页。移入浮层前确定关闭和回焦策略。窄窗返回后核对上次条目、滚动和草稿。
+## reflow · What to preserve across breakpoints
+- State vector ≔ route + objectId + selection + anchor + sort + filters + draft + focusIntent. Resizing changes only how state appears. If the focused control disappears, focus an equivalent entry point or parent heading unless the user has already moved focus.
+- In a crowded header, collapse infrequent commands first, hide supporting descriptions next, reduce search to an entry point and split commands over two rows if necessary. In the body, wrap metadata first. Preserve status and object identity. Keep the primary action and Back reachable.
+- In short windows, shrink welcome areas and whitespace. Keep top and bottom overlay buttons visible and scroll the body independently. Reserve measured space for fixed command and input bars. Custom-drawn terminals below 480×270 can use one column or pagination. Preserve the primary action, status and return path.
+- On the web, give shrinkable columns min-width:0 or minmax(0,1fr). Let long IDs wrap and scroll code, two-dimensional tables and canvases locally. Avoid nested scrolling on the same axis when the host already scrolls.
+- Simultaneous access to the auxiliary area ⇒ non-modal side-by-side panes. Temporary replacement of the work surface ⇒ overlay or details page. Decide how to close and restore focus before moving content into an overlay. After returning in a narrow window, check the previous item, scroll position and draft.
 
-## dpi · 多屏与缩放
-- epx / DIP、物理像素、CSS px、游戏逻辑像素各自标注。按 API 边界转换，原生自动缩放的控件不能再手动乘倍率。常见比例 s=DPI/96 仅用于确定需要该转换的边界。
-- 把逻辑矩形的左右边分别映射到物理坐标，宽由映射后的差求得。共用边采用同一舍入方法。裁剪区、绘制区、非客户拖动区与命中区保持同一变换链。
-- 多屏移动时重取监视器工作区、缩放、标题区边距和文本测量。缓存键包括字体、语言、比例与可用宽。工具提示不越出目标屏幕。
-- 依次验证 100/125/150/200% 显示比例、应用内字号、Web 200% 文本和 400% 缩放。检查 1px 分隔、光标、图标、滚动条、鼠标命中、输入法候选位置。不要仅放大截图。
+## dpi · Multiple displays and scaling
+- Label epx / DIP, physical pixels, CSS px and logical game pixels separately. Convert at API boundaries. Never multiply scale again for controls that scale natively. Apply the usual s=DPI/96 only at boundaries known to need that conversion.
+- Map the left and right edges of a logical rectangle to physical coordinates separately. Compute width from their difference. Round shared edges consistently. Use the same transform chain for clipping, drawing, non-client drag regions and hit testing.
+- When moving between displays, refresh the monitor work area, scale, title insets and text measurements. Include font, language, scale and available width in cache keys. Keep tooltips on the target display.
+- Test display scaling at 100/125/150/200%, in-app font sizes, 200% web text and 400% browser zoom in turn. Check 1px dividers, cursors, icons, scrollbars, pointer hit testing and IME candidate placement. Enlarging a screenshot alone is insufficient.

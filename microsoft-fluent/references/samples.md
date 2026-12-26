@@ -1,13 +1,13 @@
-# Examples · 任务解析与交付格式
+# Examples · Interpreting tasks and choosing deliverables
 
-## patch · 局部约束示例
-- “给现有 Electron 输入框加微软风格，只改状态反馈。” ⇒ host + Fluent@feedback，Δ{hover,focus,busy}，K{layout,labels,submit,protocol}。用局部反差环、底边与忙碌信号。既有状态来源缺失时不新增假事件。测试中文选词、快速输入、焦点和深色模式。
-- “Windows 11 风格，禁止透明与模糊。” ⇒ Windows@hierarchy + Solid@materials。中性窗口底、略亮工作面、行内小圆角、选中条与必要描边。高对比仍用系统色。验收无滤镜和透明叠层，任务层次可辨。
-- “只改标题搜索可拖问题。” ⇒ Δ{hit mapping}，K{geometry,appearance,route}。读取 SDK、缩放和可拖区，排除搜索与按钮矩形。复测双击、拖窗、文本选择和跨屏。
-- “做一张 Office 风格设置插图。” ⇒ 只给指定画布与图形。勿把整个软件改为功能区，勿添加虚构账户。图像交付遵循当前环境可用的图像工具。
-- “调用 Microsoft Graph 并保持原 UI。” ⇒ 这是数据接入要求，不触发视觉改造。若用户显式点名本技能，仍以原界面不变为约束。
+## patch · Examples with local constraints
+- “Give the existing Electron input a Microsoft look. Change only state feedback.” ⇒ host + Fluent@feedback, Δ{hover,focus,busy}, K{layout,labels,submit,protocol}. Use a local contrasting ring, bottom border and busy indicator. Never invent events for missing state sources. Test Chinese IME candidate selection, rapid typing, focus and dark mode.
+- “Use Windows 11 styling without transparency or blur.” ⇒ Windows@hierarchy + Solid@materials. Use a neutral window base, a slightly brighter work surface, small radii within rows, a selection bar and essential strokes. Keep system colors in high contrast. Verify that filters and translucent layers are absent and the task hierarchy remains clear.
+- “Fix only the problem where title-bar search drags the window.” ⇒ Δ{hit mapping}, K{geometry,appearance,route}. Check the SDK, scaling and drag regions. Exclude search and button rectangles. Retest double-click, window dragging, text selection and movement across displays.
+- “Create an Office-style illustration for settings.” ⇒ Deliver only the specified canvas and graphics. Avoid converting the entire app to a ribbon or adding fictional accounts. Use the image tools available in the current environment for delivery.
+- “Call Microsoft Graph and keep the original UI.” ⇒ This is a data integration request. Leave visuals unchanged. Preserve that constraint even if the user explicitly names this skill.
 
-## spec · 可复用的工程简报
+## spec · Reusable engineering brief
 ```text
 B ≔ task × host × surface × audience × evidence
 P ≔ base + optionalModifier@layer
@@ -16,13 +16,13 @@ E ≔ width × height × DPI × input × locale × theme × contrast × motion
 A ≔ trigger → guard → pending → outcome → recover
 T ≔ initialState → interaction → expectedObservation
 ```
-- 需求“把 1100 宽的文件管理器改成 Fluent，必须显示检查器。” ⇒ Explorer + Windows，命令靠近对象。若采用包内默认值，全展开需要 1192，差 92。改 48 轨道，主区得到 660，检查器 320。360 宽下若仍需同时保留全部列，应报告空间冲突并给可访问的局部横滚或子页方案，不能无提示隐藏必要信息。
-- 需求“工业设备运行页保留原有服务器判定，宽屏左导航中模型右检查器。” ⇒ 主对象保持，UI 只订阅既有状态与操作 ID。启停请求等待回执，未知不伪造进度。小窗详情改有返回的子页。三组验收图覆盖正常宽、最小宽与错误/权限场景。
-- 需求“聊天助手保留品牌色和语音入口。” ⇒ Copilot@context + host@color。发送与停止复用同一位置，状态与草稿绑定会话。引用可返回来源，工具卡依据真实事件。验证重试、旧回包、长文上翻与 IME。
+- “Restyle a file manager 1100 units wide in Fluent. The inspector must stay visible.” ⇒ Explorer + Windows, with commands near their objects. With package defaults, full expansion requires 1192, a shortfall of 92. A 48-wide rail leaves 660 for the main area and 320 for the inspector. If all columns must still coexist at 360, report the conflict and offer accessible local horizontal scrolling or a subpage. Never silently hide required information.
+- “Keep existing server decisions on the industrial equipment operations page. On wide screens, put navigation on the left, the model in the center and the inspector on the right.” ⇒ Preserve the main object. Subscribe the UI only to existing state and operation IDs. Wait for acknowledgments of start/stop requests. Never invent progress for unknown outcomes. In small windows, move details to a subpage with a way back. Provide three sets of acceptance images covering normal width, minimum width and error/permission cases.
+- “Keep the chat assistant’s brand color and voice control.” ⇒ Copilot@context + host@color. Put Send and Stop in the same position. Bind state and drafts to the conversation. Link citations back to sources and base tool cards on actual events. Test retries, stale responses, scrolling up through long content and IME input.
 
-## prompt · 提示词和审查示例
-设计稿提示词应包含目标产品、任务、视口、主体、层次、内容密度、文字与颜色角色、约束和要展示的状态。需要交互时把不可见行为另列验证条目。
-- 桌面例文 “设计 Windows 11 风格的本地资料管理器，1440×900。上方紧凑路径与检索，左侧导航树，中间连续文件列表，右侧只看当前文件属性。浅灰外壳和较亮的内容面，4px 控件，必要的细边线。当前行以行底和窄强调条标识。系统按钮区域保持空闲。显示实际提供的文件名，不添加使用量或状态数值。”
-- 深色例文 “设计一张 Fluent 2 风格的暗色任务检查器。页名、已选任务、明确动作在首屏可辨。中性灰层次，冷白正文，少量银蓝强调，琥珀只用于警告。只展示真实阶段文字，未知总量用无定进度。向右展开详情，工作面不做全屏模糊。”
-- 评审例文 “P1，窗宽降到 680 时保存命令从工具栏移除，更多菜单也无对应项。键盘之外没有可见保存路径。给溢出预留宽度，按组迁移命令。核对 679、680、681 三种宽度和放大字体。” 这是示例情境，真实评审必须以实际观察替换。
-- 交付约定 ≔ explain 给原则和实例，spec 给结构和事件，prompt 给可直接使用的文本，build/patch 做实际实现与回归，audit 按证据和影响排序。
+## prompt · Design prompts and sample review
+Include the target product, task, viewport, subject, hierarchy, content density, type and color roles, constraints and states to show in design prompts. For interactive work, list invisible behaviors as separate verification items.
+- Desktop example. “Design a Windows 11-style local file manager at 1440×900. Put a compact path and search area at the top, a navigation tree on the left, a continuous file list in the center and only the current file’s properties on the right. Use a light gray shell, a brighter content surface, controls with 4px corners and fine borders where necessary. Mark the current row with a background and a narrow accent bar. Leave the system button area clear. Use the supplied filenames and add no usage figures or status values.”
+- Dark mode example. “Design a dark Fluent 2 task inspector. Make the page name, selected task and clear actions visible on the first screen. Use layered neutral grays, cool white body text and restrained silver-blue accents. Reserve amber for warnings. Display only real stage labels. Use indeterminate progress for unknown totals. Expand details to the right and keep the work surface free of full-screen blur.”
+- Sample review. “P1. When the window narrows to 680, Save disappears from the toolbar and has no entry in More. Only the keyboard path remains, with no visible way to save. Reserve space for overflow and move commands in groups. Check widths of 679, 680 and 681 and enlarged fonts.” This is an illustrative scenario. Replace it with actual observations in a real review.
+- Delivery contract ≔ explain provides principles and examples, spec gives structure and events, prompt supplies ready-to-use text, build/patch implements changes and runs regression checks, and audit ranks findings by evidence and impact.

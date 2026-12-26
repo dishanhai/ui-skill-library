@@ -1,22 +1,22 @@
-# Data · 管理中心、工业终端与诊断
+# Data · Admin centers, industrial terminals and diagnostics
 
-## grid · 先设计比较维度
-- 数据结构 ≔ scope + period + columns + rows + sort + selection + freshness。把当前范围、时间和筛选靠近标题。操作属于全局、已选集合还是单行要能分辨。
-- 纯展示表优先语义 table，提供标题、行列头和排序状态。需要单元格导航和编辑才选择完整 grid。编辑态允许正常文本选择和 IME，Esc 先退出单元格编辑，再处理更外层。
-- 首列保实体名称，关键状态紧邻。时间、单位、数字对齐，按真实值排序。数字 0、未收集、不可用、不适用、缺权限和过期要有不同表示。小数位遵照业务精度，不增加虚假精度。
-- 筛选后展示作用范围和可清除条件。远程排序、分页、导出明确“本页”“全部匹配”“已选”。全选分母未知时不用虚构总数。行尾命令有触摸和键盘替代。
-- 列宽不足时先压缩非关键列，再重排为多行。确需二维对比时横滚限于表区，首列和表头保留语境。缩放后检查焦点未被粘性层挡住。
-- 大表虚拟化时保留稳定行键、逻辑位置与焦点。请求结果绑定筛选版本。批量操作只针对提交时集合，明确成功和失败子集。
+## grid · Start with what users need to compare
+- Data structure ≔ scope + period + columns + rows + sort + selection + freshness. Keep current scope, time range and filters near the title. Distinguish global actions from actions on the selected set or one row.
+- Prefer a semantic table for read-only display. Include a caption, row and column headers and sort state. Choose a full grid only for cell navigation and editing. Allow normal text selection and IME input while editing. Esc exits cell editing before handling outer layers.
+- Keep the entity name in the first column with key status beside it. Align times, units and numbers. Sort by actual values. Distinguish 0, uncollected, unavailable, inapplicable, permission denied and stale values. Follow domain precision for decimal places and avoid implying extra precision.
+- Show the filtered scope and removable conditions. For remote sorting, pagination and export, distinguish “This page”, “All matches” and “Selected”. Never invent a total for Select All when the denominator is unknown. Give trailing row commands touch and keyboard alternatives.
+- When columns no longer fit, narrow nonessential ones first, then reflow into multiple lines. If comparison requires two dimensions, limit horizontal scrolling to the table and retain context through the first column and header. Check that sticky layers leave focus visible after zooming.
+- When virtualizing large tables, preserve stable row keys, logical positions and focus. Bind request results to the filter version. Apply batches only to the set captured at submission and identify successful and failed subsets.
 
-## telemetry · 真实状态与控制
-[D] 读取值 ≔ value × unit × source × observedAt × quality。缺项按实际可知范围省略。区分最后观测与现在。新鲜度阈值由产品提供，不私定过期秒数。
-- 控制 ≔ intent → pending(request) → confirmed | rejected | timed-out | unknown。按钮点击仅确认意图。回执按设备 ID 与请求 ID 绑定。上一轮晚到的回执不能覆盖已确认的新状态。
-- 运行、停止、排队、资源不足、权限拒绝、断联等文案来自权威数据。只有队首进度与排队数时，仅显示两者。总量未知用无定指示，进度不平滑外推业务值。
-- 保持服务器判定周期、网络消息、字段、存档、权限和启停回执不变。材质和动效按渲染时钟更新，数值随真实事件刷新。无法读到的功率、温度、帧数不生成占位假读数。
-- 巨构/三维场景 ≔ 模型居中，状态与入口不遮关键结构。检查器说明当前部位，选择有轮廓和文字两重标识。悬停不抢镜头，切换详情保留观察角度。窄窗检查器变子页或可关闭浮层。
-- 测试正常、迟到、乱序、丢包、重复提交、跨设备切换、断线重连。确认屏幕绝不先于权威回执宣告运行成功。
+## telemetry · Actual state and control
+[D] Reading ≔ value × unit × source × observedAt × quality. Omit unavailable fields according to what is known. Distinguish the last observation from the present. Use product-defined freshness thresholds. Never invent an expiry interval in seconds.
+- Control ≔ intent → pending(request) → confirmed | rejected | timed-out | unknown. A button click confirms intent only. Match acknowledgments by device ID and request ID. A late acknowledgment from a previous attempt must never overwrite a newer confirmed state.
+- Derive running, stopped, queued, insufficient resources, permission denied and disconnected messages from authoritative data. If only head-of-queue progress and queue length are known, show only those two values. Use indeterminate progress for unknown totals. Avoid extrapolating real values to smooth progress.
+- Preserve server decision intervals, network messages, fields, saved data, permissions and start/stop acknowledgments. Update materials and motion on the render clock. Refresh readings on real events. Never manufacture placeholder readings for unavailable power, temperature or frame data.
+- Megastructures and three-dimensional scenes ≔ center the model and keep status and controls clear of key structures. Describe the current part in the inspector and mark selection with both outline and text. Hover must leave the camera in place. Preserve the viewing angle across detail changes. In narrow windows, move the inspector to a subpage or dismissible overlay.
+- Test normal delivery, delays, out-of-order delivery, packet loss, duplicate submissions, device switching, disconnection and reconnection. Verify that the screen never announces successful operation before authoritative acknowledgment.
 
-## charts · 解释变化
-- 比较类别用条，变化用线，分布用散点或直方。比例需要明确分母。指标卡只有在数值与窗口内任务直接相关时保留。图上写单位、时间区间、基线、数据来源。
-- 趋势不能跨缺失值连线冒充已知。缩采样保留尖峰或明确聚合方式。告警线必须有来源，色带辅以标注和线型。不同单位避免混用同一刻度。
-- hover 与键盘均可读取点值，提供数据表或简洁等价说明。实时滚动时允许暂停视图且不影响真实采集。主题切换后验证图例与曲线对比。
+## charts · Explain change
+- Use bars for categories, lines for change and scatter plots or histograms for distributions. Give ratios a clear denominator. Keep a metric card only if the value directly supports the task in the window. Label units, time range, baseline and data source on the chart.
+- Leave gaps in trend lines where values are missing. Preserve spikes when downsampling or state the aggregation method. Give alert thresholds a source. Reinforce color bands with labels and line styles. Avoid sharing a scale across unlike units.
+- Make point values available on hover and by keyboard. Supply a data table or concise equivalent description. Let users pause a live scrolling view without stopping data collection. Verify legend and line contrast after switching themes.

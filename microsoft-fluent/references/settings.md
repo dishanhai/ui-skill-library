@@ -1,22 +1,22 @@
-# Settings · Windows 设置与属性面板
+# Settings · Windows settings and property panes
 
-## groups · 用值组织设置
-- 页头以路径或页名定位，必要时显示范围，例如“本机”“当前工作区”。一组一个短标题。每行排列语义图标 / 标签与解释 / 当前值或主控件 / 可选展开指示。按钮与开关要有不同的点击契约。
-- 子页面 ⇒ 行尾方向箭头。展开 ⇒ 展开指示与 aria-expanded 或原生等价状态。立即生效 ⇒ 开关。暂存 ⇒ 复选框或表单 + 保存。单选少量值适合单选组，多值列表适合下拉。不要用开关执行一次性命令。
-- 独立设置可用轻边界和小圆角。一组连续项共面，标题与正文左基线一致。标签固定，解释条件化，当前值独立显示。窄宽时控件放到下一行，不缩小热区。
-- 有单一操作的普通行可扩大整行热区。包含链接和按钮时各自独立，禁止点击控制项同时触发行展开。禁用依赖项告诉用户如何启用前置项，敏感或无权限场景只展示有权知道的说明。
-- 优先展示真实值和来源。企业策略锁定、继承、自动、手动、恢复默认语义不同。修改范围要说明本文件、本项目或所有工作区。搜索结果能定位到对应设置行。
+## groups · Organize settings around values
+- Orient users with a path or page name in the header. Show scope where needed, e.g. “This device” or “Current workspace”. Give each group a short heading. Arrange each row as semantic icon / label and explanation / current value or primary control / optional expansion indicator. Give buttons and switches distinct click behavior.
+- Subpage ⇒ trailing directional arrow. Expandable row ⇒ disclosure indicator and aria-expanded or native equivalent. Immediate effect ⇒ switch. Staged change ⇒ checkbox or form + Save. Use radio groups for a few mutually exclusive values and dropdowns for longer lists. Never use a switch for a one-time command.
+- Independent settings may use subtle borders and small corner radii. Keep related rows on one surface and align headings and body text along the left edge. Keep labels stable, show explanations conditionally and display current values separately. At narrow widths, move controls to the next line without shrinking hit targets.
+- A simple row with one action can use its entire area as a hit target. Give embedded links and buttons separate targets. Clicking a control must never also expand the row. Explain how to enable prerequisites for disabled settings. For sensitive or restricted items, disclose only what the user may know.
+- Prioritize actual values and their sources. Distinguish policy locks, inheritance, automatic and manual settings, and reset to defaults. Identify whether a change affects this file, this project or all workspaces. Search results should lead to the relevant settings row.
 
-## inputs · 表单细节
-- 标签持久可读，输入示例不替代标签。必填、格式、单位、范围与错误消息就近关联。初始界面避免提前报错。失焦或提交后给明确修复，后续输入可以解除错误。
-- 编辑文本保留输入法、光标与选择。数值字段允许短暂负号、小数点和未完成输入，完成后按真实区域格式与范围校验。切换单位不偷偷改变存储精度。
-- 滑块给数值、单位、键盘步长和精确输入或预设。拖动频繁时允许本地预览，提交时机跟业务约定。不要改变请求节奏与服务端判定。
-- 列表过滤使用稳定键值，清空条件保留上下文。多字段提交失败时先定位摘要或首错，保留其他字段。错误文字说明修复动作，例如“端口号应在 1 到 65535 之间”仅在真实范围如此时采用。
-- 复选框混合态表示部分已选，不能混作未加载。切换后台读取状态时明确加载，未知值不能显示为“关”。
+## inputs · Form details
+- Keep labels visible and legible alongside examples. Associate required status, format, units, range and errors with the field. Avoid premature errors on initial display. Offer a specific correction after blur or submission and let further input clear the error.
+- Preserve IME composition, caret and selection during edits. Allow temporary minus signs, decimal points and incomplete input in numeric fields. Validate completed values against actual locale and range rules. Changing units must never silently change stored precision.
+- Give sliders a value, unit, keyboard step and precise input or presets. Allow local previews during frequent drag updates. Follow business rules for commit timing. Preserve request cadence and server decisions.
+- Use stable keys when filtering lists. Preserve context when clearing filters. If a multi-field submission fails, focus the summary or first error and retain other fields. Explain the fix, e.g. “Enter a port number between 1 and 65535” only when that is the actual range.
+- A mixed checkbox means partial selection. Represent unloaded data separately. Show loading while fetching switch state in the background. Never display an unknown value as “Off”.
 
-## save · 三种保存模型
-1. 本地即时应用 ⇒ 改变值 → 同步界面 → 持久化成功或明确本次有效。写失败显示“本次已应用，未能保存到设备”等准确结果，只有可回滚才给撤销。
-2. 远程即时应用 ⇒ desired 与 confirmed 分离。发送前防重，处理中可展示目标并标明状态。最新回执确认才更新已保存值。失败恢复最近确认值或保留为未同步，取决于产品。超时且结局未知先核实。
-3. 批量表单 ⇒ original / draft / revision 分开。保存捕获快照。提交后新修改不能被旧回执清除。取消只撤销当前编辑范围。离开时按既有产品策略保留或提示。
-- “恢复默认”应说明将修改哪些项，哪些策略项不受影响。先比较差异，能可靠撤销时提供恢复。危险、不可逆且影响全局时给明确确认。
-- 复测 ≔ 改值 → 快速再改 → 第一次回包晚到 → 断网 → 返回 → 重新读取。检查控件、状态、持久化与后台真值一致。
+## save · Three ways to save
+1. Immediate local application ⇒ change value → sync UI → persist successfully or indicate that it applies only to this session. If writing fails, report the precise result, e.g. “Applied for this session. Couldn’t save to this device.” Offer Undo only if rollback works.
+2. Immediate remote application ⇒ keep desired and confirmed separate. Prevent duplicates before sending. Show the intended value with a pending indicator while processing. Update the saved value only after the latest acknowledgment confirms it. On failure, restore the last confirmed value or retain the unsynced change according to the product. Verify unknown outcomes after a timeout first.
+3. Batch form ⇒ keep original / draft / revision separate. Capture a snapshot on save. An old acknowledgment must never clear newer edits made after submission. Cancel discards only edits within the current scope. On exit, preserve edits or prompt according to existing policy.
+- “Restore defaults” should identify affected items and unaffected policy settings. Compare changes first. Offer recovery when undo is reliable. Require explicit confirmation for dangerous, irreversible changes with global impact.
+- Retest ≔ change a value → change again quickly → first response arrives late → disconnect → return → reload. Check that control state, status, persisted data and backend values agree.

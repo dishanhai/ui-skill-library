@@ -1,23 +1,23 @@
-# Accessibility · 系统设置、键盘和读屏
+# Accessibility · System settings, keyboard and screen readers
 
-## contrast · 衡量并保留非颜色线索
-[W] 以下为 WCAG 2.2 部分 Web A/AA 检查，适用范围与例外按原文。原生 Windows 还要单独检查系统缩放、对比度主题与 UI Automation。
-- 1.4.3 普通文字 ≥4.5:1。大字 ≥3:1，至少 18pt 常规或 14pt 粗体，约 24 或 18.67 CSS px。不能把 Windows 的 epx 直接当成 CSS px。通过判断使用未舍入比值。
-- 1.4.11 必要非文本图形、控件识别和状态与邻色一般 ≥3:1。装饰性分隔与非活动控件有适用区别。1.4.1 不能只靠颜色。危险要有文字或图形，选择有勾或位置指示。
-- 脚本仅验证不透明 sRGB 配对。材质、渐变、透明覆盖、图片、不同状态叠加按实际最差相邻区域测。白字不能无条件配系统强调色。彩色按钮上的焦点可用双层反差环。
-- [M] Windows 对比度主题使用系统资源，主题改变要动态响应。Web 强制色优先使用 Canvas、CanvasText、ButtonText、Highlight、HighlightText、LinkText 等。阴影和背景图可能被移除，保留可见边界。不要全局禁用强制颜色。
-- [W] 1.4.4 测 200% 文本，1.4.10 纵向内容核 320 CSS px 宽回流，特定二维内容可局部例外。1.4.12 按文字系统适用性检查用户覆盖行高、字距、词距和段距。
+## contrast · Measure contrast and preserve non-color cues
+[W] These are selected WCAG 2.2 Level A/AA web checks. Consult the standard for scope and exceptions. On native Windows, also check system scaling, contrast themes and UI Automation separately.
+- 1.4.3 Normal text ≥4.5:1. Large text ≥3:1, with at least 18pt regular or 14pt bold, approximately 24 or 18.67 CSS px. Never treat Windows epx as directly equivalent to CSS px. Use the unrounded ratio to determine a pass.
+- 1.4.11 Essential non-text graphics, control identifiers and state indicators generally need ≥3:1 against adjacent colors. Check applicability separately for decorative dividers and inactive controls. 1.4.1 Avoid relying on color alone. Add text or a graphic for danger and a check or position indicator for selection.
+- The script checks opaque sRGB pairs only. For materials, gradients, transparent overlays, images and combined states, measure the actual adjacent regions with the lowest contrast. Verify white text against each system accent before pairing them. Consider a two-layer contrasting focus ring on colored buttons.
+- [M] Use system resources for Windows contrast themes and respond dynamically to theme changes. In web forced colors, prefer Canvas, CanvasText, ButtonText, Highlight, HighlightText, LinkText and similar system colors. Keep boundaries visible even if shadows and background images disappear. Never disable forced colors globally.
+- [W] For 1.4.4, test 200% text size. For 1.4.10, check reflow of vertically scrolling content at 320 CSS px wide. Certain two-dimensional content may qualify for local exceptions. For 1.4.12, test user overrides of line height, letter spacing, word spacing and paragraph spacing where applicable to the writing system.
 
-## keyboard · 全路径
-- 无鼠标从入口到主要结果再返回。Tab 顺序遵循视觉与语义。工具栏、树、标签页、网格等复合组件内部方向键遵从平台模式。普通控件保留自然 Tab。支持跳过重复导航。
-- 2.4.7 焦点可见，2.4.11 不被作者内容完全遮住。[D] 争取完整可见。焦点与 hover、选中、编辑和禁用区分。核对滚动裁剪、粘性栏、临时遮罩、抽屉与软键盘。
-- 开启浮层明确初始焦点，关闭回源，源消失回相邻对象。模态背景不可达，非模态不困焦点。用户主动转焦后不要被后台刷新覆盖。
-- Ctrl/Alt 快捷键与中文输入法、系统、读屏命令和编辑器冲突要处理。单字符快捷键限适当上下文或提供关闭/重新映射。按下和释放只执行一次。
-- Web 优先原生 button、a、input、table、dialog。自定义控件按 APG 选择完整语义与键盘行为。aria-disabled 还需拦截动作，aria-hidden 区域不能保留可聚焦后代。
+## keyboard · Test the entire path
+- Reach the main result and return from the entry point without a mouse. Match Tab order to visual and semantic order. Follow platform arrow-key patterns within composite controls such as toolbars, trees, tabs and grids. Keep natural Tab behavior for ordinary controls. Support skipping repeated navigation.
+- 2.4.7 Keep focus visible. 2.4.11 Author-created content must never completely obscure it. [D] Aim for full visibility. Distinguish focus from hover, selection, editing and disabled states. Check scroll clipping, sticky bars, temporary scrims, drawers and on-screen keyboards.
+- Set initial focus explicitly when an overlay opens. Restore focus to the trigger on close or to a neighboring object if the trigger disappears. Keep modal backgrounds unreachable. Allow focus to leave non-modal surfaces. Background refreshes must respect deliberate focus changes.
+- Resolve Ctrl/Alt shortcut conflicts with Chinese IMEs, system commands, screen readers and editors. Restrict single-character shortcuts to an appropriate context or let users disable/remap them. Execute only once across key press and release.
+- On the web, prefer native button, a, input, table and dialog elements. For custom controls, implement complete APG semantics and keyboard behavior. Block actions for aria-disabled controls. Keep focusable descendants out of aria-hidden regions.
 
-## inclusive · 辅助技术与其他输入
-- 原生控件优先利用 UIA 模式，如 Invoke、Toggle、Selection、ExpandCollapse、Value。自绘的可达名称、角色、状态、值、范围与操作要跟视觉同步。检查 Narrator 实际宣读，缺少桥接要明确限制。
-- Web 与原生都给图标动作名称、表单关联标签与可读错误。装饰节点从语义树排除。按重复对象区分多个“更多”。按钮可见文字包含在可访问名称中。状态区域只播重要里程碑。
-- [W] 2.5.8 AA 指针目标通常至少 24×24 CSS px，存在间距、行内、等价控件、用户代理和必要性等条件例外。44×44 CSS px 属于 2.5.5 AAA 目标。2.5.7 拖动给非拖动单指替代，按原文判断例外。
-- 触摸、笔和键盘能获得悬停帮助与次级动作。拖动可以取消，长按有替代。放大后触控热区不重叠。减少动态时过程可理解，停止或暂停长动画按适用要求提供。
-- 验证名字、角色、值、操作顺序、状态变化与错误定位。静态截图、自动对比检查和模拟事件都不能证明读屏已通过。
+## inclusive · Assistive technology and other inputs
+- Prefer UIA patterns for native controls, such as Invoke, Toggle, Selection, ExpandCollapse and Value. For custom drawing, sync accessible names, roles, states, values, ranges and actions with the visuals. Check actual Narrator output and disclose limitations when a bridge is missing.
+- On web and native platforms, name icon actions, associate labels with fields and provide readable errors. Exclude decorative nodes from the accessibility tree. Distinguish repeated “More” controls by object. Include visible button text in the accessible name. Announce only important milestones in status regions.
+- [W] Under 2.5.8 AA, pointer targets generally need at least 24×24 CSS px. Conditional exceptions include spacing, inline targets, equivalent controls, user-agent controls and essential presentation. The 44×44 CSS px target belongs to 2.5.5 AAA. Under 2.5.7, provide a single-pointer alternative to dragging. Consult the standard for exceptions.
+- Make hover help and secondary actions available by touch, pen and keyboard. Allow drag cancellation and offer alternatives to long presses. Keep touch targets separate after enlargement. Ensure that users can follow the process with reduced motion. Provide stop or pause controls for long animations where required.
+- Verify name, role, value, action order, state changes and error location. Still screenshots, automated contrast checks and simulated events alone cannot demonstrate successful screen reader use.

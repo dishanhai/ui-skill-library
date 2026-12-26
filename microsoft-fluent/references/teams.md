@@ -1,20 +1,20 @@
-# Teams · 会话、空间与即时协作
+# Teams · Conversations, spaces and real-time collaboration
 
-## messages · 导航和读序
-- 先确定组织、团队/空间、频道、会话与线程的真实层级，允许直接会话缺少团队层。应用导航、列表、主对话和线程按可用宽度展开。嵌入 Teams 的应用不得复制宿主导航。
-- 标题显示当前群组和范围。列表用名称、最后一条有效摘要、时间和未读状态组织。草稿、静音、置顶与被提及有各自语义。敏感摘要服从隐私设置。
-- 消息按稳定 ID 组织，同作者相邻消息可视觉合并，仍保留时间与作者语义。引用预览可回原文，删除后显示原文不可用。表情反馈和更多操作有键盘与触屏路径。
-- 读旧消息时新消息用计数或“跳到最新”入口。进入线程保存主会话锚点。切换频道时保存草稿、附件、回复对象与阅读位置，按会话隔离。
-- 发送快照绑定本地 ID。pending → sent | failed | unknown。服务端回声去重后再确认，不用文本相同推断同一条。编辑、重试或撤回仅按原产品真实能力展示。
+## messages · Navigation and reading order
+- Establish the actual hierarchy of organizations, teams/spaces, channels, conversations and threads. Direct chats may omit the team layer. Expand app navigation, lists, the main conversation and threads according to available width. Apps embedded in Teams must never duplicate host navigation.
+- Show the current group and scope in the title. Organize list items by name, latest valid summary, time and unread status. Keep drafts, muted chats, pinned items and mentions distinct. Respect privacy settings for sensitive summaries.
+- Organize messages by stable ID. Visually group adjacent messages from the same author while preserving time and author semantics. Let quote previews lead back to the original. If deleted, mark the original unavailable. Provide keyboard and touch access to reactions and more actions.
+- While users read older messages, show a new-message count or “Jump to latest” action. Save the main conversation anchor when entering a thread. On channel changes, save drafts, attachments, reply targets and reading position separately for each conversation.
+- Bind the outgoing snapshot to a local ID. pending → sent | failed | unknown. Deduplicate server echoes before confirming. Identical text alone cannot establish message identity. Offer edit, retry or recall only when the original product supports it.
 
-## presence · 状态与未读
-- 在线状态 ≠ 可联系 ≠ 正在输入 ≠ 已读。分别绑定可用数据。过期状态退回未知，头像旁状态点配可读名称，避免只用红绿。
-- 数量来自可核验对象集合。大数字能视觉折叠但给可访问的真实说明。只知道是否有新内容时使用非数字提示。不得凭展开页面就写入已读。
-- 优先级按直接提及、回复、普通消息与系统事件确定，尊重用户免打扰策略。重复事件批量摘要，系统通知与应用内通知不要重复轰炸。
-- 被移出频道、会话重命名、消息删除与网络断开必须有明确后果。保持用户有权保留的草稿，不继续暴露已失效的私密内容。
+## presence · Presence and unread state
+- Online ≠ available ≠ typing ≠ read. Bind each to its own available data. Return stale states to unknown. Give presence dots beside avatars readable names. Avoid relying solely on red and green.
+- Derive counts from verifiable sets of objects. Visually abbreviate large numbers if needed while providing an accurate accessible description. Use a nonnumeric indicator if only the presence of new content is known. Opening a page alone must never mark content as read.
+- Prioritize direct mentions, replies, ordinary messages and system events in that order. Respect Do Not Disturb. Summarize repeated events in batches and prevent system and in-app notifications from duplicating alerts.
+- Explain the effects of channel removal, conversation renaming, message deletion and disconnection. Retain drafts the user is entitled to keep and stop displaying private content they can no longer access.
 
-## calls · 会议与共享
-- 设备选择、麦克风、摄像头、共享与离开分别显示真实状态。麦克风已静音与没有权限的图形和措辞要不同。敏感行为只有获得授权且能力真实时才启动。
-- 共享屏幕、窗口与单个标签的范围在执行前明确，持续共享时保留可见停止入口。离开与结束所有人会议分开。
-- 收缩视频区时保发言人、字幕与核心控制。隐藏控制后键盘操作或焦点进入立即恢复。字幕、举手、会议聊天等只在宿主支持时提供。
-- 网络差只使用真实质量状态。不得虚构延迟、丢包、录制时间或参会人数。
+## calls · Meetings and sharing
+- Show the actual state of device selection, microphone, camera, sharing and leaving separately. Distinguish a muted microphone from missing permission in both icon and wording. Start sensitive actions only when authorized and genuinely supported.
+- Identify whether sharing covers a screen, window or single tab before starting. Keep a visible Stop action throughout sharing. Separate leaving a meeting from ending it for everyone.
+- Preserve the speaker, captions and core controls as the video area shrinks. Restore hidden controls immediately on keyboard input or focus entry. Offer captions, hand raising, meeting chat and similar features only when the host supports them.
+- Report poor connections only from real quality data. Never invent latency, packet loss, recording duration or participant counts.

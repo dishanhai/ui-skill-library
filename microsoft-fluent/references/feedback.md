@@ -1,30 +1,30 @@
-# Feedback · 错误、通知与恢复
+# Feedback · Errors, notifications and recovery
 
-## status · 选择最靠近原因的反馈面
-|情况|主反馈|必须保留|
+## status · Put feedback close to its cause
+|Situation|Primary feedback|Keep available|
 |---|---|---|
-|字段错误|行内支持文字|输入与焦点定位|
-|一行正在执行|原位置忙碌或进度|对象与动作名|
-|一组后台工作|可查看的任务面板|已知阶段与失败范围|
-|页面级权限或连接问题|MessageBar / InfoBar|影响与可行下一步|
-|非阻塞成功|轻量状态或 toast|真实结果与可用撤销|
-|需要作决定|Dialog 或行内确认|对象、后果、退出|
-|未知执行结果|持久对象状态|核实路径，不直接宣称失败|
-- pending 立即反馈，短任务可不显示旋转器。已知阶段且有可靠分母才用定量进度。保留原按钮几何，防重复执行，不能无差别锁死全应用。
-- 状态以操作 ID、对象 ID 和尝试号判定，重复回包不重复通知。超时可以显示“尚未确认”，仅在安全且有真实入口时重试。部分完成列出可修复子集。
-- 后台刷新保留旧内容并标出其时效。首次空、过滤空、读取失败、无权限与尚未加载分别处理。用户正在输入时不抢焦点。
-- 一件事一个主要播报面。公告用 polite，紧急且阻断任务再用 assertive。关键信息不能只存在于短暂通知。
+|Field error|Inline supporting text|Input and a way to focus the field|
+|One row in progress|Busy state or progress in place|Object and action names|
+|Group of background tasks|Task pane users can inspect|Known stages and scope of failures|
+|Page-wide permission or connectivity issue|MessageBar / InfoBar|Impact and a feasible next step|
+|Nonblocking success|Subtle status or toast|Actual outcome and available undo|
+|Decision required|Dialog or inline confirmation|Object, consequences and exit|
+|Unknown outcome|Persistent object status|A way to verify the result before calling it a failure|
+- Show pending feedback immediately. Short tasks may omit the spinner. Use determinate progress only with a known stage and reliable denominator. Keep the button's dimensions and prevent duplicate actions without indiscriminately locking the app.
+- Determine state by operation ID, object ID and attempt number. Deduplicate notifications for repeated responses. A timeout can show “Awaiting confirmation”. Retry only when safe and supported. For partial completion, identify the subset users can fix.
+- During background refreshes, retain old content and indicate its freshness. Distinguish an initially empty view, an empty filter result, read failure, permission denial and data still loading. Avoid taking focus while the user types.
+- Give each event one primary announcement surface. Use polite for announcements and reserve assertive for urgent issues that block the task. Keep essential information available beyond transient notifications.
 
-## overlays · 临时层的生命周期
-- Tooltip 只补说明或快捷键。悬停与键盘聚焦可触发，Esc 可关，不能放必须点击的动作。包含链接、输入或确认就用适合互动的弹层。
-- 临时选择或详情用 flyout。持续对照用非模态面板。对话框只解决当前必须处理的问题。进入先聚焦合理对象，复杂内容可先聚焦标题，危险动作默认焦点避开不可逆项。
-- 真模态阻止背景交互，Tab 环绕，有可见退出，按既有规则处理 Esc。未保存数据要保护。关闭时把焦点交给触发器或仍存在的逻辑邻居。禁止用半透明遮罩假装完成模态。
-- 内容超高时固定必要标题与操作，正文可滚动。保留屏幕边缘空隙与软键盘区域。子菜单和二级弹层只处理最上层关闭事件。
-- 消息条附属于受影响区域。多条按严重度与对象合并，避免布局来回跳。可关闭不等于已解决。Snackbar/Toast 不遮底部控件、编辑器和系统手势区。
+## overlays · Lifecycle of transient layers
+- Use a Tooltip only for extra explanation or a shortcut. Support hover and keyboard focus to open and Esc to dismiss. Never put required clickable actions inside. Use an interactive overlay for links, inputs or confirmation.
+- Use a flyout for temporary choices or details and a non-modal pane for persistent comparison. Reserve dialogs for decisions users must address now. Choose an appropriate initial focus target. For complex content, consider the heading. Avoid default focus on irreversible actions.
+- True modals block background interaction, cycle Tab within the modal, provide a visible exit and follow existing Esc rules. Protect unsaved data. On close, return focus to the trigger or a surviving logical neighbor. A translucent scrim alone cannot enforce modality.
+- When content is too tall, fix essential headings and actions in place and scroll the body. Leave space at display edges and for the on-screen keyboard. For submenus and nested overlays, only the topmost layer handles dismissal.
+- Attach message bars to the affected region. Combine multiple messages by severity and object to prevent layout shifts. Dismissal does not resolve an issue. Keep Snackbar/Toast clear of bottom controls, the editor and system gesture areas.
 
-## words · 中文微文案
-- 标签描述对象或值，按钮用动词与对象。明确区分状态、下一步和确认结果。例如“自动保存”作为开关名，“正在保存”作为状态，“保存副本”作为命令。
-- 本地草稿已写入且上传失败 ⇒ “已保存在此设备。连接恢复后可重试上传。” 只有实现了本地保存才作此承诺。结果未知 ⇒ “尚未确认保存结果。请先查看文件版本。”
-- 选择为空 ⇒ “先选择文件，再查看属性。” 条件无匹配 ⇒ “没有符合条件的项目。” + 清除筛选。权限控制 ⇒ 提示真实的管理员或申请入口。
-- 高风险确认标题写具体行为，正文写对象、后果和能否恢复。取消与执行动词成对。错误码放入可复制详情，默认说明能做的修复。
-- 本地化测试时间、复数、长名称、中文混排与读屏发音。不得裁掉否定词和单位。用用户看得懂的词，不把规则编号和开发变量展示成产品文案。
+## words · Chinese microcopy in translation
+- Use object or value names for labels and a verb plus object for buttons. Distinguish status, next steps and confirmed results. For example, use “AutoSave” for a switch, “Saving” for a status and “Save a copy” for a command.
+- Local draft written but upload failed ⇒ “Saved on this device. You can retry the upload when the connection returns.” Promise this only if local saving works. Unknown outcome ⇒ “We couldn’t confirm the save. Check the file version first.”
+- Empty selection ⇒ “Select a file first to view its properties.” No matches ⇒ “No items match your filters.” + Clear filters. Permission restrictions ⇒ point to the actual administrator or access request option.
+- For high-risk confirmation, name the specific action in the title. Describe the object, consequences and recovery options in the body. Pair Cancel with the execution verb. Put error codes in copyable details and show actionable fixes by default.
+- Test localized times, plurals, long names, mixed Chinese text and screen reader pronunciation. Never truncate negations or units. Use familiar terms and keep rule numbers and developer variables out of product copy.

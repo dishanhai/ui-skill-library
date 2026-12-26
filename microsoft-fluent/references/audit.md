@@ -1,32 +1,32 @@
-# Audit · 评审、复现与验收
+# Audit · Review, reproduction and acceptance
 
-## evidence · 证据边界
-1. 写出用户需要完成的单条路径。记录目标平台、窗口实际逻辑尺寸、系统缩放、主题、输入设备、状态与数据来源。没有标尺的截图只估相对尺寸。只看见静帧不能确认是真 Mica、系统模糊、键盘可达、授权或请求成功。
-2. 代码能证明资源名、路由与事件连接。运行证据能证明特定条件下的一次表现。视频需核实剪辑、缩放、帧率和输入。没运行就列为待测，别把推断写成复现。
-3. P0 ≔ 误操作、丢内容、错误对象、主路径不可用。P1 ≔ 操作难发现、焦点被困、严重遮挡、状态误导。P2 ≔ 视觉不一致、噪声、轻微错位。根据实际后果定级。
-4. 每项输出 ≔ 位置和触发 → 证据 → 影响 → 可执行的最小改动 → 复验标准。标出观察、推断和待核。严重问题在前，不做没有量表的百分制评分。
-5. 要求只读评审则不改文件。要求实现时修复并跑相关的运行或构建检查。回归只覆盖实际通过项，不用“应该支持”替代验证。
+## evidence · What the evidence supports
+1. Write down one path the user needs to complete. Record target platform, actual logical window size, system scale, theme, input device, state and data source. Estimate only relative sizes from screenshots without a scale. A still frame cannot confirm native Mica, system blur, keyboard access, authorization or request success.
+2. Code can establish resource names, routes and event wiring. Runtime evidence can demonstrate one observed result under specific conditions. For video, check edits, scaling, frame rate and input. Mark unrun checks as pending. Keep inferences separate from reproduced behavior.
+3. P0 ≔ accidental actions, lost content, wrong target or unusable main path. P1 ≔ hard-to-find actions, trapped focus, severe obstruction or misleading state. P2 ≔ visual inconsistency, noise or minor misalignment. Rate by actual consequences.
+4. Each finding ≔ location and trigger → evidence → impact → smallest actionable change → retest criterion. Label observations, inferences and open questions. Lead with severe issues. Avoid percentage scores without a rubric.
+5. Leave files untouched for a read-only review. For implementation requests, fix issues and run relevant runtime or build checks. Claim regression coverage only for checks that actually passed. “Should work” cannot substitute for verification.
 
-## matrix · 差异驱动的检查表
-|风险|触发条件|观察结果|
+## matrix · Checks driven by what changed
+|Risk|Trigger|What to observe|
 |---|---|---|
-|视觉层级|去装饰、灰阶、首屏扫读|当前页、关键状态和主动作可识别，未进行用户试验不报秒数|
-|断点|自定义阈值前后 1 单位、最窄窗口、短高|主命令可达，选中、焦点、位置和草稿保持|
-|窗口系统|还原、最大化、贴靠、失焦、跨屏|标题区可拖且按钮可点，坐标一致|
-|主题材质|亮暗、禁透明、对比度主题、省电|真实回退有效，不依赖阴影和颜色传意|
-|文本|中文、混排、长文件名、放大、RTL|扩展名、单位和否定词完整，回退字体可读|
-|命令|单选、多选、混合权限、溢出菜单、快捷键|动作同一入口校验，目标与显示范围一致|
-|输入|鼠标、触控、键盘、读屏、IME|无重复提交，焦点返回，辅助技术可获名称与状态|
-|并发|A 后发 B，B 先返回，再切对象|旧结果不覆盖新对象，状态不串线|
-|失败|权限撤销、超时、网络中断、重试|没有假成功、输入丢失或盲目重复写入|
-|运动|开合反向、零时长、后台、销毁|终态、命中、焦点与真实业务一致|
-|压力|长表、持续流式输出、大图、高缩放|布局不过度重算，给实测数据或标出待测|
-|原约束|同一输入、数据和操作回放|无越界改动、重复网络请求或功能删除|
+|Visual hierarchy|Remove decoration, use grayscale, scan the first screen|Recognizable current page, key state and primary action. Report no timing in seconds without user trials.|
+|Breakpoints|1 unit on either side of custom thresholds, narrowest window, short height|Main commands reachable. Selection, focus, position and drafts preserved.|
+|Window system|Restore, maximize, snap, lose focus, move between displays|Draggable title area, clickable buttons and consistent coordinates.|
+|Theme and materials|Light/dark, transparency off, contrast themes, battery saver|Working fallbacks and meaning conveyed independently of shadows and color.|
+|Text|Chinese, mixed scripts, long filenames, enlargement, RTL|Complete extensions, units and negations. Legible fallback fonts.|
+|Commands|Single and multiple selection, mixed permissions, overflow menu, shortcuts|Shared validation path. Targets match the displayed scope.|
+|Input|Mouse, touch, keyboard, screen reader, IME|No duplicate submissions. Focus returns. Assistive technology receives names and states.|
+|Concurrency|Send A then B, receive B first, then switch objects|Old results leave new objects untouched and states stay separate.|
+|Failure|Permission revoked, timeout, network interruption, retry|No false success, input loss or blind repeat writes.|
+|Motion|Reverse opening/closing, zero duration, backgrounding, disposal|Final state, hit testing and focus match actual application state.|
+|Stress|Long tables, continuous streaming, large images, high zoom|No excessive layout recalculation. Provide measurements or mark untested.|
+|Original constraints|Replay the same inputs, data and actions|No out-of-scope changes, duplicate network requests or removed functionality.|
 
-## fixes · 可复现的修正
-- 像移动端卡片墙 ⇒ 先恢复窗口/工作面关系，列表共面，收回过大圆角。检查动作密度与真实可用空间。
-- Mica 设置后不可见 ⇒ 逐层检查窗口、根容器与页面的背景、激活状态和系统偏好。不要盲目加透明或截图采样。
-- 暗色按钮消失 ⇒ 查真实相邻底和状态色，阴影关闭后仍需有可辨边界。主按钮查 on-brand，次要信息查 secondary。对比度主题单独复核。
-- 窄窗命令丢失 ⇒ 给溢出占位，按逻辑组移动，再核对快捷键和触屏路径。不能只写 display:none。
-- 切换检查器时对象错位 ⇒ 以稳定 ID 绑定选区和异步请求。预览过期时不更新当前对象。核对返回后的焦点。
-- 输入时页面跳动 ⇒ 检查组件重挂载、自动滚动阈值、图片占位与输入栏高度。用户上翻和选字时不跟随。
+## fixes · Reproducible corrections
+- Looks like a mobile card wall ⇒ restore the relationship between window and work surface, put list rows on one plane and reduce oversized radii. Check action density and actual usable space.
+- Mica invisible after configuration ⇒ check backgrounds layer by layer through window, root container and page. Check activation and system preferences. Avoid adding transparency or sampling screenshots blindly.
+- Buttons disappear in dark mode ⇒ check actual adjacent backgrounds and state colors. Boundaries must remain discernible with shadows off. Check on-brand for primary buttons and secondary for supporting information. Recheck contrast themes separately.
+- Commands disappear in narrow windows ⇒ reserve overflow space, move logical groups and recheck shortcuts and touch paths. Avoid relying solely on display:none.
+- Inspector shows the wrong object after switching ⇒ bind selection and asynchronous requests to stable IDs. Ignore stale previews for the current object. Check focus on return.
+- Page jumps during typing ⇒ inspect component remounts, auto-scroll thresholds, image placeholders and composer height. Suspend following while users scroll up or select text.

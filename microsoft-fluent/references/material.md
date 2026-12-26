@@ -1,35 +1,35 @@
-# Materials · Mica、Acrylic、Smoke 与降级
+# Materials · Mica, Acrylic, Smoke and fallbacks
 
-## choice · 先判断寿命和位置
-[M] Windows 11 设计语义如下。把材质用到承担对应功能的表面。
-|位置与寿命|首选|关键行为|
+## choice · Start with lifetime and placement
+[M] Windows 11 assigns the following roles to materials. Match each material to the surface's function.
+|Placement and lifetime|Preferred material|Key behavior|
 |---|---|---|
-|长期存在的顶层窗口底面|Mica|不透明且随主题和桌面壁纸轻微着色，非持续透视下层窗口|
-|包含页签的标题区与窗口基础层|Mica Alt 候选|更强的着色及层次，保留选中页与内容的关系|
-|临时、可轻触外部关闭的菜单或浮出层|Acrylic|半透明、模糊与着色，保持文字和边界可辨|
-|模态需要让背景退后|Smoke 或宿主遮罩|降低背景干扰，实际模态语义由焦点和输入管理保证|
-|文字密集的编辑区、列表与数据表|内容填充资源或实体表面|长期阅读背景稳定，必要分隔可见|
-- Mica 只需在窗口基础层创建一次视觉关系，不能叠多层 Mica 卡片。操作系统可在失焦或不支持时切为中性底。不要每帧捕获桌面。
-- 系统 API 能设置某种背景不代表设计上适合。优先系统默认控件模板，控件已经绘制 Acrylic 或遮罩时禁止重复加一层。
-- 显式要求真实材质 ⇒ 先验证宿主、系统、设备、透明配置与合成能力。Web 只能描述近似视觉。无法实现时提供同层级实色方案，说明差异。
+|Persistent backdrop of a top-level window|Mica|An opaque surface subtly tinted by the theme and desktop wallpaper. Windows underneath do not remain visible through it.|
+|Tabbed title area and window base layer|Consider Mica Alt|Stronger tint and depth preserve the connection between the selected tab and its content.|
+|Transient menu or flyout dismissed by tapping outside|Acrylic|Translucency, blur and tint keep text and boundaries discernible.|
+|Background that needs to recede behind a modal|Smoke or host scrim|Reduces background distraction. Focus and input management enforce modality.|
+|Text-heavy editors, lists and data tables|Content fill resource or solid surface|A stable reading background with visible essential dividers.|
+- Use Mica once at the window base. Never stack Mica cards. The OS may switch to a neutral backdrop on focus loss or when Mica is unsupported. Avoid capturing the desktop every frame.
+- API support alone does not establish suitability. Prefer default system control templates. Never add a second layer when a control already draws Acrylic or a scrim.
+- Native material explicitly requested ⇒ first verify the host, OS, device, transparency settings and compositing support. On the web, describe only a visual approximation. If native rendering is unavailable, offer a solid alternative at the same level and explain the difference.
 
-## resources · 原生资源与绘制顺序
-1. 核实系统、Windows App SDK、窗口类型及现有资源字典。窗口 backdrop 位于所有内容之后。若覆盖层是不透明页面背景，先检查底面是否被完全挡住。
-2. 在 WinUI 上优先使用框架主题资源。例如 LayerFillColorDefaultBrush 可作为内容层候选。透明只为透出正确的底层，不能把整个父容器连同文字一起降透明度。
-3. 标准控件的正常、悬停、按下、禁用资源保持配套。自定义色通过局部资源重映射。主题改变时动态更新，检查菜单、工具提示、弹窗和次级窗口。
-4. 桌面 Acrylic 与应用内 Acrylic 的采样范围不同。按 API 实际能力选择。长驻对照面板优先保留稳定底。不能复制屏幕或取用户壁纸代替系统材质。
-5. 浮层的视觉顺序与命中顺序一致。半透明背景≠允许穿透。独立浮窗检查窗口焦点、屏幕边缘和 DPI。动画结束后释放离屏中间表面。
+## resources · Native resources and drawing order
+1. Check the OS, Windows App SDK, window type and existing resource dictionaries. The window backdrop sits behind all content. If an opaque page background lies above it, first check whether it hides the entire backdrop.
+2. Prefer framework theme resources in WinUI. For example, consider LayerFillColorDefaultBrush for the content layer. Use transparency only to expose the intended surface underneath. Never reduce opacity on an entire parent container along with its text.
+3. Keep standard control resources coordinated across normal, hover, pressed and disabled states. Remap custom colors through local resources. Update dynamically on theme changes and check menus, tooltips, dialogs and secondary windows.
+4. Desktop and in-app Acrylic sample different regions. Choose according to actual API support. Prefer a stable background for persistent comparison panes. Never copy the screen or retrieve user wallpaper to stand in for system materials.
+5. Match overlay stacking order to hit-test order. Translucent background ≠ click-through. Check window focus, display edges and DPI for separate floating windows. Release intermediate offscreen surfaces when animation ends.
 
-## fallback · 退化顺序
-[D] 操作系统高对比或浏览器 forced colors ⇒ 先遵循系统色与必要边框。透明效果关闭、省电、远程环境、硬件不足或 API 不可用 ⇒ 对应实体资源。不要试图覆盖用户系统偏好。
-- Mica → 对应主题的中性窗口底。Mica Alt → 较有区别的中性底，页签仍通过形状和边界标识。Acrylic → 不透明浮层 + 必要边线。Smoke → 保留宿主模态遮罩与不可交互背景。
-- Web 不宣称获得桌面 Mica。默认 opaque。若需求明确且支持 CSS backdrop-filter，可对短暂浮层限区近似背景模糊，先写无滤镜版本。系统透明度偏好的检测受平台限制，必要时提供产品已有的关闭入口。
-- 动态减少与禁用透明是两条独立轴。reduced motion 关闭位移或过冲，不强制用户失去所有层次。高对比优先于品牌色，焦点和选中形状留下。
-- 验收顺序 ≔ 本窗口激活 → 其他窗口前置 → 切暗色 → 关透明 → 对比度主题 → 恢复。每一步记录实际表面类型、文字、分隔和焦点。静态截图只判断看见的差异。
+## fallback · Fallback order
+[D] OS high contrast or browser forced colors ⇒ honor system colors and essential borders first. Transparency off, battery saver, remote session, insufficient hardware or unavailable API ⇒ use the corresponding solid resources. Respect the user's system preferences.
+- Mica → neutral window background for the current theme. Mica Alt → a more distinct neutral background with tab shapes and boundaries still visible. Acrylic → opaque overlay + necessary borders. Smoke → retain the host's modal scrim and inert background.
+- Never claim desktop Mica on the web. Default to opaque. If explicitly requested and CSS backdrop-filter is supported, approximate background blur within a limited area of transient overlays. Implement the filter-free version first. Platforms vary in how they expose transparency preferences. Offer the product's existing off switch where needed.
+- Reduced motion and disabled transparency are independent. Under reduced motion, remove travel or overshoot while retaining visual hierarchy. High contrast takes precedence over brand colors. Keep focus and selection shapes visible.
+- Test sequence ≔ activate this window → bring another window forward → switch to dark mode → disable transparency → apply a contrast theme → restore. At each step record the actual surface type, text, dividers and focus. Use still screenshots only to assess visible differences.
 
-## composite · 明暗合成与深度
-[M] Fluent 2 提供从低到高的阴影等级。Web 常用接触阴影与环境阴影组合。Windows 轮廓描边可承担一部分接触边界。
-[D] z0 窗口、z1 正文、z2 可交互内容、z3 浮层、z4 模态作为关系图，不把编号直接当 CSS z-index。先依靠表面与留白，只有跨越其他内容才给明显悬浮感。
-- 简单不透明底上做常规 source-over 时，每通道按实际工作色域取 C = α × F + (1−α) × B。多层由后往前合成。模糊、HDR、色彩管理和图像会改变结果，最终用真实像素核验。纹理和阴影不计入文字自身对比保证。
-- 选中项在暗色高亮背景上再叠 hover 时重新检查图标与文字，必要时直接定义 selected-hover。描边一般在深底偏亮、浅底偏暗。过弱分隔只作装饰。
-- 负例 ≔ 全屏重模糊 + 每行玻璃 + 控件外发光。修正 ≔ 底层统一，主内容可读，弹出层有限透光。验证低端设备与高缩放滚动。
+## composite · Compositing and depth in light and dark themes
+[M] Fluent 2 offers shadow levels from low to high. Web layouts often combine key and ambient shadows. On Windows, contour strokes can help define the contact edge.
+[D] Use z0 window, z1 body, z2 interactive content, z3 overlay and z4 modal to describe relative depth. Avoid copying these numbers directly into CSS z-index. Start with surfaces and spacing. Reserve obvious elevation for surfaces that overlap other content.
+- For ordinary source-over compositing on a simple opaque background, use C = α × F + (1−α) × B per channel in the actual working color space. Composite multiple layers from back to front. Blur, HDR, color management and images can affect results. Verify final pixels. Exclude textures and shadows when establishing text contrast.
+- Recheck icons and text when hover overlays a selection highlight in dark mode. Define selected-hover explicitly if needed. Strokes are usually lighter on dark backgrounds and darker on light ones. Treat faint dividers as decorative only.
+- Poor example ≔ heavy full-screen blur + glass on every row + glowing controls. Correction ≔ consistent base, legible primary content and limited translucency in popups. Test scrolling on low-end devices and at high zoom.

@@ -1,21 +1,21 @@
-# Explorer · 文件、列表与检索
+# Explorer · Files, lists and search
 
-## files · 路径和选择
-- 上层由后退/前进/上级、地址或面包屑、当前范围检索构成。命令栏在其下，导航树和正文列表可并排。预览与详情按任务选择，避免两个只读面板挤掉文件名。
-- 返回还原路径、筛选、布局、排序、卷动锚与选择 ID。上级沿文件结构移动，后退沿访问历史移动。对象不在原位置时提示真实状态。
-- selection ≔ stable ID set，focus ≔ keyboard item，anchor ≔ last range origin。它们可不同。刷新、排序、虚拟化和改宽时从稳定 ID 恢复，绝不依赖旧数组索引。
-- Shift 范围、Ctrl 加选、方向键与全选按宿主规范保留。过滤隐藏已选项 ⇒ 明示隐藏项数量、作用范围或主动缩小选择并反馈。右击多选时批量动作使用明确的集合快照。
-- 移动或删除前明确源、目标、名称冲突与可恢复性。批量部分失败时列出失败对象和原因，只重试实际失败子集。拖放目标文字与允许效果一致。
+## files · Paths and selection
+- Put Back/Forward/Up, the address or breadcrumbs and search within the current scope at the top. Place the command bar below. The navigation tree and main list can sit side by side. Choose preview or details by task. Avoid letting two read-only panes crowd out filenames.
+- Restore path, filters, layout, sort order, scroll anchor and selected IDs on return. Up follows the file hierarchy. Back follows browsing history. If an object has moved, report its actual state.
+- selection ≔ stable ID set, focus ≔ keyboard item, anchor ≔ last range origin. They may differ. Restore by stable ID after refresh, sorting, virtualization or resizing. Never rely on old array indices.
+- Preserve host behavior for Shift ranges, Ctrl additions, arrow keys and Select All. Filtering hides selected items ⇒ state the hidden count and scope, or explicitly narrow the selection and report the change. For a multi-selection context menu, use a defined snapshot of the set for batch actions.
+- Before moving or deleting, identify the source, destination, naming conflicts and recovery options. On partial batch failure, list failed objects and reasons. Retry only the failed subset. Match drop target text to the allowed effect.
 
-## list · 行、网格与预览
-- 主列承担名称与文件类型，尾列放修改时间、大小与状态。重复列的边界稳定，hover 工具不挤动数字。状态图标与文本配对，云端可用、本地可用、同步中、冲突和未知各有区分。
-- 文件名保留扩展名，长路径保留关键层级，真实名称支持复制。右到左环境用方向隔离，代码、路径与 ID 保住本身方向。重命名校验基于实际文件系统或服务端规则，错误后保留输入。
-- 树形目录明确展开与选中，懒加载提供失败重试。海量行可虚拟化，焦点行移出视口要能恢复。选中与预览加载分开，旧预览迟到不能覆盖新对象。
-- 宽屏检查器非模态。窄窗显示详情页，返回原行。删除当前预览对象后焦点转下一项、上一项或空列表标题。屏幕阅读器能获知选中数量与操作结果。
-- 测试路径 ≔ 多选 → 排序 → 筛选 → 右击 → 打开详情 → 窄化 → 返回 → 删除一项。核对每次作用域和焦点，不能用伪造读写验证文件安全。
+## list · Rows, grids and previews
+- Put names and file types in the main column and modification time, size and status in trailing columns. Keep column boundaries stable across rows. Hover tools must leave numbers in place. Pair status icons with text and distinguish cloud availability, local availability, syncing, conflict and unknown.
+- Retain extensions in filenames and meaningful segments in long paths. Let users copy actual names. In RTL environments, use directional isolation so code, paths and IDs retain their own direction. Validate renames against actual filesystem or server rules. Preserve input after errors.
+- Distinguish expanded and selected states in trees. Offer retries after lazy-loading failures. Virtualize large lists where appropriate and restore focus when the focused row scrolls out of view. Keep selection separate from preview loading. A late preview must never replace a newer object's preview.
+- Use a non-modal inspector on wide screens. In narrow windows, show a details page and return to the original row. After deleting the previewed object, focus the next item, previous item or empty-list heading. Expose the selection count and action results to screen readers.
+- Test path ≔ select multiple items → sort → filter → right-click → open details → narrow the window → return → delete one item. Check scope and focus at each step. Simulated reads and writes cannot verify file safety.
 
-## search · 地址与建议
-- 搜索框显示实际范围。空查询看导航或真实最近记录。无结果、过滤为空、索引中、权限不足与断网分别说明。保留当前查询，提供清除与恢复。
-- 显式提交与即时过滤选一种主要预期。输入法组合结束后再触发远程建议。对本地小列表立即更新。服务端请求绑定 query+scope+generation，清空、切换与销毁时让旧回包失效。
-- 仅过滤用普通 search 输入。真正有建议的可编辑 combobox 关联 listbox，展开状态同步。焦点留在输入框，用 active descendant 指向可见 option。方向键浏览，Enter 确认候选或提交，Esc 先收起，Tab 正常离开。
-- 建议含独立删除、固定等操作时改用可交互历史列表。结果片段按文本渲染，跳转前保留查询与阅读锚点。敏感路径、内容和凭证不写进不必要的历史、遥测或 URL。
+## search · Address and suggestions
+- Show the actual scope in the search box. With an empty query, show navigation or real recent history. Distinguish no results, results hidden by filters, indexing, insufficient permissions and offline status. Preserve the current query and offer clear and restore actions.
+- Choose a primary expectation, either explicit submission or instant filtering. Wait for IME composition to finish before requesting remote suggestions. Update small local lists immediately. Bind server requests to query+scope+generation. Invalidate old responses on clear, switch and disposal.
+- For filtering alone, use a regular search input. Connect a real editable suggestion combobox to a listbox and sync the expanded state. Keep focus in the input with active descendant pointing to a visible option. Arrow keys browse, Enter accepts a candidate or submits, Esc collapses first and Tab exits normally.
+- If suggestions have independent delete or pin actions, use an interactive history list. Render result snippets as text. Preserve the query and reading anchor before navigation. Keep sensitive paths, content and credentials out of unnecessary history, telemetry and URLs.

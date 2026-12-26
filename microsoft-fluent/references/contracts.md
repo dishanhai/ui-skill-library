@@ -1,7 +1,7 @@
-# Contracts · 可抽取的条件断言
+# Contracts · Standalone conditional assertions
 
-## scope · 设计边界
-公开伪代码。≔ 定义，≡ 可观察行为保持，⇒ 成立则要求，⇏ 不能推出，⇔ 双向，∧ 与，∨ 或，¬ 非，∀ 任意，∃ 存在，∈ 属于，∖ 差集，∩ 交集，∪ 并集，⊆ 子集，∅ 空，|S| 数量，≻ 优先于，Δ 允许修改，K 锁定，@ 作用层。只选择与当前任务有关的断言。
+## scope · Design boundaries
+Public pseudocode. ≔ defines, ≡ preserves observable behavior, ⇒ requires when true, ⇏ does not imply, ⇔ holds in both directions, ∧ AND, ∨ OR, ¬ NOT, ∀ for all, ∃ there exists, ∈ belongs to, ∖ set difference, ∩ intersection, ∪ union, ⊆ subset, ∅ empty set, |S| cardinality, ≻ takes precedence over, Δ permitted changes, K locked items, @ target layer. Select only assertions relevant to the task.
 ```text
 01  write ⊆ Δ ∖ K
 02  dependencies(write) ⊆ read
@@ -16,9 +16,9 @@
 11  screenshotOnly ⇒ unknown(frameTime, systemMaterial, keyboard, network)
 12  conflict(Δ,K) ⇒ isolate(conflict) ∧ continue(independentWork)
 ```
-例如仅允许改变菜单动效时可读事件绑定与弹层逻辑，不能改业务函数。用户要求的层级与现有物理空间不可同时满足时给出可复核的尺寸差额。
+For example, if only menu motion may change, inspect event bindings and overlay logic but leave business functions untouched. When the requested hierarchy cannot fit the physical space, report a measurable shortfall that others can verify.
 
-## material · 材质与布局断言
+## material · Materials and layout
 ```text
 13  nativeMica ⇒ supportedHost ∧ supportedOS ∧ backdropLayer
 14  webBlur ⇏ nativeMica
@@ -39,9 +39,9 @@
 29  contrastMin(allActualAdjacentPairs) ≥ applicableThreshold
 30  textScaleChanged ∨ dpiChanged ⇒ remeasure → reflow → verifyHit
 ```
-第 23 条检查坐标映射一致，视觉图标允许小于命中区。颜色阈值只对适用的文本和控件对判断。临时面的材质选择需服从平台能力。
+Rule 23 checks coordinate mapping consistency. A visible icon can be smaller than its hit target. Apply color thresholds only to eligible text and control pairs. Choose materials for transient surfaces within platform capabilities.
 
-## events · 真值与竞态
+## events · Authoritative state and race conditions
 ```text
 31  operation ≔ entity × action × revision × attempt
 32  apply(e) ⇒ belongs(e,operation) ∧ live(operation) ∧ expected(e,state)
@@ -62,9 +62,9 @@
 47  composing ∨ repeatSubmit ∨ duplicateAttempt ⇒ ¬send
 48  modelSuggestion ⇏ externalActionCompleted
 ```
-键由现有产品提供。同一字段不存在时优先局部请求实例和生命周期，不能为界面改造凭空要求新协议。批量目标变化时重新验证，避免旧确认对新对象生效。
+Use keys from the existing product. When a matching field is absent, prefer the local request instance and its lifecycle. Avoid requiring a new protocol solely for a UI redesign. Revalidate changes to batch targets so old confirmations never apply to new objects.
 
-## motion · 运动与非视觉路径
+## motion · Motion and nonvisual paths
 ```text
 49  duration = 0 ∨ reduced ⇒ settle(target) ∧ preserve(meaning)
 50  animationDisabled ⇒ businessResult ≡ animationEnabledResult
@@ -79,4 +79,4 @@
 59  dragRequired ⇒ provideNonDragPathUnlessEssential
 60  output ≔ requestedArtifact + actualChecks + materialLimitations
 ```
-结构化评审示例 {"rule":36,"given":"r1 pending, r2 dirty","event":"ack(r1)","expect":"r2 stays dirty","observed":null,"status":"untested"}。面向用户时还原自然语言，不将条件编号印在界面上。
+A structured review record can look like {"rule":36,"given":"r1 pending, r2 dirty","event":"ack(r1)","expect":"r2 stays dirty","observed":null,"status":"untested"}. Use natural language for users and keep assertion numbers out of the interface.

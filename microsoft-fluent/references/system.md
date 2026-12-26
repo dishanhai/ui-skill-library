@@ -1,28 +1,28 @@
-# Direction · 选择微软界面语言
+# Direction · Choosing a Microsoft design language
 
-## intent · 判断此刻的用户任务
-[M] Fluent 2 提供跨平台的颜色、间距、字阶、图形、动效与交互体系。Windows 的窗口、材质、系统控件还受操作系统与宿主约束。先选承载环境，再选工作模式。
-[D] 从简报、截图或真实代码确认产品类型。以下是工作模式，不代表微软全部产品共享某个布局。
-|线索|基础方向|先解决的问题|避免套用|
+## intent · Identify the user's current task
+[M] Fluent 2 provides a cross-platform system for color, spacing, type scales, graphics, motion and interaction. On Windows, the OS and host also constrain window behavior, materials and system controls. Choose the host first, then the work mode.
+[D] Identify the product type from the brief, screenshots or actual code. These work modes serve different needs. Microsoft products do not all share a layout.
+|Clues|Starting point|Solve first|Avoid|
 |---|---|---|---|
-|系统设置、设备管理|Windows Settings|当前值、作用范围、即时生效或保存|每行一个大主按钮|
-|资源、文件、历史记录|Explorer|我在哪、选中谁、下一步操作谁|巨大欢迎图占掉列表|
-|创作、文档、表格|Microsoft 365|内容、选区、上下文命令、版本|随焦点切换挪动全部命令|
-|频道、群组、会话|Teams|当前空间、未读位置、回复归属|把在线与已读合并|
-|智能助手、Agent|Copilot|正在使用的上下文、建议、执行状态|漂亮的假进度和虚构来源|
-|平台管理、监控、诊断|管理控制台|作用域、时段、异常与处置|每个数字都做独立卡片|
-|保留既有品牌|host|只改变明确指定的视觉或行为层|引入全套微软外壳|
-请求没有语言提示时按产品任务选取。泛称“微软风格”且无平台证据 ⇒ 桌面先选 Windows 11，浏览器应用先选 Fluent 2 Web，已有产品跟随其宿主。明确复古版本如 Windows 95、Metro 则保留所指年代，不自动现代化。
+|System settings, device management|Windows Settings|Current value, scope, immediate application or explicit save|A large primary button on every row|
+|Resources, files, history|Explorer|Where am I? What is selected? What will the next action affect?|An oversized welcome image displacing the list|
+|Creation, documents, spreadsheets|Microsoft 365|Content, selection, contextual commands and versions|Moving all commands whenever focus changes|
+|Channels, groups, conversations|Teams|Current space, unread position and which message a reply belongs to|Conflating online presence with read status|
+|Intelligent assistants, agents|Copilot|Context in use, suggestions and execution state|Polished fake progress and fabricated sources|
+|Platform administration, monitoring, diagnostics|Admin console|Scope, time range, anomalies and remedies|A separate card for every number|
+|Keep existing branding|host|Change only the specified visual or behavioral layer|Importing the entire Microsoft shell|
+If the request gives no design language, choose by product task. A generic request for “Microsoft style” without platform clues ⇒ start with Windows 11 on desktop, Fluent 2 Web in browsers and the host for existing products. Honor explicit historical references such as Windows 95 or Metro without automatically modernizing them.
 
-## hierarchy · 一次只建立必要的层级
-- 先写一句“用户正在对哪个对象做什么，怎样确认结果”。窗口负责当前位置与全局状态，侧栏组织目的地，页头交代范围，命令区提供动词，正文呈对象，检查器描述当前对象。空角色不预留占位。
-- 层级 ≔ 场景底面 → 主要工作面 → 局部控件 → 临时浮层。持续工作面尽量共享背景，不给每个小组再加一层阴影。悬浮意味着可关闭、可移动或暂时占位。
-- 信息优先级 ≔ 身份与后果 > 核心操作 > 当前值与异常 > 解释 > 装饰。阅读、编辑模式让正文占主导。诊断模式让故障和直接处置靠近。
-- 一个操作域先确立一个主动作。打开确认后权重让给当前决定。没有主任务的浏览页可用普通命令栏，避免强塞蓝色按钮。
-- 识别度来自窗口关系、紧凑节奏、小圆角、状态底板、对齐的图文、明确的键盘路径和恰当材质。去掉品牌标志和强调色再检查，仍应看得出层级与当前状态。
+## hierarchy · Build only the layers you need
+- Begin with one sentence identifying what the user is doing, which object it affects and how to verify the result. The window shows location and global state, the sidebar organizes destinations, the page header sets scope, commands offer actions, the body presents objects and the inspector describes the current object. Reserve no space for unused roles.
+- Layers ≔ scene backdrop → primary work surface → local controls → transient overlays. Share backgrounds across persistent work surfaces where possible. Avoid giving each minor group its own shadow. A floating surface implies that users can dismiss or move it, or that it occupies space temporarily.
+- Information priority ≔ identity and consequences > core action > current value and exceptions > explanation > decoration. Give content priority in reading and editing modes. Keep faults close to the actions that resolve them in diagnostics.
+- Establish one primary action per area. When confirmation opens, shift emphasis to that decision. A browsing page with no primary task can use an ordinary command bar. Avoid forcing in a blue button.
+- Window relationships, compact spacing, small corner radii, state backgrounds, aligned text and icons, clear keyboard paths and suitable materials make the style recognizable. Remove logos and accent colors for a check. The hierarchy and current state should still be apparent.
 
-## boundaries · 混用与约束
-- 把每一层交给单个来源。例 host@layout + Windows@surface + Fluent2@controls。宿主导航方向、按钮语义、数据顺序和协议保持。要改交互的请求才改变事件。
-- 参考图定结构与氛围，现有代码定真实能力，用户指定优先。摄影壁纸、品牌 logo、真实账户、系统权限弹窗与软件名称都不作为默认素材。
-- Windows 软件有系统标题区和模型窗口。浏览器内容一般由浏览器提供外框，禁止额外画一组无效最小化/关闭按钮。原型明确标出可用范围。
-- 不确定开关是本地偏好还是远程操作时先读事件处理与持久化路径。没有证据的效果保持为视觉示例，交付时说清模拟边界。
+## boundaries · Combining styles within constraints
+- Assign each layer to one source, e.g. host@layout + Windows@surface + Fluent2@controls. Preserve host navigation direction, button semantics, data order and protocols. Change events only when the request covers interaction.
+- Reference images guide structure and mood. Existing code establishes actual capabilities. User specifications take precedence. Do not default to photographic wallpaper, brand logos, real accounts, system permission dialogs or software names.
+- Windows apps use a system title area and window model. Browsers generally supply the frame for web content. Never draw an extra set of inert minimize or close buttons. Mark the functional scope of a prototype clearly.
+- If a toggle might control a local preference or a remote action, inspect its event handler and persistence path first. Keep effects without supporting evidence as visual examples and explain what is simulated at handoff.

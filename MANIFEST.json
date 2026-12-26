@@ -477,23 +477,23 @@
     },
     {
       "path": "microsoft-fluent/SKILL.md",
-      "bytes": 6643,
-      "sha256": "e3a12515e65ce23c0ae5e07b4a709dfecdc2b98514b2f7eb8d34910c3aa7ff5f"
+      "bytes": 7840,
+      "sha256": "653dac01510669ee86e507b2bee52e04e0b7a2871684923421600a51def2d8d8"
     },
     {
       "path": "microsoft-fluent/agents/openai.yaml",
-      "bytes": 428,
-      "sha256": "74f4e3a88a824af3493d2ab5cc9e5f8cc083b4d33885f40a8aa62d97e1e13285"
+      "bytes": 467,
+      "sha256": "09a6c8a6c222cc170ba0ff8b4535bfe2380de63158f20f07184974ddc0f1719b"
     },
     {
       "path": "microsoft-fluent/assets/Fluent-Workbench.html",
-      "bytes": 126022,
-      "sha256": "950660c9aaace6754eeba31f8bd77e6868ffd6b74d7bb69c0acbdf0dc2c3d32c"
+      "bytes": 143843,
+      "sha256": "530c37f9bd3d487390a8e7b7d8f8f068ca08c190081e0ee94d49c3197cf1a14e"
     },
     {
       "path": "microsoft-fluent/assets/handbook.html",
-      "bytes": 22037,
-      "sha256": "c9870e56bcf5511c17d5e8bbcdd55f41fdb99fb9be17a7f5af05639b41de8a62"
+      "bytes": 22071,
+      "sha256": "c44081235e9306285345e26853809a3625d443ea43714c94c434fac0f6887ec2"
     },
     {
       "path": "microsoft-fluent/assets/icon.svg",
@@ -507,103 +507,103 @@
     },
     {
       "path": "microsoft-fluent/references/access.md",
-      "bytes": 3549,
-      "sha256": "f5a0c035d0ae3f6fb901f064b7081f35a08e617fdaed2ce30e6eca7a459a94db"
+      "bytes": 4755,
+      "sha256": "ccbc2cc0a3ca512e0314545138c53d98b55c0187c75dab481a294fa21b04fd9b"
     },
     {
       "path": "microsoft-fluent/references/audit.md",
-      "bytes": 3511,
-      "sha256": "7d2771ab6f7a39cc803afd82d240573c1175b991049375d05df73d41492e15c9"
+      "bytes": 4486,
+      "sha256": "9e793ecac00ab8d2771870206e8efccfd79e16d09f589a1e299e80cbf76c6853"
     },
     {
       "path": "microsoft-fluent/references/command.md",
-      "bytes": 3570,
-      "sha256": "5bce8360bf3f7015961cc07a9ec457dd8d85ba47fd8467b68a31a251fd6b5bfe"
+      "bytes": 4338,
+      "sha256": "b7c6184775881d9d28af767db35b84ef1d88135aa6090ffe700f4f0dc8b85fef"
     },
     {
       "path": "microsoft-fluent/references/contracts.md",
-      "bytes": 4776,
-      "sha256": "dc571b18c8f1a1b00c1d8913b7ef92f13b9c18faaa8cecae12a52c8196d2eafc"
+      "bytes": 5070,
+      "sha256": "b048ecb4cf86c922401efe67d2160c0278db31ac8e33a2fc496901d294268898"
     },
     {
       "path": "microsoft-fluent/references/copilot.md",
-      "bytes": 3381,
-      "sha256": "a644131f11a05fac22bb28b7bb9894500a6d3807cfd1147cded61bb8519b3e9f"
+      "bytes": 4378,
+      "sha256": "1556644cc45b4af22b85f25279e73df33ffd96f46f974b419c84d77128eabf0c"
     },
     {
       "path": "microsoft-fluent/references/data.md",
-      "bytes": 3212,
-      "sha256": "21d5759fb8353cb8e54e834dd1fc95d5d3635d9eea3afae2278919d0b3c48b83"
+      "bytes": 4278,
+      "sha256": "d502249af58cad3eace36e4db07b0ca0341dfa18bc9cc312118101a2e4493c74"
     },
     {
       "path": "microsoft-fluent/references/explorer.md",
-      "bytes": 3135,
-      "sha256": "d88c8868764107458ec4cd984438318069fcb5256a21253ba0e3c1dbaaf2227c"
+      "bytes": 3930,
+      "sha256": "aff4da4771b786dfd71dbe3836733b6c210d0b8ac6af66f5879d1778e35eb8c8"
     },
     {
       "path": "microsoft-fluent/references/feedback.md",
-      "bytes": 3384,
-      "sha256": "03d7063f1aaf9fedb93e26c4c71030547c167d0f1bf9b34dabd5cf5ebc122cb1"
+      "bytes": 4228,
+      "sha256": "a56a3f4728b1146ba05ea659f3a25d217757419083485badef4ff0024483f525"
     },
     {
       "path": "microsoft-fluent/references/implementation.md",
-      "bytes": 4857,
-      "sha256": "310f0d139dc048b6410d38c68eb86bca1ce563f2816fa0ae55ccff6c623d10fd"
+      "bytes": 5732,
+      "sha256": "3f7576fd0843e503a340b2ee8be3adefcc7d7a7e14fb76ab49989b37cfc04bcb"
     },
     {
       "path": "microsoft-fluent/references/layout.md",
-      "bytes": 3420,
-      "sha256": "09a8aa706759fca7025bc1cd266864dea0671e7025048662535ab7d089ab76c1"
+      "bytes": 4439,
+      "sha256": "4fbe3ce82aac47b59c880ab9d0f377f2bbf92d445cb058473e3e17ea5f2cfd42"
     },
     {
       "path": "microsoft-fluent/references/material.md",
-      "bytes": 4554,
-      "sha256": "db06fbfdf299b187a3dec6e63f12e1e6c90c263fbcd84706990ec535cdd7cd53"
+      "bytes": 5610,
+      "sha256": "7c4acdc7f753a50fbea7483b849b031cdf6402bc1f5dc148062155c7ec9ad83a"
     },
     {
       "path": "microsoft-fluent/references/motion.md",
-      "bytes": 3698,
-      "sha256": "0427c2bd302a3738451be9d405d1ce68888303e76477c5197d8a7d7c6d2c3dbc"
+      "bytes": 4870,
+      "sha256": "7560a54433ecd9d945ec29820a11935a7b29a990284624ddbf497bd8324ac5f1"
     },
     {
       "path": "microsoft-fluent/references/office.md",
-      "bytes": 2921,
-      "sha256": "6a358ff8084414b42aa117b4d0204565b970ca52c98f63195c1bd1e17a78f8a0"
+      "bytes": 3717,
+      "sha256": "67f7757448c041c9226169a042fccbfd98debbc4cb94a34cc153e8b031e82317"
     },
     {
       "path": "microsoft-fluent/references/samples.md",
-      "bytes": 4040,
-      "sha256": "a2693288ef1e78c18433940c5ecfd6f8021165606b7b09bb165c58f2df4969db"
+      "bytes": 5097,
+      "sha256": "e761e0c28edf6c9bb5c28dbad745ca21b5cba906df944b830762d87974e8250f"
     },
     {
       "path": "microsoft-fluent/references/settings.md",
-      "bytes": 3360,
-      "sha256": "6b91b1ed10e493f51c0edfd08a9f0dd9e20086a2f148254d96d3a13eb163cf4d"
+      "bytes": 4325,
+      "sha256": "3a279143afe53d89af7725a42e7729c6faf4da84fd68bf75359c89adfc5249db"
     },
     {
       "path": "microsoft-fluent/references/sources.md",
-      "bytes": 3827,
-      "sha256": "f2325af85c3827691f9d19637c36aa9ce58c61365ee40da856d2b444305cdf9e"
+      "bytes": 4096,
+      "sha256": "b735ddf34ddcb00c7ed72120366aca23e1750d706b35cbada58dc615ed9abf5d"
     },
     {
       "path": "microsoft-fluent/references/system.md",
-      "bytes": 3411,
-      "sha256": "16c481113d730b6062e7f4012b3f6c21b2d306b16d536961c8db961b022ce49d"
+      "bytes": 4299,
+      "sha256": "eb7a256e5111d6f705f2c4484d307baad3cebf4211d20a90249ab627962120d7"
     },
     {
       "path": "microsoft-fluent/references/teams.md",
-      "bytes": 2525,
-      "sha256": "3f17e41c60e4bf43fde7ac6ba85dfca13cfcbef992ffbd49b3fadd5346556f59"
+      "bytes": 3230,
+      "sha256": "e246e31bcd304f2424395e332bddf821ecd3d0258766e1b3674785507a888262"
     },
     {
       "path": "microsoft-fluent/references/visual.md",
-      "bytes": 5061,
-      "sha256": "003a91768038388dbeef3fd8686bd63a85f802186ddc6deba3d69f48e05fed61"
+      "bytes": 6368,
+      "sha256": "3c6b802e2fc5d63bccbefe38c8e73b981471280cda5fe7eb7def7a1643c75c9b"
     },
     {
       "path": "microsoft-fluent/references/windows.md",
-      "bytes": 3579,
-      "sha256": "c72d866614c030c8aa90f1f3fb0fb83605cf5c5550965d6091ad5579e514ab72"
+      "bytes": 4329,
+      "sha256": "2a3a8c60e048f4a9d2fa1cac96140416237f3dd7d74bfa8af3b9d88df637d978"
     },
     {
       "path": "microsoft-fluent/scripts/guide.py",
@@ -612,8 +612,8 @@
     },
     {
       "path": "microsoft-fluent/scripts/handbook.py",
-      "bytes": 6024,
-      "sha256": "4232053a32bf56763011d33f6f59a1ed7876bb428171f8972b592a528b9cd358"
+      "bytes": 6097,
+      "sha256": "36de7fc4053b727c6c86e363655942064b5be0097cb2d6e50c34cc2c54760450"
     },
     {
       "path": "microsoft-fluent/scripts/layout.py",

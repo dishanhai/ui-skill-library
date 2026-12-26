@@ -1,24 +1,24 @@
-# Windows · 外壳、导航与窗口行为
+# Windows · Shell, navigation and window behavior
 
-## frame · 标题栏与非客户区
-[M] 标准标题栏提供系统移动、缩放、还原、关闭和窗口管理行为。自定义标题区时按目标框架及版本核实拖动区域算法。
-[D] 布局草图 ≔ 应用标记 / 返回 / 页签或文件标题 | 可拖空区 | 可选全局操作 | 系统保留区。逻辑起止受 RTL、缩放、按钮宽度影响。
-1. 原生行为足够 ⇒ 保留原生标题栏。需要扩展 ⇒ 用宿主提供的 TitleBar、AppWindowTitleBar 或等价能力。保留系统菜单、标题、激活状态、双击、窗口贴靠与辅助技术名称。
-2. 读取实际左右保留宽度。计算拖区 ≔ 可用标题区 ∖ 并集(标题按钮、返回、搜索、菜单、页签、滚动、交互控件)。整个标题层设为可拖会吃掉按下、文本选择和拖拽。
-3. 新旧 Windows App SDK 可能采用不同默认交互区处理。检查已安装版本，优先内置行为。需手算矩形时用同一坐标空间，区分 XAML 有效像素与 API 所需物理像素。加载、DPI、窗口大小、标题文本或可见操作变化后重算。
-4. 标题长 ⇒ 先折叠次要命令，搜索缩为有名称的入口，标题保留有辨识度的文件名和未保存标记。不能把标题按钮、搜索或标题字压在一起。窄高优先留拖区。
-5. 失焦时降低外壳权重，保留准确未保存、离线和错误状态。检查最大化、还原、跨屏 100%→150%、鼠标拖动、触控、窗口系统菜单和屏幕阅读器。
+## frame · Title bar and non-client area
+[M] The standard title bar supports system move, resize, restore, close and window management behaviors. For custom title areas, check how the target framework and version calculate drag regions.
+[D] Layout sketch ≔ app mark / Back / tabs or file title | free drag area | optional global actions | system-reserved area. RTL layout, scaling and button widths affect logical start and end.
+1. Native behavior suffices ⇒ keep the native title bar. Extension needed ⇒ use the host's TitleBar, AppWindowTitleBar or equivalent. Preserve the system menu, title, activation state, double-click behavior, snapping and accessible name.
+2. Read the actual left and right insets. Drag region ≔ available title area ∖ union(caption buttons, Back, search, menus, tabs, scrolling areas, interactive controls). Making the whole title layer draggable intercepts presses, text selection and drag-and-drop.
+3. Windows App SDK versions may handle interactive regions differently by default. Check the installed version and prefer built-in behavior. When calculating rectangles manually, use one coordinate space. Distinguish XAML effective pixels from physical pixels required by the API. Recalculate on load and when DPI, window size, title text or visible actions change.
+4. Long title ⇒ collapse secondary commands first, reduce search to a named control and retain a recognizable filename and unsaved marker. Prevent overlap among caption buttons, search and title text. Preserve drag space when height is tight.
+5. De-emphasize the shell on focus loss while keeping unsaved, offline and error states accurate. Test maximize, restore, moving between displays at 100%→150%, mouse dragging, touch, the window system menu and screen readers.
 
-## nav · NavigationView 与路径
-- [M] Windows NavigationView 的自动模式参考 LeftMinimal、LeftCompact 与展开左栏。中宽常见区间为 641–1007 有效像素，≥1008 可展开。控件阈值可能已自定义。明确设置的 PaneDisplayMode 优先。
-- [D] 只为主要目的地建立导航。少而平的分区可用顶部导航。深层目录依赖树或面包屑，页内互斥视图用标签页。命令不能充当“当前页”。
-- 激活项 ≔ 轻底板 + 窄强调条 + 可访问当前位置。hover ≠ selected ≠ keyboard focus。折叠后使用可识别图标，有键盘与触屏都能获得的名称。组件自带指示器时不叠第二条。
-- 展开切收起时保留选中项和树的展开集，目标在溢出区时仍显示当前位置。切页与历史回退使用同一个路由状态，避免先写 selected 再触发第二次导航。
-- 返回优先关闭最上临时层，再处理子路由与用户编辑保护。浏览器内不拦截全部系统返回。全局查找与当前范围筛选要有不同标签。
-- 多层面包屑保留当前和最近父级，中间项可折入菜单。末段不可跳转就不要伪装成链接。侧栏与面包屑不要暴露互相矛盾的地址。
+## nav · NavigationView and paths
+- [M] Windows NavigationView in automatic mode uses LeftMinimal, LeftCompact and an expanded left pane. A typical medium range is 641–1007 effective pixels, with expansion possible at ≥1008. Controls may have custom thresholds. An explicit PaneDisplayMode takes precedence.
+- [D] Use navigation for primary destinations only. Top navigation suits a few flat sections. Use trees or breadcrumbs for deep directories and tabs for mutually exclusive views within a page. Commands cannot represent the current page.
+- Active item ≔ subtle background + narrow accent bar + accessible current location. hover ≠ selected ≠ keyboard focus. In collapsed mode, use recognizable icons with names available via keyboard and touch. Avoid a second indicator when the component supplies one.
+- Preserve selection and the set of expanded tree nodes when collapsing the pane. Show the current location even when its destination moves into overflow. Use one routing state for page changes and history navigation. Avoid updating selected and then triggering navigation a second time.
+- Back closes the topmost transient layer first, then handles child routes and guards unsaved edits. In a browser, avoid intercepting all system Back actions. Label global search and filtering within the current scope differently.
+- In deep breadcrumbs, keep the current location and nearest parent visible. Intermediate items may move into a menu. Style a non-navigable final segment as plain text. The sidebar and breadcrumbs must agree on the path.
 
-## tabs · 多文档与多窗口
-- Tab ≔ 对象身份 + 可读标题 + 未保存/失败信号 + 关闭路径。长标题保关键后缀，同名对象用父路径区别。钉住、分离、重排仅在已有能力支持时展示。
-- 新建、关闭、移动遵循宿主快捷键，菜单给可见替代。关闭当前项将焦点交给相邻项。关闭最后一个按产品定义进入起始页或关闭窗口。脏文档先处理未保存内容。
-- 窗口状态分开管理。焦点、选择、滚动、活动弹窗归各自窗口，跨窗口共享领域数据要按版本同步。切换主题关注所有根与弹层。
-- 拖动页签必须与标题栏拖窗分离。断开显示器后校正窗口位置至可见工作区。不要用整个物理屏幕尺寸决定布局。
+## tabs · Multiple documents and windows
+- Tab ≔ object identity + readable title + unsaved/failure indicator + way to close. Keep meaningful suffixes in long titles and distinguish duplicate names by parent path. Show pin, detach and reorder only when supported.
+- Follow host shortcuts for creating, closing and moving tabs. Offer visible menu alternatives. When the active tab closes, focus an adjacent tab. Follow product behavior for the last tab, either returning to the start page or closing the window. Handle unsaved changes first.
+- Manage state per window. Each window owns its focus, selection, scroll position and active dialogs. Synchronize shared domain data across windows by version. Apply theme changes to every root and overlay.
+- Separate tab dragging from title-bar window dragging. Move windows back into a visible work area when a monitor disconnects. Avoid basing layout on full physical display dimensions.
