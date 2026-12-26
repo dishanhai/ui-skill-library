@@ -1088,6 +1088,41 @@
       "sha256": "20c59b7078040557f5d104f14b8f42f23005e34257d354083e0265c6e9bd2265"
     },
     {
+      "path": "plugins/ore-terminal/assets/icon.svg",
+      "bytes": 1136,
+      "sha256": "bee6f0d5f37c78440c52fa843cb39cc7f25cb40401b3aac64a0e885a8fc1d37d"
+    },
+    {
+      "path": "plugins/ore-terminal/plugin.json",
+      "bytes": 1387,
+      "sha256": "311ab3bba4d8ae1c62002ca060cd38333e76fcf1c8227d2b4f6f6557d4bae9b3"
+    },
+    {
+      "path": "plugins/ore-terminal/skills/ore-terminal/SKILL.md",
+      "bytes": 4584,
+      "sha256": "f3b3f1e7dd1de0a8bdd9c01ac05c6b616a5e51482162f4eef4388bf704920c80"
+    },
+    {
+      "path": "plugins/ore-terminal/skills/ore-terminal/agents/openai.yaml",
+      "bytes": 260,
+      "sha256": "fbf1f3f42bddd0b3081df796a038deff0a9f3e28ed07e7426d5a632610b58d7b"
+    },
+    {
+      "path": "plugins/ore-terminal/skills/ore-terminal/assets/column-ore.css",
+      "bytes": 4160,
+      "sha256": "0aa3a1075b4b2fb38d054dd97c165a2d77fafa352d8d7f40404ced2e60c24a31"
+    },
+    {
+      "path": "plugins/ore-terminal/skills/ore-terminal/assets/column.html",
+      "bytes": 36409,
+      "sha256": "a1c478fcc5178174ad5077b30a1f7b09bb078aa7600cd87085b9e2acb39eec71"
+    },
+    {
+      "path": "scripts/build-ore-terminal.mjs",
+      "bytes": 2464,
+      "sha256": "adaad0433c6733aca7a0251a7e620056a6d425a93423cf26c6afb9a37504be7b"
+    },
+    {
       "path": "star-lifter-ui/SKILL.md",
       "bytes": 8354,
       "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"

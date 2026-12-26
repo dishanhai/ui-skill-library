@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ore-terminal",
+  "version": "1.0.0",
+  "description": "Design and review playable Minecraft mod terminals by combining Ore UI controls with Game Terminal UI interaction rules.",
+  "author": {
+    "name": "dishanhai"
+  },
+  "repository": "https://github.com/dishanhai/ui-skill-library",
+  "keywords": [
+    "minecraft",
+    "ore-ui",
+    "game-terminal-ui",
+    "game-ui"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ore Terminal",
+        "shortDescription": "Minecraft 机器终端与 Ore UI 设计",
+        "longDescription": "从物品槽、工序与故障定位出发，按需组合 Ore UI 和机器终端指南。附离线分馏塔，支持三种主题、调参、拒绝和超时核对。",
+        "developerName": "dishanhai",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "用 Classic Ore 设计 Minecraft 机器配方选择器，保留真实物品槽和快捷转移。",
+          "用 Industrial Ore 设计双出口机器，演示堵塞、参数拒绝和恢复。",
+          "检查现有终端在高 GUI 缩放下的焦点、JEI 遮挡和回执归属，保留原主题。"
+        ]
+      }
+    }
+  }
+}

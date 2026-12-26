@@ -1,0 +1,101 @@
+/* Load after column.css and ore-ui.css. Keep the scene behind the panel. */
+body.ore {
+  isolation: isolate;
+  --paper: var(--ore-text-primary);
+  --dim: var(--ore-text-secondary);
+  --blue: var(--ore-selected);
+  --warn: var(--ore-warning);
+  --edge: var(--ore-border);
+  --key: var(--ore-hit);
+}
+#panel, .ore dialog {
+  background: var(--ore-surface);
+  border-color: var(--edge);
+  box-shadow: inset 0 2px var(--ore-edge), 0 4px var(--edge);
+}
+header {
+  background: var(--ore-surface-raised);
+  border-bottom-width: 2px;
+  box-shadow: inset 0 2px var(--ore-shadow);
+}
+#state { color: var(--ore-success) }
+#process {
+  --line: color-mix(in srgb, var(--ore-edge) 8%, transparent);
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) center / 24px 24px,
+              linear-gradient(var(--line) 1px, transparent 1px) center / 24px 24px,
+              var(--ore-surface-recessed);
+  box-shadow: inset 0 3px var(--edge);
+  border-bottom-width: 2px;
+  padding-block: max(var(--gap), 58px - var(--vessel) * .177);
+}
+.port::before { border-color: var(--ore-edge) }
+.port i { border-width: 2px }
+.controls { background: var(--ore-surface) }
+#draft, kbd {
+  background: var(--ore-surface-recessed);
+  border: 2px solid var(--edge);
+  box-shadow: inset 0 2px var(--edge);
+  padding: 4px;
+}
+#draft { min-width: 4ch; padding-block: 8px }
+footer, #toolbar { background: var(--ore-background); color: var(--dim) }
+footer { min-height: calc(var(--ore-hit) + 10px); padding-block: 5px }
+footer > :last-child { display: flex; align-items: center; gap: 6px; flex: none }
+#toolbar { border-top: 2px solid var(--edge); padding-block: 6px }
+#toolbar label { min-height: var(--ore-hit); cursor: pointer }
+#blocked { accent-color: var(--ore-selected); width: 20px; height: 20px }
+
+/* Restore the Ore button faces where the original example uses ID selectors. */
+.ore #apply:not([aria-disabled=true]), .ore #reconcile, .ore .fault #inspect {
+  background: var(--face);
+  color: var(--ore-on-action);
+  border: 2px solid var(--edge);
+}
+.ore .fault #inspect { --face: var(--warn); color: var(--ore-ink) }
+#apply { min-width: calc(4em + 36px) }
+.ore #close, .ore .edit button { width: var(--ore-hit); flex: none; padding-inline: 0 }
+.ore .ore-button[aria-disabled=true]:hover:not(:focus-visible) { outline: none }
+.ore .ore-button[aria-disabled=true] { box-shadow: none; border-color: var(--ore-shadow) }
+meter { --fill: var(--ore-success); accent-color: var(--fill) }
+meter.full { --fill: var(--warn) }
+meter::-webkit-meter-bar { background: var(--ore-surface-recessed); border: 0; border-radius: 0 }
+meter::-webkit-meter-optimum-value { background: var(--fill) }
+meter::-moz-meter-bar { background: var(--fill) }
+
+@media (max-width: 720px), (max-height: 620px) {
+  #toolbar { column-gap: 14px }
+  .ore select { padding-inline: 6px }
+  .edit { gap: 8px }
+}
+@media (min-height: 591px) and (max-height: 680px) {
+  header, .controls { padding-block: 8px }
+}
+@media (max-width: 560px) {
+  #toolbar { display: grid; grid-template-columns: auto auto; gap: 6px 12px }
+  #toolbar label:first-of-type { justify-content: end }
+  #toolbar label:has(select) { justify-content: space-between }
+  header svg, .secondary { display: none }
+  #switch { padding-inline: 6px; gap: 4px }
+  .controls { flex-wrap: wrap }
+  #apply { width: 100% }
+  #inspect { padding-inline: 4px }
+}
+/* Short landscape viewports keep all controls and the receipt in view. */
+@media (min-width: 600px) and (max-height: 590px) {
+  body.ore {
+    --pad: 10px;
+    --gap: 6px;
+    --vessel: clamp(min(31dvh, 126px), 90dvh - 228px, min(100vw - 494px, 256px));
+  }
+  #panel { display: grid; grid-template-columns: 1fr 212px; padding: 4px; margin-bottom: 4px }
+  header, footer { grid-column: 1 / -1 }
+  #process { padding-block: clamp(10px, 100dvh - 450px, 18px); border-bottom: 0 }
+  .port { line-height: 1.2 }
+  .rate { margin-top: 0 }
+  .top { transform: translateY(-6px) }
+  .top::before { top: calc(50% + 6px) }
+  .bottom { transform: translateY(-16px) }
+  .bottom::before { top: calc(50% + 16px) }
+  .controls { flex-direction: column; justify-content: center; gap: 12px }
+  #apply { width: 100% }
+}
