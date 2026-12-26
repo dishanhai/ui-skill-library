@@ -1,6 +1,6 @@
 ---
 name: vibe-ui-ux
-description: "Use when designing, building, fixing or reviewing game HUDs, inventory, terminals, embedded panels, native desktop, mobile or web UI. Includes prototypes that look like a website in the wrong setting, controls, navigation, focus, async feedback, motion and on-device tests. Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
+description: "Use when designing, building, fixing or reviewing game HUDs, inventory, terminals, embedded panels, native desktop, mobile or web UI. Includes UI/UX audits, visual noise, generic AI layouts, controls, navigation, focus, async feedback, motion and on-device tests. 适用于界面审查、去除 AI 味、交互与响应式验收。Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
 ---
 
 # Vibe UI/UX
@@ -15,6 +15,7 @@ Choose the matching [surface and inputs](references/surfaces.md) before opening 
 
 ## Scope
 
+- UI/UX review, cleanup or acceptance ⇒ use the [eight-step audit](references/audit.md) across styles. Cover every requested screen. For a narrow question, keep the checks focused. Evaluate design choices before edits.
 - Review, explanation or plan ⇒ read only. Rank by impact. Give trigger, evidence, consequence, remedy and retest. Screenshots prove only what is visible. Separate code inference from observed behavior.
 - Fix ⇒ reproduce → trace cause → repair → replay. For a full pass, continue through the remaining issues.
 - Build or refactor ⇒ complete the main path and failure recovery before polishing motion.
@@ -39,4 +40,4 @@ Press ⇒ respond immediately. Accepted ≠ complete. Remote success requires a 
 - Jumps, reversal, camera, jank ⇒ [Motion](references/motion.md)
 - Acceptance, disputed evidence, web checks, offline lab ⇒ [Verification](references/verification.md). Use the lab to study state transitions. Its page layout belongs to the demonstration.
 
-For coupled symptoms, proceed in that order. Test the main path and affected boundaries. Larger changes also need failure recovery and the narrowest layout. Deliver working changes for implementation requests. Report the affected path, then evidence. If testing is unavailable or waived, state what remains untested, why and how to verify it.
+Use these guides to investigate symptoms within the audit. Test the main path and affected boundaries. Larger changes also need failure recovery and the narrowest layout. Deliver working changes for implementation requests. Report the affected path, then evidence. If testing is unavailable or waived, state what remains untested, why and how to verify it.

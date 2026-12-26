@@ -1,5 +1,7 @@
 # Verification and tools
 
+For a UI/UX review, use this evidence matrix with [the eight-step audit](audit.md). Record what ran separately from what a proposed fix still needs.
+
 ## Risk → action → evidence
 
 Reproduce with the same version, target, data and window. Change only the candidate build for retest. Simulate faults in isolation to avoid real charges, messages or data damage. Distinguish static inference, simulation and on-device results.
