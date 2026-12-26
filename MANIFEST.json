@@ -642,13 +642,13 @@
     },
     {
       "path": "vibe-ui-ux/SKILL.md",
-      "bytes": 2662,
-      "sha256": "2f170ae1613173671dbd38ae4b8e3f7cb9850cc9fa053e8e1b4cc7d8ec36e5f9"
+      "bytes": 3528,
+      "sha256": "a79fca777c5154ddc8bf35445174e857686a758f1d605bebb41f672cb9887121"
     },
     {
       "path": "vibe-ui-ux/agents/openai.yaml",
-      "bytes": 493,
-      "sha256": "278eaa4d1e4d220d54fd0532999816ffdb9f33178968b118a5bcc128f07953c8"
+      "bytes": 483,
+      "sha256": "cb0aa8d3a8ab5c6640a58e9bc834107d80b4bfe569190abb40cd56713476f1d9"
     },
     {
       "path": "vibe-ui-ux/assets/icon.svg",
@@ -679,6 +679,11 @@
       "path": "vibe-ui-ux/references/motion.md",
       "bytes": 2688,
       "sha256": "c0e96d7f47ae61314b8b063cb285a703969a5f82cb0d17a8a29d84c98206e9f5"
+    },
+    {
+      "path": "vibe-ui-ux/references/surfaces.md",
+      "bytes": 7683,
+      "sha256": "4dc42399b90e05cd05edc3898d5676c868bc5e878180f0f92cf6f9b4e64505d7"
     },
     {
       "path": "vibe-ui-ux/references/verification.md",

@@ -1,11 +1,17 @@
 ---
 name: vibe-ui-ux
-description: "Use when designing, building, fixing or reviewing web, desktop, mobile or game UI/UX. Covers controls, forms, navigation, focus, duplicate submissions, async feedback, responsive layout, motion, screenshot reviews and on-device tests. Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
+description: "Use when designing, building, fixing or reviewing game HUDs, inventory, terminals, embedded panels, native desktop, mobile or web UI. Includes prototypes that look like a website in the wrong setting, controls, navigation, focus, async feedback, motion and on-device tests. Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
 ---
 
 # Vibe UI/UX
 
 `condition ⇒ action` · `A → B` means A precedes B. Make the target, confirmed state, next action and recovery path clear. Reply in the user’s language.
+
+## Target surface
+
+Start with the action in its final setting. Check the brief, existing screen, input bindings and viewport before picking a layout. Separate the target from the preview technology and the requested style. A React mockup of a game inventory still needs slot interaction. A game's download site still needs a usable web page.
+
+Choose the matching [surface and inputs](references/surfaces.md) before opening a specimen. If context is missing, check the project first. Ask one focused question when the choice changes navigation or input. Meanwhile describe the objects, states and actions without assuming a website. Carry forward the host's controls and scale. Borrow only visual and interaction details that fit the task.
 
 ## Scope
 
@@ -31,6 +37,6 @@ Press ⇒ respond immediately. Accepted ≠ complete. Remote success requires a 
 - Control choice, forms, focus ⇒ [Controls](references/controls.md)
 - Hierarchy, narrow windows, missed clicks ⇒ [Layout](references/layout.md)
 - Jumps, reversal, camera, jank ⇒ [Motion](references/motion.md)
-- Acceptance, disputed evidence, web checks, offline lab ⇒ [Verification](references/verification.md)
+- Acceptance, disputed evidence, web checks, offline lab ⇒ [Verification](references/verification.md). Use the lab to study state transitions. Its page layout belongs to the demonstration.
 
 For coupled symptoms, proceed in that order. Test the main path and affected boundaries. Larger changes also need failure recovery and the narrowest layout. Deliver working changes for implementation requests. Report the affected path, then evidence. If testing is unavailable or waived, state what remains untested, why and how to verify it.
