@@ -43,7 +43,7 @@
     {
       "path": "README.md",
       "bytes": 22221,
-      "sha256": "604580fc2a1eb237600f1ed7334dfc9c7a97e5d4221faba84685227a8955103b"
+      "sha256": "d0db0d2ef153ee5f4db53147e08929da24a672d27c23fda37453af497d8703a8"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -587,8 +587,8 @@
     },
     {
       "path": "logo-design/references/cases.md",
-      "bytes": 10219,
-      "sha256": "2b11c1d08658fdaf591a3d825003c86a3f7c2aac38237d889393e2fb57f75354"
+      "bytes": 11554,
+      "sha256": "87ee8056441d17501f8461bff79385eb895b17a66adc14080c35a7a0d52eff33"
     },
     {
       "path": "logo-design/references/production.md",
@@ -1752,8 +1752,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/logo-design/references/cases.md",
-      "bytes": 10219,
-      "sha256": "2b11c1d08658fdaf591a3d825003c86a3f7c2aac38237d889393e2fb57f75354"
+      "bytes": 11554,
+      "sha256": "87ee8056441d17501f8461bff79385eb895b17a66adc14080c35a7a0d52eff33"
     },
     {
       "path": "plugins/ui-skill-library/skills/logo-design/references/production.md",
@@ -2437,8 +2437,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 5911,
-      "sha256": "b362b700c3e142d42d2170796ec50ed50be45de1692d7ee04897643435e2c2bd"
+      "bytes": 6230,
+      "sha256": "41fbd9059173480c63a04ccb6af7bffd759a4aa82440c211a82b72217dcb2e90"
     },
     {
       "path": "tests/install.test.mjs",

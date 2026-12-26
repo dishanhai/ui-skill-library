@@ -39,6 +39,13 @@ Pick the question closest to the brief. The linked examples document particular 
 
 **Try** assigning an approved variant to each placement. Check what an unfamiliar visitor needs to read and which features the medium can reproduce. Set the minimum size separately for the full name and compact icon.
 
+## What carries from a screen to a laptop lid?
+
+- **ROG.** The stroke beneath the brow of the Fearless Eye folds back into a G for gamers. Trace the wedge of open space between the two strokes in the solid mark and the version built from words. [Symbol and design intent](https://rog.asus.com/articles/what-is-the-rog-logo-the-design-behind-the-fearless-eye/) · [Typographic treatment](https://dlcdnwebimgs.asus.com/files/media/F437FDB6-360D-4B4F-A098-BC71FE9C59BC/v2/images/large/1x/4__rog_logo_by_text1.jpg)
+- **ASUS.** A fine horizontal gap runs through all four letters of the company wordmark. ASUS designed a separate A monogram for its 30th anniversary. On the Zenbook 14 OLED lid, glossy and matte finishes reveal the monogram in a single color. [Wordmark](https://press.asus.com/media/corporate-assets/2/albums/47/) · [Monogram origins](https://press.asus.com/news/press-releases/154/) · [Lid and finish](https://www.asus.com/blog/elegance-and-power-for-the-connected-era-zenbook-14-oled/)
+
+**Try** cutting a distinctive gap into a letter from your own product name. Check that the gap stays open in a browser tab at actual size. Ask a reader to read back both names in a wide bilingual header. Enlarge one stroke into a lid pattern. If it disappears as the light shifts, give the product name its own contrasting finish.
+
 ## How will people tell sibling products apart?
 
 - **Microsoft 365.** In the 2025 Office icon family, Word kept the W and reduced four bars to three for small-size clarity. [Microsoft Design comparison](https://microsoft.design/articles/fluid-forms-vibrant-colors/)
