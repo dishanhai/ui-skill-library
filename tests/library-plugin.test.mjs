@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, relative, resolve, sep } from 'node:path'
+import { test } from 'node:test'
+import { brief, documents, inputs, skills, surfaces } from '../mcp/library.mjs'
+import { libraryFiles } from '../scripts/build-library-plugin.mjs'
+
+const root = resolve(import.meta.dirname, '..')
+const plugin = 'plugins/ui-skill-library/'
+const entry = plugin + 'skills/ui-design/'
+const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
+const json = path => JSON.parse(read(path))
+const normalize = (file, bytes) => bytes.includes(0) || /\.(jpg|png)$/.test(file)
+  ? bytes : Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'))
+
+test('the full plugin is self-contained and mirrors published sources, including binary assets', () => {
+  const files = libraryFiles()
+  const expected = [
+    ...files.keys(), plugin + 'assets/icon.svg', plugin + 'plugin.json', plugin + 'mcp.json',
+    entry + 'SKILL.md', entry + 'agents/openai.yaml'
+  ]
+  const actual = []
+  for (const file of readdirSync(join(root, plugin), { recursive: true, withFileTypes: true })) {
+    assert.ok(!file.isSymbolicLink(), file.name)
+    if (file.isFile()) actual.push(relative(root, join(file.parentPath, file.name)).split(sep).join('/'))
+  }
+  assert.deepEqual(actual.sort(), expected.sort())
+  for (const [path, bytes] of files) {
+    const copy = readFileSync(join(root, path))
+    assert.ok(normalize(path, copy).equals(normalize(path, bytes)), 'Rebuild ' + path)
+  }
+  for (const [path, body] of documents) {
+    assert.equal(read(plugin + 'skills/' + path), body, path)
+  }
+  for (const name of ['SOURCES.md', 'millennium-long-form.png', 'asteria-long-form.png']) {
+    assert.ok(files.has(plugin + 'skills/artwork/' + name))
+  }
+})
+
+test('all specialist entries can be selected directly and reached from the general workflow', () => {
+  const router = read(entry + 'SKILL.md')
+  const links = [...router.matchAll(/\]\((\.\.\/[^)]+)\)/g)].map(m => m[1])
+  for (const path of links) {
+    const file = resolve(root, entry, path)
+    assert.ok(file.startsWith(join(root, plugin, 'skills') + sep))
+    assert.ok(readFileSync(file).length, path)
+  }
+  const expected = [...skills, 'ore-terminal']
+  assert.deepEqual(links.filter(l => l.endsWith('/SKILL.md')).sort(), expected.map(k => '../' + k + '/SKILL.md').sort())
+  for (const id of [...expected, 'ui-design']) {
+    const dir = plugin + 'skills/' + id + '/'
+    assert.ok(read(dir + 'SKILL.md').startsWith('---\nname: ' + id + '\n'))
+    const metadata = read(dir + 'agents/openai.yaml')
+    assert.ok(metadata.includes('$ui-skill-library:' + id + ' '), id)
+    assert.doesNotMatch(metadata, /products:.*(?:CHAT\b|api\b|atlas\b)/s)
+  }
+  for (const id of [...surfaces, ...inputs]) assert.ok(router.includes('`' + id + '`'), id)
+  const calls = [...router.matchAll(/^`(get_ui_brief|read_ui_guide)` `(\{.*\})`/gm)]
+  assert.equal(calls.length, 3)
+  for (const [, name, params] of calls) {
+    const args = JSON.parse(params)
+    if (name === 'get_ui_brief') {
+      const output = brief(args)
+      assert.ok(output.includes('## game-inventory\n') && output.includes('## github-ui ·'))
+    } else {
+      assert.ok(documents.has(args.skill + '/references/' + args.guide + '.md'))
+    }
+  }
+})
+
+test('the marketplace offers both plugins and the full package uses the pinned CLI server', () => {
+  const market = json('.agents/plugins/marketplace.json')
+  const pkg = json(plugin + 'plugin.json')
+  const card = pkg.extensions['com.openai'].interface
+  const match = market.plugins.filter(e => e.name === pkg.name)
+  assert.equal(match.length, 1)
+  assert.deepEqual(match[0].source, { source: 'local', path: './plugins/ui-skill-library' })
+  assert.ok(market.plugins.some(e => e.name === 'ore-terminal'))
+  assert.equal(match[0].category, card.category)
+  assert.equal(pkg.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
+  assert.equal(card.displayName, 'UI Skill Library')
+  assert.ok(card.shortDescription.length <= 30)
+  assert.equal(card.defaultPrompt.length, 3)
+  for (const icon of [card.logo, card.composerIcon]) assert.ok(read(plugin + icon).includes('<svg'))
+  const mcp = json(plugin + 'mcp.json')
+  assert.equal(mcp.$schema, 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json')
+  const args = read('README.md').match(/^codex mcp add ui-skill-library -- npx (.+)$/m)[1].trim().split(' ')
+  assert.deepEqual(mcp.mcpServers, { 'ui-skill-library': { type: 'stdio', command: 'npx', args } })
+  assert.ok(read('README.md').includes('codex plugin add ' + pkg.name + '@' + market.name))
+})

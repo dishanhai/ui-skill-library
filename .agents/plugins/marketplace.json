@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "ui-skill-library",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ui-skill-library"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "ore-terminal",
       "source": {
         "source": "local",

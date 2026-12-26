@@ -19,8 +19,8 @@
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
-      "bytes": 379,
-      "sha256": "7e5ce897e13683908b8554fb1b8bea5c8b3716fc59e3d2a3ff696032da6fcd12"
+      "bytes": 664,
+      "sha256": "bfed54f8100aeabbb93ec39fbde13f5aa5242fc354cc2d52504235ba781d3edb"
     },
     {
       "path": ".gitattributes",
@@ -39,8 +39,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15526,
-      "sha256": "5720ae1881abd3b1eaaf6616f4f18c6db076fbdb77607d4581f8db71a1fa5748"
+      "bytes": 18512,
+      "sha256": "700cec066d01d172d70ff40b7ead734ac5480c6eef40f81e455042a926b36dd2"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -2301,6 +2301,11 @@
       "path": "tests/install.test.mjs",
       "bytes": 1923,
       "sha256": "348d1385b71787c8aade819def094f641792fa91b7670c5bd692ba5b01af4131"
+    },
+    {
+      "path": "tests/library-plugin.test.mjs",
+      "bytes": 4667,
+      "sha256": "eec9346d4c9c22bedc99365787bbf36cb57c6b6f79b858fd7a80a2cd8b866c2d"
     },
     {
       "path": "tests/plugin.test.mjs",

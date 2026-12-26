@@ -2,7 +2,36 @@
 
 Ten portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
 
+## UI Skill Library for Codex
+
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all ten skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+
+With a Codex CLI that supports plugins, register this repository once and install the full package.
+
+```sh
+codex plugin marketplace add dishanhai/ui-skill-library --ref main
+codex plugin add ui-skill-library@dishanhai-ui
+```
+
+If you already registered `dishanhai-ui` from this repository, use `codex plugin marketplace upgrade dishanhai-ui` in place of the first command. The plugin declares the [same pinned MCP](plugins/ui-skill-library/mcp.json) as the standalone setup. It needs Node.js 22.12+, npm and a network connection for the first MCP launch. Skip separate MCP registration for this plugin. Local skills and their bundled files remain usable without MCP. No separate Ore Terminal install is required.
+
+In a new conversation select **UI Skill Library**, or invoke a specific skill by its qualified name.
+
+| Try | Expected behavior |
+| --- | --- |
+| `$ui-skill-library:ui-design 用 Fluent 做桌面配方编辑器和游戏内配方选择器的 HTML 原型。` | Keep window commands in the editor and playable slots in the selector. |
+| `$ui-skill-library:google-ui 评审这个手机文件列表的触控和返回行为。` | Apply Google conventions to the app's existing navigation. |
+| `$ui-skill-library:ore-terminal 用 Industrial Ore 设计一台能定位堵塞出口的机器。` | Combine the two game skills and try the local three-theme study. |
+
+For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the ten bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+
+### Maintain the full package
+
+Edit the top-level skills, artwork and specialist plugin at their source. Keep the published source paths and skill IDs current in `MANIFEST.json`. When the Ore study changes, regenerate it first with `node scripts/build-ore-terminal.mjs`. Then run `node scripts/build-library-plugin.mjs` and `npm test`. The builder preserves sibling paths, qualifies prompts and omits the legacy all-products list in plugin copies. Review stale files reported by the tests before removing them. Maintain only the general workflow, plugin icon and manifests directly inside [the full plugin](plugins/ui-skill-library/). Bump its plugin version when shipping changes and refresh the tracked file hashes. The standalone MCP version is independent.
+
 ## Ore Terminal for Codex
+
+This smaller, optional plugin remains available for people who only want the Minecraft workflow.
 
 [Ore Terminal](plugins/ore-terminal/skills/ore-terminal/SKILL.md) combines the [Ore UI](ore-ui/SKILL.md) controls and the [Game Terminal UI](game-terminal-ui/SKILL.md) machine workflow. The plugin supplies one local skill and a [two-tower study](plugins/ore-terminal/skills/ore-terminal/assets/column.html) with Classic, Industrial and Cosmic themes. It reuses the existing `ui-skill-library` MCP for full guides. Without MCP, the core checks and offline study still work. Installing the plugin leaves standalone skills and server registrations alone.
 
