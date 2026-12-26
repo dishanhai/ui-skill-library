@@ -1084,8 +1084,8 @@
     },
     {
       "path": "ore-ui/scripts/verify.py",
-      "bytes": 5293,
-      "sha256": "9b26ca8bb8bb6fd927ccc3862a7b216fbca058d8babe0779055c9d1d3ab9a100"
+      "bytes": 5391,
+      "sha256": "48004281aa368de25510d0f7afa3eb015619d6eac0b38b5f59fc340dc2fedbd5"
     },
     {
       "path": "package.json",

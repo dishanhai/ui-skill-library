@@ -69,7 +69,9 @@ def main():
     entry = read("SKILL.md")
     require(entry.startswith("---\nname: ore-ui\ndescription:") and "\n---\n" in entry,
             "Check frontmatter and run the host YAML validator")
-    require("$ore-ui" in read("agents/openai.yaml"), "Wrong invocation name")
+    prompt = read("agents/openai.yaml")
+    require(re.search(r'(?m)^\s*default_prompt:.*\$(?:ui-skill-library:)?ore-ui(?=\s|")', prompt),
+            "Wrong invocation name")
     for ref in (ROOT / "references").glob("*.md"):
         require("references/" + ref.name in entry, f"Unrouted reference {ref.name}")
 
