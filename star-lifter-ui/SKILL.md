@@ -1,59 +1,59 @@
 ---
 name: star-lifter-ui
-description: "设计、实现或审查 GTSH 摘星者（Star Lifter）的开屏、徽标、自检、主控、观测、结构诊断及摘星工程与恒星解构 JEI 配方界面。用户指定“摘星者 UI 风格”或要求借鉴该风格制作其他界面、原型或设计稿时也适用。"
+description: "Design, implement or review GTSH Star Lifter UI, including the splash screen, emblems, self-test, main controls, observation, structural diagnostics and JEI recipe views for Project Star Harvester and Stellar Deconstruction. Also use when someone requests the Star Lifter UI style or wants to adapt it to another interface, prototype or mockup."
 ---
 
-# 摘星者 UI 风格
+# Star Lifter UI
 
-让操作者在同一画面中看懂巨构有多大、设备正在做什么、接下来能做什么。用恒星与星环交代尺度，用仪表解释工程关系，用稳定的控件承载操作。
+Show operators the scale of the megastructure, what the machine is doing and what they can do next on a single screen. Use the star and rings to convey scale, instruments to explain how the parts work together and controls that stay in place during operation.
 
-## 先定场景
+## Choose the scene first
 
-先确定这一屏最重要的问题，按需阅读[八个场景的构图与交互](references/scenes.md)中对应的小节。混合场景以当前任务为主。观测时让出模型空间，诊断时突出故障部位，操作时固定工况和动作。切换时保留选中对象与空间方向。
+Identify the main question the screen must answer. Read the relevant sections of [Composition and interaction for eight scenes](references/scenes.md). When scenes overlap, prioritize the current task. Give the model room during observation, highlight the affected part during diagnostics and keep status and actions in fixed positions during operation. Preserve the selected object and spatial orientation when switching views.
 
-借鉴到其他设备时，保留读数层级、材质、标注和空间关系，按目标设备重画主体、流程和标识。四环拓扑、部门身份与配方档案须符合目标设备的实际设定。概念稿中的示例数据要能与实测数据区分。
+When adapting this style to another machine, retain the readout hierarchy, materials, annotations and spatial relationships. Redraw the subject, process and identifiers for the target machine. Use the four-ring topology, department identity and recipe records only where they match the machine's actual design. Make illustrative values in concept art distinguishable from measurements.
 
-## 八种视觉语言
+## Eight visual styles
 
-| 风格 | 中文 | 在摘星者中的体现 |
+| Style | Focus | Application in Star Lifter |
 | --- | --- | --- |
-| Hard Sci-Fi | 硬科幻 | 从采集原理构图。多层星环有倾角、前后遮挡、连接件和输运节点，能看出工程巨构如何围绕恒星工作。 |
-| Aerospace UI | 航天仪器界面 | 轨道与模型共用中心和投影。主刻度带量名和单位，次刻度退后，定位线落在对应的结构上。 |
-| FUI | 虚构用户界面 | 悬浮工具贴近目标或视口边缘，保留可辨边界、焦点和按下态。静态刻度与可点击控件有明显差异。 |
-| Industrial HMI | 工业人机界面 | 把工况、阻塞原因和启停操作放在固定位置。沿物料流向组织输入、过程、输出，分清预期与实际。 |
-| Diegetic UI | 叙事内界面 | 让画面像设备自身的终端。集团署名、恒星工程部、项目与设备编号各有来源，出现一次即可建立身份。 |
-| Glassmorphism | 玻璃拟态 | 以深色半透明面板拉开景深。工具清透，导航磨砂，密集读数和确认层加深底色。恒星经过文字背后时局部压暗。 |
-| Cosmic Sublime | 宇宙崇高美学 | 用巨型恒星、远处稀疏星点和微小工程节点建立文明尺度。给深空留黑，让外环轮廓有空间延伸。 |
-| Technical Illustration | 工程技术插图 | 用剖切线、轨道示意和结构引线解释工作原理。实线勾可见轮廓，虚线表达遮挡或投影，流向另用箭头。 |
+| Hard Sci-Fi | Engineering realism | Build the composition around the harvesting mechanism. Incline the rings, show how they overlap in depth and include connectors and transfer nodes so operators can see how the megastructure works around the star. |
+| Aerospace UI | Flight instruments | Give orbital paths and the model the same center and projection. Label major ticks with the quantity and unit, de-emphasize minor ticks and anchor guides to the corresponding structures. |
+| FUI | Fictional user interface | Float tools near their targets or the viewport edge. Keep boundaries, focus and pressed states visible. Make static ticks easy to distinguish from interactive controls. |
+| Industrial HMI | Human-machine interface | Keep operating status, reasons for blocking and start/stop controls in fixed positions. Arrange inputs, process and outputs in the direction of material flow. Distinguish expected readings from actual values. |
+| Diegetic UI | In-world terminal | Make the screen feel like the machine's own terminal. Use verified sources for the corporate signature, Stellar Engineering Department name, project and equipment IDs. Each needs to appear only once to establish identity. |
+| Glassmorphism | Translucent surfaces | Use dark translucent panels to convey depth. Keep tools clear and navigation frosted. Deepen the background behind dense readings and confirmations. Darken the area behind text locally when the star passes under it. |
+| Cosmic Sublime | Civilizational scale | Contrast a vast star with sparse, distant points of light and tiny engineering nodes. Leave deep space dark and give the outer rings room to extend. |
+| Technical Illustration | Engineering diagrams | Explain the mechanism with section lines, orbital diagrams and leaders. Use solid lines for visible contours, dashed lines for hidden or projected geometry and separate arrows for flow. |
 
-## 配色与空间
+## Color and space
 
-以项目现有主题为准。以下色值取自 GTSH 的 `EngineeringMarks`，可作独立设计稿起点。
+Follow the project's existing theme. For standalone mockups, start with these colors from GTSH's `EngineeringMarks`.
 
-| 层次 | 参考色 | 用法 |
+| Layer | Reference colors | Application |
 | --- | --- | --- |
-| 深空与承载面 | `#080E17`、`#202B38` | 星场底、钛灰框架、读数衬底。用透光度和细边区分层级，避免多层发光描边。 |
-| 文字与仪表 | `#DCE6EF`、`#5AD7F5` | 银白正文，冷青用于当前选中、测量引线和焦点。 |
-| 热源与告警 | `#F1BE75`、`#F15B65` | 暖金表现恒星能流，红色留给异常并配图标和原因。保留有物理含义的真实光谱色。 |
+| Deep space and surfaces | `#080E17`, `#202B38` | Use for star fields, titanium-gray frames and readout backgrounds. Separate layers with opacity and fine edges. Avoid stacked glowing outlines. |
+| Text and instruments | `#DCE6EF`, `#5AD7F5` | Use silvery white for body text and cool cyan for the current selection, measurement leaders and focus. |
+| Heat sources and alerts | `#F1BE75`, `#F15B65` | Use warm gold for stellar energy flow. Reserve red for anomalies and pair it with an icon and a reason. Preserve actual spectral colors when they have physical meaning. |
 
-先排无遮挡的模型视口和文字安全区，再放局部工具。将辉光限制在星面、活动节点与能流附近。关闭模糊、辉光和动效后，依靠明度、轮廓、文字仍能读出层级和状态。
+Reserve an unobstructed model viewport and safe areas for text before placing local tools. Confine glow to the stellar surface, active nodes and energy flows. With blur, glow and motion disabled, luminance, outlines and text should still convey hierarchy and state.
 
-## 七种排版方法
+## Seven approaches to typography
 
-| 风格 | 应用 |
+| Style | Application |
 | --- | --- |
-| Technical Typography · 技术排版 | 保留专业术语、设备编号、正负号、量纲与大小写。编号可用等宽字，中文按实际字形测宽。 |
-| Functional Typography · 功能排版 | 首先读到工况和关键读数，其次是可执行动作及限制，最后是身份副标与辅助说明。 |
-| Swiss Grid System · 瑞士网格 | 身份栏、导航、主体、检查栏和操作坞共用对齐线。图形允许越出网格营造尺度，文字与命中区留在网格内。 |
-| Data-Dense Typography · 高密度排版 | 用紧凑行距、分组留白和小字号标签提高密度。窄屏先收副标、折叠检查栏，保留告警、单位和主动作。 |
-| Tabular Typography · 表格排版 | 参数左齐，数值右齐，单位独立成列。同精度小数点对齐，动态数字等宽。近似值标 ≈ 并提供精确值，未知与零分开。 |
-| Bilingual Typography · 双语排版 | 以当前语言为主，英文副标用于机构、标题和必要的技术缩写。英文界面避免同名重复，窄屏可省副标。 |
-| Industrial Signage · 工业标识 | 徽标、机构名与编号组成稳定的铭牌。设备实例号、部门代号和配方档案号分别标示，避免互相代用。 |
+| Technical Typography | Preserve technical terms, equipment IDs, plus and minus signs, physical dimensions and letter case. IDs may use a monospaced face. Measure Chinese text using the actual glyphs. |
+| Functional Typography | Lead with operating status and key readings, then available actions and constraints. Put secondary identity labels and supporting notes last. |
+| Swiss Grid System | Align the identity bar, navigation, main view, inspector and action dock. Graphics can extend beyond the grid to convey scale. Keep text and hit areas within it. |
+| Data-Dense Typography | Use close leading, space between groups and small labels. On narrow screens, hide secondary labels and collapse the inspector first. Preserve alerts, units and primary actions. |
+| Tabular Typography | Align parameters left and values right. Give units their own column. Align decimal points for values of equal precision and use tabular figures for changing numbers. Mark approximations with ≈ and make exact values available. Distinguish unknown values from zero. |
+| Bilingual Typography | Lead with the active language. Use secondary English labels for institutions, titles and necessary technical abbreviations. Avoid repeating names in English interfaces. Omit secondary labels on narrow screens if needed. |
+| Industrial Signage | Combine the emblem, organization name and ID into a stable nameplate. Label machine instance numbers, department codes and recipe record numbers separately. Never substitute one for another. |
 
-GTSH 终端复用 `TerminalTypography.Role`。标准档标题、主操作、正文、关键数值、标签、告警分别为 16、12、11、20、10、12 个 GUI 逻辑单位。按视口选档并受槽高限制。用同一度量换行、绘制和定位，长文可展开，关键数字不可截成另一个数。
+Reuse `TerminalTypography.Role` for GTSH terminals. The standard preset uses 16 logical GUI units for titles, 12 for primary actions, 11 for body text, 20 for key values, 10 for labels and 12 for alerts. Choose the preset by viewport and respect slot height. Use the same metrics for wrapping, drawing and positioning. Let users expand long text. Never clip a critical number in a way that changes its apparent value.
 
-## 交付前检查
+## Checks before delivery
 
-- 对照用户要的产物检查构图、读数和状态。审稿时指出具体遮挡、误读或误操作的触发条件。仅请求方案时保留为方案。
-- 逐项检查最窄窗口、全屏、不同 GUI Scale、简中、繁中、英文、长数值和最亮星面。键盘焦点与鼠标命中应落在同一控件上，状态可用文字或旁白辨认，减弱动态效果时保留完整信息。
-- 实现 GTSH 时先核对当前代码、语言资源与 SHBUI 的 UUK 接口。区分预览、等待同步、实际工况及服务端回执。按项目流程保留改动前后同场景画面，报告已验证范围。
+- Check composition, readings and states against the requested deliverable. For reviews, identify exactly what triggers an obstruction, misreading or unintended action. For a proposal-only request, stop at the proposal.
+- Check the narrowest window, full screen, different GUI Scale settings, Simplified Chinese, Traditional Chinese, English, long values and the brightest stellar surface. Keyboard focus and pointer targets should identify the same control. States must be discernible through text or narration. Preserve all information with reduced motion.
+- Before implementing in GTSH, verify the current code, language resources and SHBUI's UUK interfaces. Distinguish previews, pending synchronization, actual operating conditions and server acknowledgments. Follow the project workflow to capture the same scene before and after the change. Report what you verified.

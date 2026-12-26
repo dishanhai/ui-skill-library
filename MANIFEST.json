@@ -627,18 +627,18 @@
     },
     {
       "path": "star-lifter-ui/SKILL.md",
-      "bytes": 5729,
-      "sha256": "88ba805710c8f13179e5e0bd3ae681d128b95cb8e1c99f145afd68f28c6c88ec"
+      "bytes": 7451,
+      "sha256": "34f890e0b5693f80e03e3d60dd848f38994b79a9a147f0d0581ac9f331c1443f"
     },
     {
       "path": "star-lifter-ui/agents/openai.yaml",
-      "bytes": 303,
-      "sha256": "330af11e89ed1fded1c2f36bb7f0ed74922a8e6bccb4b79c28fd16979bb05548"
+      "bytes": 352,
+      "sha256": "2d045a616aae23285e440038038fed57166730cd4a3cfc6523557d7987c1eedf"
     },
     {
       "path": "star-lifter-ui/references/scenes.md",
-      "bytes": 6132,
-      "sha256": "c563cb420df870a8e9943f499133014fb2e74a79a70acbf8bb21d93daeaad37b"
+      "bytes": 7799,
+      "sha256": "91a7dec7f9eda8cfe03c02dc07e8c2a4a19b6e1667a75571eab8abdaac94385e"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",

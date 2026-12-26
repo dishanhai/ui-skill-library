@@ -1,61 +1,61 @@
-# 摘星者的八个界面场景
+# Eight Star Lifter interface scenes
 
-以下类名和资源用于定位 GTSH 实现。制作独立设计稿时可直接使用构图原则。涉及现有功能时，以当前注册、布局和同步数据为准。
+Use these class names and resources to find the GTSH implementation. For a standalone mockup, apply the composition principles directly. For existing features, follow the current registrations, layouts and synchronized data.
 
-## 1. 开屏动画 · Cinematic Sci-Fi · 电影化科幻
+## 1. Splash animation · Cinematic Sci-Fi
 
-**视线从深空移到设备身份，再落到可操作的终端。** 先以星缘逆光带出环面，保留中央暗区。集团徽标显现，摘星工程标识展开，字标与自检依次进入。将徽标缩向终端身份栏，让同一个元素连接开屏和工作台。星面不要在字标出现的一刻达到亮度峰值。
+**Guide the eye from deep space to the machine's identity, then to a working terminal.** Reveal the rings with light from the star's rim and keep the center dark. Show the corporate emblem, unfold the Project Star Harvester mark, then introduce the wordmark and self-test in sequence. Shrink the emblem into the terminal's identity bar so a single element connects the splash screen and workbench. Avoid peak stellar brightness as the wordmark appears.
 
-主控入口查 `StarLifterTerminalView` 与 `StellarBrandBoot`。快速进入或重开时缩短演出，保留跳过入口。减弱动态效果时用静态构图与短淡入替代镜头推进。跳过演出后若仍在等待设备数据，继续显示等待状态。
+For the main terminal entry point, see `StarLifterTerminalView` and `StellarBrandBoot`. Shorten the sequence for quick entry or reopening and keep Skip available. With reduced motion, use a static composition and a short fade-in in place of the camera move. If machine data is still pending after a skip, keep the waiting state visible.
 
-## 2. 部门徽标 · Geometric Symbolism · 几何符号设计
+## 2. Department emblem · Geometric Symbolism
 
-**缩到铭牌尺寸仍能辨出身份。** 现有项目从 `BrandRegistry`、`BrandClient` 和 `assets/gt_shanhai/branding/cosmos_union/brand_registry.json` 取图形与名称。区分集团、恒星工程部（SED，Stellar Engineering Department）与摘星工程（SH，Project Star Harvester）。主控开屏使用集团和项目标识，部门落款按实际界面选用。
+**Keep the identity recognizable at nameplate size.** In the existing project, get artwork and names from `BrandRegistry`, `BrandClient` and `assets/gt_shanhai/branding/cosmos_union/brand_registry.json`. Distinguish the corporation, the Stellar Engineering Department (SED) and Project Star Harvester (SH). The main terminal splash screen uses the corporate and project marks. Include a department signature where the actual interface calls for it.
 
-新徽标概念稿可从中心星体、倾斜环弧和采集轴线提炼几何轮廓，用负形表现穿越和遮挡。先验单色小图，再加材质和路径描绘。概念稿注明提案，现有徽标等比缩放，保留净空。
+For a new emblem concept, reduce the central star, inclined ring arc and collection axis to geometric outlines. Use negative space to show crossings and occlusion. Test a small monochrome version before adding materials and animated outline strokes. Mark concepts as proposals. Scale existing emblems proportionally and preserve their clear space.
 
-## 3. 启动自检 · Aerospace Diagnostics · 航天设备诊断
+## 3. Startup self-test · Aerospace Diagnostics
 
-**让操作者知道正在检查哪一项、结果来自哪里。** 按模块、检查对象、结果分列。主控唤醒后逐项展开结构、四环拓扑、恒星观测、共鸣与成像。固定当前项，已完成项降低强调，异常保持可回看。用文本和形状共同标记等待、延后、通过、受阻和故障。
+**Show operators which check is running and where the result came from.** Use columns for module, check target and result. Once the controller wakes, reveal the checks for structure, four-ring topology, stellar observation, resonance and imaging in sequence. Pin the current item, de-emphasize completed checks and keep anomalies available for review. Use both text and shapes to distinguish pending, deferred, passed, blocked and fault states.
 
-从 `StarLifterBootTimeline` 读取演出节奏，从 `StarLifterBootLog`、`StellarBrandBoot` 和终端快照核对检查结果。区块未加载时可显示延后，缺少快照时保留未知。动画播放完毕不能证明结构成型或主机已运行。
+Get the timing from `StarLifterBootTimeline`. Verify results against `StarLifterBootLog`, `StellarBrandBoot` and the terminal snapshot. An unloaded chunk may justify a deferred state. Keep the result unknown when the snapshot is missing. Completion of the animation cannot establish that the structure has formed or that the machine is running.
 
-## 4. 摘星工程配方 · Industrial Schematic · 工业工程图示
+## 4. Project Star Harvester recipes · Industrial Schematic
 
-**回答物料沿什么路径被采集和输送。** 在恒星外部画出四层采集环，利用辐条、节点和短箭头把星面、环路与输出联系起来。前弧实、后弧弱，节点与物料槽之间留出清晰通道。停住流光后也能顺着箭头读懂方向。
+**Show the route materials take through collection and transport.** Draw four layers of collection rings outside the star. Use spokes, nodes and short arrows to connect the stellar surface, ring paths and output. Draw the near arcs solid and subdue the far arcs. Leave clear paths between nodes and material slots. The arrows should still show direction with the animated light trails paused.
 
-GTSH 中查 `EngineeringRecipeTheme.HARVEST` 对应的 `star_lifting`，档案 `UUHI-STC-001`。核对归墟摘星模块的配方归属，避免把档案号写成主控设备编号。
+In GTSH, look up `star_lifting` under `EngineeringRecipeTheme.HARVEST`, record `UUHI-STC-001`. Verify which recipes belong to the Guixu Star Harvesting Module. Keep the recipe record number separate from the main controller's equipment ID.
 
-## 5. 恒星解构配方 · Scientific Visualization · 科学可视化
+## 5. Stellar Deconstruction recipes · Scientific Visualization
 
-**回答物质从恒星哪一层分离、如何进入约束场。** 保留部分完整星面作为参照，用扇形剖切露出不同深度的层界。分开绘制剖切线、磁约束场及等离子体输运线。把层名排到剖面外，引线终点落在对应层内。没有定量依据时标为示意，避免编造温度、厚度或比例。
+**Show where material separates from a stellar layer and how it enters the confinement field.** Keep part of the stellar surface intact for reference. Expose boundaries at different depths with a wedge cutaway. Draw section lines, the magnetic confinement field and plasma transport paths separately. Put layer names outside the section and end each leader inside its layer. Without quantitative evidence, label the drawing as schematic and avoid inventing temperatures, thicknesses or proportions.
 
-查 `EngineeringRecipeTheme.DECONSTRUCTION` 对应的 `stellar_deconstruction`，摘星者主机档案 `UUHI-STC-014`。两类配方共用 `EngineeringRecipeCard` 等界面基础。先给真实物品槽、流体槽、数量和提示留位，再裁切插图。核对普通页与全屏预览的配方、单位和命中区域。遮住标题后，仍应能凭外环采集和内部剖切区分两页。
+Look up `stellar_deconstruction` under `EngineeringRecipeTheme.DECONSTRUCTION`, record `UUHI-STC-014` for the Star Lifter main unit. Both recipe types share UI components including `EngineeringRecipeCard`. Reserve space for actual item slots, fluid slots, quantities and tooltips before cropping the illustration. Verify recipes, units and hit areas on the standard page and in full-screen preview. Hide the titles and check that outer-ring harvesting and the interior cutaway still distinguish the two pages.
 
-## 6. 主控终端 · Industrial HMI · 工业人机界面
+## 6. Main terminal · Industrial HMI
 
-**先读工况，再判断能否操作。** 宽屏可按下列关系组织，具体尺寸跟随 `StellarWorkbenchLayout` 与 `StellarWorkbench`。
+**Read the operating state first, then decide whether an action is available.** On wide screens, consider the arrangement below. Take actual dimensions from `StellarWorkbenchLayout` and `StellarWorkbench`.
 
 ~~~text
- 设备身份                 当前工况 · 阻塞原因       窗口控制
- ─────────────────────────────────────────────────────────
- 页面导航    │  当前页面或巨构视口  │  检查栏
-             │  输入 → 过程 → 输出  │  参数       数值  单位
-             │                      │  所选部件与详细原因
- ─────────────────────────────────────────────────────────
- 上下文反馈                检查入口                主机启停
+ Machine identity     Operating status · Blocking reason     Window controls
+ ───────────────────────────────────────────────────────────────────────────
+ Navigation    │ Current page or model viewport │ Inspector
+               │ Input → Process → Output       │ Parameter     Value   Unit
+               │                                │ Selected part and reason
+ ───────────────────────────────────────────────────────────────────────────
+ Contextual feedback              Open inspector                  Start/Stop
 ~~~
 
-窄屏将检查栏收进抽屉。保留底栏主动作、退出路径和当前选择。窗口与全屏共享状态，切换时不重复发出指令。按下即时反馈，等待回执时显示处理中，收到结果后显示成功或原因。显著后果在提交前说明，并提供确认和取消。
+On narrow screens, move the inspector into a drawer. Keep the primary action in the bottom bar and preserve the exit path and current selection. Share state between windowed and full-screen modes. Switching modes must never resend a command. Give immediate press feedback, show a pending state while awaiting acknowledgment, then show success or the reason for failure once the result arrives. Explain significant consequences before submission and offer Confirm and Cancel.
 
-## 7. 巨构观测 · Cinematic Space Visualization · 电影化太空可视化
+## 7. Megastructure observation · Cinematic Space Visualization
 
-**给恒星和环系足够空间，保留可定位的尺度参照。** 斜视角拉开各层轨道，近侧结构掠过星面，背光显出远侧轮廓。观测时收起非必要面板，把工具贴边，读数留在画幅下缘。切到某一环时保留星心或相邻节点作参照。
+**Give the star and rings room while keeping recognizable points of reference for scale.** Use an oblique view to separate orbital layers. Let near structures cross the stellar surface and backlight the far contours. Collapse nonessential panels during observation, move tools to the edges and keep readings along the lower edge. When switching to a single ring, keep the stellar center or a neighboring node in view for reference.
 
-查 `StellarWorkbenchScene`、`ObservationLayout` 和 `StellarSceneGlass`。相机取景、拾取与引线使用同一帧的可见区域。面板展开后重新计算视口。暂停动效后仍可观察和选择，预览镜头变化不改变设备状态。
+See `StellarWorkbenchScene`, `ObservationLayout` and `StellarSceneGlass`. Use the same frame's visible region for camera framing, picking and leaders. Recalculate the viewport when a panel expands. Observation and selection must still work with motion paused. Previewing camera changes must leave the machine state intact.
 
-## 8. 结构诊断 · Technical HUD · 工程信息叠加显示
+## 8. Structural diagnostics · Technical HUD
 
-**让操作者把一条异常对应到一个真实部位。** 在观测构图上降低无关结构亮度，选中环段用轮廓与短引线指向检查栏。标注按对象、状态、证据、下一步排列。多条引线冲突时保留当前项，其余归并成可选列表。不要用闪烁整颗恒星替代定位。
+**Help the operator connect an anomaly to a real part.** Start with the observation view and dim unrelated structures. Outline the selected ring segment and connect it to the inspector with a short leader. Order annotations by object, state, evidence and next step. When leaders collide, keep the current one and group the others in a selectable list. Avoid flashing the whole star to indicate a local fault.
 
-核对 `StarLifterTerminalSync` 的结构数据与当前投影。只有整机故障信息时展示整机原因，只有环级信息时标到环级。未定位时不猜测方块坐标。检查文字与模型选中状态一致，切回观测后恢复原视角和焦点。
+Check the structural data in `StarLifterTerminalSync` against the current projection. If the fault data covers only the whole machine, show the machine-level cause. If it identifies only a ring, mark that ring. Never guess block coordinates for an unlocated fault. Check that text and model selections agree. Restore the previous camera angle and focus when returning to observation.
