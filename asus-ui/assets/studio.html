@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AERIS 14 · 产品展示</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink:#181c21; --soft:#505d69; --line:#dce3e9; --blue:#006ce1; --hover:#0051a8;
+    font-family:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); line-height:1.6;
+  }
+  * { box-sizing:border-box }
+  [hidden] { display:none !important }
+  body,h1,h2,p,fieldset,figure,dl,dd { margin:0 }
+  body {
+    --metal-1:#fefefe; --metal-2:#dbdfe2; --metal-3:#b4bfc8; --metal-4:#65717c;
+    --light:#fff; --grain:#425468; --wall:#e2e8ec; --ground:#d5dfe4;
+    background:#fff;
+  }
+  body[data-finish="slate"] {
+    --metal-1:#a2b7c0; --metal-2:#678491; --metal-3:#425863; --metal-4:#1c2c36;
+    --light:#e0eff7; --grain:#001d2c; --wall:#c8dce4; --ground:#aec6cf;
+  }
+  button,a,label { cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+  button,a { color:inherit; font:inherit; text-decoration:none }
+  button { padding:0; border:none; background:none }
+  :is(a,button,label):active { filter:brightness(.85) }
+  :is(a,button):focus-visible, input:focus-visible + span {
+    outline:3px solid var(--hover); outline-offset:4px;
+  }
+  h1:focus { outline:none }
+  :is(button,a).action {
+    display:inline-flex; align-items:center; justify-content:center; gap:.65em;
+    padding:.63rem 1.5rem; min-height:44px; border-radius:8px;
+    color:#fff; background:var(--blue); font-weight:600; text-align:center;
+    transition:background-color .18s ease;
+  }
+  .action:hover { background:var(--hover) }
+  .action:active { transition:none }
+  .action[aria-disabled="true"] { color:#425669; background:#e2eaf1; cursor:progress }
+  .subtle { color:#005fbf; font-size:.9375rem; font-weight:600; padding:.6rem .3rem; min-height:44px }
+  .subtle:hover { color:var(--hover); text-decoration:underline; text-underline-offset:4px }
+  .subtle:disabled { cursor:default; color:#687683; text-decoration:none }
+  .icon {
+    display:block; width:1.25rem; height:1.25rem;
+    stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none;
+    flex:none;
+  }
+  fieldset { min-width:0; padding:0; border:none }
+  legend { padding:0 }
+  .sr {
+    position:absolute; margin:0; width:1px; height:1px; padding:0; clip-path:inset(50%); overflow:hidden;
+  }
+  input[type="radio"],input[role="switch"] {
+    position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;
+  }
+  .wrap { width:min(88%,80rem); margin-inline:auto }
+  header { background:#fff; border-bottom:1px solid var(--line) }
+  .bar,.identity,.mode,.pages { display:flex; align-items:center }
+  .bar { min-height:4.375rem; justify-content:space-between; gap:1rem }
+  .identity { gap:.46rem; font:600 1.27rem/1.2 "Bahnschrift","Segoe UI",sans-serif; letter-spacing:.2em }
+  .identity svg { width:2rem; height:1.55rem }
+  .pages { gap:clamp(1.5rem,4vw,3.5rem); align-self:stretch }
+  .pages a {
+    position:relative; display:flex; align-items:center; min-height:44px; height:100%;
+    color:var(--soft); font-size:.94rem;
+  }
+  .pages a:hover,.pages a[aria-current] { color:var(--ink) }
+  .pages a[aria-current] { font-weight:650 }
+  .pages a[aria-current]::after {
+    content:""; position:absolute; inset:auto 0 0; border-bottom:3px solid var(--blue);
+  }
+  .mode { color:var(--soft); gap:.45rem; font-size:.85rem; letter-spacing:.03em }
+  .mode svg { width:1.05rem }
+  /* A hardware photograph would change with the finish. Here the same vector model drives both views. */
+  .hero {
+    background:radial-gradient(ellipse at 70% 41%,#fff9 0%,#fff0 43%),
+      linear-gradient(110deg,#fbfcfd 10%,#f8f9fa 35%,var(--wall) 100%);
+  }
+  .hero .wrap {
+    display:grid; align-items:center; grid-template-columns:36fr 64fr;
+    min-height:clamp(29rem,calc(100svh - 13rem),52rem); gap:1rem; padding:1.6rem 0;
+  }
+  .intro { z-index:1; min-width:0 }
+  .intro h1 {
+    font:500 clamp(3.25rem,5.75vw,5.35rem)/1.1 "Bahnschrift","Segoe UI Variable Display","Segoe UI",sans-serif;
+    letter-spacing:-.025em; color:#14232c; margin-bottom:.8rem;
+  }
+  .subtitle { font-weight:500; font-size:clamp(1.625rem,2.65vw,2.35rem); letter-spacing:.03em; text-wrap:balance }
+  .note { font-size:1rem; max-width:20em; color:var(--soft); margin:1rem 0 1.7rem; text-wrap:pretty }
+  .finishes { display:flex; gap:1.65rem; flex-wrap:wrap; margin-bottom:1.65rem }
+  .finishes label { position:relative }
+  .finish { display:flex; align-items:center; gap:.7rem; min-height:44px; padding:0 .3rem; border-radius:6px }
+  .finish::before {
+    content:""; display:block; width:1.5rem; height:1.5rem; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(145deg,#fff,#c4ccd2); border:1px solid #99a5af;
+  }
+  [value="slate"] + .finish::before { background:linear-gradient(140deg,#93a8af,#435b65 84%); border-color:#536d78 }
+  :checked + .finish::before { outline:2px solid var(--blue); outline-offset:3px }
+  :checked + .finish { font-weight:650 }
+  .hero-art { position:relative; min-width:0 }
+  .model { display:block; width:100%; height:auto; aspect-ratio:880/650 }
+  .hero-art .model { width:105%; margin:-6.25% -4% -6.25% -1%; transition:transform 1s ease }
+  @media (min-width:1280px) and (hover:hover) {
+    .hero-art:hover .model { transform:translateY(-3px) scale(1.03) }
+  }
+  stop { transition:stop-color .45s ease }
+  .specs { display:grid; grid-template-columns:repeat(4,1fr); padding:1.6rem 0; text-align:center }
+  .specs div+div { border-left:1px solid var(--line) }
+  dt { color:var(--soft); font-size:.94rem }
+  dd { font:500 clamp(1.75rem,2.5vw,2.4rem)/1.25 "Segoe UI Variable Display","Segoe UI",sans-serif; margin:.45rem 0 }
+  dd small { font-size:1rem; font-weight:500 }
+  /* A device utility trades the wide stage for an overview and two tasks. */
+  .settings { background:#f1f5f9; min-height:calc(100svh - 4.375rem); padding:2.2rem 0 3rem }
+  .settings .wrap { max-width:71rem }
+  .heading,.between,.diagnosis { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap }
+  .heading { margin-bottom:1.5rem }
+  .heading h1 { font-size:1.9rem; font-weight:650; line-height:1.4 }
+  .caption { font-size:.92rem; color:var(--soft); margin-top:.35rem }
+  .panel {
+    background:#fff; border-radius:16px; border:1px solid #e0e8f0;
+    padding:clamp(1.2rem,2.4vw,2rem); box-shadow:0 2px 8px #1c496307;
+  }
+  .layout { display:grid; grid-template-columns:minmax(16rem,31%) minmax(0,1fr); align-items:start; gap:1.25rem }
+  .panel h2 { font-size:1.25rem; font-weight:650; display:flex; gap:.6rem; align-items:center }
+  .panel h2 svg { color:var(--blue); width:1.5rem; height:1.5rem }
+  .machine .model { width:90%; max-width:16rem; margin:0 auto }
+  .machine h2 { font-family:"Bahnschrift","Segoe UI",sans-serif; font-size:1.55rem; letter-spacing:.02em }
+  .charge { margin-top:1.2rem; padding-top:1.2rem; border-top:1px solid var(--line) }
+  .charge strong { font-size:1.6rem; font-weight:550; font-variant-numeric:tabular-nums }
+  .charge meter {
+    display:block; appearance:none; width:100%; height:.45rem; margin:.55rem 0 .7rem;
+    background:#e1e9f0; border:none; border-radius:1rem;
+  }
+  meter::-webkit-meter-bar { background:transparent; border:none }
+  meter::-webkit-meter-optimum-value { background:var(--blue); border-radius:1rem }
+  meter::-moz-meter-bar { background:var(--blue) }
+  .tasks { display:grid; gap:1.25rem; min-width:0; container-type:inline-size }
+  .care { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1.4rem 0; flex-wrap:wrap }
+  .care strong,legend { font-size:1rem; font-weight:600 }
+  .care p,.choices small { color:var(--soft); font-size:.88rem }
+  .care > div { flex:1 1 12rem }
+  .toggle { display:inline-flex; align-items:center; min-height:44px; gap:.7rem; position:relative; color:var(--soft); font-size:.91rem }
+  .track { display:inline-flex; padding:.1875rem; background:#747f89; border-radius:1rem; width:2.75rem; height:1.5rem }
+  .track::after { content:""; width:1.125rem; height:1.125rem; background:white; border-radius:50%; transition:transform .2s }
+  :checked + .track { background:var(--blue) }
+  :checked + .track::after { transform:translateX(1.25rem) }
+  .choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin-top:.75rem }
+  .choices label { display:block; position:relative }
+  .choice { display:block; height:100%; border:1px solid #b4c2d0; padding:1rem; border-radius:10px }
+  .choice .icon { margin-bottom:1rem; width:1.6rem; height:1.6rem }
+  .choice strong,.choice small { display:block }
+  .choice small { margin-top:.15rem }
+  .choices :checked + .choice {
+    background:#edf6ff; color:#054f9b; border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue);
+  }
+  .choice::before {
+    content:""; float:right; margin:.23rem 0 .4rem .4rem; width:.9rem; height:.9rem;
+    border:1px solid #788795; border-radius:50%;
+  }
+  :checked + .choice::before { border-color:var(--blue); background:radial-gradient(circle,var(--blue) 48%,transparent 52%) }
+  .choice:hover { border-color:var(--blue) }
+  .diagnosis .report { flex:1 1 16rem }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.8rem; width:min(100%,12.75rem) }
+  #test { min-width:min(100%,7rem) }
+  #cancel { order:-1 }
+  .diagnosis [role="status"] { margin-top:.6rem; color:var(--soft); font-size:.94rem }
+  [data-phase="advice"] [role="status"] { color:#8a4900 }
+  [data-phase="pass"] [role="status"] { color:#08604e }
+  @media(max-width:62em) {
+    .wrap { width:92% }
+    .hero .wrap { grid-template-columns:40fr 60fr }
+    .layout { grid-template-columns:1fr }
+    .machine { display:grid; grid-template-columns:26% auto 38%; align-items:center; gap:1rem }
+    .machine .model { max-width:11rem }
+    .charge { margin:0; padding:0; border-top:none }
+  }
+  @media(max-width:48em) {
+    .hero .wrap { grid-template-columns:1fr; text-align:center; padding:2.5rem 0 1.8rem; gap:.8rem }
+    .intro h1 { margin-bottom:.45rem; font-size:clamp(2.5rem,10vw,3.8rem) }
+    .note { margin:.7rem auto 1.1rem; max-width:23em }
+    .finishes { justify-content:center; gap:1.3rem; margin-bottom:1.1rem }
+    .hero-art .model { width:min(100%,32rem); margin:0 auto }
+    .specs { grid-template-columns:repeat(2,1fr); row-gap:1.6rem; padding:1.5rem 0 }
+    .specs div:nth-child(3) { border:none }
+    .wrap { width:90% }
+  }
+  @media(max-width:39em) {
+    .bar { flex-wrap:wrap; gap:.25rem; padding-top:.9rem }
+    .pages { order:3; flex-basis:100%; justify-content:center; gap:min(2.5rem,10vw) }
+    .intro .action { padding-inline:min(1.5rem,5vw) }
+    .intro h1 { font-size:clamp(2.25rem,10vw,3.8rem) }
+    .machine { grid-template-columns:38% 1fr }
+    .machine h2 { font-size:1.25rem }
+    .charge { grid-column:1 / -1 }
+    .heading h1 { font-size:1.55rem }
+    .settings { padding-top:1.25rem }
+    .heading { gap:.4rem; margin-bottom:.85rem }
+    .diagnosis .actions { width:100%; justify-content:flex-start }
+    #cancel { order:0; width:100% }
+    #test { width:100% }
+    .care { gap:.35rem }
+  }
+  @container (max-width:32rem) {
+    .choices { grid-template-columns:1fr; gap:.65rem }
+    .choice { padding:.8rem }
+    .choice .icon { float:left; margin:.75rem min(.9rem,3vw) 0 0 }
+    .choice small { display:flow-root }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::after { transition:none !important }
+    .hero-art:hover .model { transform:none }
+  }
+  @media(forced-colors:active) {
+    .action,.subtle,.panel,.choice,.track { border:1px solid ButtonText }
+    .pages a[aria-current]::after { border-color:Highlight }
+    :checked + .finish { text-decoration:underline }
+    :checked + .choice { border:3px double Highlight }
+    :checked + .choice::before { background:Highlight; forced-color-adjust:none }
+    .track::after { background:ButtonText }
+    :is(a,button):focus-visible,input:focus-visible + span { outline-color:Highlight }
+    .model,.finish::before { forced-color-adjust:none }
+  }
+</style>
+</head>
+<body data-finish="silver">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="anodized" x1=".08" y1="0" x2=".9" y2=".95">
+      <stop stop-color="var(--metal-2)"/>
+      <stop offset=".31" stop-color="var(--metal-1)"/>
+      <stop offset=".65" stop-color="var(--metal-2)"/>
+      <stop offset="1" stop-color="var(--metal-3)"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="var(--metal-4)"/><stop offset=".015" stop-color="var(--metal-1)"/>
+      <stop offset=".09" stop-color="var(--metal-3)"/><stop offset=".63" stop-color="var(--metal-2)"/>
+      <stop offset=".98" stop-color="var(--metal-3)"/><stop offset="1" stop-color="var(--metal-4)"/>
+    </linearGradient>
+    <linearGradient id="side" x2=".45" y2=".94">
+      <stop stop-color="var(--metal-3)"/><stop offset=".24" stop-color="var(--metal-2)"/>
+      <stop offset=".8" stop-color="var(--metal-4)"/><stop offset=".97" stop-color="var(--metal-3)"/>
+      <stop offset="1" stop-color="var(--metal-1)"/>
+    </linearGradient>
+    <linearGradient id="hinge">
+      <stop stop-color="var(--metal-3)"/><stop offset=".4" stop-color="var(--metal-4)"/>
+      <stop offset=".98" stop-color="#35414c"/><stop offset="1" stop-color="var(--metal-3)"/>
+    </linearGradient>
+    <linearGradient id="satin" x1=".1" x2=".8" y2=".85">
+      <stop stop-color="var(--grain)" stop-opacity=".16"/><stop offset=".26" stop-color="var(--light)" stop-opacity=".57"/>
+      <stop offset=".55" stop-color="var(--grain)" stop-opacity=".18"/><stop offset=".82" stop-color="var(--light)" stop-opacity=".48"/>
+      <stop offset="1" stop-color="var(--grain)" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="inside" x2="0" y2="1">
+      <stop stop-color="#acbac5"/><stop offset=".18" stop-color="#56646c"/><stop offset=".7" stop-color="#111d23"/>
+    </linearGradient>
+    <filter id="surface" x="0" y="0" width="100%" height="100%">
+      <feTurbulence baseFrequency=".79" numOctaves="2" type="fractalNoise"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="shade" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="bounce" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+    <pattern id="vent" width="6" height="7" patternUnits="userSpaceOnUse">
+      <rect width="3.7" height="7" rx="1" fill="#18232d"/>
+    </pattern>
+    <pattern id="keys" width="37" height="32" patternUnits="userSpaceOnUse">
+      <rect width="33" height="28" rx="3" fill="#131b21" stroke="#69747a"/>
+    </pattern>
+    <clipPath id="lid"><rect width="600" height="390" rx="15"/></clipPath>
+    <g id="facet"><path d="M0 20 21 1h7L7 20zm12 0L28 5l-8 15z" fill="currentColor"/></g>
+    <g id="laptop">
+      <path d="M73 396 541 255 827 430 325 611Z" fill="var(--ground)" filter="url(#shade)"/>
+      <path d="M164 484 661 339 810 427 337 590Z" fill="#1f3946" opacity=".22" filter="url(#shade)"/>
+      <path d="M305 557 790 403 767 447 350 583Z" fill="#263741" opacity=".25" filter="url(#bounce)"/>
+      <path d="M335 562 789 416" stroke="#17222d" stroke-width="10" stroke-linecap="round" opacity=".42" filter="url(#bounce)"/>
+      <!-- Base, two machined edges, sockets and recessed keyboard. -->
+      <path d="M50 329 314 548 817 385v14q0 6-9 9L327 566q-12 3-24-6L57 349q-7-6-7-20" fill="url(#hinge)"/>
+      <path d="M50 329 314 548v18q-6-1-11-6L57 349q-7-6-7-20" fill="url(#side)"/>
+      <g transform="matrix(.69 .57 0 1 44 327)" fill="#151d23" stroke="var(--metal-2)" stroke-width="1">
+        <rect x="186" y="5" width="29" height="7" rx="3.5"/><rect x="232" y="5" width="29" height="7" rx="3.5"/>
+        <path d="M280 4h39v7l-6 4h-27l-6-4z"/>
+        <circle cx="340" cy="9" r="5"/><circle cx="126" cy="7" r="1.8" fill="#cbffff"/>
+      </g>
+      <g transform="matrix(.85 -.27 0 1 314 550)">
+        <path d="M8 0H590v6H8z" fill="#121f27"/>
+        <path d="M44 6H556v9H44z" fill="url(#vent)"/>
+        <path d="M14 15H584" stroke="#53616d" opacity=".7"/>
+      </g>
+      <g transform="matrix(.85 -.27 .692 .567 44 327)">
+        <rect width="600" height="390" rx="15" fill="url(#inside)" stroke="url(#edge)" stroke-width="3"/>
+        <rect x="184" y="12" width="234" height="124" rx="4" stroke="var(--metal-4)" fill="none"/>
+        <rect x="47" y="155" width="506" height="206" fill="url(#keys)"/>
+      </g>
+      <!-- Lid bevels and a brushed inlay derived from the diagonal in the small mark. -->
+      <path d="M61 230 312 537 816 372v10q1 6-10 10L325 548q-13 4-22-9L66 249q-6-6-5-19" fill="url(#edge)"/>
+      <path d="M61 230 312 537v12q-5-2-10-11L66 249q-6-6-5-19" fill="url(#side)"/>
+      <path d="M61 237 305 538Q311 547 325 542L814 387" stroke="#111e29" stroke-width="2.4" fill="none"/>
+      <path d="M61 241 305 542Q311 551 325 546L814 391" stroke="#e5f1fc" opacity=".7" fill="none"/>
+      <g transform="matrix(.85 -.27 .66 .8 55 226)">
+        <rect width="600" height="390" rx="15" fill="url(#anodized)"/>
+        <g clip-path="url(#lid)">
+          <rect width="600" height="390" filter="url(#surface)" opacity=".15"/>
+          <path d="M-20 364 471-10h36L-20 396zM90 400 557 37 389 400h-27l131-278L135 400z"
+                fill="url(#satin)" stroke="var(--light)" stroke-width="1.2" stroke-opacity=".7"/>
+          <path d="M-20 364 471-10M90 400 557 37 389 400" stroke="var(--grain)" opacity=".3" fill="none"/>
+          <g transform="translate(36 42)" fill="#1b2b35">
+            <use href="#facet" transform="translate(0 -15) scale(.72)"/>
+            <text x="26" y="-2" font-family="Segoe UI,sans-serif" letter-spacing="3" font-size="14" font-weight="600">AERIS</text>
+          </g>
+        </g>
+        <rect width="600" height="390" rx="15" fill="none" stroke="url(#edge)" stroke-width="2"/>
+        <rect x="1.5" y="1.5" width="597" height="387" rx="14" fill="none" stroke="var(--light)" stroke-opacity=".9"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+<header>
+  <div class="bar wrap">
+    <span class="identity"><svg aria-hidden="true" viewBox="0 0 28 21"><use href="#facet"/></svg>AERIS</span>
+    <nav class="pages" aria-label="主要页面">
+      <a href="#showcase" aria-current="page">产品展示</a>
+      <a href="#controls">设备设置</a>
+    </nav>
+    <span class="mode">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M7 21h10m-5-4v4M6 8h4m-4 4h8"/></svg>
+      离线模拟
+    </span>
+  </div>
+</header>
+<main>
+  <section data-page="showcase" aria-labelledby="product">
+    <div class="hero">
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="product" tabindex="-1">AERIS 14</h1>
+          <p class="subtitle">一抹微光，轻装随行。</p>
+          <p class="note">细砂金属与镜面镶线交错，光沿着机盖流动。轻至 1.16 kg，随手装进通勤包。</p>
+          <fieldset class="finishes">
+            <legend class="sr">机身配色</legend>
+            <label><input type="radio" name="finish" value="silver" checked><span class="finish">雾银</span></label>
+            <label><input type="radio" name="finish" value="slate"><span class="finish">岩青</span></label>
+          </fieldset>
+          <a class="action" href="#controls">体验设备设置
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+        <figure class="hero-art">
+          <svg class="model" role="img" aria-labelledby="finish-title" viewBox="0 0 880 650">
+            <title id="finish-title">雾银色 AERIS 14，微开的金属机盖和斜向镶线</title>
+            <use href="#laptop"/>
+          </svg>
+        </figure>
+      </div>
+    </div>
+    <dl class="specs wrap" aria-label="概念机规格">
+      <div><dt>机身重量</dt><dd>1.16 <small>kg</small></dd></div>
+      <div><dt>机身厚度</dt><dd>11.8 <small>mm</small></dd></div>
+      <div><dt>屏幕尺寸</dt><dd>14 <small>英寸</small></dd></div>
+      <div><dt>电池容量</dt><dd>72 <small>Wh</small></dd></div>
+    </dl>
+  </section>
+  <section data-page="controls" class="settings" aria-labelledby="device" hidden>
+    <div class="wrap">
+      <div class="heading">
+        <div>
+          <h1 id="device" tabindex="-1">设备设置</h1>
+          <p class="caption">数据与诊断均为离线模拟。设置仅在本页生效，不会更改真实设备。</p>
+        </div>
+        <button type="button" class="subtle" id="reset" disabled>恢复默认</button>
+      </div>
+      <div class="layout">
+        <aside class="panel machine" aria-label="设备概览">
+          <svg class="model" aria-hidden="true" viewBox="0 0 880 650"><use href="#laptop"/></svg>
+          <div>
+            <h2>AERIS 14</h2>
+            <p class="caption"><span id="finish-label">雾银</span> · <span id="fan-label">均衡</span>模式</p>
+          </div>
+          <div class="charge">
+            <div class="between"><strong>76%</strong><span>电源已连接</span></div>
+            <meter min="0" max="100" value="76" aria-label="当前电量百分比"></meter>
+            <p class="caption" id="limit">充电上限 100%</p>
+          </div>
+        </aside>
+        <div class="tasks">
+          <section class="panel" aria-labelledby="power">
+            <h2 id="power">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="6" width="18" height="12" rx="2"/><path d="M22 10v4M11 9l-3 3h5l-3 3"/></svg>
+              电源与性能
+            </h2>
+            <div class="care">
+              <div>
+                <strong id="care-name">电池保养</strong>
+                <p id="explain">长期接电时，将充电上限设为 80%。</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" role="switch" id="care" aria-labelledby="care-name" aria-describedby="explain">
+                <span class="track"></span><span id="care-label">已关闭</span>
+              </label>
+            </div>
+            <fieldset>
+              <legend>风扇模式</legend>
+              <div class="choices">
+                <label><input type="radio" name="fan" value="静音">
+                  <span class="choice">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C10 4 2 7 5 16s19 1 15-13ZM3 22l11-11"/></svg>
+                    <strong>静音</strong><small>阅读与会议</small>
+                  </span>
+                </label>
+                <label><input type="radio" name="fan" value="均衡" checked>
+                  <span class="choice">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+                    <strong>均衡</strong><small>日常多任务</small>
+                  </span>
+                </label>
+                <label><input type="radio" name="fan" value="高效">
+                  <span class="choice">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a10 10 0 1 1 16 0H4ZM14 12l3-4"/><circle cx="12" cy="14" r="2"/></svg>
+                    <strong>高效</strong><small>剪辑与渲染</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </section>
+          <section class="panel diagnosis" aria-labelledby="health">
+            <div class="report">
+              <h2 id="health">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h6l3-8 4 16 3-8h6"/></svg>
+                系统诊断
+              </h2>
+              <p role="status" aria-atomic="true">检查长期接电场景下的电池保养和风扇设置。</p>
+            </div>
+            <div class="actions">
+              <button class="action" id="test" type="button">一键诊断</button>
+              <button class="subtle" id="cancel" type="button" hidden>取消诊断</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const get = selector => document.querySelector(selector);
+  const check = get('#test'), cancel = get('#cancel'), reset = get('#reset'), care = get('#care');
+  const report = get('[role="status"]'), initial = report.textContent;
+  let pending = null, hasResult = false;
+
+  function reportState(phase, text) {
+    get('.diagnosis').dataset.phase = phase;
+    report.textContent = text;
+  }
+
+  function finishCheck(phase, text) {
+    clearTimeout(pending);
+    pending = null;
+    check.removeAttribute('aria-disabled');
+    check.textContent = hasResult ? '再次诊断' : '一键诊断';
+    if (document.activeElement === cancel) check.focus();
+    cancel.hidden = true;
+    reportState(phase, text);
+  }
+
+  function cancelCheck() {
+    if (pending !== null) finishCheck('idle', '已取消诊断。可以随时重新检查。');
+  }
+
+  check.addEventListener('click', () => {
+    if (pending !== null) return;
+    check.setAttribute('aria-disabled', 'true');
+    check.textContent = '诊断中';
+    cancel.hidden = false;
+    reportState('running', '正在检查电池保养和风扇设置…');
+    // This local simulation is canceled on edits or navigation.
+    pending = setTimeout(() => {
+      hasResult = true;
+      const fan = get('[name="fan"]:checked').value;
+      if (care.checked) {
+        finishCheck('pass', '两项检查通过。充电上限为 80%，风扇处于' + fan + '模式。');
+      } else {
+        finishCheck('advice', '风扇处于' + fan + '模式。长时间接电，建议开启上方的电池保养，再次诊断。');
+      }
+    }, 1500);
+  });
+  cancel.addEventListener('click', cancelCheck);
+
+  function update() {
+    const finish = get('[name="finish"]:checked');
+    const color = finish.nextElementSibling.textContent;
+    document.body.dataset.finish = finish.value;
+    get('#finish-title').textContent = color + '色 AERIS 14，微开的金属机盖和斜向镶线';
+    get('#finish-label').textContent = color;
+    const fan = get('[name="fan"]:checked').value;
+    get('#fan-label').textContent = fan;
+    get('#care-label').textContent = care.checked ? '已开启' : '已关闭';
+    get('#limit').textContent = '充电上限 ' + (care.checked ? '80%' : '100%');
+    reset.disabled = !care.checked && fan === '均衡';
+  }
+
+  get('[data-page="showcase"]').addEventListener('change', update);
+  get('.tasks').addEventListener('change', () => {
+    update();
+    if (pending !== null || hasResult) {
+      finishCheck('idle', pending !== null ? '设置已更新，已取消本次诊断。' : '设置已更新，请重新诊断。');
+    } else if (report.textContent !== initial) {
+      reportState('idle', initial);
+    }
+  });
+  reset.addEventListener('click', () => {
+    care.checked = false;
+    get('[name="fan"][value="均衡"]').checked = true;
+    hasResult = false;
+    care.focus();
+    update();
+    finishCheck('idle', '已恢复默认设置。' + initial);
+  });
+
+  function showPage(moveFocus) {
+    const id = location.hash === '#controls' ? 'controls' : 'showcase';
+    if (id !== 'controls') cancelCheck();
+    for (const link of document.querySelectorAll('.pages a')) {
+      if (link.hash === '#' + id) {
+        link.setAttribute('aria-current', 'page');
+        document.title = 'AERIS 14 · ' + link.textContent;
+      } else link.removeAttribute('aria-current');
+    }
+    for (const page of document.querySelectorAll('[data-page]')) page.hidden = page.dataset.page !== id;
+    if (moveFocus) {
+      get('[data-page]:not([hidden]) h1').focus({preventScroll:true});
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', () => showPage(true));
+  window.addEventListener('pageshow', update);
+  update();
+  showPage(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASUS UI · 华硕界面"
+  short_description: "设计与评审华硕风格产品页、设备设置和系统诊断，兼顾中英文与小屏"
+  default_prompt: "使用 $asus-ui 为一台原创轻薄本设计产品展示和设备设置，区分外观选择与实际设备状态，检查键盘和窄窗体验。"

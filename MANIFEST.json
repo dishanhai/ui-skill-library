@@ -18,7 +18,8 @@
     "logo-design",
     "hand-drawn",
     "oil-painting",
-    "rog-ui"
+    "rog-ui",
+    "asus-ui"
   ],
   "files": [
     {
@@ -150,6 +151,36 @@
       "path": "artwork/millennium-long-form.png",
       "bytes": 866595,
       "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
+    },
+    {
+      "path": "asus-ui/SKILL.md",
+      "bytes": 2461,
+      "sha256": "6129e4025360b5312f06066d63f5b506e62373e348cfd33ba00a2120636b8683"
+    },
+    {
+      "path": "asus-ui/agents/openai.yaml",
+      "bytes": 339,
+      "sha256": "385385c4565a98374ee230eb39ac57e508c20557ef96b049ff12b317529cc88f"
+    },
+    {
+      "path": "asus-ui/assets/studio.html",
+      "bytes": 28187,
+      "sha256": "dd986318f8b873757c443461be21c2d36e53a0ee610e0bd215a2e2765719514f"
+    },
+    {
+      "path": "asus-ui/references/controls.md",
+      "bytes": 3630,
+      "sha256": "68b368c98f6af96fc857b74d307fcee6a3895753f388cea46ca6c506c4045e07"
+    },
+    {
+      "path": "asus-ui/references/showcase.md",
+      "bytes": 3439,
+      "sha256": "ffc16c632e33672f4b6420b39d9fba2af0383dc3b83d12c66402b4deedd9deae"
+    },
+    {
+      "path": "asus-ui/references/sources.md",
+      "bytes": 2913,
+      "sha256": "a1edc4f71592c2a28d30117d773b4d51211c5e2312740546f94181c2cd1aa675"
     },
     {
       "path": "game-terminal-ui/SKILL.md",
@@ -1317,6 +1348,36 @@
       "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
     },
     {
+      "path": "plugins/ui-skill-library/skills/asus-ui/SKILL.md",
+      "bytes": 2461,
+      "sha256": "6129e4025360b5312f06066d63f5b506e62373e348cfd33ba00a2120636b8683"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/asus-ui/agents/openai.yaml",
+      "bytes": 356,
+      "sha256": "064bc0af00322e49a7b2748786842e4cd6831343a70a4fa0c6132978d6311f1a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/asus-ui/assets/studio.html",
+      "bytes": 28187,
+      "sha256": "dd986318f8b873757c443461be21c2d36e53a0ee610e0bd215a2e2765719514f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/asus-ui/references/controls.md",
+      "bytes": 3630,
+      "sha256": "68b368c98f6af96fc857b74d307fcee6a3895753f388cea46ca6c506c4045e07"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/asus-ui/references/showcase.md",
+      "bytes": 3439,
+      "sha256": "ffc16c632e33672f4b6420b39d9fba2af0383dc3b83d12c66402b4deedd9deae"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/asus-ui/references/sources.md",
+      "bytes": 2913,
+      "sha256": "a1edc4f71592c2a28d30117d773b4d51211c5e2312740546f94181c2cd1aa675"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/game-terminal-ui/SKILL.md",
       "bytes": 3933,
       "sha256": "26cf89f5ff12136d3491ab716091bd36d7edfc9e1d6c9a598d06ad479c447c58"
@@ -2383,8 +2444,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 6681,
-      "sha256": "4ac4301f7f56d6ef3e18456af5c38a9b47d4aa5cf79a0c3378dbfb056d33a2d6"
+      "bytes": 6794,
+      "sha256": "55571b72228c6f1ed32f4b1963b7174cbc9c1330e554c95db22bd99b30d770db"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",

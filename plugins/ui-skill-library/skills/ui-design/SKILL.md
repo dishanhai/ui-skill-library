@@ -49,6 +49,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 | Windows, WinUI, Microsoft 365 or Fluent | [Microsoft Fluent](../microsoft-fluent/SKILL.md) |
 | GitHub, Primer or repository interfaces | [GitHub UI](../github-ui/SKILL.md) |
 | ROG, Zephyrus or Strix campaigns, Armoury Crate performance controls or an Ally launcher | [ROG UI](../rog-ui/SKILL.md) |
+| ASUS brand sites, Zenbook material studies or MyASUS settings and diagnosis | [ASUS UI](../asus-ui/SKILL.md) |
 | Tactile block controls and Minecraft Ore themes | [Ore UI](../ore-ui/SKILL.md) |
 | GTSH with project defaults or mixed regions | [GTSH UI Style Library](../gtsh-ui-style-library/SKILL.md) |
 | Star Lifter controls, observation or diagnostics | [Star Lifter UI](../star-lifter-ui/SKILL.md) |
