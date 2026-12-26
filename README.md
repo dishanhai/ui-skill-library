@@ -19,6 +19,7 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 
 | Try | Expected behavior |
 | --- | --- |
+| `$ui-skill-library:ui-design 按八步标准审查项目列表和归档页，先只列问题、证据和复验方法。` | Rank user impact across both views. Separate reported risks from reproduced failures and leave files unchanged. |
 | `$ui-skill-library:ui-design 用 Fluent 做桌面配方编辑器和游戏内配方选择器的 HTML 原型。` | Keep window commands in the editor and playable slots in the selector. |
 | `$ui-skill-library:hand-drawn 给观鸟图鉴画水彩扉页和 20 px 地图图标。` | Keep the pose recognizable and redraw the gaps in the small silhouette. |
 | `$ui-skill-library:oil-painting 比较梵高《星夜》的油画和墨水素描，再为海港试写一段笔触说明。` | Trace the direction of the marks in both works and apply the finding to a new subject. |
@@ -29,6 +30,12 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 | `$ui-skill-library:ore-terminal 用 Industrial Ore 设计一台能定位堵塞出口的机器。` | Combine the two game skills and try the local three-theme study. |
 
 For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the fifteen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+
+### Review a UI across styles
+
+The [eight-step UI/UX audit](vibe-ui-ux/references/audit.md) applies to interface reviews, cleanup and acceptance. It covers copy, visual noise, hierarchy, typography and spacing, interaction, consistency, design decisions and verification. A named style adds its own checks. For standalone skill installations, include `vibe-ui-ux/` alongside the chosen style to use the shared audit offline.
+
+Start with the requested screens, tasks and available evidence. A review stays read-only. For authorized fixes, compare equivalent states before and after. A major redesign without a chosen direction calls for three distinct structures and a decision before implementation. Standalone artwork keeps its own review criteria.
 
 ### Maintain the full package
 
@@ -135,7 +142,7 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
 - [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 38 presets including `@game`, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
-- [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes six reference guides, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
+- [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes seven guides covering the [shared audit](vibe-ui-ux/references/audit.md) and supporting checks, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
 - [`game-terminal-ui/`](game-terminal-ui/SKILL.md) — in-game HUDs, menus, inventories, world interactions and [machine terminals](game-terminal-ui/references/terminals.md). Includes a [Minecraft integration checklist](game-terminal-ui/references/minecraft.md) and a playable two-tower simulation.
 - [`ore-ui/`](ore-ui/SKILL.md) — Minecraft Bedrock-style menus, inventories and machine terminals. Includes 53 components, three themes and five offline examples with [Chinese guides](ore-ui/README.md). See the [component gallery](ore-ui/previews/gallery.png) and [machine terminal](ore-ui/previews/machine.png).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.

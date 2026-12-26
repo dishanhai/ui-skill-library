@@ -11,6 +11,8 @@ description: >-
 
 Start with the player's real action and the smallest usable area. Follow the requested scope. For a review, report the failing interaction and a way to reproduce it. Keep design, review and implementation distinct. Preserve the user's language, existing theme, gameplay and permissions.
 
+For UI reviews, apply the [eight-step audit](../vibe-ui-ux/references/audit.md) alongside the machine checks below.
+
 ## Pick the active layer
 
 | Task | Surface | What must survive |

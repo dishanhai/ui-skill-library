@@ -48,7 +48,12 @@ export function libraryFiles() {
     const [skill] = relative.split('/')
     const dest = target + 'skills/' + relative
     if (skill === 'ui-design' || files.has(dest)) throw new Error('Conflicting entry ' + path)
-    const data = readFileSync(file(path))
+    let data = readFileSync(file(path))
+    // Only the full package has a sibling Vibe guide for this standalone plugin.
+    if (relative === 'ore-terminal/SKILL.md') {
+      const link = 'For UI reviews, apply the [eight-step audit](../vibe-ui-ux/references/audit.md) alongside the machine checks below.'
+      data = Buffer.from(data.toString('utf8').replace('## Pick the active layer', link + '\n\n## Pick the active layer'))
+    }
     files.set(dest, relative.endsWith('/agents/openai.yaml') ? agent(data, skill) : data)
   }
   return files

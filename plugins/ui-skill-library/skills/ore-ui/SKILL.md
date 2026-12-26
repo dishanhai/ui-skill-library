@@ -13,6 +13,8 @@ description: >
 
 Start from a player action. Make it possible to tell what will move, what is selected, and what the game has actually accepted, even without color or sound.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the Ore checklist. Preserve tactile cues that distinguish actionable faces from readouts.
+
 ## Target surface
 
 Identify the final screen, its inputs and the smallest supported GUI scale. Use Classic Ore by default. Pressing a raised button lowers its face while the hit area and focus ring stay fixed. Releasing outside cancels the action. On a HUD, keep the reticle and movement controls clear. In a menu, restore focus to the control that opened a dialog.

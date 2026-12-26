@@ -7,6 +7,8 @@ description: "Route and compose GTSH interfaces between the Star Lifter machine-
 
 Use this entry skill to choose between the bundled **Star Lifter UI** and **Humanistic Editorial UI** skills without inventing a third visual system. Read only the bundled reference that matches the current surface, then verify the result against the host runtime.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available. Apply it once across the shell and reading regions, keeping their separate responsibilities.
+
 ## Target surface
 
 Identify where the player acts and which host owns the available region. For an in-game machine or JEI view, start with its logical bounds, slots, bindings, tooltips and return path. A browser prototype uses those constraints too. An actual release page can use document flow.

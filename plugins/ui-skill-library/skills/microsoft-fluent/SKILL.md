@@ -7,6 +7,8 @@ description: "Use when designing, building, adapting or reviewing Microsoft-styl
 
 Use the brief, screenshots and target code to define the deliverable. Prioritize the user's actual workflow and choose controls and materials the platform supports. Read only the sections needed for this task. Deliver in the user's language. Keep rule IDs and working notation out of the UI.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the Fluent checks below. Preserve command access and meaningful selection indicators.
+
 ## Target surface
 
 Choose the layout from the intended setting, the user's next action, primary input, viewing distance and display scale. An HTML preview of a native interface should preserve its interaction model. A Windows 11 style request can guide visual details while the product owns navigation. Use Windows conventions for desktop windows and Fluent 2 Web for web applications.

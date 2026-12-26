@@ -68,6 +68,18 @@ test('all specialist entries can be selected directly and reached from the gener
   }
 })
 
+test('all direct plugin entries can resolve the same UI audit offline, including from specialist styles', () => {
+  const guide = 'vibe-ui-ux/references/audit.md'
+  const folder = join(root, plugin, 'skills')
+  assert.equal(read(plugin + 'skills/' + guide), documents.get(guide))
+  for (const id of ['ui-design', ...skills, 'ore-terminal']) {
+    const body = read(plugin + 'skills/' + id + '/SKILL.md')
+    const links = [...body.matchAll(/\]\(([^)]+)\)/g)]
+    const matches = links.filter(m => resolve(folder, id, m[1]) === join(folder, guide))
+    assert.equal(matches.length, 1, id)
+  }
+})
+
 for (const [skill, guides, page] of [
   ['logo-design', ['cases', 'production'], 'proof'],
   ['rog-ui', ['showcase', 'controls', 'sources'], 'console'],

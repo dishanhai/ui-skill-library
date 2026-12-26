@@ -44,13 +44,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 24309,
-      "sha256": "798abb995a4dfec29e50fe28ee1448325af4331436b145b2753606a894e80548"
+      "bytes": 25373,
+      "sha256": "b46bfde07e3902a7c83d4e05ba2d86bf34a51e79774a9ad3088c375caaa57e2d"
     },
     {
       "path": "apple-ui/SKILL.md",
-      "bytes": 10026,
-      "sha256": "62f8a837f81cfd4c845e83b0663292c82ee8c9001d3dec69004ac0979c1c855c"
+      "bytes": 10214,
+      "sha256": "4e47d2925a871d2e72b43cdafbb0a4487336e6975fe5ec3edcfdb5e0f4629a12"
     },
     {
       "path": "apple-ui/agents/openai.yaml",
@@ -154,8 +154,8 @@
     },
     {
       "path": "asus-ui/SKILL.md",
-      "bytes": 2461,
-      "sha256": "6129e4025360b5312f06066d63f5b506e62373e348cfd33ba00a2120636b8683"
+      "bytes": 2636,
+      "sha256": "8c258c4ddca157adbeca7cb46723f6da5a67a6a8c072023ca5c4e1ad805ff6d9"
     },
     {
       "path": "asus-ui/agents/openai.yaml",
@@ -184,8 +184,8 @@
     },
     {
       "path": "game-terminal-ui/SKILL.md",
-      "bytes": 3933,
-      "sha256": "26cf89f5ff12136d3491ab716091bd36d7edfc9e1d6c9a598d06ad479c447c58"
+      "bytes": 4123,
+      "sha256": "292561805a50ff240544a6ee822c1bc6b4c2ec8ab3179b4115ffc2e22e16fa26"
     },
     {
       "path": "game-terminal-ui/agents/openai.yaml",
@@ -234,8 +234,8 @@
     },
     {
       "path": "github-ui/SKILL.md",
-      "bytes": 7680,
-      "sha256": "a21dded8805e7521bb23357ff1b2942f9291788517603e8e21c92da177d57172"
+      "bytes": 7887,
+      "sha256": "4915d28348ff762cae95672e7beabf610f3075f8beb8455d21f383b0d11a568d"
     },
     {
       "path": "github-ui/agents/openai.yaml",
@@ -389,8 +389,8 @@
     },
     {
       "path": "google-ui/SKILL.md",
-      "bytes": 7507,
-      "sha256": "1184388b44ea837a55b4ae62d77842e64d85020f18443669dd3674dfc392acff"
+      "bytes": 7702,
+      "sha256": "68fc7203c2c6558050c97433f22807519c8b2915e6f63079f6e7e2eab0ef3cb2"
     },
     {
       "path": "google-ui/agents/openai.yaml",
@@ -509,8 +509,8 @@
     },
     {
       "path": "gtsh-ui-style-library/SKILL.md",
-      "bytes": 4996,
-      "sha256": "c2657fac0ee83219691b4f10d74cd96dfd7075d98ec8cc2c7daeb0a745af043a"
+      "bytes": 5184,
+      "sha256": "6ede9c654e92fbc9dd3c23f8a0d616e6322b41a795f78e9713bc910f168be921"
     },
     {
       "path": "gtsh-ui-style-library/agents/openai.yaml",
@@ -519,8 +519,8 @@
     },
     {
       "path": "hand-drawn/SKILL.md",
-      "bytes": 3151,
-      "sha256": "dd45575c5378532065f788c56f0188189168f061427eed641c8420e0b9686924"
+      "bytes": 3334,
+      "sha256": "d9f8c99c421397224005328c056e90c10aed0700649398731cb9f632edec1102"
     },
     {
       "path": "hand-drawn/agents/openai.yaml",
@@ -539,8 +539,8 @@
     },
     {
       "path": "humanistic-editorial-ui/SKILL.md",
-      "bytes": 24940,
-      "sha256": "3b7b33c494992aed18afe40909ab74dd2a5db9c31092778bab2717537dcd85a3"
+      "bytes": 25171,
+      "sha256": "e661fd70088441cfbdadba871c29cd19f67b8bada39fd3b4ef7f17ae98ac02d8"
     },
     {
       "path": "humanistic-editorial-ui/agents/openai.yaml",
@@ -604,8 +604,8 @@
     },
     {
       "path": "logo-design/SKILL.md",
-      "bytes": 5419,
-      "sha256": "92794d47440107c3d4bbc12118075f35446ba2895333fd3ecb7783ccacaa97e7"
+      "bytes": 5589,
+      "sha256": "33edaad28f04159bdb1eaa4a88568268e683ab06841810d1c4a75510d01169ae"
     },
     {
       "path": "logo-design/agents/openai.yaml",
@@ -639,8 +639,8 @@
     },
     {
       "path": "microsoft-fluent/SKILL.md",
-      "bytes": 8785,
-      "sha256": "573f9c9febf010a8bf55e8127bbec87d43095bd9e256ecad1ba2d9e0d0f9948a"
+      "bytes": 8975,
+      "sha256": "71e0b5667a272f43554ceb5516fbbef88fe66a0d63aa72b9f0a24326b840c557"
     },
     {
       "path": "microsoft-fluent/agents/openai.yaml",
@@ -794,8 +794,8 @@
     },
     {
       "path": "oil-painting/SKILL.md",
-      "bytes": 3554,
-      "sha256": "26874ee4d1f049bc6430c248d13182a78fadf3ea4701ff534ba4964d062ac4fc"
+      "bytes": 3722,
+      "sha256": "9c483f1a46f987de27c2306cbb74a73fc1403e510376c885b8eace248dd636ae"
     },
     {
       "path": "oil-painting/agents/openai.yaml",
@@ -829,8 +829,8 @@
     },
     {
       "path": "ore-ui/SKILL.md",
-      "bytes": 4924,
-      "sha256": "109faf5ea9a7c2cfe608aad7685910adda0dde0e22207756b815fff3fc75e406"
+      "bytes": 5118,
+      "sha256": "ff1913119c36c5c92f24ef655806fe83809f9b0a6bb236b5a896f11baf19e5b7"
     },
     {
       "path": "ore-ui/agents/openai.yaml",
@@ -1244,8 +1244,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/apple-ui/SKILL.md",
-      "bytes": 10026,
-      "sha256": "62f8a837f81cfd4c845e83b0663292c82ee8c9001d3dec69004ac0979c1c855c"
+      "bytes": 10214,
+      "sha256": "4e47d2925a871d2e72b43cdafbb0a4487336e6975fe5ec3edcfdb5e0f4629a12"
     },
     {
       "path": "plugins/ui-skill-library/skills/apple-ui/agents/openai.yaml",
@@ -1349,8 +1349,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/asus-ui/SKILL.md",
-      "bytes": 2461,
-      "sha256": "6129e4025360b5312f06066d63f5b506e62373e348cfd33ba00a2120636b8683"
+      "bytes": 2636,
+      "sha256": "8c258c4ddca157adbeca7cb46723f6da5a67a6a8c072023ca5c4e1ad805ff6d9"
     },
     {
       "path": "plugins/ui-skill-library/skills/asus-ui/agents/openai.yaml",
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/game-terminal-ui/SKILL.md",
-      "bytes": 3933,
-      "sha256": "26cf89f5ff12136d3491ab716091bd36d7edfc9e1d6c9a598d06ad479c447c58"
+      "bytes": 4123,
+      "sha256": "292561805a50ff240544a6ee822c1bc6b4c2ec8ab3179b4115ffc2e22e16fa26"
     },
     {
       "path": "plugins/ui-skill-library/skills/game-terminal-ui/agents/openai.yaml",
@@ -1429,8 +1429,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/github-ui/SKILL.md",
-      "bytes": 7680,
-      "sha256": "a21dded8805e7521bb23357ff1b2942f9291788517603e8e21c92da177d57172"
+      "bytes": 7887,
+      "sha256": "4915d28348ff762cae95672e7beabf610f3075f8beb8455d21f383b0d11a568d"
     },
     {
       "path": "plugins/ui-skill-library/skills/github-ui/agents/openai.yaml",
@@ -1584,8 +1584,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/google-ui/SKILL.md",
-      "bytes": 7507,
-      "sha256": "1184388b44ea837a55b4ae62d77842e64d85020f18443669dd3674dfc392acff"
+      "bytes": 7702,
+      "sha256": "68fc7203c2c6558050c97433f22807519c8b2915e6f63079f6e7e2eab0ef3cb2"
     },
     {
       "path": "plugins/ui-skill-library/skills/google-ui/agents/openai.yaml",
@@ -1704,8 +1704,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/gtsh-ui-style-library/SKILL.md",
-      "bytes": 4996,
-      "sha256": "c2657fac0ee83219691b4f10d74cd96dfd7075d98ec8cc2c7daeb0a745af043a"
+      "bytes": 5184,
+      "sha256": "6ede9c654e92fbc9dd3c23f8a0d616e6322b41a795f78e9713bc910f168be921"
     },
     {
       "path": "plugins/ui-skill-library/skills/gtsh-ui-style-library/agents/openai.yaml",
@@ -1714,8 +1714,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/hand-drawn/SKILL.md",
-      "bytes": 3151,
-      "sha256": "dd45575c5378532065f788c56f0188189168f061427eed641c8420e0b9686924"
+      "bytes": 3334,
+      "sha256": "d9f8c99c421397224005328c056e90c10aed0700649398731cb9f632edec1102"
     },
     {
       "path": "plugins/ui-skill-library/skills/hand-drawn/agents/openai.yaml",
@@ -1734,8 +1734,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/SKILL.md",
-      "bytes": 24940,
-      "sha256": "3b7b33c494992aed18afe40909ab74dd2a5db9c31092778bab2717537dcd85a3"
+      "bytes": 25171,
+      "sha256": "e661fd70088441cfbdadba871c29cd19f67b8bada39fd3b4ef7f17ae98ac02d8"
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/agents/openai.yaml",
@@ -1799,8 +1799,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/logo-design/SKILL.md",
-      "bytes": 5419,
-      "sha256": "92794d47440107c3d4bbc12118075f35446ba2895333fd3ecb7783ccacaa97e7"
+      "bytes": 5589,
+      "sha256": "33edaad28f04159bdb1eaa4a88568268e683ab06841810d1c4a75510d01169ae"
     },
     {
       "path": "plugins/ui-skill-library/skills/logo-design/agents/openai.yaml",
@@ -1824,8 +1824,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/SKILL.md",
-      "bytes": 8785,
-      "sha256": "573f9c9febf010a8bf55e8127bbec87d43095bd9e256ecad1ba2d9e0d0f9948a"
+      "bytes": 8975,
+      "sha256": "71e0b5667a272f43554ceb5516fbbef88fe66a0d63aa72b9f0a24326b840c557"
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/agents/openai.yaml",
@@ -1974,8 +1974,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/oil-painting/SKILL.md",
-      "bytes": 3554,
-      "sha256": "26874ee4d1f049bc6430c248d13182a78fadf3ea4701ff534ba4964d062ac4fc"
+      "bytes": 3722,
+      "sha256": "9c483f1a46f987de27c2306cbb74a73fc1403e510376c885b8eace248dd636ae"
     },
     {
       "path": "plugins/ui-skill-library/skills/oil-painting/agents/openai.yaml",
@@ -1999,8 +1999,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-terminal/SKILL.md",
-      "bytes": 4584,
-      "sha256": "f3b3f1e7dd1de0a8bdd9c01ac05c6b616a5e51482162f4eef4388bf704920c80"
+      "bytes": 4701,
+      "sha256": "c0e0f7ca8f2d925cb60a27c6026304b33b3a131bd3bde8f1899913cb1bc4bc92"
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-terminal/agents/openai.yaml",
@@ -2029,8 +2029,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/SKILL.md",
-      "bytes": 4924,
-      "sha256": "109faf5ea9a7c2cfe608aad7685910adda0dde0e22207756b815fff3fc75e406"
+      "bytes": 5118,
+      "sha256": "ff1913119c36c5c92f24ef655806fe83809f9b0a6bb236b5a896f11baf19e5b7"
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/agents/openai.yaml",
@@ -2394,8 +2394,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/rog-ui/SKILL.md",
-      "bytes": 2939,
-      "sha256": "6d4590eb0feb9930ffb6233783bb4a8e1c5089af9c79fd2a1a86891adb47f69e"
+      "bytes": 3101,
+      "sha256": "8b363d813bcc826846f0ad6ebfcd2b4e17c3ef0a8a2b05d692bf9fd6b58f24b0"
     },
     {
       "path": "plugins/ui-skill-library/skills/rog-ui/agents/openai.yaml",
@@ -2429,8 +2429,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/SKILL.md",
-      "bytes": 8354,
-      "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"
+      "bytes": 8550,
+      "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
     },
     {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/agents/openai.yaml",
@@ -2444,13 +2444,13 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 7759,
-      "sha256": "654e8798066fca654541a76da17d63189b374709ebecdd5120b96c79f6f928d1"
+      "bytes": 8399,
+      "sha256": "9dd18d575ad878e21908efcf906c2f3b22269c0ef65fd45854c65af5c9c0e421"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
-      "bytes": 340,
-      "sha256": "aaf6165ce4d8e983f7610a0e2e5bf9ccc75ca451fc3667bcc6d6e72c900fab6c"
+      "bytes": 355,
+      "sha256": "044529796938c8a9b75e751000d949419bc29ddf6071f3e7ff62094b7050d38d"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/assets/compare.html",
@@ -2519,8 +2519,8 @@
     },
     {
       "path": "rog-ui/SKILL.md",
-      "bytes": 2939,
-      "sha256": "6d4590eb0feb9930ffb6233783bb4a8e1c5089af9c79fd2a1a86891adb47f69e"
+      "bytes": 3101,
+      "sha256": "8b363d813bcc826846f0ad6ebfcd2b4e17c3ef0a8a2b05d692bf9fd6b58f24b0"
     },
     {
       "path": "rog-ui/agents/openai.yaml",
@@ -2554,8 +2554,8 @@
     },
     {
       "path": "scripts/build-library-plugin.mjs",
-      "bytes": 2835,
-      "sha256": "3241a1fc678307520ee43800419049cda41bb19146ec902c59e562c93616d23e"
+      "bytes": 3229,
+      "sha256": "6f8695d5df99f611888abb3493740b997218b4c78ca6d799a87d005f6b84fad2"
     },
     {
       "path": "scripts/build-ore-terminal.mjs",
@@ -2564,8 +2564,8 @@
     },
     {
       "path": "star-lifter-ui/SKILL.md",
-      "bytes": 8354,
-      "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"
+      "bytes": 8550,
+      "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
     },
     {
       "path": "star-lifter-ui/agents/openai.yaml",
@@ -2579,8 +2579,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 7536,
-      "sha256": "85efa03835f4310dec63a9f9d05ed418b1d66ae5728c0769c99d25e0655e9afc"
+      "bytes": 9585,
+      "sha256": "c414c8d4910bd637dfd57867052b32e57f86dbd1a23ec6df1736e8a685723131"
     },
     {
       "path": "tests/install.test.mjs",
@@ -2589,8 +2589,8 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 6912,
-      "sha256": "4063d669bfa3c4ce77211fbc8307b4e8a6fd2c7780dae69badb95a3edcbb8358"
+      "bytes": 7508,
+      "sha256": "3675996c8907fc1688f5eaa3c1e4d7710f5cf43b0030f757b622c8abc51ed60d"
     },
     {
       "path": "tests/plugin.test.mjs",

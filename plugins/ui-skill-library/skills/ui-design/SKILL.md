@@ -1,11 +1,11 @@
 ---
 name: ui-design
 description: >-
-  Choose and combine UI Skill Library guidance for a design, implementation,
-  prototype or review when the user needs help choosing a style, combines
-  platforms, pairs illustration or brand identity with an interface, or asks
-  for the full library. 用于通用界面设计、跨场景适配、手绘与油画插画、
-  品牌标志和界面的组合。
+  Use when reviewing UI/UX, reducing visual noise or generic AI layouts,
+  choosing styles for design, implementation or prototypes, combining platforms,
+  pairing illustration or brand identity with an interface, or using the full
+  UI Skill Library. 用于 UI/UX 审查、去除 AI 味、通用界面设计、跨场景适配、
+  手绘与油画插画、品牌标志和界面的组合。
   For a single named style use its own skill directly. Exclude unrelated API,
   repository and hardware operations.
 ---
@@ -15,6 +15,12 @@ description: >-
 Start with the user's action, where it happens and who owns input. Keep reviews read-only. Preserve the requested scope, language, data, host controls and established theme. A visual reference can change the appearance without changing how the host works.
 
 For standalone art, a mark or a prompt, go directly to the matching entry below. For mixed work, assign each decision once. Logo Design owns the identifying form, the requested medium guides mark-making, and the host owns layout, inputs and feedback. Place existing imagery unchanged unless edits are requested. A painting title in a catalog or an artist name in metadata alone calls for no restyling.
+
+## Review interfaces across styles
+
+For UI/UX reviews, cleanup or acceptance, apply the [eight-step audit](../vibe-ui-ux/references/audit.md) once alongside the host and style checks. Use it even when keeping the current look. Cover every requested screen, narrowing the checks for a focused question. Rank findings by impact. Separate proposals from authorized fixes and visible evidence from untested behavior.
+
+With MCP, set `review` to `true` on the first relevant `get_ui_brief` call if supported. If the audit is missing, use the bundled guide above. A style’s own audit supplies additional checks.
 
 ## Choose the target for each interaction
 

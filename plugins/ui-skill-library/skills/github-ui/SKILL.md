@@ -7,6 +7,8 @@ description: "Use when designing, implementing, restyling, or reviewing GitHub-s
 
 Make location, object, status, and next action clear at a glance. Preserve the host's terminology, branding, data, and permissions.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the Primer checks below. Distinguish an interface audit from reviewing the contents of a pull request.
+
 ## Target surface
 
 Before choosing a layout or preset, identify where people will act, what they need to do, how they control it and the scale they see. GitHub supplies visual direction. HTML or React can prototype any surface.

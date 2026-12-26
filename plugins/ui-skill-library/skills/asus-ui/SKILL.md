@@ -10,6 +10,8 @@ description: >-
 
 # ASUS UI
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available. Keep material comparisons distinct from device controls and diagnostic results.
+
 ## Target surface
 
 For a Zenbook-style product page, let a single material detail and a short benefit lead to a comparison or choice. Keep generous space, dark type and one clear blue action. For a MyASUS-style utility, anchor the device name and last confirmed state above quiet, grouped controls. Use a labeled switch for battery care and a single-choice group for fan profiles. Keep focus distinct from selection.

@@ -7,6 +7,8 @@ description: "Design, implement, or review Apple-platform UI with the Human Inte
 
 Make the task obvious, the content easy to read, and the next interaction predictable. Let platform conventions carry the design. Keep the product's identity.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the platform checks below. Keep system navigation and Dynamic Type behavior intact.
+
 ## Target surface
 
 **Apply** · Identify where the action happens, what must stay visible and which inputs are free. Choose the layout for that task, the host's usable viewport, UI scale and viewing distance. Use system navigation in a native Apple app and document flow on a product page. Apple styling alone implies neither. Constrain an HTML prototype to the target viewport even in a larger browser window.

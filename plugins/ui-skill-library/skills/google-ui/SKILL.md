@@ -7,6 +7,8 @@ description: "Design, implement, refine or audit Google-style UI, components and
 
 Turn the brief into testable UI. Expand the shorthand below only as needed. Deliver in the user's language and requested format. Preserve domain meaning. Prioritize task recognition, actions and feedback.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the Material checks below. Test whether expressive details help identify actions or state.
+
 ## Target surface
 
 Choose layout from the task, input method, usable viewport and UI scale before applying Google styling. Preserve the target interaction even in an HTML prototype. In games and native apps, retain host controls and navigation. Measure glyphs and hit areas in host units. Avoid copying CSS pixel values.

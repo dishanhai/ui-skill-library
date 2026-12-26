@@ -1,4 +1,4 @@
 interface:
   display_name: "UI Skill Library · 通用设计"
-  short_description: "按实际操作场景选择设计技能，组合交互规则、控件风格、手绘或油画插画"
-  default_prompt: "使用 $ui-skill-library:ui-design 判断这个界面的使用场景，保留原主题，检查主要操作、取消和失败恢复。"
+  short_description: "八步审查 UI/UX，按场景组合交互、控件风格、手绘与油画插画"
+  default_prompt: "使用 $ui-skill-library:ui-design 按八步标准只读审查这些界面，保留原有风格，按用户影响列出问题、证据、改进建议和复验方法。"

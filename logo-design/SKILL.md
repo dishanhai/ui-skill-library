@@ -10,6 +10,8 @@ description: >-
 
 # Logo design
 
+Only when reviewing the surrounding UI, use the [eight-step audit](../vibe-ui-ux/references/audit.md) if available. Keep standalone mark reviews focused on the artwork.
+
 ## Target surface
 
 Identify what people must recognize, what could be mistaken for it and where the mark appears. Pair the most frequent placement with the most demanding one. A compact symbol may have to survive a browser tab while the full name must read across a storefront. Establish the shared feature and test each version at its own size.

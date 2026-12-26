@@ -10,6 +10,8 @@ description: >-
 
 # Oil painting
 
+Only when reviewing the surrounding UI, use the [eight-step audit](../vibe-ui-ux/references/audit.md) if available. Keep standalone critiques focused on the painting.
+
 ## Target surface
 
 Start with the image's job, viewpoint and final crop. Place the light and the largest connected shadow before choosing a brush. Name one moving mass, one quiet anchor and the edge that needs to read at the smallest size. For a calm subject, a turn of light can carry the eye.

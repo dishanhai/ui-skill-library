@@ -10,6 +10,8 @@ description: >-
 
 # Hand-drawn illustration
 
+Only when reviewing UI behavior or layout, use the [eight-step audit](../vibe-ui-ux/references/audit.md) if available. Keep standalone illustration critiques focused on the drawing.
+
 ## Target surface
 
 Identify the subject, the action or feature that must read, the crop and the smallest real placement. Keep standalone art independent of UI. Pick a medium and specify where a stroke changes direction, a wash ends or paper shows through. Test whether the distinguishing shape survives without texture.

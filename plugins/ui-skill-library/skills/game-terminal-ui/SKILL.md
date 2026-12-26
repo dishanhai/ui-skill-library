@@ -9,6 +9,8 @@ description: >-
 
 # Game UI and machine terminals
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the gameplay checks below. Preserve live readings, inputs and recovery at play scale.
+
 ## Target surface
 
 Start with a verb and the thing it changes. A player may spot a threat, route an item, trace a jam or tune a machine. Frame the playfield, object or process at the smallest usable game viewport. Keep the cause, the available action and its effect close enough to see together. A named style supplies visual details within that composition. Preserve the project's own art direction when none is requested.

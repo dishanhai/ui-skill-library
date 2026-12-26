@@ -5,6 +5,8 @@ description: "Design or audit humanistic editorial interfaces with warm paper or
 
 # H-EUI::FORMAL_SPEC
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the editorial checks below. Keep intentional reading space and the author's voice. A copy-only request stays focused on words.
+
 ## Target surface
 
 Choose the layout for the actual task, available attention, input device and viewing distance at the intended UI scale. Use brand references for visual cues. An HTML prototype should preserve how the target interface works.

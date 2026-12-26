@@ -9,6 +9,8 @@ description: >-
 
 # ROG UI
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available. Preserve mode feedback and controller focus when reducing effects.
+
 ## Target surface
 
 Use one directional cue where it helps the action. A product page can echo the hardware's diagonal in a section marker. A performance console needs steady readings, units and a clearly marked applied mode. An Ally-style library needs a visible focus frame around one cover and the current button prompts. Keep the host's controls, bindings and scale.

@@ -7,6 +7,8 @@ description: "Design, implement or review GTSH Star Lifter UI, including the spl
 
 Show operators the scale of the megastructure, what the machine is doing and what they can do next on a single screen. Use the star and rings to convey scale, instruments to explain how the parts work together and controls that stay in place during operation.
 
+For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) when available alongside the scene checks below. Protect diagnostic cues and live values while simplifying ornament.
+
 ## Target surface
 
 Find the actual viewport, input owner and operation before choosing instruments. For a JEI recipe, reserve ingredient slots, tooltip space and host navigation first. For an observation view, preserve the camera, picking and model silhouette. A compact HUD may need only one anchored instrument. Keep controls in reach when the GUI scale changes. In HTML previews, simulate the target bounds and input paths without adding a scrolling dashboard around the scene.
