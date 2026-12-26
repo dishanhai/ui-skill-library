@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+import { readFileSync } from 'node:fs'
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
+import { z } from 'zod'
+import { brief, catalog, documents, inputs, skills, surfaces } from './library.mjs'
+
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+const server = new McpServer({ name: 'ui-skill-library', version }, {
+  instructions: 'Use get_ui_brief before choosing a layout. Identify the final surface independently of the preview framework. Read relevant skill guides on demand.'
+})
+const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+const text = value => ({ content: [{ type: 'text', text: value }] })
+
+server.registerTool('list_ui_skills', {
+  description: 'List available UI skills, surface IDs, input methods and guide names.',
+  inputSchema: {},
+  annotations
+}, () => text(catalog()))
+
+server.registerTool('get_ui_brief', {
+  description: 'Start UI design or review here. Combine target layout, input checks and optional style guidance. For HTML demos of game UI choose the actual game surface.',
+  inputSchema: {
+    surface: z.enum(surfaces).describe('Where the action happens. Use game for unspecified game screens or unknown if the host is unclear.'),
+    style: z.enum(skills).optional().describe('Requested style ID. Omit to keep existing visuals.'),
+    inputs: z.array(z.enum(inputs)).max(inputs.length).optional().describe('Supported input methods to verify, e.g. keyboard and pointer.')
+  },
+  annotations
+}, args => text(brief(args)))
+
+server.registerTool('read_ui_guide', {
+  description: 'Read a complete SKILL.md or a named Markdown reference from this library. Use list_ui_skills for valid names. Examples and scripts are not executed.',
+  inputSchema: {
+    skill: z.enum(skills).describe('Skill ID'),
+    guide: z.string().regex(/^[a-z0-9-]{1,64}$/).optional().describe('Reference name without extension, e.g. surfaces. Omit for SKILL.md.')
+  },
+  annotations
+}, ({ skill, guide }) => {
+  const body = documents.get(skill + (guide ? '/references/' + guide + '.md' : '/SKILL.md'))
+  return body ? text(body) : { ...text('Unknown guide for this skill. Check list_ui_skills.'), isError: true }
+})
+
+for (const [name, body] of documents) {
+  const mimeType = 'text/markdown'
+  server.registerResource(name, 'ui-skill://library/' + name, { mimeType }, uri => ({
+    contents: [{ uri: uri.href, mimeType, text: body }]
+  }))
+}
+
+if (process.argv[2] === '--check') {
+  console.error(`UI Skill Library ${version} · ${skills.length} skills · ${documents.size} documents`)
+} else {
+  await server.connect(new StdioServerTransport())
+}

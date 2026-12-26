@@ -1,9 +1,9 @@
 {
   "name": "GTSH UI Skill Library",
   "slug": "ui-skill-library",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable Codex skills for Apple, Google, Microsoft, and GitHub UI design and GTSH routing between Star Lifter and Humanistic Editorial; cross-style UI/UX behavior and acceptance",
+  "purpose": "Portable UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
@@ -15,6 +15,16 @@
     "vibe-ui-ux"
   ],
   "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 38,
+      "sha256": "5e025303b217bff6638cb739bac7a57941a127492d33766c245aa75e80a43fc7"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 20,
+      "sha256": "ba79bbc25fa8951489e77f28f1561c2e9388115cb33f1c606424f8e08169f96b"
+    },
     {
       "path": "README.md",
       "bytes": 5449,
@@ -476,6 +486,16 @@
       "sha256": "30e87865de129f46932b641c6aeae35dd02b0bc2ae222e40ae20204f165dc726"
     },
     {
+      "path": "mcp/library.mjs",
+      "bytes": 2881,
+      "sha256": "4465cedb7c3e65d38f91c17c937241a0d01cfcbb8262b1ea099edccf5da1ae0c"
+    },
+    {
+      "path": "mcp/server.mjs",
+      "bytes": 2779,
+      "sha256": "8e171012b363ca7d4d116edc062a8e2ebe5c3336b4258452da0fee711c13c66d"
+    },
+    {
       "path": "microsoft-fluent/SKILL.md",
       "bytes": 8785,
       "sha256": "573f9c9febf010a8bf55e8127bbec87d43095bd9e256ecad1ba2d9e0d0f9948a"
@@ -626,6 +646,16 @@
       "sha256": "64e24806b8667b85e31f8cccd7b175df64172047b61d66015627172e8ac06ee2"
     },
     {
+      "path": "npm-shrinkwrap.json",
+      "bytes": 43328,
+      "sha256": "8d97bdac1485370dd5bb69cca64b1e39840d091524c495a193f263cdcb23e2e8"
+    },
+    {
+      "path": "package.json",
+      "bytes": 640,
+      "sha256": "c5f436178f9612bd548765e77adedd155f49f194b29afa5fac48c89f5b04daa5"
+    },
+    {
       "path": "star-lifter-ui/SKILL.md",
       "bytes": 8354,
       "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"
@@ -639,6 +669,11 @@
       "path": "star-lifter-ui/references/scenes.md",
       "bytes": 7799,
       "sha256": "91a7dec7f9eda8cfe03c02dc07e8c2a4a19b6e1667a75571eab8abdaac94385e"
+    },
+    {
+      "path": "tests/server.test.mjs",
+      "bytes": 5021,
+      "sha256": "0e17de860dfff1b0c23b1259fec2b1d9386cd76996a48a8b069c846ad2f77807"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",

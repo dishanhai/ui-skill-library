@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { after, before, test } from 'node:test'
+import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+
+const root = new URL('../', import.meta.url)
+const read = path => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n')
+const library = JSON.parse(read('MANIFEST.json'))
+const client = new Client({ name: 'library-tests', version: '1.0.0' })
+const transport = new StdioClientTransport({
+  command: process.execPath,
+  args: [fileURLToPath(new URL('mcp/server.mjs', root))],
+  cwd: import.meta.dirname
+})
+
+before(async () => client.connect(transport))
+after(async () => client.close())
+
+async function call(name, args = {}) {
+  const result = await client.callTool({ name, arguments: args })
+  assert.ok(!result.isError, result.content[0].text)
+  return result.content[0].text
+}
+
+test('clients discover the catalog, the brief and the read tool', async () => {
+  const { tools } = await client.listTools()
+  assert.deepEqual(tools.map(t => t.name).sort(), ['get_ui_brief', 'list_ui_skills', 'read_ui_guide'])
+  assert.ok(tools.every(t => t.annotations.readOnlyHint && !t.annotations.openWorldHint))
+  const index = await call('list_ui_skills')
+  for (const id of library.skills) assert.ok(index.includes(id))
+  assert.match(index, /game-world/)
+  assert.match(index, /surfaces/)
+})
+
+test('every named style keeps the requested surface and returns its own guidance', async () => {
+  for (const style of library.skills) {
+    const brief = await call('get_ui_brief', { surface: 'game-hud', style, inputs: ['gamepad'] })
+    assert.match(brief, /## game-hud\b/)
+    assert.match(brief, /## input-gamepad\b/)
+    assert.doesNotMatch(brief, /## (web|input-touch)\b/)
+    const guidance = read(style + '/SKILL.md').split('## Target surface\n')[1]?.split('\n## ')[0].trim()
+    assert.ok(guidance && brief.includes(guidance), style)
+  }
+})
+
+test('a game in a browser and a website for players have different layout constraints', async () => {
+  const game = await call('get_ui_brief', { surface: 'game-inventory', style: 'github-ui', inputs: ['keyboard', 'pointer'] })
+  assert.match(game, /## game-inventory\b/)
+  assert.match(game, /## input-pointer\b/)
+  assert.match(game, /## input-keyboard\b/)
+  assert.match(game, /@game/)
+  const site = await call('get_ui_brief', { surface: 'web', style: 'github-ui' })
+  assert.match(site, /## web\b/)
+  assert.doesNotMatch(site, /## game\b/)
+})
+
+test('unknown context leaves structure open and never picks a brand', async () => {
+  const text = await call('get_ui_brief', { surface: 'unknown' })
+  assert.match(text, /## unknown\b/)
+  assert.doesNotMatch(text, /## web\b|## game\b|github-ui|star-lifter-ui/)
+})
+
+test('each surface selects its own rules, shared game checks only when applicable, and no duplicate inputs', async () => {
+  for (const surface of ['game', 'game-hud', 'game-menu', 'game-inventory', 'game-terminal', 'game-world',
+    'desktop', 'mobile', 'embedded', 'web', 'unknown']) {
+    const text = await call('get_ui_brief', { surface, inputs: ['touch', 'touch'] })
+    const sections = text.split('\n').filter(line => line.startsWith('## '))
+    assert.ok(sections.includes('## ' + surface))
+    assert.equal(sections.includes('## game'), surface.startsWith('game'))
+    assert.equal(sections.filter(s => s === '## input-touch').length, 1)
+  }
+})
+
+test('all published skill guides round-trip through tools and resources, excluding other files', async () => {
+  const docs = library.files.map(f => f.path).filter(p => /^[^/]+\/(SKILL|references\/[^/]+)\.md$/.test(p))
+  const { resources } = await client.listResources()
+  assert.deepEqual(resources.map(r => r.name).sort(), docs.sort())
+  for (const { name, uri } of resources) {
+    const [skill, folder, file] = name.split('/')
+    const args = folder === 'references' ? { skill, guide: file.slice(0, -3) } : { skill }
+    assert.equal(await call('read_ui_guide', args), read(name))
+    const { contents } = await client.readResource({ uri })
+    assert.equal(contents[0].text, read(name))
+  }
+})
+
+test('invalid requests and attempts to read outside the catalog fail without killing the server', async () => {
+  for (const args of [{}, { surface: 'bogus' }, { surface: 'game', inputs: ['bogus'] }, { surface: 'web', style: '../' }]) {
+    const result = await client.callTool({ name: 'get_ui_brief', arguments: args })
+    assert.equal(result.isError, true)
+  }
+  for (const guide of ['missing', 'constructor', '../../README', 'assets/issues.html', 'C:\\config']) {
+    const result = await client.callTool({ name: 'read_ui_guide', arguments: { skill: 'github-ui', guide } })
+    assert.equal(result.isError, true)
+  }
+  await assert.rejects(client.readResource({ uri: 'file:///README.md' }))
+  assert.match(await call('get_ui_brief', { surface: 'game-world' }), /## game-world\b/)
+})
