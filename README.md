@@ -2,6 +2,23 @@
 
 Ten portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
 
+## Ore Terminal for Codex
+
+[Ore Terminal](plugins/ore-terminal/skills/ore-terminal/SKILL.md) combines the [Ore UI](ore-ui/SKILL.md) controls and the [Game Terminal UI](game-terminal-ui/SKILL.md) machine workflow. The plugin supplies one local skill and a [two-tower study](plugins/ore-terminal/skills/ore-terminal/assets/column.html) with Classic, Industrial and Cosmic themes. It reuses the existing `ui-skill-library` MCP for full guides. Without MCP, the core checks and offline study still work. Installing the plugin leaves standalone skills and server registrations alone.
+
+With a Codex CLI that supports `codex plugin add`, register this repository once and install the plugin. If `dishanhai-ui` is already listed, check its source before skipping the first command.
+
+```sh
+codex plugin marketplace add dishanhai/ui-skill-library --ref main
+codex plugin add ore-terminal@dishanhai-ui
+```
+
+In a new conversation, select **Ore Terminal** in the plugin picker. Try “Use Industrial Ore for a Minecraft distillation tower. Show me which outlet is full and how I can recover if the server rejects a setting.” The plugin preserves the current theme for requests without an Ore reskin. Invoke the plugin skill directly as `$ore-terminal:ore-terminal` in clients using qualified skill names.
+
+To try the simulated controls, open `column.html` with `column-ore.css` beside it. Toggle B 罐已满, change the draft, then change the theme. Switch towers before a reply arrives. The pending edit stays with its original tower. This exercise runs locally with simulated data.
+
+For local development, pass the checkout root to `codex plugin marketplace add` instead of the GitHub source. After editing the base tower, Ore CSS or theme list, regenerate the bundled HTML with `node scripts/build-ore-terminal.mjs` and run `npm test`. To uninstall just this plugin, use `codex plugin remove ore-terminal@dishanhai-ui`.
+
 ## Quick start with MCP
 
 **[Install in VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=ui-skill-library&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22--yes%22%2C%22--ignore-scripts%22%2C%22--prefer-offline%22%2C%22--package%3Dhttps%3A%2F%2Fcodeload.github.com%2Fdishanhai%2Fui-skill-library%2Ftar.gz%2Fe2409c359ae5ceb03934df12655178252b31c224%22%2C%22ui-skill-library-mcp%22%5D%7D)** · **[Install in Cursor](https://cursor.com/en/install-mcp?name=ui-skill-library&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCItLXByZWZlci1vZmZsaW5lIiwiLS1wYWNrYWdlPWh0dHBzOi8vY29kZWxvYWQuZ2l0aHViLmNvbS9kaXNoYW5oYWkvdWktc2tpbGwtbGlicmFyeS90YXIuZ3ovZTI0MDljMzU5YWU1Y2ViMDM5MzRkZjEyNjU1MTc4MjUyYjMxYzIyNCIsInVpLXNraWxsLWxpYnJhcnktbWNwIl19)** · **[Download Windows setup for Codex](https://github.com/dishanhai/ui-skill-library/raw/refs/heads/main/Install-Codex.cmd)**
