@@ -39,6 +39,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 | Intent | Local entry |
 | --- | --- |
 | Logos, bilingual wordmarks, branded app icons or product families | [Logo Design](../logo-design/SKILL.md) |
+| Sketches, ink, watercolor, drawn controls, field guides or patterns | [Hand-drawn](../hand-drawn/SKILL.md) |
 | Preserve existing visuals, fix interaction or check accessibility | [Vibe UI/UX](../vibe-ui-ux/SKILL.md) |
 | Any game layer, including machinery under another skin | [Game Terminal UI](../game-terminal-ui/SKILL.md) and the matching [playbook section](../game-terminal-ui/references/playbook.md) |
 | Apple platform conventions, type or materials | [Apple UI](../apple-ui/SKILL.md) |
@@ -48,7 +49,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 | Tactile block controls and Minecraft Ore themes | [Ore UI](../ore-ui/SKILL.md) |
 | GTSH with project defaults or mixed regions | [GTSH UI Style Library](../gtsh-ui-style-library/SKILL.md) |
 | Star Lifter controls, observation or diagnostics | [Star Lifter UI](../star-lifter-ui/SKILL.md) |
-| Editorial text, ink, illustrations and reading | [Humanistic Editorial UI](../humanistic-editorial-ui/SKILL.md) |
+| Reading hierarchy, editorial text, page composition and organic ink motion | [Humanistic Editorial UI](../humanistic-editorial-ui/SKILL.md) |
 | An explicitly Ore-styled machine | [Ore Terminal](../ore-terminal/SKILL.md) and [the three-theme simulation](../ore-terminal/assets/column.html) |
 
 For GTSH, keep operating data and actions in the Star Lifter shell and editorial content in its reading region. The [artwork notes](../artwork/SOURCES.md) describe the two visual references. Apply project defaults only within that project. Respect explicit style choices elsewhere. Minecraft alone does not select Ore.

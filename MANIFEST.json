@@ -15,7 +15,8 @@
     "vibe-ui-ux",
     "ore-ui",
     "game-terminal-ui",
-    "logo-design"
+    "logo-design",
+    "hand-drawn"
   ],
   "files": [
     {
@@ -482,6 +483,26 @@
       "path": "gtsh-ui-style-library/agents/openai.yaml",
       "bytes": 257,
       "sha256": "4a5d626df7df68e21ee53e3a431c421f56b21b855fabbde159ec9c0a45e65dfa"
+    },
+    {
+      "path": "hand-drawn/SKILL.md",
+      "bytes": 3151,
+      "sha256": "dd45575c5378532065f788c56f0188189168f061427eed641c8420e0b9686924"
+    },
+    {
+      "path": "hand-drawn/agents/openai.yaml",
+      "bytes": 349,
+      "sha256": "0c151808d4d7216d3ea99fc15817fd0ee965ce2de8dcd57f6c00da596fefcb57"
+    },
+    {
+      "path": "hand-drawn/references/cases.md",
+      "bytes": 4362,
+      "sha256": "86a91c1194447b65278e4b4e1ea40d6974886c90c428a245f93f5b023be6d101"
+    },
+    {
+      "path": "hand-drawn/references/media.md",
+      "bytes": 4442,
+      "sha256": "a5b500b1d8ff10aeac8e4770a3597e4bdec4d7e6c692594416a79050dae2b1c8"
     },
     {
       "path": "humanistic-editorial-ui/SKILL.md",
@@ -1604,6 +1625,26 @@
       "sha256": "6f64119e00e1ef1ecff813dabbd6fd2d205a540157289fe115aace750fc93a09"
     },
     {
+      "path": "plugins/ui-skill-library/skills/hand-drawn/SKILL.md",
+      "bytes": 3151,
+      "sha256": "dd45575c5378532065f788c56f0188189168f061427eed641c8420e0b9686924"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/hand-drawn/agents/openai.yaml",
+      "bytes": 366,
+      "sha256": "91274ec1701f7c5e519ceab5bdcccb7dc92a8c57d34f00fdb004fec9ab018456"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/hand-drawn/references/cases.md",
+      "bytes": 4362,
+      "sha256": "86a91c1194447b65278e4b4e1ea40d6974886c90c428a245f93f5b023be6d101"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/hand-drawn/references/media.md",
+      "bytes": 4442,
+      "sha256": "a5b500b1d8ff10aeac8e4770a3597e4bdec4d7e6c692594416a79050dae2b1c8"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/SKILL.md",
       "bytes": 24940,
       "sha256": "3b7b33c494992aed18afe40909ab74dd2a5db9c31092778bab2717537dcd85a3"
@@ -2255,8 +2296,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 5354,
-      "sha256": "506b239013124f59582239ba6a834c885f646f476bb3cb68b33b8d33592fc454"
+      "bytes": 5493,
+      "sha256": "c6122d37043729e17184d8071f9c9741c859b2a6b73aeb96faf068a98a029d8b"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2345,8 +2386,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 4774,
-      "sha256": "fd656652ab71c9fb0163bd21419078f4bd480c49287a427389525bc0bd916f46"
+      "bytes": 5369,
+      "sha256": "5693f180556a5c50d90c832081d445db853f8816c724962750836a65a8421e9b"
     },
     {
       "path": "tests/install.test.mjs",
