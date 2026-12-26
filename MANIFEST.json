@@ -1,7 +1,7 @@
 {
   "name": "GTSH UI Skill Library",
   "slug": "ui-skill-library",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
   "purpose": "Portable illustration, painting, logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
@@ -790,7 +790,7 @@
     {
       "path": "npm-shrinkwrap.json",
       "bytes": 43328,
-      "sha256": "a92a73626e8946f16e99f685d3850be31e34f21d4be933b479d60276983027f6"
+      "sha256": "2493980237989c3e3f93de989f82132f39be7c897c57989d350073cd94ab4e5f"
     },
     {
       "path": "oil-painting/SKILL.md",
@@ -1195,7 +1195,7 @@
     {
       "path": "package.json",
       "bytes": 673,
-      "sha256": "bd0feab41c8561e191a49fbca17e7af0400705a29db6e80daa5d017d17f5c82b"
+      "sha256": "6eab3192e6b8262455e5be42e7e4f4bf4d81e76f56240256a39a3d70ba41e7ff"
     },
     {
       "path": "plugins/ore-terminal/assets/icon.svg",
