@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>星环采集 · 控件与交互对照</title>
+<title>Orbital Collector · Compare controls and feedback</title>
 <style>
 *{box-sizing:border-box}
 :root{
@@ -181,70 +181,70 @@ button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid va
 <body>
 <main>
 <header>
-<div class="tag">VIBE UI/UX　/　交互对照</div>
-<h1>选好模式，再启动采集</h1>
-<p>先选「增强」并启动，观察被拒绝后如何恢复。再用「标准」启动并连续点击。两版各自保留状态，所有回执均为本地模拟。</p>
+<div class="tag">VIBE UI/UX / INTERACTION LAB</div>
+<h1>Choose a mode, then start collecting</h1>
+<p>Choose Boost and start. See how each version handles a rejected request. Then switch to Standard and click Start twice. Each version keeps its own state. All replies are simulated locally.</p>
 </header>
 <div class="tools">
-  <div class="choice" role="group" aria-label="界面版本">
-    <button type="button" aria-pressed="true" aria-controls="improved">改进版</button>
-    <button type="button" aria-pressed="false" aria-controls="counterexample">反例</button>
+  <div class="choice" role="group" aria-label="Interface version">
+    <button type="button" aria-pressed="true" aria-controls="improved">Improved</button>
+    <button type="button" aria-pressed="false" aria-controls="counterexample">Counterexample</button>
   </div>
   <div class="options">
-    <label><input type="checkbox" id="compact">窄窗</label>
-    <label><input type="checkbox" id="quiet">减弱动效</label>
-    <label><input type="checkbox" id="slow">慢响应（3 秒）</label>
+    <label><input type="checkbox" id="compact">Narrow view</label>
+    <label><input type="checkbox" id="quiet">Reduce motion</label>
+    <label><input type="checkbox" id="slow">Slow reply (3 s)</label>
   </div>
 </div>
 <div id="orbit-ui-lab">
-  <section class="orb-stage" aria-label="改进版" id="improved">
+  <section class="orb-stage" aria-label="Improved" id="improved">
     <div class="orb-console orb-clean">
       <div class="orb-field">
         <canvas aria-hidden="true"></canvas>
-        <div class="orb-title"><span class="orb-name">星环采集</span><span class="orb-caption">模拟终端</span></div>
+        <div class="orb-title"><span class="orb-name">Orbital Collector</span><span class="orb-caption">Simulator</span></div>
       </div>
       <div class="orb-panel">
-        <div class="orb-state">当前工况<b aria-live="polite">待机</b></div>
+        <div class="orb-state">Device state<b aria-live="polite">Idle</b></div>
         <fieldset>
-          <legend>采集模式</legend>
+          <legend>Collection mode</legend>
           <div class="orb-pick">
-            <label><input class="target" type="radio" name="orbital-choice" value="base" checked>标准</label>
-            <label><input class="target" type="radio" name="orbital-choice" value="boost">增强</label>
+            <label><input class="target" type="radio" name="orbital-choice" value="base" checked>Standard</label>
+            <label><input class="target" type="radio" name="orbital-choice" value="boost">Boost</label>
           </div>
         </fieldset>
-        <div class="orb-message" id="orb-detail" role="status" aria-live="polite">运行期间不可切换模式。</div>
-        <button type="button" class="target" aria-describedby="orb-detail">启动采集</button>
+        <div class="orb-message" id="orb-detail" role="status" aria-live="polite">Mode is locked while the collector is running.</div>
+        <button type="button" class="target" aria-describedby="orb-detail">Start collecting</button>
       </div>
     </div>
   </section>
-  <section class="orb-stage" aria-label="反例" id="counterexample" hidden>
+  <section class="orb-stage" aria-label="Counterexample" id="counterexample" hidden>
     <div class="orb-console orb-confused">
       <div class="orb-field">
         <canvas aria-hidden="true"></canvas>
-        <div class="orb-title"><span class="orb-name">星环采集</span><span class="orb-caption">模拟终端</span></div>
+        <div class="orb-title"><span class="orb-name">Orbital Collector</span><span class="orb-caption">Simulator</span></div>
       </div>
       <div class="orb-panel">
         <div class="orb-pair">
-          <button type="button" class="target" value="go">启动</button>
-          <button type="button" class="target" value="stop">停止</button>
+          <button type="button" class="target" value="go">Start</button>
+          <button type="button" class="target" value="stop">Stop</button>
         </div>
         <fieldset>
-          <legend>采集模式</legend>
+          <legend>Collection mode</legend>
           <div class="orb-pair">
-            <label class="target"><input class="target" type="checkbox" checked>标准</label>
-            <label class="target"><input class="target" type="checkbox">增强</label>
+            <label class="target"><input class="target" type="checkbox" checked>Standard</label>
+            <label class="target"><input class="target" type="checkbox">Boost</label>
           </div>
         </fieldset>
-        <div class="orb-message" role="status" aria-live="polite">请选择操作</div>
-        <div class="orb-state">当前工况<b aria-live="polite">待机</b></div>
+        <div class="orb-message" role="status" aria-live="polite">Choose an action.</div>
+        <div class="orb-state">Device state<b aria-live="polite">Idle</b></div>
       </div>
     </div>
   </section>
 </div>
 <p class="caption" id="caption"></p>
 <div class="logs">
-  <div class="log-title"><strong>模拟设备记录</strong><span>本版累计发出 <b id="number">0</b> 次请求</span></div>
-  <ol id="events" aria-label="最近四条事件，最新在前" aria-live="polite"></ol>
+  <div class="log-title"><strong>Simulated device log</strong><span>Requests sent in this version <b id="number">0</b></span></div>
+  <ol id="events" aria-label="Last four events, newest first" aria-live="polite"></ol>
 </div>
 </main>
 <script>
@@ -263,7 +263,7 @@ button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid va
     const items=historyByPane[visible.id];
     document.getElementById("number").textContent=String(totals[visible.id]);
     summary.replaceChildren();
-    for(const item of (items.length?items:["尚未发送请求"])) {
+    for(const item of (items.length?items:["No requests yet."])) {
       const row=document.createElement("li");
       row.textContent=item;
       summary.append(row);
@@ -279,8 +279,8 @@ button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid va
     panes.forEach((pane,i)=>pane.hidden=index!==i);
     toggles.forEach((toggle,i)=>toggle.setAttribute("aria-pressed",String(i===index)));
     caption.textContent=index===0?
-      "只改模式时请求数保持不变。设备确认后，工况才会改变。":
-      "此版故意允许多选，点击就显示成功。请对照下方设备回执观察工况回退。";
+      "Selecting a mode sends no requests. The device state changes only after confirmation.":
+      "This example deliberately allows both modes and reports success immediately. Watch the device state revert when the reply arrives.";
     showHistory();
   }
   toggles.forEach((toggle,i)=>toggle.addEventListener("click",()=>select(i)));
@@ -297,21 +297,21 @@ button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid va
   const mode=good.querySelector("fieldset"), action=good.querySelector("button"), detail=good.querySelector(".orb-message");
   const say=(panel,running)=>{
     panel.classList.toggle("is-on",running);
-    panel.querySelector(".orb-state b").textContent=running?"运行中":"待机";
+    panel.querySelector(".orb-state b").textContent=running?"Running":"Idle";
   };
   // Local simulator only. A real terminal gets its result from the machine.
   function simulation(start,boost,valid,source) {
     const pane=source.closest('section');
-    const request=(start?'启动':'停止');
+    const request=(start?'Start':'Stop');
     const current=++totals[pane.id];
     const order = current.toString().padStart(2,'0');
     const delay = slow.checked ? 3000 : 1100;
-    log(pane,order+'　发送'+request+'请求');
+    log(pane,order+' · '+request+' requested');
     return new Promise(resolve=>{
       setTimeout(()=>{
         const accepted=!start||(valid&&!boost);
-        const text=accepted?'确认'+request:(!valid?'拒绝 · 模式冲突或未选择':'拒绝 · 备用供能不足');
-        log(pane,order+'　'+text);
+        const text=accepted?request+' confirmed':(!valid?'Rejected · Choose exactly one mode':'Rejected · Insufficient reserve power');
+        log(pane,order+' · '+text);
         resolve({accepted,active:start&&valid&&!boost});
       },delay);
     });
@@ -321,12 +321,12 @@ button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid va
     say(good,running);
     mode.disabled=waiting||running;
     action.setAttribute("aria-disabled",String(waiting||rejected));
-    action.textContent=waiting?(running?"正在停止…":"正在启动…"):(running?"停止采集":"启动采集");
+    action.textContent=waiting?(running?"Stopping…":"Starting…"):(running?"Stop collecting":"Start collecting");
     detail.classList.toggle("orb-problem",rejected);
-    if(waiting) detail.textContent="已发出请求，等待设备确认。";
-    else if(rejected) detail.textContent="备用供能不足，请切回标准模式。";
-    else if(running) detail.textContent="停止采集后可切换模式。";
-    else detail.textContent=mode.querySelector(":checked").value==="boost"?"启动时将检查备用供能。":"运行期间不可切换模式。";
+    if(waiting) detail.textContent="Request sent. Waiting for confirmation.";
+    else if(rejected) detail.textContent="Not enough reserve power. Switch to Standard.";
+    else if(running) detail.textContent="Stop collecting to change modes.";
+    else detail.textContent=mode.querySelector(":checked").value==="boost"?"Starting will check reserve power.":"Mode is locked while the collector is running.";
   }
   mode.addEventListener("change",()=>{rejected=false;update()});
   action.addEventListener("click",async()=>{
@@ -343,14 +343,14 @@ button:focus-visible,input:focus-visible{outline-offset:3px;outline:2px solid va
   let last=0;
   bad.querySelectorAll("button").forEach(button=>button.addEventListener("click",async()=>{
     const current=++last, start=button.value==="go";
-    say(bad,start); message.textContent="操作成功";
+    say(bad,start); message.textContent="Success";
     if(!reduced.matches && !quiet.checked) {
       bad.getAnimations().forEach(a=>a.cancel());
       bad.animate([{transform:"scale(.925)",opacity:.52},{transform:"scale(1)",opacity:1}],{duration:530,easing:"ease-out"});
     }
     const result=await simulation(start,choices[1].checked,choices[0].checked!==choices[1].checked,bad);
     if(current!==last)return;
-    if(!result.accepted){say(bad,false);message.textContent="操作失败"}
+    if(!result.accepted){say(bad,false);message.textContent="Failed"}
   }));
   // Orthographic diagram of the collector. Each ring is drawn in depth order.
   function paint(canvas) {

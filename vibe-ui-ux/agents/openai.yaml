@@ -1,9 +1,9 @@
 interface:
-  display_name: Vibe UI/UX · 界面设计与验收
-  short_description: 从用户任务出发，修正控件误用、交互逻辑、动效打断和响应式布局问题
-  default_prompt: 用 $vibe-ui-ux 检查并改进当前界面的核心操作，保留现有风格和业务规则，实测正常、失败与窄窗场景并报告证据。
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "Vibe UI/UX · Design and Verification"
+  short_description: "Fix controls, interaction, motion and responsive layouts"
+  default_prompt: "Use $vibe-ui-ux to improve the core workflow while preserving the current style and business rules. Test success, failure and narrow windows, then report the evidence."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
 policy:
   products:
   - chatgpt

@@ -1,55 +1,36 @@
 ---
 name: vibe-ui-ux
-description: "Design, implement, diagnose and review UI behavior across web, desktop, mobile, and game interfaces. Use for Vibe Coding UI/UX work involving control choice, information hierarchy, forms, state transitions, async feedback, focus, navigation, responsive layouts, interaction motion, or usability testing. 适用于新界面、交互重构、控件误用、操作逻辑混乱、动效生硬或闪跳、布局拥挤、窄窗遮挡、实机验收和截图评审。可搭配已有视觉风格。排除纯品牌配色、独立插画、无交互影视动画和纯后端任务。"
+description: "Use when designing, building, fixing or reviewing web, desktop, mobile or game UI/UX. Covers controls, forms, navigation, focus, duplicate submissions, async feedback, responsive layout, motion, screenshot reviews and on-device tests. Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
 ---
 
-# 从用户任务设计和验收界面
+# Vibe UI/UX
 
-优先让用户能认出操作对象、理解当前状态、完成下一步，并在失败后恢复。尊重用户选择的范围、平台与视觉风格。沿用现有组件、业务契约、术语和数据来源。以用户所用语言沟通。
+`condition ⇒ action` · `A → B` means A precedes B. Make the target, confirmed state, next action and recovery path clear. Reply in the user’s language.
 
-## 1. 确定产出与证据
+## Scope
 
-- **评审或解释**。只给诊断、依据、改法和验收方式。只有截图时标出可见事实，把需要操作才能确认的推测单列。用户未要求修复时不动项目。
-- **局部修复**。先复现最影响任务的一处问题，定位触发事件与根因，限定改动范围，修完沿原路径复测。若用户要求全面修复，继续处理其余问题。
-- **新建或重构**。确定主要任务和关键失败路径。先做可操作的完整流程，再补动效与细节。无需为常规实现另设审批或强制提交设计稿。
-- **只改一层**。只调整用户指定部分，检查其影响。视觉风格可由项目或其他风格技能决定。本技能处理操作语义、结构、反馈与验证，不强制主题、框架或依赖。
+- Review, explanation or plan ⇒ read only. Rank by impact. Give trigger, evidence, consequence, remedy and retest. Screenshots prove only what is visible. Separate code inference from observed behavior.
+- Fix ⇒ reproduce → trace cause → repair → replay. For a full pass, continue through the remaining issues.
+- Build or refactor ⇒ complete the main path and failure recovery before polishing motion.
 
-## 2. 先用真实路径做判断
+Change only requested layers. Reuse the chosen style, components and terminology. Preserve protocols, permissions, saved data and business rules unless explicitly in scope.
 
-找到已有入口、同类页面、公共组件、事件处理函数和可信数据源。对每个关键操作回答以下问题。小改动只处理有关项，不必把全部表格发给用户。
+## Per action
 
-| 判断 | 落到实现上的问题 |
-| --- | --- |
-| 任务 | 谁在什么情况下操作哪个对象，什么结果才算完成？ |
-| 控件 | 是导航、改值、执行命令还是只读状态？允许选几个，何时生效？ |
-| 交互 | 点击后立即反馈什么，谁确认完成，重复、拒绝、超时、返回如何处理？ |
-| 布局 | 首屏什么必须可见，窄窗谁先收起，用户从哪里找回？ |
-| 动效 | 哪个对象移动，为什么移动，中途反向如何接续，关闭动效后如何识别状态？ |
-| 验收 | 哪个可观察结果能证明问题消失，如何排除对原有行为的破坏？ |
+`target + event [guard] → immediate feedback → source of truth → outcome or recovery`
 
-## 3. 按症状读取对应材料
+Trace entry → handler → data source → render. Route all input methods for one command through one submission point.
 
-只读当前任务相关的文件。多个症状相互影响时先修业务状态与控件，再修空间，最后看运动。
+`UI = render(confirmed, draft, pending, view)`. On handoff retain target, version, these states, evidence and next step. Reconcile pending operations before resuming to avoid duplicate writes.
 
-- 误用按钮、开关、单选、标签页、抽屉，或焦点无法到达时，读 [控件与输入](references/controls.md)。先写明操作的副作用与提交时机，再选择控件。
-- 误报成功、重复提交、保存丢失、返回丢状态、旧请求覆盖新对象时，读 [交互与异步结果](references/interaction.md)。按“事件、前提、即时显示、结果来源、恢复路径”梳理关键转换。
-- 页面层次混乱、窄窗遮挡、长文本溢出或点击错位时，读 [布局与重排](references/layout.md)。按实际内容推导断点，保留核心任务与返回入口。
-- 动画生硬、闪回、拖沓、整页跳变或镜头抢输入时，读 [动效与中断](references/motion.md)。说明运动对象、驱动属性和中断方式，优先处理有因果关系的局部变化。
-- 交付修改、进行评审或需要测试证据时，读 [验收与证据](references/verification.md)。按风险选择路径，实际运行有条件完成的检查。用户明确要求免测时遵守并说明。
+Press ⇒ respond immediately. Accepted ≠ complete. Remote success requires a matching final reply or authoritative state. Timeouts and animation callbacks cannot establish it. Place actions by their targets and remedies by blockers. Keep critical cues discoverable without color, hover, gestures or transient notices.
 
-## 4. 实现时保持一致
+## Read only matching sections
 
-1. 把选择值、已确认的业务事实、等待中的命令和视图状态分开。复用已有状态管理。每条有副作用的操作只经过一个提交入口。
-2. 将操作靠近它影响的对象。让阻断原因与解决入口同时可见。核心操作不能仅靠颜色、悬停、手势或瞬时通知发现。
-3. 先验证无动效的正常路径与失败恢复。不要靠动画结束、延时或本地猜测判定远端成功。没有可靠的进度来源时只显示等待状态。
-4. 从现有组件和布局机制解决根因。避免给每个页面复制一份例外逻辑、添加无法解释的装饰或为缩小窗口直接删功能。保留未要求修改的服务器判定、协议、权限和存档行为。
-5. 比较修改前后，实际操作窄窗、长文案、连续输入和中断等相关边界。修复可复现问题后再验证。将未执行的检查明确标为未测。
+- Async work, submission, races, back ⇒ [Interaction](references/interaction.md)
+- Control choice, forms, focus ⇒ [Controls](references/controls.md)
+- Hierarchy, narrow windows, missed clicks ⇒ [Layout](references/layout.md)
+- Jumps, reversal, camera, jank ⇒ [Motion](references/motion.md)
+- Acceptance, disputed evidence, web checks, offline lab ⇒ [Verification](references/verification.md)
 
-## 5. 可复用工具与示例
-
-- Web 本地测试可选用 [只读检查脚本](scripts/inspect-ui.js)。按验收指南运行，逐项复核。不要把脚本结果当作用户体验评分。
-- 需要演示“选择与执行分离”或“等待与拒绝”时，可直接打开 [星环采集离线示例](assets/interaction-lab.html)。分别在两版中选择增强并启动，再用标准模式恢复。示例使用模拟回执，反例有意保留错误行为。不要把模拟逻辑、反例或星环主题复制到生产项目。
-
-## 6. 交付
-
-先说改变了哪条用户路径，再列关键证据与未测项。评审优先报告阻断、错误结果和数据风险。实现任务交付可运行的修改，避免只返回建议清单。没有运行环境时提供已完成的静态检查、可复现步骤与确切限制。
+For coupled symptoms, proceed in that order. Test the main path and affected boundaries. Larger changes also need failure recovery and the narrowest layout. Deliver working changes for implementation requests. Report the affected path, then evidence. If testing is unavailable or waived, state what remains untested, why and how to verify it.

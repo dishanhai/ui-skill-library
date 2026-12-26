@@ -1,49 +1,27 @@
-# 交互路径与异步结果
+# Interaction and async results
 
-## 找出改变事实的事件
+## State and submission
 
-从入口追踪到处理函数、状态来源、请求、回执和界面渲染。先判断操作是否纯本地、立即保存、延迟提交或远程命令。保留已有状态管理。可以用几个字段清楚表达的行为无需新建状态机框架。
+Reuse existing state management. Navigation, focus and animation must not overwrite business facts. Check the API and reply handlers before assuming cancellation, lookup or idempotency. Consider starting a device.
 
-在复杂界面中分别建模以下概念。
+| Event | Feedback → observable result |
+|---|---|
+| Choose a mode only | Update draft → 0 start requests, device unchanged |
+| Missing prerequisite | Explain the blocker and remedy nearby → no submission |
+| Valid start | Before yielding, atomically check for conflicts and register target, action, available ID and draft version → show pending, retain confirmed state, allow independent actions |
+| Accepted only | Queued or processing → await final evidence. Without reliable totals, omit percentages and ETAs |
+| Running confirmed | Update the original device and clear only its matching request → offer Stop. Guard against key repeat or a second click triggering Stop |
+| Explicit rejection | Release this operation’s lock, keep the draft, show a readable cause and remedy → allow retry after correction. Avoid retry loops and raw stack traces |
+| Timeout or disconnect | Outcome unknown + last confirmed value and time → reconcile via existing lookup or reconnect. If unresolved, keep conflicting actions blocked and explain how to check. Resend only if nonexecution is certain or retry is safe by contract |
 
-- **已确认的业务状态**，如设备待机、已保存版本、当前任务完成。
-- **用户草稿**，如选中模式、未保存字段、选中的文件集合。
-- **在途操作**，包含对象、操作类型、必要时的请求标识和提交时的草稿版本。
-- **视图状态**，如当前页面、浮层、焦点、滚动、动画进度。
+## Races and saves
 
-组件从这些事实推导文案、可用性和可见内容。避免独立维护多个可能相互矛盾的标志。视觉进度不得写回业务状态。
+- Search previews ⇒ latest input wins. Writes ⇒ reconcile each result by target and operation. A balance change alone cannot prove a particular debit. Request ID ≠ business revision. Reread through the existing API when order is uncertain.
+- Submit on A → switch to B → A replies late ⇒ leave B alone. A newer operation on A ⇒ old replies, timeouts and `finally` blocks cannot clear its pending state or steal focus. Page-local guards cannot ensure one write across windows.
+- Save v1 → edit v2 ⇒ success acknowledges only v1. Failure must preserve v2. Keep the unsaved indicator and use existing conflict resolution. Limit optimistic updates to low-risk reversible changes.
 
-## 用事件表处理关键分支
+## Back and recovery
 
-下面以远程设备为例。按实际接口裁剪，保留真实规则，不能凭空添加协议或伪造取消、重试能力。
+Esc or Back ⇒ exit one layer at a time, honoring unsaved edits. Only modals trap focus and block background input. Place focus on entry. On close release listeners, animations and focus traps, then restore focus to the trigger or a nearby alternative. Preserve filters, selection and scroll anchor on return.
 
-| 事件与前置条件 | 立即呈现 | 允许的下一步与验证 |
-| --- | --- | --- |
-| 待机时改模式 | 更新选中态，设备仍待机 | 启动请求数为零 |
-| 已知缺少条件 | 在动作附近指出原因与补救入口 | 允许修正，避免无效提交 |
-| 点击启动且无相同在途命令 | 同步登记请求，显示“正在启动”，保留已确认工况 | 鼠标连击、快捷键和触摸共用防重逻辑，无关操作可用 |
-| 服务端只确认已受理 | 显示“已受理”或继续等待 | 由协议指定的最终回执或状态更新确认运行 |
-| 收到匹配的最终状态 | 更新当前对象，清除对应在途项 | 此时才切换到停止入口，防止同一连击意外触发相反命令 |
-| 明确拒绝 | 保留草稿，展示可理解的原因 | 可修复时允许更改后重试，永久拒绝不循环重试 |
-| 超时、断线或结果不明 | 标识“结果待确认”，保留最后可信值及其时效 | 优先用已有查询或重连能力核对。只有确认安全、幂等或业务允许才重发 |
-| 切换对象后旧回执到达 | 根据对象和请求身份处理 | 可更新原对象的缓存，不能覆盖当前对象、关闭新浮层或清掉新请求 |
-| 关闭视图或请求取消 | 释放本视图的监听、焦点锁和动画 | 区分关闭、停止等待、取消已确认。重新打开时读取真实状态 |
-
-## 避免竞争与数据丢失
-
-- 对相同非幂等命令，在共享的提交入口同步检查并登记在途状态，不能只依赖下一帧才生效的禁用样式。不要把相互独立的对象全部锁死。
-- 对搜索或预览这类只关心最新输入的任务，可以取消旧查询并比对查询标识。对保存、下单、启动等产生副作用的命令，不能直接丢弃真实结果或假定取消请求就等于撤销。
-- 对自动保存，跟踪已提交的草稿版本。旧版本保存成功时只推进对应版本的确认状态。若用户已经继续输入，保留更新的草稿并标明未保存。冲突时让用户看到差异或使用既有解决流程。
-- 对可快速撤回的低风险改动，可按产品约定乐观显示。失败时只回退该次改动，不能冲掉用户之后的操作。高代价或远端权威动作优先等待确认。
-- 没有真实进度就使用等待文字。错误原因与恢复动作就近保留，临时通知只补充信息。避免把原始服务端堆栈直接展示给用户。
-
-## 返回与恢复
-
-打开弹层时确定焦点落点。只有模态才限制焦点在内部，背景应停止响应。在关闭后恢复到触发控件，若已移除则选相邻合理目标。让返回键或 Esc 优先关闭最上层可退出对象，遵守未保存内容策略。返回列表时保留筛选、选择和滚动锚点。
-
-## 最短验证序列
-
-1. 提交 A，在 A 未返回前重复点击或按回车。核对发出的命令数量和当前工况。
-2. 切到 B，让 A 的回执晚到。检查 B 的状态和等待提示不受影响。
-3. 分别注入明确拒绝与结果未知。确认可恢复路径确实不同。
-4. 保存草稿 V1，在返回前编辑成 V2。确认 V1 成功后 V2 仍在，并能继续保存。
+Close view ≠ stop waiting ≠ cancellation confirmed. Verify undo as well. On reopen, reconcile pending work and actual state per object. Never resubmit merely because the view was destroyed.

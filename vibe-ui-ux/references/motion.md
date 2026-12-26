@@ -1,52 +1,41 @@
-# 动效设计与故障定位
+# Motion and interruption
 
-## 说明这一段运动的用途
+## Choose the motion
 
-为关键变化确定触发事件、持续存在的对象、起点与终点、驱动属性、时间或物理参数、中途反向方式、减弱动态效果的等价反馈。去掉不能解释状态变化、空间关系或操作结果的运动。保留用户明确要求的叙事和氛围效果，同时保护阅读与操作。
+`trigger → persistent object → property endpoints → interruption → reduced-motion equivalent`
 
-优先使用已有动效变量和平台惯例。下列时间是缺少规范时的试调起点，不作为通用验收阈值。
+Animate the affected layers to explain state, spatial relationships and cause. Preserve requested atmosphere without blocking input. Prefer project or platform settings. Times below are starting points only.
 
-| 事件 | 变化与方向 | 时间建议 | 中断与降级 |
-| --- | --- | --- | --- |
-| 按下与释放 | 立即改变局部明度、边界或按压深度 | 释放 80–120 ms | 取消按压恢复原态。减动态时保留静态按压反馈 |
-| 单选切换 | 同一选中标记从旧项滑向新项，文字同步更新 | 140–200 ms，减速收尾 | 改选时从当前位置转向，减动态时直接切换 |
-| 工具提示 | 贴近锚点显现，避免遮挡目标 | 显现 100–160 ms | 移出或失焦取消待触发任务，出现前等待与动画时长分开 |
-| 局部展开 | 从入口一侧展开，周围内容同步让出空间 | 180–260 ms | 中途折叠从当前进度返回。关闭后移出焦点顺序 |
-| 抽屉 | 按入口与阅读方向从对应边缘进入 | 220–320 ms | 反向时延续位置，关闭后清除遮罩和命中拦截 |
-| 列表重排 | 用稳定对象标识追踪位置，只移动受影响项 | 160–240 ms | 新数据到达时重定向，保留滚动锚点与焦点 |
-| 请求结果 | 等待文字立即出现，结束时只改关联区域 | 请求时长由业务决定 | 即使动画被取消也要呈现最终结果，不能依赖动画完成事件提交业务 |
-| 镜头聚焦 | 以目标部位为锚点，联动视角、距离与说明区 | 按角度和距离试调 | 用户接管时停止自动镜头，减动态时直接定位或仅高亮 |
+| Object | Change | Trial duration (ms) |
+|---|---|---|
+| Press | Change brightness or edge immediately. Restore on cancel | Release 80–120 |
+| Single selection | Move one marker and update text in sync | 140–200 |
+| Tooltip | Appear by anchor after a separate delay. Cancel on leave or blur | 100–160 |
+| Disclosure | Expand from the trigger as neighbors make room | 180–260 |
+| Drawer | Enter from the edge implied by origin and reading direction | 220–320 |
+| Reorder | Track by stable ID. Move affected items only. Preserve focus and scroll anchor | 160–240 |
+| Camera | Anchor to the target, coordinate distance and labels. Yield on manual input | By angle and distance |
 
-## 连续性与节奏
+Ease out on entry, accelerate gently on exit. Limit travel and overshoot for frequent actions. Avoid row-by-row delays. Show pending immediately and process outcomes independently of motion.
 
-- 选择反馈、主内容变化和辅助说明按因果关系衔接。不要为每一行依次增加延迟，让用户等待整组表演结束。
-- 进入时常用减速，退出时可轻微加速，连续重排可平滑起停。对高频工具减少位移与过冲。弹簧适合直接操控的对象，需要保留速度并避免遮挡或越界。
-- 同一属性使用一个动画所有者。避免 CSS 过渡、框架动画与每帧内联写入争抢同一属性。不要无差别使用 transition: all。
-- 动画过程中关闭、切页或销毁组件时，取消旧计时器、监听和失效的完成回调。保持最终可见性、可交互性、焦点与目标状态一致。不要为等待动画结束而锁住无关操作。
+## Reversal and teardown
 
-## 中断处理示意
-
-以展开进度 0 到 1 为例。固定时长补间可以按剩余距离缩短时间，具体曲线按视觉效果调节。使用支持重定向的原生动画时优先复用它。
+One driver per property. Avoid `transition: all`. Prefer retargetable animations. For custom drivers, track a generation per object.
 
 ```text
-收到新的展开目标 target
-  采样此刻实际显示的 progress，弹簧还需采样 velocity
-  增加本对象的 generation，使旧回调失效
-  停止旧的补间，保留刚才的采样值
-  更新目标和相应输入策略，关闭时先转移内部焦点
-  若减弱动态效果或距离接近零，直接提交视觉终态
-  否则从 progress 向 target 运行，弹簧保留 velocity
-  完成时只有匹配当前 generation 的回调能清理视觉资源
+redirect(target):
+  x, v = sample(now)           # displayed position and velocity
+  id = ++generation            # invalidate previous callbacks first
+  stopOldPreserving(x)
+  syncInputAndFocus(target)
+  if reducedMotion or near(x, target): finish(id, target)
+  else: animateFrom(x, target, v, onEnd=() => finish(id, target))
+finish(id, target):
+  if id == generation: applyFinalState(target)
 ```
 
-## 对症检查
+Scale tween duration by remaining distance. Preserve spring velocity. Block click-through during modal exit. Move focus out before hiding. Only the current close may remove the scrim and restore focus. On teardown invalidate callbacks, remove listeners and timers, and retain business results. Reduced motion enabled mid-flight ⇒ stop nonessential movement, show static press, selection and final states, and snap or highlight the camera target.
 
-| 表现 | 先验证 | 修复候选 |
-| --- | --- | --- |
-| 切换闪白一帧 | 对象是否重挂载、资源是否清空、初始样式是否延迟应用 | 保持稳定标识、复用已有资源、在首帧前确定初态 |
-| 抽屉反向跳回起点 | 是否重建动画或旧回调写入终态 | 采样当前进度，取消旧回调，复测连续反向 |
-| 滑动拖影或文字发虚 | 整组缩放、亚像素落点、滤镜范围 | 让文本停在清晰位置，仅动必要图层，缩小重绘区域 |
-| 动画看似卡顿 | 用时间线区分脚本、布局、绘制、合成和资源上传 | 批量读写几何信息，缓存稳定资源，按实测热点优化 |
-| 渲染帧率改变后速度不同 | 是否按帧固定累加进度 | 用单调时钟与经过时间插值，处理暂停恢复，分开业务更新和渲染 |
+## Diagnose
 
-用正常速度观察操作节奏，慢放排查中间帧，再关闭动效核对语义。Web 检查系统减弱动态效果设置，游戏和桌面端沿用平台或项目等价选项。没有帧时间记录时只报告可观察现象。
+Flash ⇒ check remounts, resource resets and first-frame values. Blur ⇒ check scale, filters and text alignment. Speed varies with frame rate ⇒ interpolate by monotonic elapsed time and handle pauses. Jank ⇒ trace input, scripts, layout, paint, compositing and uploads before batching work or caching. Watch at normal speed for rhythm, slow down for intermediate frames and disable motion to verify behavior.

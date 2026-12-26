@@ -1,41 +1,22 @@
-# 信息架构与自适应布局
+# Layout and reflow
 
-## 先给内容排序
+## Hierarchy and breakpoints
 
-用一次真实任务决定主次。要求用户能迅速指出当前操作对象、最新可信状态与下一步动作。把“三秒定位”作为观察目标，只有实际观察过用户才能报告达成。
+Keep the target, confirmed state, critical inputs, primary action and blockers in view. Tight space ⇒ trim decoration → collapse secondary details → reflow frequent comparisons. Keep details reachable and units paired with values. Reuse type and spacing. Group by alignment, reserving strong boundaries for independent work areas.
 
-| 空间优先级 | 保留内容 | 空间不足时的处理 |
-| --- | --- | --- |
-| 任务所必需 | 对象、关键输入、工况、主操作、阻断原因 | 优先可见或直接可达。错误与修复入口放在一起 |
-| 高频比较 | 读数与单位、常用筛选、关键预览 | 缩小空隙、合并列或改成上下排列，保持对应关系 |
-| 上下文 | 详情、历史、低频参数 | 就近展开或进入详情层，保留选中对象和返回点 |
-| 装饰 | 重复标题、辅助背景、非必要分隔 | 最先精简，避免装饰挤占任务区域 |
+- `available = container − safe insets − padding − persistent bars − dividers`. Deduct each once.
+- `side by side ⇔ available ≥ Σ column minima + Σ gaps`
 
-不要把每个字段包成等权卡片。相邻读数用对齐线和组内间距表达关系。仅在一组内容可独立操作、移动或需要边界时强化容器。沿用已有字阶、间距和组件尺寸。没有规范时先选少量可复用的间距，再用真实内容检验。
+Measure rendered translations, largest values, units, pending and error messages. With 680 available, navigation 144 + preview 320 + details 220 + 2×16 = 716. Collapse navigation to 56 ⇒ 628. Verify that destinations remain recognizable and reachable.
 
-## 由内容推导断点
+- Test both sides of each breakpoint, scrollbar onset, large text and short screens. Avoid measurement loops that toggle layouts. Reserve space for fixed footers. With the soft keyboard open, keep focus, errors and submission reachable.
+- Wide editor ⇒ list, editor and properties side by side. Medium ⇒ collapse properties. Narrow ⇒ drill down, restoring drafts and position on return. Keep labels and errors with fields. Recheck reading and focus order after stacking.
+- Terminals ⇒ preserve the target and controls. Move details before changing the camera. Never invent telemetry. Tables may scroll locally if row identity and headers remain clear.
+- Follow new content at the bottom per product policy. When reading history, preserve the visible anchor. Stream local updates without taking focus. Keep targets stable between press and release.
 
-1. 测量容器的可用宽高，扣除安全区、内边距、常驻工具栏和分隔。使用渲染后的文本宽度，覆盖项目语言、最长单位、等待和错误状态。
-2. 相加需要并排出现的区域最小宽度与间隙。只有可用空间满足总量才并排。举例：内容区宽 680，导航需 144，预览需 320，详情需 220，两处间隔各 16，共需 716。此时应改变布局。若导航可收成 56，总需求降到 628，再检查图标是否可辨识、入口是否可达。
-3. 临界宽度两边各检查一次。为滚动条和动态字体留出空间。避免观察器在两个布局间反复切换，或用每帧写入尺寸修补布局。
-4. 同时检查高度。小高度横屏可将低频说明移入详情，允许正文滚动。固定操作区要为内容预留空间。软键盘出现后，焦点字段、错误原因和提交方式仍可到达。
-5. 需要横向比较的表格可在局部滚动，保留字段含义和行身份。不要用整页隐藏溢出来掩盖裁切。长标识需有查看或复制完整值的途径。
+## Symptom → check
 
-## 典型重排
-
-- **编辑器**。宽窗保留对象列表、编辑区和属性栏。中窗把低频属性改为可展开面板。窄窗按列表、编辑、详情分层进入，返回时恢复草稿、选择和滚动位置。
-- **机器终端**。观测页给核心对象留出不可遮挡的区域。详情与目标冲突时优先缩减详情或切换布局，需要调整镜头时保留被选部位与上下文。控制页让工况、操作和阻断原因优先。无业务依据不添加读数。
-- **表单**。把标签、输入、帮助和字段错误放在同一组。两列变一列后检查 DOM 或焦点遍历顺序。避免按钮在指针按下与释放之间换位。
-- **列表与对话**。用户位于底部时按产品约定跟随新内容。阅读历史时保持可见消息锚点。流式更新局部内容，不能反复抢焦点、重排整个列表或盖住任务状态。
-
-## 平台差异与症状排查
-
-| 症状 | 优先检查 | 验证 |
-| --- | --- | --- |
-| 长文本把右栏顶出屏幕 | 最小内容宽度、固定列、不可断行片段、单位分离 | 换为长名称和最大值，检查实际边界与完整内容入口 |
-| 视觉未遮挡却点不到 | 覆盖层、裁剪、透明层的命中、坐标变换 | 用真实点击命中中心与边缘，检查事件接收对象 |
-| 抽屉打开后页面跳动 | 滚动锁、滚动条宽度、重挂载、焦点自动滚动 | 连续开关后对比主操作和当前项的位置 |
-| 缩放后点击错位 | GUI 逻辑尺寸、设备像素与输入坐标换算 | 统一换算源，渲染、裁剪、命中和工具提示使用同一几何数据 |
-| 滚轮穿透、多个区域抢滚动 | 嵌套滚动、焦点、弹层与父容器的事件传递 | 从内部列表首尾滚动，确认只由预期区域消费 |
-
-Web 按容器实际宽度测试。原生端使用系统文字缩放和真实窗口。游戏端先核对逻辑分辨率和 GUI 缩放，不把物理屏幕像素当成布局单位。
+- Clipping ⇒ check track and child minima, wrapping and clipping ancestors. Let users view or copy full identifiers. Avoid hiding page overflow to conceal clipping.
+- Missed clicks ⇒ inspect transparent layers, transforms and clips. Click centers and edges and identify the event recipient.
+- Scale mismatch ⇒ share coordinates for drawing, clips, hit tests and tooltips. Web ⇒ container. Desktop ⇒ window and system type size. Games ⇒ logical resolution and GUI scale.
+- Drawer jumps ⇒ inspect scroll locks, scrollbar width, remounts and focus scrolling. Wheel leakage ⇒ check event consumption at both ends of the inner list.

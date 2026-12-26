@@ -1,36 +1,27 @@
-# 从意图到控件
+# Controls and input
 
-## 先确定一次操作的含义
+## Choose by effect
 
-用动词描述用户的目标。确认选几个、何时生效、影响哪个对象、能否撤销、是否依赖远端确认。查找同一产品已完成该动词的界面和对应组件。优先沿用其语义、事件和键盘行为，发现既有误用时记录并在授权范围内修正。
+Check existing components and callers. Identify the target, verb, selection count, commit point and reversibility. Similar controls can write to different destinations.
 
-| 用户意图 | 推荐实现 | 必须区分 |
-| --- | --- | --- |
-| 执行命令，如重新生成或启动 | 带动词的按钮，必要时标明对象 | 命令会产生一次可观察的副作用。显示命令的可用性和结果 |
-| 前往独立地址或层级 | 链接、原生导航项 | Web 保留地址、返回、复制链接和新标签能力 |
-| 修改立即生效的二元偏好 | 开关，名称稳定，如“自动重连” | 远端写入失败时恢复可信值或显示待确认。需要确认的高风险命令单独处理 |
-| 多选，或稍后统一提交一个布尔值 | 复选框及关联标签 | 选择不等于提交，全选要表达部分选中状态 |
-| 选择一个值 | 少量可比较选项用单选组，可采用分段外观。选项多时用选择器或组合框 | 不允许出现多个活动值。若可不选，明确提供“无”或清除入口 |
-| 切换同级内容区 | 标签页及对应面板 | 切换影响内容视图。切换配置值用单选，改变地址用导航 |
-| 独立切换一个工具状态 | 具备按下语义的切换按钮，如加粗 | 保持按钮名稳定。只读状态用文字或图标配文字 |
-| 调整数值 | 连续预览用滑块，精确值用数字输入或步进器 | 双控件使用同一数据源。明确单位、步长、上下限、空值和提交时机 |
-| 查看详情 | 就近展开、非模态侧栏或独立详情页 | 允许继续比较时保留上下文。必须先做决定时才阻断主任务 |
-| 查看短暂说明 | 常驻提示或可通过焦点触达的工具提示 | 必填条件、危险后果、错误原因和唯一入口保持可见 |
-| 查看进展 | 可度量时显示进度，未知时显示等待及活动名称 | 区分已排队、处理中、完成。无总量时不合成百分比或剩余时间 |
-| 处理危险动作 | 明确对象与后果，按风险选择撤销、确认或二次验证 | 沿用既有权限与确认机制，避免把高风险操作放在常用动作的原位置 |
+| Effect | Control and boundary |
+|---|---|
+| Execute once | Verb button. Name the target when ambiguous. High stakes ⇒ explain scope and consequences. Preserve confirmation, cancellation, reauthentication or undo as applicable. |
+| Navigate | Link or native navigation item. On the web preserve Back, copy link and open in new tab. |
+| Switch peer panels | Tabs. Slow loading ⇒ arrows move focus, explicit activation loads the panel. |
+| Choose one | Few comparable values ⇒ radio group, optionally segmented. Many ⇒ select or combobox. Optional ⇒ offer clear. |
+| Select several or stage a boolean | Labeled checkboxes. Represent partial selection on Select all. Batch save ⇒ edit the draft until submission. |
+| Apply a binary preference immediately | Switch with a stable name. Rejection ⇒ restore confirmed value. Uncertain outcome ⇒ mark unconfirmed. |
+| Toggle a tool like Bold | Stable button name with a pressed state. Read-only status uses text without clickable styling. |
+| Adjust a number | Slider for preview, number field or stepper for precision. Share value, units, range, step, empty state and commit rules. |
+| Inspect details | Compare ⇒ inline disclosure or nonmodal pane. Separate task ⇒ detail page. Use a modal only when work must pause for a decision. |
+| Explain briefly | Focusable tooltip or persistent text. Keep risks, requirements, errors and the sole way forward visible. |
 
-## 处理容易混淆的决定
+Start = command. Auto-start = preference. Running = fact. Desired state ≠ actual state. Emphasize the next action per group. If immediate and staged edits coexist, group and label them by commit point.
 
-- **启动与自动启动**。启动发出一次命令。自动启动改变今后的行为。可以共存，但应分别命名和绑定状态。若设备暴露的是可逆的“期望开关值”，可用开关，同时单独显示真实运行状态。
-- **立即生效与批量保存**。明确表单的提交边界。一个页面同时存在两种保存方式时，用分组或局部说明指出何时生效。不要在“保存”前暗中提交草稿。
-- **状态与操作**。显示“已连接”时把“断开连接”放在对应位置。点击状态能看详情时给出可发现的入口。无行为的徽标去掉悬停、按压和手形反馈。
-- **不可用与不可见**。用户能补齐前提时展示原因和解决入口。权限和隐私遵循产品策略。禁用控件不可获得焦点时，把原因放在可读区域。
-- **主操作数量**。在同一任务组中突出当前最重要的一步。并列工具、独立编辑区和多任务工作台按实际任务分组，避免机械删掉有效入口。
+## Input and focus
 
-## 输入与焦点
-
-1. 优先使用平台原生控件或已有组件。样式变化不得破坏可访问名称、角色、值、选中状态和禁用语义。图标按钮提供可读名称。按钮不要嵌套按钮或链接。
-2. 让标签也能触发对应选择。让可见区域、点击区域和键盘焦点位置一致。不要只把图标中间几个像素做成热区。
-3. Web 保留按钮、链接、单选组和文本输入的原生键盘规则。自定义复合控件补足方向键、焦点管理和退出逻辑。输入法组合期间不要误触提交。
-4. 触屏提供悬停、右键和拖拽的等价路径。桌面检查快捷键冲突。游戏检查焦点邻接、确认与返回、鼠标和手柄切换、滚轮归属。
-5. 无法直接判断控件是否合适时，写出两种方案各自在“只改值，不提交”和“立即执行”时会发生什么，选择与产品行为相符的一种。
+- Prefer native semantics. Verify accessible name, role, value, selection, disabled state and screen reader output. Name icon buttons. Avoid nested controls. Make labels clickable and cover the visible target.
+- Focus ≠ selection. Distinguish both in high contrast. Expose disabled reasons where readable, respecting visibility permissions. `aria-disabled` does not block events. Guard submission too.
+- Preserve native web keys. Give composite widgets arrow navigation and an exit. Suppress submission during IME composition. Provide touch alternatives to hover, secondary click and drag.
+- Desktop ⇒ check shortcut conflicts. Games ⇒ check focus neighbors, confirm/back, controller ↔ mouse and wheel ownership.
