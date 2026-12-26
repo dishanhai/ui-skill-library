@@ -1,6 +1,6 @@
 {
   "name": "ui-skill-library-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Read-only UI design guidance for game, native, embedded and web surfaces",
   "repository": "github:dishanhai/ui-skill-library",

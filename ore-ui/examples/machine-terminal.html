@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>熔炼终端 · Ore UI</title>
+    <link rel="stylesheet" href="../assets/ore-ui.css" />
+    <link rel="stylesheet" href="examples.css" />
+    <script defer src="common.js"></script>
+    <script defer src="machine.js"></script>
+  </head>
+  <body class="ore" data-theme="industrial">
+    <a href="#main" class="skip">跳至内容</a>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <img src="../assets/icons/crystal.svg" width="48" alt="" />
+          <img width="96" src="../assets/art/word-title.svg" alt="Ore UI" />
+        </div>
+        <button class="ore-button" id="navButton" aria-expanded="false" aria-controls="nav">页面 ▾</button>
+        <nav id="nav" aria-label="示例" data-component="Top Navigation">
+          <a href="component-gallery.html">
+            <img src="../assets/icons/book.svg" width="16" alt="" />
+            组件图鉴
+          </a>
+          <a href="settings.html">
+            <img src="../assets/icons/tune.svg" width="16" alt="" />
+            世界设置
+          </a>
+          <a href="machine-terminal.html" aria-current="page">
+            <img src="../assets/icons/forge.svg" width="16" alt="" />
+            熔炼终端
+          </a>
+          <a href="motion-playground.html">
+            <img src="../assets/icons/play.svg" width="16" alt="" />
+            动效实验
+          </a>
+          <a href="theme-preview.html">
+            <img src="../assets/icons/layers.svg" width="16" alt="" />
+            主题预览
+          </a>
+        </nav>
+        <select id="theme" aria-label="主题">
+          <option value="classic">Classic Ore</option>
+          <option value="industrial">Industrial Ore</option>
+          <option value="cosmic">Cosmic Ore</option>
+        </select>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <div class="section-title">
+        <h1>熔炼终端</h1>
+        <span>F–03　/　离线模拟</span>
+      </div>
+      <div class="even terminal">
+        <section class="ore-panel stack">
+          <div class="scene idle" id="furnace">
+            <img src="../assets/art/foundry.svg" alt="铜管与熔炉示意图" class="paint" />
+            <img src="../assets/art/iron-title.svg" alt="Foundry" class="title" />
+          </div>
+          <div class="row between">
+            <h2>铜锭熔炼</h2>
+            <strong class="tag" id="runState" role="status">待机</strong>
+          </div>
+          <div class="flow console">
+            <div class="stack tight">
+              <img src="../assets/icons/raw.svg" width="64" alt="" />
+              <b>
+                粗铜 ×
+                <span id="rawCount">12</span>
+              </b>
+            </div>
+            <div class="stack tight">
+              <img src="../assets/icons/bolt.svg" width="24" alt="" />
+              <span class="num">→</span>
+            </div>
+            <div class="stack tight">
+              <img src="../assets/icons/brick.svg" width="64" alt="" />
+              <b>
+                铜锭 ×
+                <span id="barCount">0</span>
+              </b>
+            </div>
+          </div>
+          <div class="row between">
+            <label for="job">当前进度</label>
+            <output id="pct" class="num">0%</output>
+          </div>
+          <progress class="meter" id="job" value="0" max="100"></progress>
+        </section>
+        <section class="ore-panel stack">
+          <div class="row between">
+            <h2>生产控制</h2>
+            <img src="../assets/icons/chip.svg" alt="" width="32" />
+          </div>
+          <div class="stack tight">
+            <div class="row between">
+              <label for="power">储能</label>
+              <output class="num" id="energy">960 / 960 EU</output>
+            </div>
+            <progress
+              class="meter"
+              style="--fill: var(--ore-warning)"
+              id="power"
+              value="960"
+              max="960"
+            ></progress>
+          </div>
+          <p>每次消耗 2 份粗铜和 160 EU，耗时 3 秒，产出 1 枚铜锭。进度到达 100% 时结算。</p>
+          <label class="switch">
+            连续生产
+            <input type="checkbox" id="auto" role="switch" />
+          </label>
+          <label class="switch">
+            模拟下一次启动被拒
+            <input type="checkbox" id="reject" role="switch" />
+          </label>
+          <div class="row">
+            <button class="ore-button primary grow" id="start">启动熔炼</button>
+            <button class="ore-button" id="supply" disabled>补给</button>
+          </div>
+          <div class="well stack tight">
+            <span class="caps">运行日志</span>
+            <p id="journal" role="status">设备就绪，等待操作。</p>
+            <p id="last" class="sub">仅在本页模拟回执，未连接服务器。</p>
+          </div>
+          <button class="ore-button danger" id="stop" disabled>取消当前批次</button>
+        </section>
+      </div>
+    </main>
+    <footer class="shell row between">
+      <span>ORE UI　/　离线交互示例</span>
+      <label class="switch">
+        减少动效
+        <input id="reduce" type="checkbox" role="switch" />
+      </label>
+    </footer>
+    <dialog class="ore-panel" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="row">
+        <button class="ore-button" id="cancel" autofocus>取消</button>
+        <button class="ore-button danger" id="accept">确认</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

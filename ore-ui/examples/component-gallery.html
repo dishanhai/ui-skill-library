@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>组件图鉴 · Ore UI</title>
+    <link rel="stylesheet" href="../assets/ore-ui.css" />
+    <link rel="stylesheet" href="examples.css" />
+    <script defer src="common.js"></script>
+    <script defer src="gallery.js"></script>
+  </head>
+  <body class="ore" data-theme="classic">
+    <a href="#main" class="skip">跳至内容</a>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <img src="../assets/icons/crystal.svg" width="48" alt="" />
+          <img width="96" src="../assets/art/word-title.svg" alt="Ore UI" />
+        </div>
+        <button class="ore-button" id="navButton" aria-expanded="false" aria-controls="nav">页面 ▾</button>
+        <nav id="nav" aria-label="示例" data-component="Top Navigation">
+          <a href="component-gallery.html" aria-current="page">
+            <img src="../assets/icons/book.svg" width="16" alt="" />
+            组件图鉴
+          </a>
+          <a href="settings.html">
+            <img src="../assets/icons/tune.svg" width="16" alt="" />
+            世界设置
+          </a>
+          <a href="machine-terminal.html">
+            <img src="../assets/icons/forge.svg" width="16" alt="" />
+            熔炼终端
+          </a>
+          <a href="motion-playground.html">
+            <img src="../assets/icons/play.svg" width="16" alt="" />
+            动效实验
+          </a>
+          <a href="theme-preview.html">
+            <img src="../assets/icons/layers.svg" width="16" alt="" />
+            主题预览
+          </a>
+        </nav>
+        <select id="theme" aria-label="主题">
+          <option value="classic">Classic Ore</option>
+          <option value="industrial">Industrial Ore</option>
+          <option value="cosmic">Cosmic Ore</option>
+        </select>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <div class="banner">
+        <img class="cover" src="../assets/art/valley.svg" alt="" />
+        <img class="title" src="../assets/art/guide-title.svg" alt="Field Guide" />
+        <h1>组件图鉴　/　53 个组件</h1>
+      </div>
+      <div class="split">
+        <aside class="ore-panel side" data-component="Sidebar">
+          <h2>组件分类</h2>
+          <div
+            class="tab-stack"
+            id="catalog"
+            role="tablist"
+            aria-label="组件分类"
+            aria-orientation="vertical"
+          >
+            <button role="tab" id="cat0" aria-controls="pane0">
+              <img src="../assets/icons/cursor.svg" alt="" width="16" />
+              操作按钮
+              <span class="count">07</span>
+            </button>
+            <button role="tab" id="cat1" aria-controls="pane1">
+              <img src="../assets/icons/tune.svg" alt="" width="16" />
+              表单控件
+              <span class="count">10</span>
+            </button>
+            <button role="tab" id="cat2" aria-controls="pane2">
+              <img src="../assets/icons/sign.svg" alt="" width="16" />
+              导航切换
+              <span class="count">07</span>
+            </button>
+            <button role="tab" id="cat3" aria-controls="pane3">
+              <img src="../assets/icons/list.svg" alt="" width="16" />
+              信息展示
+              <span class="count">11</span>
+            </button>
+            <button role="tab" id="cat4" aria-controls="pane4">
+              <img src="../assets/icons/dialog.svg" alt="" width="16" />
+              浮层反馈
+              <span class="count">09</span>
+            </button>
+            <button role="tab" id="cat5" aria-controls="pane5">
+              <img src="../assets/icons/bag.svg" alt="" width="16" />
+              游戏组件
+              <span class="count">09</span>
+            </button>
+          </div>
+        </aside>
+        <section class="ore-panel" id="pane0" role="tabpanel" aria-labelledby="cat0">
+          <div class="section-title">
+            <h2>操作按钮</h2>
+            <span>01 / ACTIONS</span>
+          </div>
+          <div class="action-set">
+            <button class="ore-button primary hero-button" data-component="Hero Button" id="create">
+              <img src="../assets/icons/plus.svg" alt="" width="16" />
+              新建世界
+            </button>
+            <div>
+              <small>主要操作</small>
+              <button class="ore-button primary" id="save" data-component="Primary Button">保存草稿</button>
+            </div>
+            <div>
+              <small>次要操作</small>
+              <button class="ore-button" id="rename" data-component="Secondary Button">重命名</button>
+            </div>
+            <div>
+              <small>危险操作</small>
+              <button class="ore-button danger" id="del" data-component="Destructive Button">删除草稿</button>
+            </div>
+            <div>
+              <small>图标按钮</small>
+              <button class="ore-button" data-component="Icon Button" id="inspect" aria-label="查看草稿详情">
+                <img src="../assets/icons/book.svg" style="filter: brightness(0.15)" width="16" alt="" />
+              </button>
+            </div>
+            <div>
+              <small>切换按钮</small>
+              <button class="ore-button" data-component="Toggle Button" id="fav" aria-pressed="false">
+                ☆ 收藏
+              </button>
+            </div>
+            <div>
+              <small>拆分按钮</small>
+              <div class="xbtn" data-component="Split Button">
+                <button class="ore-button" id="copy">复制</button>
+                <button
+                  class="ore-button"
+                  id="more"
+                  aria-label="更多复制方式"
+                  aria-controls="copyMenu"
+                  aria-expanded="false"
+                >
+                  ▼
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="copyMenu" class="row well" hidden>
+            <button class="ore-button" id="copyName">仅复制名称</button>
+            <button class="ore-button" id="copyAll">复制完整草稿</button>
+          </div>
+          <div class="row well between">
+            <span id="draft" role="status">松湖小屋 · 本地示例草稿</span>
+            <button id="undo" hidden class="ore-button">撤销</button>
+          </div>
+          <hr />
+          <details id="states">
+            <summary>按钮状态标本 · 16 种</summary>
+            <div class="stack">
+              <p>以下为静态对照。拖放仅适用于可排序操作，只读用于替代展示。上方按钮可实际操作。</p>
+              <div class="tiles">
+                <div class="stack tight">
+                  <small>Default</small>
+                  <span class="ore-button sample" data-sample="default">默认</span>
+                </div>
+                <div class="stack tight">
+                  <small>Hover</small>
+                  <span class="ore-button sample" data-sample="hover">悬停</span>
+                </div>
+                <div class="stack tight">
+                  <small>Focus</small>
+                  <span class="ore-button sample" data-sample="focus">焦点</span>
+                </div>
+                <div class="stack tight">
+                  <small>Focus-Visible</small>
+                  <span class="ore-button sample" data-sample="focus-visible">焦点环</span>
+                </div>
+                <div class="stack tight">
+                  <small>Pressed</small>
+                  <span class="ore-button sample" data-sample="pressed">按住</span>
+                </div>
+                <div class="stack tight">
+                  <small>Active</small>
+                  <span class="ore-button sample" data-sample="active">● 当前</span>
+                </div>
+                <div class="stack tight">
+                  <small>Selected</small>
+                  <span class="ore-button sample" data-sample="selected">✓ 选中</span>
+                </div>
+                <div class="stack tight">
+                  <small>Checked</small>
+                  <span class="ore-button sample" data-sample="checked">☑ 勾选</span>
+                </div>
+                <div class="stack tight">
+                  <small>Disabled</small>
+                  <span class="ore-button sample" data-sample="disabled">× 禁用</span>
+                </div>
+                <div class="stack tight">
+                  <small>Loading</small>
+                  <span class="ore-button sample" data-sample="loading">… 等待</span>
+                </div>
+                <div class="stack tight">
+                  <small>Success</small>
+                  <span class="ore-button sample" data-sample="success">✓ 已保存</span>
+                </div>
+                <div class="stack tight">
+                  <small>Warning</small>
+                  <span class="ore-button sample" data-sample="warning">! 将覆盖</span>
+                </div>
+                <div class="stack tight">
+                  <small>Error</small>
+                  <span class="ore-button sample" data-sample="error">× 失败</span>
+                </div>
+                <div class="stack tight">
+                  <small>Dragging</small>
+                  <span class="ore-button sample" data-sample="dragging">↕ 拖动</span>
+                </div>
+                <div class="stack tight">
+                  <small>Drop-Target</small>
+                  <span class="ore-button sample" data-sample="drop-target">⤓ 放置处</span>
+                </div>
+                <div class="stack tight">
+                  <small>Read-Only</small>
+                  <span class="ore-button sample" data-sample="read-only">只读</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+        <section class="ore-panel" id="pane1" role="tabpanel" aria-labelledby="cat1" hidden>
+          <div class="section-title">
+            <h2>表单控件</h2>
+            <span>02 / INPUTS</span>
+          </div>
+          <div class="stack">
+            <label data-component="Search Field">
+              查找设置
+              <input type="search" id="search" class="ore-field" placeholder="输入名称，例如音量" />
+            </label>
+            <div id="fields" class="stack">
+              <label class="tick" data-component="Checkbox">
+                <input id="tips" type="checkbox" checked />
+                显示操作提示
+              </label>
+              <fieldset data-component="Radio Button">
+                <legend>世界模式</legend>
+                <div class="row">
+                  <label class="radio">
+                    <input name="mode" type="radio" checked />
+                    生存
+                  </label>
+                  <label class="radio">
+                    <input name="mode" type="radio" />
+                    创造
+                  </label>
+                </div>
+              </fieldset>
+              <label class="switch" data-component="Switch">
+                显示坐标
+                <input type="checkbox" role="switch" checked />
+              </label>
+              <label data-component="Slider">
+                <span>
+                  音量　
+                  <output id="volume" for="vol">60%</output>
+                </span>
+                <input type="range" id="vol" value="60" />
+              </label>
+              <div class="row" data-component="Stepper">
+                队伍人数
+                <button class="ore-button" aria-label="减少人数" id="minus">−</button>
+                <output id="players">3</output>
+                <button class="ore-button" aria-label="增加人数" id="plus">+</button>
+              </div>
+              <label data-component="Dropdown">
+                难度
+                <select>
+                  <option>简单</option>
+                  <option selected>普通</option>
+                  <option>困难</option>
+                </select>
+              </label>
+              <label data-component="Text Field">
+                地图名称
+                <input class="ore-field" value="松湖小屋" maxlength="40" />
+              </label>
+              <label data-component="Number Input">
+                模拟距离（4–12 区块）
+                <input
+                  type="number"
+                  class="ore-field"
+                  id="distance"
+                  min="4"
+                  max="12"
+                  step="1"
+                  required
+                  value="8"
+                  aria-describedby="distHelp"
+                />
+                <span class="fail" id="distHelp"></span>
+              </label>
+              <div class="row" data-component="Key Binding">
+                背包快捷键
+                <button class="ore-button" id="bind">E</button>
+                <select id="keyChoice" aria-label="选择快捷键">
+                  <option>E</option>
+                  <option>I</option>
+                  <option>B</option>
+                </select>
+                <small>点击按键再按字母，Esc 取消。也可从列表选取。</small>
+              </div>
+            </div>
+            <p id="noFields" hidden>没有匹配设置，请清空搜索。</p>
+          </div>
+        </section>
+        <section class="ore-panel" id="pane2" role="tabpanel" aria-labelledby="cat2" hidden>
+          <div class="section-title">
+            <h2>导航切换</h2>
+            <span>03 / NAVIGATION</span>
+          </div>
+          <div class="stack">
+            <p>顶部链接切换示例，侧栏切换图鉴分组。用方向键切换下方页签。</p>
+            <div class="tabs" id="subtabs" role="tablist" aria-label="来源" data-component="Tabs">
+              <button role="tab" id="localTab" aria-controls="local">我的世界</button>
+              <button role="tab" id="friendTab" aria-controls="online">局域网</button>
+            </div>
+            <div role="tabpanel" id="local" aria-labelledby="localTab" class="stack">
+              <fieldset data-component="Segmented Control">
+                <legend>排列方式</legend>
+                <div class="row">
+                  <label class="radio">
+                    <input name="sort" value="recent" type="radio" checked />
+                    最近
+                  </label>
+                  <label class="radio">
+                    <input name="sort" value="name" type="radio" />
+                    名称
+                  </label>
+                </div>
+              </fieldset>
+              <div id="worldList" class="stack tight" data-component="Navigation List"></div>
+              <div class="row" data-component="Pagination">
+                <button id="prev" class="ore-button">上一页</button>
+                <output id="pageNum"></output>
+                <button id="next" class="ore-button">下一页</button>
+              </div>
+            </div>
+            <p role="tabpanel" id="online" aria-labelledby="friendTab">离线示例没有可加入的局域网世界。</p>
+            <button id="back" class="ore-button" data-component="Back Button">← 返回操作按钮</button>
+          </div>
+        </section>
+        <section class="ore-panel" id="pane3" role="tabpanel" aria-labelledby="cat3" hidden>
+          <div class="section-title">
+            <h2>信息展示</h2>
+            <span>04 / INFORMATION</span>
+          </div>
+          <div class="stack" data-component="Panel">
+            <article class="well stack tight" data-component="Card">
+              <div class="row between">
+                <h3>探索记录</h3>
+                <span class="tag" data-component="Badge" id="badge">1 条未读</span>
+              </div>
+              <button class="link-row" data-component="List Item" id="read">
+                <img src="../assets/icons/medal.svg" width="32" alt="" />
+                查看记录
+              </button>
+            </article>
+            <article class="row" data-component="World Card">
+              <img
+                src="../assets/art/valley.svg"
+                width="160"
+                height="88"
+                class="world-thumb"
+                alt="湖畔木屋"
+              />
+              <div class="grow stack tight">
+                <h3>松湖小屋</h3>
+                <span>
+                  <span class="tag" data-component="Tag">生存</span>
+                  　离线示例
+                </span>
+                <a class="ore-button" href="settings.html">打开设置</a>
+              </div>
+            </article>
+            <hr data-component="Divider" />
+            <label data-component="Progress Bar">
+              地图探索进度 · 3 / 5
+              <progress max="5" value="3"></progress>
+            </label>
+            <label data-component="Resource Bar">
+              剩余库存 · 8 / 12
+              <progress style="--fill: var(--ore-warning)" max="12" value="8"></progress>
+            </label>
+            <div>
+              <button class="ore-button" id="help" aria-describedby="tip">？ 探索说明</button>
+              <p class="well" role="tooltip" id="tip" data-component="Tooltip" hidden>
+                发现新区域会提高探索进度。库存表示已收集物品的数量。
+              </p>
+            </div>
+            <details data-component="Accordion">
+              <summary>如何解锁更多区域？</summary>
+              <p>在本示例的游戏组件中，收集材料并完成线圈配方。</p>
+            </details>
+          </div>
+        </section>
+        <section class="ore-panel" id="pane4" role="tabpanel" aria-labelledby="cat4" hidden>
+          <div class="section-title">
+            <h2>浮层反馈</h2>
+            <span>05 / FEEDBACK</span>
+          </div>
+          <div class="stack">
+            <div class="row">
+              <button data-component="Modal" id="showModal" class="ore-button">查看说明</button>
+              <button data-component="Dialog" id="edit" class="ore-button">编辑草稿</button>
+              <button data-component="Confirmation Dialog" id="confirm" class="ore-button danger">
+                重置记录
+              </button>
+            </div>
+            <div>
+              <button
+                data-component="Context Menu"
+                class="ore-button"
+                id="context"
+                aria-expanded="false"
+                aria-controls="contextList"
+              >
+                记录选项 ▾
+              </button>
+              <div class="row well" id="contextList" hidden>
+                <button class="ore-button" id="markRead">标记已读</button>
+                <button class="ore-button" id="markNew">标记未读</button>
+              </div>
+            </div>
+            <div class="row">
+              <button class="ore-button" data-component="Toast" id="showToast">发送本地通知</button>
+              <p id="notice" role="status" data-component="Notification">尚未发送通知</p>
+            </div>
+            <hr />
+            <p>离线加载演示，首次请求模拟失败，可重试。</p>
+            <button class="ore-button primary" id="refresh">加载列表</button>
+            <div aria-live="polite">
+              <p id="loading" data-component="Loading Indicator" hidden>▦ 正在读取列表…</p>
+              <p class="well" id="empty" data-component="Empty State">尚无条目，请加载列表。</p>
+              <p class="fail" id="err" data-component="Error State" hidden>
+                读取失败，原数据未改动。请重试。
+              </p>
+              <p id="loaded" hidden>已读取 1 条本地记录。</p>
+            </div>
+          </div>
+        </section>
+        <section class="ore-panel" id="pane5" role="tabpanel" aria-labelledby="cat5" hidden>
+          <div class="section-title">
+            <h2>游戏组件</h2>
+            <span>06 / IN GAME</span>
+          </div>
+          <div class="stack">
+            <p>
+              选取粗铜后点空槽，也可从背包拖入。放两份可合成一枚线圈。点已占的槽可取回，拖动中按 Esc 取消。
+            </p>
+            <div class="row">
+              <div class="stack tight" data-component="Inventory Slot">
+                <h3>背包</h3>
+                <button
+                  class="slot"
+                  aria-label="选择粗铜"
+                  aria-pressed="true"
+                  id="oreSlot"
+                  data-component="Item Slot"
+                >
+                  <img src="../assets/icons/raw.svg" width="48" alt="" />
+                  <span id="stock">6</span>
+                </button>
+              </div>
+              <div class="stack tight" data-component="Equipment Slot">
+                <h3>设备</h3>
+                <button class="slot" id="equip" aria-pressed="false" aria-label="装配线圈">
+                  <img src="../assets/icons/coil.svg" width="48" alt="" />
+                  <span id="coils">0</span>
+                </button>
+              </div>
+              <output id="inventory" class="grow">已选择粗铜</output>
+            </div>
+            <div class="row">
+              <div class="recipe" data-component="Recipe Grid">
+                <button class="slot" aria-label="槽位 1 空" data-slot="1"></button>
+                <button class="slot" aria-label="槽位 2 空" data-slot="2"></button>
+                <button class="slot" aria-label="槽位 3 空" data-slot="3"></button>
+                <button class="slot" aria-label="槽位 4 空" data-slot="4"></button>
+                <button class="slot" aria-label="槽位 5 空" data-slot="5"></button>
+                <button class="slot" aria-label="槽位 6 空" data-slot="6"></button>
+                <button class="slot" aria-label="槽位 7 空" data-slot="7"></button>
+                <button class="slot" aria-label="槽位 8 空" data-slot="8"></button>
+                <button class="slot" aria-label="槽位 9 空" data-slot="9"></button>
+              </div>
+              <div class="stack">
+                <button class="ore-button primary" disabled id="craft">合成线圈</button>
+                <button class="ore-button" id="clear">收回材料</button>
+              </div>
+            </div>
+            <div class="row" data-component="Hotbar" role="group" aria-label="快捷选择">
+              <button class="slot hot" aria-label="1 粗铜快捷提示" aria-pressed="true">
+                <img src="../assets/icons/raw.svg" width="32" alt="" />
+                <span>1</span>
+              </button>
+              <button class="slot hot" aria-label="2 铜锭快捷提示" aria-pressed="false">
+                <img src="../assets/icons/brick.svg" width="32" alt="" />
+                <span>2</span>
+              </button>
+              <button class="slot hot" aria-label="3 线圈快捷提示" aria-pressed="false">
+                <img src="../assets/icons/coil.svg" width="32" alt="" />
+                <span>3</span>
+              </button>
+            </div>
+            <div class="row between">
+              <output data-component="Resource Counter" id="resource">剩余粗铜 × 6</output>
+              <span data-component="Gamepad Hint" class="hint">
+                <kbd>A</kbd>
+                选择
+                <kbd>B</kbd>
+                返回
+              </span>
+            </div>
+            <div class="well row" data-component="Achievement Card">
+              <img src="../assets/icons/medal.svg" width="48" alt="" />
+              <div>
+                <h3>初级工程师</h3>
+                <p id="earned">未解锁 · 合成第一枚线圈</p>
+              </div>
+            </div>
+            <div class="row" data-component="Machine Status Panel">
+              <span id="equipmentState">设备未装配</span>
+              <a href="machine-terminal.html" class="ore-button">独立熔炼演示 →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="shell row between">
+      <span>ORE UI　/　离线交互示例</span>
+      <label class="switch">
+        减少动效
+        <input id="reduce" type="checkbox" role="switch" />
+      </label>
+    </footer>
+    <dialog class="ore-panel" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="row">
+        <button class="ore-button" id="cancel" autofocus>取消</button>
+        <button class="ore-button danger" id="accept">确认</button>
+      </div>
+    </dialog>
+    <dialog id="editor" class="ore-panel" aria-labelledby="editTitle">
+      <form class="stack" id="draftForm">
+        <h2 id="editTitle">重命名</h2>
+        <label>
+          草稿名称
+          <input class="ore-field" id="name" maxlength="32" required pattern=".*\S.*" autofocus />
+        </label>
+        <div class="row">
+          <button class="ore-button" type="button" id="dismiss">取消</button>
+          <button class="ore-button primary">确定</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

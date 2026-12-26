@@ -1,6 +1,6 @@
 # UI Skill Library
 
-Eight portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
+Nine portable UI skills and a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Use a named style while keeping the controls and layout appropriate to the task.
 
 ## Quick start with MCP
 
@@ -77,6 +77,7 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
 - [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 38 presets including `@game`, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
 - [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes six reference guides, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
+- [`ore-ui/`](ore-ui/SKILL.md) — Minecraft Bedrock-style menus, inventories and machine terminals. Includes 53 components, three themes and five offline examples with [Chinese guides](ore-ui/README.md). See the [component gallery](ore-ui/previews/gallery.png) and [machine terminal](ore-ui/previews/machine.png).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
 - `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
@@ -92,7 +93,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-For Apple UI, Google UI, Microsoft Fluent, GitHub UI or Vibe UI/UX, copy the corresponding `apple-ui/`, `google-ui/`, `microsoft-fluent/`, `github-ui/` or `vibe-ui-ux/` folder into `.codex/skills/`. For the GTSH router, install the other three skill folders together. A complete install has this layout.
+Copy any of the first six folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -100,6 +101,7 @@ For Apple UI, Google UI, Microsoft Fluent, GitHub UI or Vibe UI/UX, copy the cor
 .codex/skills/microsoft-fluent/
 .codex/skills/github-ui/
 .codex/skills/vibe-ui-ux/
+.codex/skills/ore-ui/
 .codex/skills/gtsh-ui-style-library/
 .codex/skills/star-lifter-ui/
 .codex/skills/humanistic-editorial-ui/
@@ -114,6 +116,8 @@ Try `Use $microsoft-fluent to review a Fluent 2 desktop interface and preserve e
 Try `Use $github-ui to review a pull request or issues workspace with accessible Primer-style controls.` Open the issue workspace offline. This style is opt-in and does not modify GTSH defaults.
 
 Try `Use $vibe-ui-ux to repair control semantics, async state, motion and responsive layouts while preserving the existing visual style and business rules.` Open the offline lab to compare the intentional bad and corrected patterns.
+
+Try `Use $ore-ui to review a Minecraft furnace. Check slot hits, cancellation and rejected requests at each GUI scale.` Open the [offline terminal](ore-ui/examples/machine-terminal.html) from a local copy of the full folder to simulate a rejection and retry. For MCP, use `{"surface":"game-terminal","style":"ore-ui","inputs":["keyboard","pointer"]}` with `get_ui_brief`.
 
 Invoke `$gtsh-ui-style-library`, `$star-lifter-ui`, or `$humanistic-editorial-ui` for GTSH work. The combined skill routes a task to Star Lifter, Humanistic Editorial, or a deliberate shell/content composition.
 

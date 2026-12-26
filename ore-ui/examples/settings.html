@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>世界设置 · Ore UI</title>
+    <link rel="stylesheet" href="../assets/ore-ui.css" />
+    <link rel="stylesheet" href="examples.css" />
+    <script defer src="common.js"></script>
+    <script defer src="settings.js"></script>
+  </head>
+  <body class="ore" data-theme="classic">
+    <a href="#main" class="skip">跳至内容</a>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <img src="../assets/icons/crystal.svg" width="48" alt="" />
+          <img width="96" src="../assets/art/word-title.svg" alt="Ore UI" />
+        </div>
+        <button class="ore-button" id="navButton" aria-expanded="false" aria-controls="nav">页面 ▾</button>
+        <nav id="nav" aria-label="示例" data-component="Top Navigation">
+          <a href="component-gallery.html">
+            <img src="../assets/icons/book.svg" width="16" alt="" />
+            组件图鉴
+          </a>
+          <a href="settings.html" aria-current="page">
+            <img src="../assets/icons/tune.svg" width="16" alt="" />
+            世界设置
+          </a>
+          <a href="machine-terminal.html">
+            <img src="../assets/icons/forge.svg" width="16" alt="" />
+            熔炼终端
+          </a>
+          <a href="motion-playground.html">
+            <img src="../assets/icons/play.svg" width="16" alt="" />
+            动效实验
+          </a>
+          <a href="theme-preview.html">
+            <img src="../assets/icons/layers.svg" width="16" alt="" />
+            主题预览
+          </a>
+        </nav>
+        <select id="theme" aria-label="主题">
+          <option value="classic">Classic Ore</option>
+          <option value="industrial">Industrial Ore</option>
+          <option value="cosmic">Cosmic Ore</option>
+        </select>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <div
+        class="split"
+        style="grid-template-columns: var(--settings-cols, minmax(240px, 32%) minmax(0, 1fr))"
+      >
+        <div class="stack">
+          <section class="ore-panel stack">
+            <div class="scene">
+              <img class="paint" src="../assets/art/valley.svg" alt="湖畔木屋" />
+              <img class="title" src="../assets/art/world-title.svg" alt="Pine Lake" />
+            </div>
+            <strong id="worldTitle">松湖小屋</strong>
+            <p id="summary">生存 · 普通 · 8 区块</p>
+            <span class="caps">本机模拟世界</span>
+          </section>
+          <div
+            id="sections"
+            role="tablist"
+            aria-label="设置类别"
+            aria-orientation="vertical"
+            class="tab-stack"
+          >
+            <button id="generalTab" role="tab" aria-controls="general">
+              <img src="../assets/icons/grid.svg" width="16" alt="" />
+              常规
+            </button>
+            <button id="viewTab" role="tab" aria-controls="view">
+              <img src="../assets/icons/tune.svg" width="16" alt="" />
+              画面与提示
+            </button>
+            <button id="accessTab" role="tab" aria-controls="access">
+              <img src="../assets/icons/heart.svg" width="16" alt="" />
+              辅助功能
+            </button>
+          </div>
+        </div>
+        <div class="ore-panel">
+          <div class="section-title">
+            <h1>世界设置</h1>
+            <span id="dirty">已同步</span>
+          </div>
+          <form id="settingsForm" novalidate>
+            <section class="stack" id="general" role="tabpanel" aria-labelledby="generalTab">
+              <label class="setting">
+                世界名称
+                <input
+                  id="wname"
+                  required
+                  maxlength="40"
+                  class="ore-field"
+                  value="松湖小屋"
+                  aria-describedby="werr"
+                />
+                <span class="fail" id="werr" hidden>名称不能只含空格，请输入 1 至 40 个字符。</span>
+              </label>
+              <div class="control setting">
+                <div>
+                  <h2 class="minor">默认游戏模式</h2>
+                  <p id="modeHelp">收集资源、制作工具，在有限的生命值下探索。</p>
+                </div>
+                <select id="worldMode" aria-label="默认游戏模式" aria-describedby="modeHelp">
+                  <option>生存</option>
+                  <option>创造</option>
+                </select>
+              </div>
+              <fieldset>
+                <legend>难度</legend>
+                <div class="row between">
+                  <label class="radio">
+                    <input type="radio" name="difficulty" value="和平" />
+                    和平
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="difficulty" value="简单" />
+                    简单
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="difficulty" value="普通" checked />
+                    普通
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="difficulty" value="困难" />
+                    困难
+                  </label>
+                </div>
+              </fieldset>
+              <label>
+                <span class="row between">
+                  模拟距离
+                  <output class="num" for="sim" id="dist">8 区块</output>
+                </span>
+                <input type="range" id="sim" value="8" min="4" max="12" step="1" aria-describedby="simHelp" />
+              </label>
+              <p id="simHelp">距离越远，同时更新的区域越多，设备负担也越大。</p>
+            </section>
+            <section id="view" class="stack" role="tabpanel" aria-labelledby="viewTab" hidden>
+              <label class="switch">
+                显示坐标
+                <input type="checkbox" role="switch" id="coords" checked />
+              </label>
+              <label class="switch">
+                显示指南针
+                <input type="checkbox" role="switch" id="compass" />
+              </label>
+              <label>
+                <span>
+                  界面亮度　
+                  <output id="lightOut" for="light">90%</output>
+                </span>
+                <input type="range" id="light" min="40" max="100" value="90" />
+              </label>
+              <div class="well stack">
+                <h2 class="minor">画面预览</h2>
+                <img class="paint" src="../assets/art/valley.svg" alt="画面亮度预览" id="sky" />
+                <p id="hint" class="mono"></p>
+              </div>
+            </section>
+            <section id="access" class="stack" role="tabpanel" aria-labelledby="accessTab" hidden>
+              <label class="switch">
+                大号说明文字
+                <input type="checkbox" role="switch" id="large" />
+              </label>
+              <label class="switch">
+                在示例中显示字幕
+                <input type="checkbox" role="switch" id="subs" checked />
+              </label>
+              <div class="well stack">
+                <h2 class="minor">阅读预览</h2>
+                <p id="readText">松湖小屋附近有一座工坊。你可以先收集粗铜。</p>
+                <p id="caption" class="warn">[炉火噼啪声]</p>
+              </div>
+              <p>页面底部可切换减少动效。系统开启后自动生效。</p>
+            </section>
+            <hr />
+            <div class="row">
+              <button class="ore-button primary grow" id="apply">保存设置</button>
+              <button type="button" class="ore-button" id="revert">放弃修改</button>
+              <button type="button" id="reset" class="ore-button danger">重置</button>
+            </div>
+            <p id="saveState" role="status" style="margin-top: 12px">保存仅影响本浏览器中的示例。</p>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer class="shell row between">
+      <span>ORE UI　/　离线交互示例</span>
+      <label class="switch">
+        减少动效
+        <input id="reduce" type="checkbox" role="switch" />
+      </label>
+    </footer>
+    <dialog class="ore-panel" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="row">
+        <button class="ore-button" id="cancel" autofocus>取消</button>
+        <button class="ore-button danger" id="accept">确认</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

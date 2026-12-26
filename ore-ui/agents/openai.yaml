@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ore UI"
+  short_description: "Design and review tactile Bedrock-style game interfaces"
+  default_prompt: "Use $ore-ui to refactor my settings screen, preserve existing behavior, and test focus, input and scaling."
