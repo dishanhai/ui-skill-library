@@ -164,8 +164,8 @@
     },
     {
       "path": "game-terminal-ui/examples/column.js",
-      "bytes": 6273,
-      "sha256": "ae0ea1bfd12e1211671a04b0f457dbee8ff1d64604b1760d9916e205b1501d29"
+      "bytes": 6432,
+      "sha256": "b5645846f2cf49701f491c3fa37ff7609e2d8650404ab347d85da688ef467e54"
     },
     {
       "path": "game-terminal-ui/examples/column.svg",

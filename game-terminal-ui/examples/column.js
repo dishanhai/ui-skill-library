@@ -99,7 +99,10 @@ el('inspect').onclick = () => {
     : '储罐仍有余量，B 口可以出料。'
   el('detail').showModal()
 }
-el('detail').onclose = () => el('inspect').focus()
+el('detail').onclose = () => {
+  // A queued close can arrive after the player has already moved to a new control.
+  if (document.activeElement === document.body && !el('panel').hidden) el('inspect').focus()
+}
 el('open').onclick = () => {
   el('open').hidden = true
   el('panel').hidden = false
