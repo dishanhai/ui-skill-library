@@ -29,6 +29,7 @@ PRESETS = {
     "dialog": "controls/dialog access/focus motion/reduce",
     "form": "controls/fields controls/choices settings/save feedback/message",
     "cn": "content/cjk content/voice content/editor",
+    "game": "platform/game platform/canvas",
     "canvas": "platform/canvas platform/scale access/focus",
     "web": "platform/primer platform/web access/targets",
     "copilot": "surfaces/assistant content/markdown feedback/async",

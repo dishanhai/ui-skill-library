@@ -23,7 +23,7 @@
 - Prefer Material semantics, ripples and touch sizing. Pair custom painting with Semantics, Focus and Shortcuts/Actions. Respect text scaling and reduced motion. Verify Material theme compatibility with system navigation.
 
 ## canvas · Native desktop and custom UI
-- In WinUI, Qt, SwiftUI or games reuse native lifecycles and input. Map roles to resources, brushes, materials and states. Avoid forcing an embedded web implementation. Carry over design intent and recalculate CSS values from actual DPI and glyph measurements.
+- In WinUI, Qt, SwiftUI or games reuse native lifecycles, controls and input. Map Google roles to host resources, brushes, materials and states. Size controls in logical units using host metrics, measured glyphs and input needs. Treat CSS dimensions as web examples. For an HTML prototype reproduce the target interaction and scaling.
 - Three coordinate spaces ≔ logical layout, rendered pixels, pointer position. Share a transform and inverse. Intersect parent clipping with child hit regions. Check through scrolling, zoom and animation.
 - Invalidate glyph caches by font, size, scale and language. Separate static backgrounds from dynamic content. Avoid rebuilding paths or measuring full text per frame. Cut decorative sampling first to meet the measured frame budget.
 - Read existing server or app data for layout. Never interpolate fake states, progress or confirmations. Separate motion clocks from business updates. Disclose missing host screen reader bridges and avoid unsupported accessibility claims.

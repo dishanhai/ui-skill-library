@@ -7,6 +7,14 @@ description: "Design, implement, refine or audit Google-style UI, components and
 
 Turn the brief into testable UI. Expand the shorthand below only as needed. Deliver in the user's language and requested format. Preserve domain meaning. Prioritize task recognition, actions and feedback.
 
+## Target surface
+
+Choose layout from the task, input method, usable viewport and UI scale before applying Google styling. Preserve the target interaction even in an HTML prototype. In games and native apps, retain host controls and navigation. Measure glyphs and hit areas in host units. Avoid copying CSS pixel values.
+
+For a phone racing HUD in landscape, borrow Workspace tonal grouping and Material press feedback. Skip the Google UI Study’s search bar and sidebar. Keep speed and laps clear of the road and both thumbs. At each scale, steer while braking, release one finger and verify the other control still responds. Check digits against bright and dark scenery.
+
+For a web file manager, reuse Workspace search, navigation and list patterns where useful.
+
 ## 1 · Resolve
 
 `≔` define, `⇒` if true then act, `→` sequence or transition, `∧ ∨ ¬` and/or/not, `Δ` may change, `≡` preserve, `∅` empty, `≈` tunable starting point, `@` target layer, `×` combine, `+` merge. `[G]` Google principles or examples, `[W]` web standards, `[D]` skill recommendations. Treat unmarked values and implementation strategies as [D].
@@ -21,7 +29,7 @@ plan ≔ B → Δ, K → P → relevant sections → implement or describe → v
 
 - Read explicit requirements and existing implementation first. Identify explain / prompt / spec / build / patch / audit. Review only ⇒ read-only. Motion only ⇒ lock layout, colors, copy, actions and data. Default to the smallest sufficient change. Cover the full authorized scope for an explicit redesign.
 - Reuse existing controls, themes, navigation, state and terms. User constraints override style defaults. Conflict with usability, platform requirements or truthful feedback ⇒ explain and offer viable options. Ask only when a missing detail materially changes the result and cannot reasonably be inferred.
-- Choose one base. For mixed briefs assign one owner per layer. Preserve host style ⇒ host + named local change. Generic Google ⇒ Workspace for reading or work, Search for a single lookup, Pixel for native personalization, Gemini for chat. Avoid unsolicited branding, gradients, glass or features.
+- Choose one base. For mixed briefs assign one owner per layer. Host-specific structure ⇒ host + Google styling on the requested layers. Where the task fits a Google product, consider Workspace for documents, Search for a single lookup, Pixel for native personalization or Gemini for chat. Avoid unsolicited branding, gradients, glass or features.
 
 ## 2 · Route
 
@@ -58,7 +66,7 @@ python3 scripts/theme.py demo --out example.html
 ```
 - `scripts/guide.py` accepts @chat, @files, @ime, @motion, @theme, @pixel, @audit, @patch, @async, @narrow, @signal and @form alongside any section. It merges and deduplicates whole sections. Select fewer if over budget. Character counts differ from token counts. Query the index only if unsure.
 - `assets/theme.json` holds editable web examples. Validate solid-color pairs on a copy with `scripts/theme.py check --theme copy.json`. CSS defines only --gu-* variables under .gu with data-theme auto/light/dark. Preserve the host theme. Test the final composite.
-- For a runnable web reference, run demo to inject the theme into `assets/workspace.html` and open the generated HTML locally. Reuse only needed structure and states. Keep sample content and branding out of production.
+- For a Workspace web reference, open `assets/Google-UI-Study.html` locally or run demo to inject the theme into `assets/workspace.html`. Reuse only structure and states that fit the task. Keep sample content and branding out of production.
 
 ## 3 · Execute
 

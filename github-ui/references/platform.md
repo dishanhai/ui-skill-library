@@ -29,6 +29,14 @@
 - Mobile list → details → Back ≡ query, selection and first visible row. Keep input and confirmation reachable above the virtual keyboard. Stack buttons for large text. Pair long-press menus with buttons and provide alternatives to swipes. Use platform announcements for status.
 - Check narrow windows, touch, scaling, system contrast and reduced motion. Existing design system ⇒ adjust the mapping layer and avoid reskinning every page. Share semantics and data across platforms without assuming common physical pixels.
 
+## game
+
+> Start with the player's action, controls and GUI scale. Borrow Primer hierarchy inside the game surface. Keep the same constraints in a React prototype.
+
+- Identify the screen the player returns to and the controls that must remain reachable. Keep the host's theme, bindings, localization and focus order. A browser demo can simulate the game viewport and inputs. Label simulated outcomes and record the scales used.
+- Minecraft recipe picker ⇒ output slot + semibold name + subdued ingredient counts. Use the Issues state marker for a machine condition the host exposes, such as missing material. Distinguish focus, preview and the active recipe. Keep the machine's selection and confirmation rules. Skip repository tools, bulk selection and responsive page columns.
+- Open from the machine → move focus between recipes → cancel → check that the prior recipe and trigger focus remain. Reopen and confirm once. Check that the intended slot receives the click at each scale and that the inventory underneath receives none. Verify real server changes only after acknowledgment.
+
 ## canvas
 
 > Logical layout → consistent pixel rounding → inverse hit mapping. Intersect clips and route input to the top layer. Check scale, focus and narration.

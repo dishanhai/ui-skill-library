@@ -22,8 +22,8 @@
     },
     {
       "path": "apple-ui/SKILL.md",
-      "bytes": 9171,
-      "sha256": "382f9d94d8c5f5c9a8084c6d29e820ba4d83ecec449919235c670cfe2a55eb30"
+      "bytes": 10026,
+      "sha256": "62f8a837f81cfd4c845e83b0663292c82ee8c9001d3dec69004ac0979c1c855c"
     },
     {
       "path": "apple-ui/agents/openai.yaml",
@@ -127,13 +127,13 @@
     },
     {
       "path": "github-ui/SKILL.md",
-      "bytes": 6798,
-      "sha256": "fdfb92252f25ea29122306ad0968e609e9a0a5f641ddec54a3c4b4e5c391c940"
+      "bytes": 7680,
+      "sha256": "a21dded8805e7521bb23357ff1b2942f9291788517603e8e21c92da177d57172"
     },
     {
       "path": "github-ui/agents/openai.yaml",
-      "bytes": 279,
-      "sha256": "0108600ec7506f29bb247cdcd7d8ede8a7917afb0f4b1af058088468f504b7ec"
+      "bytes": 301,
+      "sha256": "d8681302d79c230d56d67cd2b86e2333cf6ac65a6f092c57017ba13bec767cb8"
     },
     {
       "path": "github-ui/assets/issues.html",
@@ -172,8 +172,8 @@
     },
     {
       "path": "github-ui/references/brief.md",
-      "bytes": 7106,
-      "sha256": "a250145ebfdb67e8e297c89134bcd9702778f6370bf3227f65914df835f9cd3d"
+      "bytes": 7154,
+      "sha256": "fb3c0d26c62953397ff72592751f262472af1606f2901503b449b5485c8deb4b"
     },
     {
       "path": "github-ui/references/charts.md",
@@ -232,8 +232,8 @@
     },
     {
       "path": "github-ui/references/platform.md",
-      "bytes": 7020,
-      "sha256": "840f78328bc6ed9c39e1bec46cdd5fbab48f9b9fab01c33c6c904d0fc8b29292"
+      "bytes": 8116,
+      "sha256": "e19625f4158cde6b9bd2d860844ff80ea164144bf6f1048680a226f8ac3aa71a"
     },
     {
       "path": "github-ui/references/projects.md",
@@ -277,18 +277,18 @@
     },
     {
       "path": "github-ui/scripts/pick.py",
-      "bytes": 6059,
-      "sha256": "5722144efde2816435800cb0af418ad5b3d71570cda33df69ecc46200470bf36"
+      "bytes": 6104,
+      "sha256": "441825791bd23b7ba3a120a800f2d52681e6dbc757679fafcd3eac2bc1ffab17"
     },
     {
       "path": "google-ui/SKILL.md",
-      "bytes": 6670,
-      "sha256": "5fa15139e3a7a62247369f57d9c08e58346eaef939002debb78ff7868cc7f4d0"
+      "bytes": 7507,
+      "sha256": "1184388b44ea837a55b4ae62d77842e64d85020f18443669dd3674dfc392acff"
     },
     {
       "path": "google-ui/agents/openai.yaml",
-      "bytes": 430,
-      "sha256": "8bdde705a839c80645a367841df822b2c28965ec4133d33ed1f5f8afb9f981eb"
+      "bytes": 462,
+      "sha256": "3acf8ef1196275fa1e330d62f1de779f62ab248626dcfec09a979427c2443c7d"
     },
     {
       "path": "google-ui/assets/Google-UI-Study.html",
@@ -357,8 +357,8 @@
     },
     {
       "path": "google-ui/references/layout.md",
-      "bytes": 3653,
-      "sha256": "bcc3106121599cab25bb941ae4ef8ca13fb2057a664abf9444903c7740a6940b"
+      "bytes": 3948,
+      "sha256": "e749652682193f38149cba259db4ef25e4cd9cf1cf1bf9ab42bec6672ebfd99c"
     },
     {
       "path": "google-ui/references/motion.md",
@@ -372,8 +372,8 @@
     },
     {
       "path": "google-ui/references/platform.md",
-      "bytes": 4683,
-      "sha256": "ad6f78d41b6294692f30afc5c48cd849c75d821d516c8ac5094ecde893d0b884"
+      "bytes": 4757,
+      "sha256": "98c87f5829931ff7774a283896a8005292cfa0a6c51eed11af595b5d53f9dbab"
     },
     {
       "path": "google-ui/references/search.md",
@@ -477,18 +477,18 @@
     },
     {
       "path": "microsoft-fluent/SKILL.md",
-      "bytes": 7840,
-      "sha256": "653dac01510669ee86e507b2bee52e04e0b7a2871684923421600a51def2d8d8"
+      "bytes": 8785,
+      "sha256": "573f9c9febf010a8bf55e8127bbec87d43095bd9e256ecad1ba2d9e0d0f9948a"
     },
     {
       "path": "microsoft-fluent/agents/openai.yaml",
-      "bytes": 467,
-      "sha256": "09a6c8a6c222cc170ba0ff8b4535bfe2380de63158f20f07184974ddc0f1719b"
+      "bytes": 487,
+      "sha256": "4be3c69cea9c5871856fae8d9ce9fb936b38cc474765a636037e84117c32021b"
     },
     {
       "path": "microsoft-fluent/assets/Fluent-Workbench.html",
-      "bytes": 143843,
-      "sha256": "530c37f9bd3d487390a8e7b7d8f8f068ca08c190081e0ee94d49c3197cf1a14e"
+      "bytes": 144050,
+      "sha256": "f45a23605e7b79b91df3d16f8b62cf25fbad4b56bd1161a74ddc0931ba31716d"
     },
     {
       "path": "microsoft-fluent/assets/handbook.html",
@@ -587,8 +587,8 @@
     },
     {
       "path": "microsoft-fluent/references/system.md",
-      "bytes": 4299,
-      "sha256": "eb7a256e5111d6f705f2c4484d307baad3cebf4211d20a90249ab627962120d7"
+      "bytes": 4462,
+      "sha256": "308db78092484737117ab147b4c4773edd650c28ba68c5d76857a84d30598909"
     },
     {
       "path": "microsoft-fluent/references/teams.md",

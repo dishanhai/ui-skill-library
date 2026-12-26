@@ -7,6 +7,12 @@ description: "Design, implement, or review Apple-platform UI with the Human Inte
 
 Make the task obvious, the content easy to read, and the next interaction predictable. Let platform conventions carry the design. Keep the product's identity.
 
+## Target surface
+
+**Apply** · Identify where the action happens, what must stay visible and which inputs are free. Choose the layout for that task, the host's usable viewport, UI scale and viewing distance. Use system navigation in a native Apple app and document flow on a product page. Apple styling alone implies neither. Constrain an HTML prototype to the target viewport even in a larger browser window.
+
+For a landscape flight HUD, borrow the stable labels and single selection indicator of an Apple segmented control. Keep weapon names and ammo below the reticle. If shoulder buttons are free, let them move a preview outline while the equipped weapon stays marked. At the smallest supported size and largest HUD scale, steer, switch weapons and cancel another preview. Verify the reticle stays clear and only the confirmed choice takes effect.
+
 ## Notation
 
 `A ⇒ B` if A, do B · `→` sequence · `∧` and · `∨` or · `¬` avoid · `≻` prefer · `∀` for each · `Δ` change.

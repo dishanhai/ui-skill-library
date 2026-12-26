@@ -8,7 +8,7 @@ Minimum brief ≔ who × object in use × current state × intended action × vi
 
 ```text
 mode  ≔ prompt / spec / build / patch / audit / explain
-host  ≔ web / desktop / mobile / canvas / other
+host  ≔ web / desktop / mobile / game / canvas / other
 layer ≔ shell + content + controls + theme + motion + copy + data
 Δ     ≔ requested layers ∩ authorized layers
 ≡     ≔ locks + existing contracts outside Δ
@@ -37,7 +37,7 @@ Mapping ≔ original object → information needed to decide → corresponding G
 |Asset library|Repository paths, file table, release assets|Asset types, version compatibility, preview and download support|
 |Shared task board|Projects views and columns|Field represented by each column, column edit permissions, concurrent write rules|
 
-Mixed structures ⇒ choose one source per layer. “Existing editor + GitHub review” ≔ editor ≡ fonts, shortcuts, selection. Limit Δ to the diff sidebar and comments. For game UI, prefer the host's theme, focus, scaling, and language systems. Avoid importing website headers, branding, Star, Fork, or invented counts by default.
+Mixed structures ⇒ choose one source per layer. “Existing editor + GitHub review” ≔ editor ≡ fonts, shortcuts, selection. Limit Δ to the diff sidebar and comments. For in-game UI, start with `@game` even in a browser prototype. A companion website about the same game uses `@web`. Avoid importing website headers, branding, Star, Fork, or invented counts by default.
 
 ## output
 

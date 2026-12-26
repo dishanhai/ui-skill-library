@@ -1,18 +1,19 @@
 # Direction · Choosing a Microsoft design language
 
 ## intent · Identify the user's current task
-[M] Fluent 2 provides a cross-platform system for color, spacing, type scales, graphics, motion and interaction. On Windows, the OS and host also constrain window behavior, materials and system controls. Choose the host first, then the work mode.
-[D] Identify the product type from the brief, screenshots or actual code. These work modes serve different needs. Microsoft products do not all share a layout.
+[M] Fluent 2 provides a cross-platform system for color, spacing, type scales, graphics, motion and interaction. On Windows, the OS and host also constrain window behavior, materials and system controls.
+[D] Identify where the finished UI will run, what users do there, how they control it and how far away they sit. A browser preview can represent any of these products. Select the closest task before borrowing controls or a shell.
 |Clues|Starting point|Solve first|Avoid|
 |---|---|---|---|
 |System settings, device management|Windows Settings|Current value, scope, immediate application or explicit save|A large primary button on every row|
-|Resources, files, history|Explorer|Where am I? What is selected? What will the next action affect?|An oversized welcome image displacing the list|
+|Files, folders, version history|Explorer|Where am I? What is selected? What will the next action affect?|An oversized welcome image displacing the list|
+|In-game equipment comparison|Game inventory|Which item is equipped? What changes with the focused candidate? Can the player go back with the controller?|File paths, hover-only details and desktop text sizes at TV distance|
 |Creation, documents, spreadsheets|Microsoft 365|Content, selection, contextual commands and versions|Moving all commands whenever focus changes|
 |Channels, groups, conversations|Teams|Current space, unread position and which message a reply belongs to|Conflating online presence with read status|
 |Intelligent assistants, agents|Copilot|Context in use, suggestions and execution state|Polished fake progress and fabricated sources|
 |Platform administration, monitoring, diagnostics|Admin console|Scope, time range, anomalies and remedies|A separate card for every number|
 |Keep existing branding|host|Change only the specified visual or behavioral layer|Importing the entire Microsoft shell|
-If the request gives no design language, choose by product task. A generic request for “Microsoft style” without platform clues ⇒ start with Windows 11 on desktop, Fluent 2 Web in browsers and the host for existing products. Honor explicit historical references such as Windows 95 or Metro without automatically modernizing them.
+For “Microsoft style”, start with the product's navigation and input. Use Windows 11 for desktop apps and Fluent 2 Web for web apps. Honor explicit historical references such as Windows 95 or Metro without automatically modernizing them.
 
 ## hierarchy · Build only the layers you need
 - Begin with one sentence identifying what the user is doing, which object it affects and how to verify the result. The window shows location and global state, the sidebar organizes destinations, the page header sets scope, commands offer actions, the body presents objects and the inspector describes the current object. Reserve no space for unused roles.

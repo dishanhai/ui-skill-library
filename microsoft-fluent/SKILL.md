@@ -7,6 +7,12 @@ description: "Use when designing, building, adapting or reviewing Microsoft-styl
 
 Use the brief, screenshots and target code to define the deliverable. Prioritize the user's actual workflow and choose controls and materials the platform supports. Read only the sections needed for this task. Deliver in the user's language. Keep rule IDs and working notation out of the UI.
 
+## Target surface
+
+Choose the layout from the intended setting, the user's next action, primary input, viewing distance and display scale. An HTML preview of a native interface should preserve its interaction model. A Windows 11 style request can guide visual details while the product owns navigation. Use Windows conventions for desktop windows and Fluent 2 Web for web applications.
+
+For equipment comparison in a console RPG, keep the game's slots. Pin the equipped item while the player cycles candidates with the D-pad. Borrow Fluent's accent bar for the equipped row and a separate focus ring for the candidate. Align signed stat changes. Skip Explorer breadcrumbs, hover actions and the Fluent Workbench sidebar. At TV distance, verify that players can read the tradeoff, open details and return to the same candidate using only the controller.
+
 ## 1 · Resolve
 
 `≔` defines, `⇒` specifies a conditional action, `→` marks a sequence or transition, `∧ ∨ ¬` mean AND, OR and NOT, `≡` preserves, `Δ` may change, `∖` excludes, `∩` intersects, `∅` is empty, `×` combines, `@` specifies a layer and `≈` suggests a tunable value. `[M]` marks Microsoft principles or platform guidance, `[W]` highlights web standards and `[D]` marks this skill's recommendations. Treat unmarked examples, assertions and values as [D].
@@ -21,7 +27,7 @@ B → Δ,K → P → select relevant rules → deliver → verify Δ ∧ preserv
 
 - task ≔ explain / prompt / spec / build / patch / audit. Reviews are read-only. Implementation requests require actual changes. Motion only ⇒ preserve geometry, data and actions. Inspecting styles gives no additional write access.
 - host ≔ WinUI / WPF / Win32 / Electron / Web / embedded / custom. Check actual dependencies, target OS and design assets first. Refer to Windows 11 for windows and system materials and Fluent 2 for cross-platform web apps. In embedded views, follow host navigation and permissions. Explicit user constraints and version requirements take precedence.
-- base ≔ Settings for changing values / Explorer for managing objects / Office for editing / Teams for collaboration / Copilot for assistance / Console for diagnostics / host to preserve the existing design. When combining styles, assign one owner per layer, e.g. host@layout + Fluent@controls. Leave branding, protocols and server decisions intact by default.
+- base ≔ host for the product's own interaction model / Settings for system preferences / Explorer for file management / Office for editing / Teams for collaboration / Copilot for assistance / Admin console for diagnostics. When combining styles, assign one owner per layer, e.g. host@layout + Fluent@controls. Leave branding, protocols and server decisions intact by default.
 - When information is missing, make only the assumptions needed to proceed. Quantify any real conflict before proposing a feasible solution. Never present sample parameters the user left unspecified as official values. For current facts or APIs, check the relevant official references in sources.
 
 ## 2 · Select
@@ -63,7 +69,7 @@ python3 scripts/theme.py css --out fluent.css
 python3 scripts/handbook.py --out Fluent-Workbench.html
 ```
 - Combine presets @start @mica @title @nav @compact @settings @files @search @office @teams @copilot @data @theme @icons @motion @async @a11y @review @web @patch with any module or module/section. The selector removes duplicates and keeps sections whole. Select fewer sections if you exceed the limit. Character counts differ from token counts.
-- layout.py evaluates one axis at a time. Use the same logical units for all inputs. theme.py generates --mf-* variables scoped to .mf from the sample web values in assets/theme.json. Copy the JSON as needed and use --theme to check your own light and dark values. It checks only declared solid-color pairs. handbook.py combines the rules with assets/handbook.html to build an offline reader. Generate it only when the user requests a sample or handbook.
+- layout.py evaluates one axis at a time using a desktop shell. Use the same logical units for all inputs. theme.py generates --mf-* variables scoped to .mf from the sample web values in assets/theme.json. Copy the JSON as needed and use --theme to check your own light and dark values. It checks only declared solid-color pairs. assets/Fluent-Workbench.html is an offline reader for the reference modules. Reuse relevant theme values independently of its layout. Run handbook.py only when the user requests a sample or handbook.
 
 ## 3 · Execute
 
