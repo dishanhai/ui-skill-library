@@ -1,24 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.3.0",
-  "description": "Design and review hand-drawn illustrations, oil paintings, logos and interfaces for games, native apps, embedded panels and the web.",
+  "version": "1.4.0",
+  "description": "Design interfaces and run eight-step UI/UX audits for games, native apps, embedded panels and the web. Includes hand-drawn illustration, oil painting and logo design.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
-  "keywords": ["ui-design", "hand-drawn", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
+  "keywords": ["ui-design", "ux-audit", "hand-drawn", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "UI Skill Library",
-        "shortDescription": "手绘、油画、品牌标志与跨平台界面设计",
-        "longDescription": "从馆藏作品研究手绘技法与梵高的笔触，比较排线、色块、碎色和厚涂。设计标志、双语字标与系列图标，校验小尺寸和深浅底效果。离线对照 ROG 与 ASUS 的产品展示，体验性能控制、设备诊断和掌机导航。为跨平台界面分别选择控件风格与插画画法。含全库指南、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "shortDescription": "跨平台界面设计、八步审查、手绘、油画与品牌标志",
+        "longDescription": "按八步标准逐屏审查 UI/UX，按用户影响排序，给出证据、改进建议与复验方法。为跨平台界面分别选择控件风格与插画画法。研究手绘与油画笔触，校验标志和系列图标，离线对照 ROG 与 ASUS 的产品展示、性能控制和掌机导航。含全库指南、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg",
         "defaultPrompt": [
-          "先判断当前界面的使用场景，保留现有风格，检查操作、焦点和失败恢复。",
+          "按八步标准只读审查这些界面，保留现有风格，按用户影响列出问题、证据和复验方法。",
           "用 Fluent 设计 Minecraft 配方选择器的 HTML 原型，保留物品槽、快捷转移和取消。",
           "用 Apple UI 审查 iPad 分屏下的编辑器，检查大字号、触控和键盘焦点。"
         ]
