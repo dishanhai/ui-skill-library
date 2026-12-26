@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ui-skill-library": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--ignore-scripts",
+        "--prefer-offline",
+        "--package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/e2409c359ae5ceb03934df12655178252b31c224",
+        "ui-skill-library-mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+---
+name: vibe-ui-ux
+description: "Use when designing, building, fixing or reviewing game HUDs, inventory, terminals, embedded panels, native desktop, mobile or web UI. Includes prototypes that look like a website in the wrong setting, controls, navigation, focus, async feedback, motion and on-device tests. Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
+---
+
+# Vibe UI/UX
+
+`condition ⇒ action` · `A → B` means A precedes B. Make the target, confirmed state, next action and recovery path clear. Reply in the user’s language.
+
+## Target surface
+
+Start with the action in its final setting. Check the brief, existing screen, input bindings and viewport before picking a layout. Separate the target from the preview technology and the requested style. A React mockup of a game inventory still needs slot interaction. A game's download site still needs a usable web page.
+
+Choose the matching [surface and inputs](references/surfaces.md) before opening a specimen. If context is missing, check the project first. Ask one focused question when the choice changes navigation or input. Meanwhile describe the objects, states and actions without assuming a website. Carry forward the host's controls and scale. Borrow only visual and interaction details that fit the task.
+
+## Scope
+
+- Review, explanation or plan ⇒ read only. Rank by impact. Give trigger, evidence, consequence, remedy and retest. Screenshots prove only what is visible. Separate code inference from observed behavior.
+- Fix ⇒ reproduce → trace cause → repair → replay. For a full pass, continue through the remaining issues.
+- Build or refactor ⇒ complete the main path and failure recovery before polishing motion.
+
+Change only requested layers. Reuse the chosen style, components and terminology. Preserve protocols, permissions, saved data and business rules unless explicitly in scope.
+
+## Per action
+
+`target + event [guard] → immediate feedback → source of truth → outcome or recovery`
+
+Trace entry → handler → data source → render. Route all input methods for one command through one submission point.
+
+`UI = render(confirmed, draft, pending, view)`. On handoff retain target, version, these states, evidence and next step. Reconcile pending operations before resuming to avoid duplicate writes.
+
+Press ⇒ respond immediately. Accepted ≠ complete. Remote success requires a matching final reply or authoritative state. Timeouts and animation callbacks cannot establish it. Place actions by their targets and remedies by blockers. Keep critical cues discoverable without color, hover, gestures or transient notices.
+
+## Read only matching sections
+
+- Async work, submission, races, back ⇒ [Interaction](references/interaction.md)
+- Control choice, forms, focus ⇒ [Controls](references/controls.md)
+- Hierarchy, narrow windows, missed clicks ⇒ [Layout](references/layout.md)
+- Jumps, reversal, camera, jank ⇒ [Motion](references/motion.md)
+- Acceptance, disputed evidence, web checks, offline lab ⇒ [Verification](references/verification.md). Use the lab to study state transitions. Its page layout belongs to the demonstration.
+
+For coupled symptoms, proceed in that order. Test the main path and affected boundaries. Larger changes also need failure recovery and the narrowest layout. Deliver working changes for implementation requests. Report the affected path, then evidence. If testing is unavailable or waived, state what remains untested, why and how to verify it.

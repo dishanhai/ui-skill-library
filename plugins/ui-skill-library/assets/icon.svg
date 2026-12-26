@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>UI Skill Library</title>
+  <rect width="128" height="128" rx="30" fill="#182138"/>
+  <rect x="20" y="22" width="23" height="84" rx="5" fill="#F8F3DF"/>
+  <path d="M26 36h11m-11 6h11m-11 50h11" stroke="#182138" stroke-width="3"/>
+  <rect x="49" y="36" width="22" height="70" rx="5" fill="#90BEFF"/>
+  <circle cx="60" cy="92" r="5" fill="#182138"/>
+  <g transform="rotate(-14 98 101)">
+    <rect x="88" y="19" width="21" height="87" rx="5" fill="#FF9668"/>
+    <path d="M93 32h11m-11 58h11m-11 6h11" stroke="#182138" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>主题预览 · Ore UI</title>
+    <link rel="stylesheet" href="../assets/ore-ui.css" />
+    <link rel="stylesheet" href="examples.css" />
+    <script defer src="common.js"></script>
+    <script defer src="theme.js"></script>
+  </head>
+  <body class="ore" data-theme="classic">
+    <a href="#main" class="skip">跳至内容</a>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <img src="../assets/icons/crystal.svg" width="48" alt="" />
+          <img width="96" src="../assets/art/word-title.svg" alt="Ore UI" />
+        </div>
+        <button class="ore-button" id="navButton" aria-expanded="false" aria-controls="nav">页面 ▾</button>
+        <nav id="nav" aria-label="示例" data-component="Top Navigation">
+          <a href="component-gallery.html">
+            <img src="../assets/icons/book.svg" width="16" alt="" />
+            组件图鉴
+          </a>
+          <a href="settings.html">
+            <img src="../assets/icons/tune.svg" width="16" alt="" />
+            世界设置
+          </a>
+          <a href="machine-terminal.html">
+            <img src="../assets/icons/forge.svg" width="16" alt="" />
+            熔炼终端
+          </a>
+          <a href="motion-playground.html">
+            <img src="../assets/icons/play.svg" width="16" alt="" />
+            动效实验
+          </a>
+          <a href="theme-preview.html" aria-current="page">
+            <img src="../assets/icons/layers.svg" width="16" alt="" />
+            主题预览
+          </a>
+        </nav>
+        <select id="theme" aria-label="主题">
+          <option value="classic">Classic Ore</option>
+          <option value="industrial">Industrial Ore</option>
+          <option value="cosmic">Cosmic Ore</option>
+        </select>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <div class="section-title">
+        <h1>主题预览</h1>
+        <span>03　/　PALETTES</span>
+      </div>
+      <div class="cards">
+        <section class="ore-panel stack theme-card" data-theme="classic">
+          <img class="paint" src="../assets/art/valley.svg" alt="湖畔木屋" />
+          <h2>Classic Ore</h2>
+          <p>石灰与草绿，适合世界和设置菜单。</p>
+          <button class="ore-button primary" data-pick="classic" aria-pressed="true">应用经典主题</button>
+        </section>
+        <section class="ore-panel stack theme-card" data-theme="industrial">
+          <img class="paint" src="../assets/art/foundry.svg" alt="铜管熔炉" />
+          <h2>Industrial Ore</h2>
+          <p>深灰与铜橙，适合生产控制和读数。</p>
+          <button class="ore-button primary" data-pick="industrial" aria-pressed="false">应用工业主题</button>
+        </section>
+        <section class="ore-panel stack theme-card" data-theme="cosmic">
+          <img class="paint" src="../assets/art/orbit.svg" alt="行星基地" />
+          <h2>Cosmic Ore</h2>
+          <p>银蓝与淡紫，适合深空终端。</p>
+          <button class="ore-button primary" data-pick="cosmic" aria-pressed="false">应用星空主题</button>
+        </section>
+      </div>
+      <div class="even" style="margin-top: 24px">
+        <section class="ore-panel stack">
+          <div class="section-title">
+            <h2 id="current">Classic Ore</h2>
+            <span>实时样板</span>
+          </div>
+          <div class="scene">
+            <img class="paint" data-scene src="../assets/art/valley.svg" alt="" />
+            <img class="title" src="../assets/art/themes-title.svg" alt="Palettes" />
+          </div>
+          <label class="switch">
+            启用预览操作
+            <input type="checkbox" role="switch" id="enable" checked />
+          </label>
+          <div class="row">
+            <button class="ore-button primary grow" id="testBtn">开始校准</button>
+            <button id="resetBtn" class="ore-button">复位</button>
+          </div>
+          <progress max="4" value="0" id="cal" aria-label="校准进度"></progress>
+          <output id="calText">完成 0 / 4 步</output>
+        </section>
+        <section class="ore-panel stack">
+          <div class="section-title">
+            <h2>语义色</h2>
+            <span>sRGB　/　HEX</span>
+          </div>
+          <div class="row between">
+            <label for="paletteGroup">色彩分组</label>
+            <select id="paletteGroup">
+              <option>交互</option>
+              <option>表面与文字</option>
+              <option>材质</option>
+            </select>
+          </div>
+          <div id="colors"></div>
+        </section>
+      </div>
+    </main>
+    <footer class="shell row between">
+      <span>ORE UI　/　离线交互示例</span>
+      <label class="switch">
+        减少动效
+        <input id="reduce" type="checkbox" role="switch" />
+      </label>
+    </footer>
+    <dialog class="ore-panel" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="row">
+        <button class="ore-button" id="cancel" autofocus>取消</button>
+        <button class="ore-button danger" id="accept">确认</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

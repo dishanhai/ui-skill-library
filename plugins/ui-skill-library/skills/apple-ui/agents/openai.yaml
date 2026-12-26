@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple UI"
+  short_description: "Refine Apple UI copy, typography, motion, and color"
+  default_prompt: "Use $ui-skill-library:apple-ui to review this screen for its target platform and suggest accessible improvements to its wording, hierarchy, motion, and color."

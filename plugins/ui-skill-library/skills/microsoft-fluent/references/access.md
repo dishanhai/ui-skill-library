@@ -1,0 +1,23 @@
+# Accessibility · System settings, keyboard and screen readers
+
+## contrast · Measure contrast and preserve non-color cues
+[W] These are selected WCAG 2.2 Level A/AA web checks. Consult the standard for scope and exceptions. On native Windows, also check system scaling, contrast themes and UI Automation separately.
+- 1.4.3 Normal text ≥4.5:1. Large text ≥3:1, with at least 18pt regular or 14pt bold, approximately 24 or 18.67 CSS px. Never treat Windows epx as directly equivalent to CSS px. Use the unrounded ratio to determine a pass.
+- 1.4.11 Essential non-text graphics, control identifiers and state indicators generally need ≥3:1 against adjacent colors. Check applicability separately for decorative dividers and inactive controls. 1.4.1 Avoid relying on color alone. Add text or a graphic for danger and a check or position indicator for selection.
+- The script checks opaque sRGB pairs only. For materials, gradients, transparent overlays, images and combined states, measure the actual adjacent regions with the lowest contrast. Verify white text against each system accent before pairing them. Consider a two-layer contrasting focus ring on colored buttons.
+- [M] Use system resources for Windows contrast themes and respond dynamically to theme changes. In web forced colors, prefer Canvas, CanvasText, ButtonText, Highlight, HighlightText, LinkText and similar system colors. Keep boundaries visible even if shadows and background images disappear. Never disable forced colors globally.
+- [W] For 1.4.4, test 200% text size. For 1.4.10, check reflow of vertically scrolling content at 320 CSS px wide. Certain two-dimensional content may qualify for local exceptions. For 1.4.12, test user overrides of line height, letter spacing, word spacing and paragraph spacing where applicable to the writing system.
+
+## keyboard · Test the entire path
+- Reach the main result and return from the entry point without a mouse. Match Tab order to visual and semantic order. Follow platform arrow-key patterns within composite controls such as toolbars, trees, tabs and grids. Keep natural Tab behavior for ordinary controls. Support skipping repeated navigation.
+- 2.4.7 Keep focus visible. 2.4.11 Author-created content must never completely obscure it. [D] Aim for full visibility. Distinguish focus from hover, selection, editing and disabled states. Check scroll clipping, sticky bars, temporary scrims, drawers and on-screen keyboards.
+- Set initial focus explicitly when an overlay opens. Restore focus to the trigger on close or to a neighboring object if the trigger disappears. Keep modal backgrounds unreachable. Allow focus to leave non-modal surfaces. Background refreshes must respect deliberate focus changes.
+- Resolve Ctrl/Alt shortcut conflicts with Chinese IMEs, system commands, screen readers and editors. Restrict single-character shortcuts to an appropriate context or let users disable/remap them. Execute only once across key press and release.
+- On the web, prefer native button, a, input, table and dialog elements. For custom controls, implement complete APG semantics and keyboard behavior. Block actions for aria-disabled controls. Keep focusable descendants out of aria-hidden regions.
+
+## inclusive · Assistive technology and other inputs
+- Prefer UIA patterns for native controls, such as Invoke, Toggle, Selection, ExpandCollapse and Value. For custom drawing, sync accessible names, roles, states, values, ranges and actions with the visuals. Check actual Narrator output and disclose limitations when a bridge is missing.
+- On web and native platforms, name icon actions, associate labels with fields and provide readable errors. Exclude decorative nodes from the accessibility tree. Distinguish repeated “More” controls by object. Include visible button text in the accessible name. Announce only important milestones in status regions.
+- [W] Under 2.5.8 AA, pointer targets generally need at least 24×24 CSS px. Conditional exceptions include spacing, inline targets, equivalent controls, user-agent controls and essential presentation. The 44×44 CSS px target belongs to 2.5.5 AAA. Under 2.5.7, provide a single-pointer alternative to dragging. Consult the standard for exceptions.
+- Make hover help and secondary actions available by touch, pen and keyboard. Allow drag cancellation and offer alternatives to long presses. Keep touch targets separate after enlargement. Ensure that users can follow the process with reduced motion. Provide stop or pause controls for long animations where required.
+- Verify name, role, value, action order, state changes and error location. Still screenshots, automated contrast checks and simulated events alone cannot demonstrate successful screen reader use.

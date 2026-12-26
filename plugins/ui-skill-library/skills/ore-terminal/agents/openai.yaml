@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ore Terminal"
+  short_description: "Compose Ore UI with playable machine controls"
+  default_prompt: "Use $ui-skill-library:ore-terminal to design a Minecraft machine with Ore UI controls, visible material flow and recoverable errors."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Skill Library · 通用设计"
+  short_description: "按实际操作场景选择全库设计技能，组合交互规则和视觉风格"
+  default_prompt: "使用 $ui-skill-library:ui-design 判断这个界面的使用场景，保留原主题，检查主要操作、取消和失败恢复。"

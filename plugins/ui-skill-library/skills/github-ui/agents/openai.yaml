@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub UI"
+  short_description: "Design, build, patch, and review Primer UI in Chinese or English"
+  default_prompt: "Use $ui-skill-library:github-ui to adapt Primer to this interface. Keep its controls and behavior. Verify the main action at the intended scale with the supported inputs."

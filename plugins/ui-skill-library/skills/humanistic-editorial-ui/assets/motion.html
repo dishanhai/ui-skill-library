@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand-drawn motion · Thinking, syncing and turning a page</title>
+<link rel="stylesheet" href="editorial.css">
+<style>
+body.he {
+  margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center;
+  box-sizing:border-box; grid-template-columns:minmax(0,1fr);
+  padding:clamp(1rem,4vw,4rem); --art-clay:var(--he-orange);
+}
+body.he[data-theme="dark"] {
+  --he-paper:#1d1c1a; --he-ink:#f2e7d4; --he-secondary:#cbb9a5;
+  --he-line:#433d36; --art-clay:#ef946d;
+}
+main { width:min(100%,66rem); min-width:0 }
+.plates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:3rem 0 }
+figure { position:relative; margin:0; padding:0 .5rem 1rem; text-align:center }
+figure + figure::before { content:""; position:absolute; inset:1.6rem auto 0 0; border-left:1px solid var(--he-line) }
+canvas { display:block; width:min(100%,11.5rem); height:auto; aspect-ratio:1; margin:auto }
+figcaption { margin-top:1.1rem; font:400 clamp(1.5rem,2.4vw,1.85rem)/1.4 var(--he-serif); letter-spacing:.045em }
+figcaption span { display:block; font:400 .83rem/1.5 var(--he-sans); color:var(--he-secondary); letter-spacing:.16em; margin-top:.4rem }
+footer { display:flex; margin:auto; justify-content:center; align-items:center; flex-wrap:wrap; gap:.2rem 1.5rem; color:var(--he-secondary) }
+button, footer a { background:none; border:0; padding:.5rem .3rem; min-height:44px; display:inline-flex; align-items:center; gap:.6rem; text-decoration:none }
+.he footer :is(a,button) { transition:none }
+footer a:hover, button:hover { text-decoration:underline; text-underline-offset:.28em }
+.he footer :is(a,button):hover { color:var(--he-ink) }
+.he footer :is(a,button):active { background:var(--he-hover); color:var(--he-ink) }
+#play::before { content:""; height:.85em; width:.45em; border-inline:.17em solid currentColor }
+#play.paused::before { height:0; width:0; border:.45em solid transparent; border-left:.68em solid currentColor; border-right:0 }
+input { accent-color:var(--art-clay); height:44px; width:clamp(6rem,16vw,12rem); margin:0; cursor:pointer }
+[hidden] { display:none !important }
+@media(max-width:38rem) {
+  .plates { grid-template-columns:1fr; margin:0 auto 1.2rem; max-width:22rem }
+  figure { display:grid; grid-template-columns:1fr 1fr; align-items:center; padding:.6rem 0 }
+  canvas { max-width:8rem }
+  figcaption { margin:0; font-size:1.35rem }
+  figcaption span { font-size:.75rem; letter-spacing:.1em }
+  figure + figure::before { inset:0 .8rem auto; border-left:none; border-top:1px solid var(--he-line) }
+  footer { gap:0 .8rem; max-width:19rem }
+  input { width:60% }
+}
+@media(forced-colors:active) {
+  canvas { forced-color-adjust:none }
+  figure + figure::before { border-color:CanvasText }
+}
+</style>
+</head>
+<body class="he" data-theme="dark">
+<main aria-label="Hand-drawn motion studies">
+  <div class="plates">
+    <figure><canvas data-icon="thinking" aria-hidden="true"></canvas><figcaption>Thinking<span lang="en">RADIAL</span></figcaption></figure>
+    <figure><canvas data-icon="syncing" aria-hidden="true"></canvas><figcaption>Syncing<span lang="en">LOOP</span></figcaption></figure>
+    <figure><canvas data-icon="page" aria-hidden="true"></canvas><figcaption>Turning a page<span lang="en">FOLD</span></figcaption></figure>
+  </div>
+  <footer class="he-ui" aria-label="Playback controls">
+    <button id="play" type="button">Pause</button>
+    <input id="seek" type="range" min="0" max="4.8" step="0.01" value="0" aria-label="Position in seconds. Seeking pauses playback.">
+    <span id="still" hidden>Reduced motion is on. Showing still frames.</span>
+    <button id="variant" type="button">Show flower</button>
+    <button id="theme" type="button">Light mode</button>
+    <a href="index.html#motion">Back to handbook</a>
+  </footer>
+  <noscript>Enable JavaScript to view the offline motion studies.</noscript>
+</main>
+<script src="motion.js"></script>
+<script>
+const contexts = Array.from(document.querySelectorAll('canvas'), el => el.getContext('2d'));
+const play = document.getElementById('play');
+const variant = document.getElementById('variant');
+const theme = document.getElementById('theme');
+const seek = document.getElementById('seek');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let seconds = 0, last = null, nextPaint = 0, frame = 0, paused = false, colors;
+function draw() {
+  for (const ctx of contexts) EditorialMotion.draw(ctx, ctx.canvas.dataset.icon, seconds, colors);
+}
+function layout() {
+  const style = getComputedStyle(document.body);
+  const token = name => style.getPropertyValue('--' + name).trim();
+  colors = {ink:token('he-ink'), paper:token('he-paper'), clay:token('art-clay')};
+  for (const {canvas} of contexts) {
+    const size = Math.round(canvas.getBoundingClientRect().width * devicePixelRatio);
+    if (size !== canvas.width || size !== canvas.height) canvas.width = canvas.height = size;
+  }
+  draw();
+}
+function tick(now) {
+  frame = requestAnimationFrame(tick);
+  // Keep the display clock for motion, skip redundant paints on high-refresh panels.
+  if (last !== null && now + .5 < nextPaint) return;
+  const interval = 1000 / 60;
+  nextPaint = last === null || now >= nextPaint + interval ? now + interval : nextPaint + interval;
+  if (last !== null) seconds = (seconds + (now-last)/1000) % 4.8;
+  last = now;
+  seek.value = seconds;
+  draw();
+}
+function refresh() {
+  cancelAnimationFrame(frame);
+  last = null;
+  const still = reduced.matches;
+  document.getElementById('still').hidden = !still;
+  play.hidden = seek.hidden = still;
+  if (still) seconds = seek.value = 0;
+  play.textContent = paused ? 'Play' : 'Pause';
+  play.classList.toggle('paused',paused);
+  draw();
+  if (!document.hidden && !paused && !still) frame = requestAnimationFrame(tick);
+}
+play.onclick = () => { paused = !paused; refresh() };
+seek.oninput = () => { paused = true; seconds = seek.valueAsNumber; refresh() };
+variant.onclick = () => {
+  const flower = contexts[0].canvas.dataset.icon !== 'flower';
+  contexts[0].canvas.dataset.icon = flower ? 'flower' : 'thinking';
+  variant.textContent = flower ? 'Show starburst' : 'Show flower';
+  draw();
+};
+theme.onclick = () => {
+  const paper = document.body.dataset.theme === 'dark';
+  document.body.dataset.theme = paper ? 'paper' : 'dark';
+  theme.textContent = paper ? 'Dark mode' : 'Light mode';
+  layout();
+};
+reduced.addEventListener('change',refresh);
+document.addEventListener('visibilitychange',refresh);
+window.addEventListener('resize', layout);
+new ResizeObserver(layout).observe(document.querySelector('.plates'));
+layout();
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>动效实验 · Ore UI</title>
+    <link rel="stylesheet" href="../assets/ore-ui.css" />
+    <link rel="stylesheet" href="examples.css" />
+    <script defer src="common.js"></script>
+    <script defer src="motion.js"></script>
+  </head>
+  <body class="ore" data-theme="classic">
+    <a href="#main" class="skip">跳至内容</a>
+    <header>
+      <div class="shell bar">
+        <div class="brand">
+          <img src="../assets/icons/crystal.svg" width="48" alt="" />
+          <img width="96" src="../assets/art/word-title.svg" alt="Ore UI" />
+        </div>
+        <button class="ore-button" id="navButton" aria-expanded="false" aria-controls="nav">页面 ▾</button>
+        <nav id="nav" aria-label="示例" data-component="Top Navigation">
+          <a href="component-gallery.html">
+            <img src="../assets/icons/book.svg" width="16" alt="" />
+            组件图鉴
+          </a>
+          <a href="settings.html">
+            <img src="../assets/icons/tune.svg" width="16" alt="" />
+            世界设置
+          </a>
+          <a href="machine-terminal.html">
+            <img src="../assets/icons/forge.svg" width="16" alt="" />
+            熔炼终端
+          </a>
+          <a href="motion-playground.html" aria-current="page">
+            <img src="../assets/icons/play.svg" width="16" alt="" />
+            动效实验
+          </a>
+          <a href="theme-preview.html">
+            <img src="../assets/icons/layers.svg" width="16" alt="" />
+            主题预览
+          </a>
+        </nav>
+        <select id="theme" aria-label="主题">
+          <option value="classic">Classic Ore</option>
+          <option value="industrial">Industrial Ore</option>
+          <option value="cosmic">Cosmic Ore</option>
+        </select>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <div class="section-title">
+        <h1>动效实验</h1>
+        <span>INPUT　/　MOTION</span>
+      </div>
+      <div class="even">
+        <div class="ore-panel stack">
+          <h2>离散位移</h2>
+          <div class="stage well">
+            <div class="demo-box ore-panel stack tight" id="actor">
+              <img style="justify-self: center" width="64" alt="" src="../assets/icons/medal.svg" />
+              <h3 id="actorTitle">达成 · 初级工程师</h3>
+            </div>
+          </div>
+          <div class="row between">
+            <label for="effect">选择动作</label>
+            <select id="effect">
+              <option>解锁成就</option>
+              <option>页面进入</option>
+              <option>展开面板</option>
+              <option>弹窗出现</option>
+            </select>
+          </div>
+          <div class="row between">
+            <label for="speed">播放倍率</label>
+            <select id="speed">
+              <option value="1">原速 ×1</option>
+              <option value="4">慢放 ×0.25</option>
+              <option value="10">逐格观察 ×0.1</option>
+            </select>
+          </div>
+          <div class="row">
+            <button class="ore-button primary grow" id="replay">播放</button>
+            <button class="ore-button" id="interrupt">中断</button>
+          </div>
+          <div class="console stack tight">
+            <output id="recipe" class="num"></output>
+            <p id="motionState" role="status">可在播放期间切换动作或重新播放。</p>
+          </div>
+        </div>
+        <div class="ore-panel stack">
+          <h2>输入反馈</h2>
+          <p>按住下方按钮，观察高光和底边。移出再松开会取消本次操作。</p>
+          <button id="press" class="ore-button primary hero-button">按住试试</button>
+          <div class="row between">
+            <output id="pressCount">触发 0 次</output>
+            <span class="num" id="depth">底厚 4u</span>
+          </div>
+          <label class="switch">
+            开关位移
+            <input id="move" type="checkbox" role="switch" />
+          </label>
+          <label class="tick">
+            <input id="muteMotion" type="checkbox" />
+            减少动效
+          </label>
+          <label class="tick">
+            <input id="sound" type="checkbox" />
+            启用合成点击声
+          </label>
+          <hr />
+          <label>
+            进度反馈
+            <input type="range" min="0" max="100" value="50" id="percent" />
+          </label>
+          <progress id="meter" max="100" value="50" aria-label="进度反馈"></progress>
+          <output id="meterText">50%</output>
+          <button class="ore-button" id="modalTest">打开真实弹窗</button>
+        </div>
+      </div>
+    </main>
+    <footer class="shell row between">
+      <span>ORE UI　/　离线交互示例</span>
+      <label class="switch">
+        减少动效
+        <input id="reduce" type="checkbox" role="switch" />
+      </label>
+    </footer>
+    <dialog class="ore-panel" id="modal" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="row">
+        <button class="ore-button" id="cancel" autofocus>取消</button>
+        <button class="ore-button danger" id="accept">确认</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

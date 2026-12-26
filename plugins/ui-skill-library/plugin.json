@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ui-skill-library",
+  "version": "1.0.0",
+  "description": "Design, implement and review UI across games, native apps, embedded panels and the web with the complete UI Skill Library.",
+  "author": { "name": "dishanhai" },
+  "repository": "https://github.com/dishanhai/ui-skill-library",
+  "keywords": ["ui-design", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UI Skill Library",
+        "shortDescription": "游戏、桌面、移动、设备与网页的全套界面设计工具",
+        "longDescription": "根据实际操作场景选择交互方式，保留现有主题或采用指定风格。含全库技能、参考指南、离线示例、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "category": "Developer Tools",
+        "developerName": "dishanhai",
+        "capabilities": [],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "defaultPrompt": [
+          "先判断当前界面的使用场景，保留现有风格，检查操作、焦点和失败恢复。",
+          "用 Fluent 设计 Minecraft 配方选择器的 HTML 原型，保留物品槽、快捷转移和取消。",
+          "用 Apple UI 审查 iPad 分屏下的编辑器，检查大字号、触控和键盘焦点。"
+        ]
+      }
+    }
+  }
+}

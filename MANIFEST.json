@@ -1123,6 +1123,1156 @@
       "sha256": "a1c478fcc5178174ad5077b30a1f7b09bb078aa7600cd87085b9e2acb39eec71"
     },
     {
+      "path": "plugins/ui-skill-library/assets/icon.svg",
+      "bytes": 657,
+      "sha256": "393ae6e7286023f121af98f1de0a97bcde920ca8ab804909941a75ba27b027c9"
+    },
+    {
+      "path": "plugins/ui-skill-library/mcp.json",
+      "bytes": 429,
+      "sha256": "42d43f473d373577e493fee81ce1bf6848237fd70947cce15fc45dd470383119"
+    },
+    {
+      "path": "plugins/ui-skill-library/plugin.json",
+      "bytes": 1504,
+      "sha256": "4db2949142b139642c72d90812c894753c78fc40bcd49cf17b789b39e399e64c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/SKILL.md",
+      "bytes": 10026,
+      "sha256": "62f8a837f81cfd4c845e83b0663292c82ee8c9001d3dec69004ac0979c1c855c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/agents/openai.yaml",
+      "bytes": 292,
+      "sha256": "92d985ebb695124d33b686729a885373f0bfea4a87dbadb995c83e1ab40392dc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sections/index.html",
+      "bytes": 18072,
+      "sha256": "81a43970b976f19237053fce65de8062a5d09c10f1e9f135dbc10ad1b2e37374"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/dawn.jpg",
+      "bytes": 736861,
+      "sha256": "00d6de980a6e3a91dea92c2ea32e9e2833ea3466066346ccdf0ed5a83a4aaf8e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/dusk.jpg",
+      "bytes": 464948,
+      "sha256": "1b93be09e5abd64edaf2f14131bc6559af626692cb28b3fac1d7bf0a54ff494d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/forest.jpg",
+      "bytes": 1179135,
+      "sha256": "c89ff2d5c978d0f3d3c579d49bdec979fef54a8dc446d75a4f24cd40f253778b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/index.html",
+      "bytes": 8201,
+      "sha256": "e2a7c49da576bceb9b90c5c5eb6cf903b27755c9d23618e46b1c8a37ee17a507"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/player.js",
+      "bytes": 16040,
+      "sha256": "c538de13c3cc13e8d1fa8e3266735bb73d7ed5824471f44545e34313a291694b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/preview.jpg",
+      "bytes": 216283,
+      "sha256": "e3a7e2509ce6a0827a1f0249973f574e989bede0eac2aaa2885378e02bf8f83f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/stars.jpg",
+      "bytes": 813729,
+      "sha256": "ed89df57e211d1ebbd0b99c7ba7c6370e4cd2ee3771cd877df1b12ab361ca48a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/style.css",
+      "bytes": 19634,
+      "sha256": "46a7f92d4dcaaddb40a34f84e9eac23489da95a18fc2c967eb0e53b9f3707124"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/assets/sonora/tide.jpg",
+      "bytes": 478483,
+      "sha256": "14c06b12a7c45de5bca27a3fb4224030096d043f072b126c9cbcac1d63347ecb"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/references/color.md",
+      "bytes": 5323,
+      "sha256": "c63f6d11259c3ffddf06ce0c0db9859edac6b087963e002f4141deefd04f49d8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/references/examples.md",
+      "bytes": 5631,
+      "sha256": "493afcd301b8179c676b6628a86fabec85e0cb8f0efb91b39426441de8701aaf"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/references/hig.md",
+      "bytes": 6101,
+      "sha256": "664d7ea6b3b171d5bd56deb276d482209cf3bc8254e9e2535b39306b8a09c0db"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/references/motion.md",
+      "bytes": 5841,
+      "sha256": "3c2f2a0d86103335457468e86e3c146e1487d475c8fc7b6cce7c0580229bb33b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/references/sections.md",
+      "bytes": 8036,
+      "sha256": "cb0d0932b7451835768e72e78e0333c44ec3e295ba9c9e3c80384b39aed0714a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/apple-ui/references/writing.md",
+      "bytes": 6348,
+      "sha256": "c67046c1a58f4a83f70e856ec35178dc4bade69ca92e947bf47596d902acb4b2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/artwork/SOURCES.md",
+      "bytes": 839,
+      "sha256": "3ea55ca393f23e88d59e2ba42be3434d886c0e6e316d56b5e56c3f3e582293b4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/artwork/asteria-long-form.png",
+      "bytes": 5923518,
+      "sha256": "93dab9893dc5b7220fd4459a5a967989e064648e16274722e6458350d23da8d3"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/artwork/millennium-long-form.png",
+      "bytes": 866595,
+      "sha256": "4f16345b3996daea82e05fefac480149c50b6688b8163997325303a092a043d7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/SKILL.md",
+      "bytes": 3933,
+      "sha256": "26cf89f5ff12136d3491ab716091bd36d7edfc9e1d6c9a598d06ad479c447c58"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/agents/openai.yaml",
+      "bytes": 314,
+      "sha256": "9a9cc202e20eb6f63299ad4c7da471377d13bd3e3aa77ad7e878515f48ec7460"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/examples/column.css",
+      "bytes": 6222,
+      "sha256": "829f6c84433bb55928d70461911f1d1115f64262b38081f69f4febf67df04e50"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/examples/column.html",
+      "bytes": 3167,
+      "sha256": "b0b958d7296baaf2131ca702656d16d3d17433efa9e4a895564c2ec16ab944c4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/examples/column.js",
+      "bytes": 6432,
+      "sha256": "b5645846f2cf49701f491c3fa37ff7609e2d8650404ab347d85da688ef467e54"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/examples/column.svg",
+      "bytes": 7520,
+      "sha256": "c7e60a86fa63ae57381faafaab3cffeaf6d9071286d48928a13df6fcb1134970"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/examples/preview.png",
+      "bytes": 258175,
+      "sha256": "f91329dcf3f1902c035db58e11f38a8f4a4e7eaac5bc7e91a15d79eb233e2b5c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/references/minecraft.md",
+      "bytes": 4083,
+      "sha256": "341bd594d3e743fd0086995f3eefea684b5123b706ebf0dbf239da802c107e03"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/references/playbook.md",
+      "bytes": 3994,
+      "sha256": "e774455e185ff500678ffdbc5959bcb2a68cdaee9b00c21ec100e033434842ff"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/game-terminal-ui/references/terminals.md",
+      "bytes": 6700,
+      "sha256": "69882fe2a98fc8dffa83dcdd94745894d2d14104f613217edc02334addc5e97b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/SKILL.md",
+      "bytes": 7680,
+      "sha256": "a21dded8805e7521bb23357ff1b2942f9291788517603e8e21c92da177d57172"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/agents/openai.yaml",
+      "bytes": 318,
+      "sha256": "c3b53cc96c36b076b4b3cf4b7ff9c62c15377fcd35b29ebceb7289280918ecf6"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/assets/issues.html",
+      "bytes": 13543,
+      "sha256": "233c6220c1d829f995bb809f5d357136a7f4e09d1647aa99ad22b876f0f6727b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/assets/issues.js",
+      "bytes": 9504,
+      "sha256": "30db4f3b975fa99dcaeee66bfd0d0601f293ad56dbb785257a5324a4f2165bc6"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/assets/primer-LICENSE.txt",
+      "bytes": 1078,
+      "sha256": "e63582a78dddebe610b6cb59f0e7f5f761c1bb6a1c9551443beddc64fe525c3a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/assets/theme.css",
+      "bytes": 1304,
+      "sha256": "afa370b1b337c850e40dff86537b339d2b273dec79a37fbf3b5f2fa4e1685f19"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/access.md",
+      "bytes": 7586,
+      "sha256": "decc75a87130db6aaa563b520b3c3efac389b10a4b50e8999b4e35d6265866dd"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/actions.md",
+      "bytes": 5383,
+      "sha256": "d398ea707c56ba0b3e8e2ae66c2645d3221e49878d15f03029082e10548025e2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/audit.md",
+      "bytes": 7116,
+      "sha256": "678b1750dd2b9322c600445c01708c85cefc9701afd3486440d0336b4339434a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/brief.md",
+      "bytes": 7154,
+      "sha256": "fb3c0d26c62953397ff72592751f262472af1606f2901503b449b5485c8deb4b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/charts.md",
+      "bytes": 2443,
+      "sha256": "68b06cbe90dfc92a5e14f6e388c11631c62ccfb356edcdfcec8f76d304050716"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/code.md",
+      "bytes": 5358,
+      "sha256": "8079918d81aa80838eed68e03cc1a77dfb7b34512bfc96b190a363e80868bfc4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/color.md",
+      "bytes": 6457,
+      "sha256": "e53fece14f603af224563e684846ef8d97501898de6e4fa0fcc68356a289c311"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/community.md",
+      "bytes": 5744,
+      "sha256": "14822450ceb118e75bd890134c8b04b04c835071009fd931598ef2c580435300"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/content.md",
+      "bytes": 7202,
+      "sha256": "5c3ba73d1c85089c8d443b1fdbb9b6e0aef6c29d6d7a6fc21dc558186c5badbc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/controls.md",
+      "bytes": 9281,
+      "sha256": "fcce57c1ce425f660b2c50fab3da91bad1ae4895a7eba4412cc2e3bab8f89414"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/feedback.md",
+      "bytes": 7398,
+      "sha256": "094ad8d009745ea7b9e8c2908e647f075cf0c7b1dbb13363389c15fc8ab1cf59"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/inbox.md",
+      "bytes": 2814,
+      "sha256": "753543353bfc03f6a4c1deadb41f45123b7713e05c77865d8c0f70b9c3258b58"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/issues.md",
+      "bytes": 6780,
+      "sha256": "c00f9e9a0551370e938bd7105d5ddfdfe252619ac440097213e47af8a637c6a3"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/layout.md",
+      "bytes": 6520,
+      "sha256": "f2e3c25f07b6cf9c71ba1616516ef4f6c034a3641db4936f9807b43e78fb8091"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/motion.md",
+      "bytes": 5469,
+      "sha256": "0ea5e06f71802671a4d2cfa3508b9dfcb67fbe7577a21ed741aaae4b00c57fd0"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/platform.md",
+      "bytes": 8116,
+      "sha256": "e19625f4158cde6b9bd2d860844ff80ea164144bf6f1048680a226f8ac3aa71a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/projects.md",
+      "bytes": 5363,
+      "sha256": "715862d341a297b5fe5adedc85eb2b62ec1d27366b960c646a83bc1fe7ff5567"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/query.md",
+      "bytes": 5418,
+      "sha256": "43caa5a17f2e71ac509c98c5e6085f5d04eb99d7fb139c4903c5b876ea737ead"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/release.md",
+      "bytes": 4354,
+      "sha256": "722ba675fc576940b3a6a8412bce3a5ab6babcc69e4b5eab493f453414c243ed"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/review.md",
+      "bytes": 6639,
+      "sha256": "6e784ac42969cd19f3a19ca4aca7c074f6cba73b6ea716d8d58052a38f986449"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/settings.md",
+      "bytes": 4332,
+      "sha256": "58b3c6378becd7168a99293d82de24d2aa5280200ca8c1b21ed970d9edf4d929"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/surfaces.md",
+      "bytes": 5559,
+      "sha256": "ac86306ca2f3e6cc7119f2f7197462fcda61efb41ce140154ab0b113f72e644f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/references/visual.md",
+      "bytes": 6749,
+      "sha256": "55fd97302794959591a0206966134b9362746b23e9dbd79836aa0c667ffac7d2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/scripts/contrast.py",
+      "bytes": 2494,
+      "sha256": "18179caea798a41c30da2eda0836c81ee795cd93df0579d102f852e241cd9ac9"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/github-ui/scripts/pick.py",
+      "bytes": 6104,
+      "sha256": "441825791bd23b7ba3a120a800f2d52681e6dbc757679fafcd3eac2bc1ffab17"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/SKILL.md",
+      "bytes": 7507,
+      "sha256": "1184388b44ea837a55b4ae62d77842e64d85020f18443669dd3674dfc392acff"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/agents/openai.yaml",
+      "bytes": 427,
+      "sha256": "3846a4d7f33deb2863da11b495d907c336846dea7ddedf96da14cdc2a85ca091"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/assets/Google-UI-Study.html",
+      "bytes": 24524,
+      "sha256": "26ca155afcc2d71ee651ff3c7e43429e359ea42930582e0d435c094c1b197442"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/assets/icon.svg",
+      "bytes": 2094,
+      "sha256": "d80a4c3e0fd2efa7af88433a53b25a92c78a644175c6669dd78fee50fb53acf6"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/assets/theme.json",
+      "bytes": 2693,
+      "sha256": "322ab4448213b62b39bddfbe9b3757e32fb2e059e79083e3a3d45d4870f48a65"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/assets/workspace.html",
+      "bytes": 20634,
+      "sha256": "b82f9831856afb5d5538101c8b333255ac453f4063c596fbe218edaf05d5f253"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/access.md",
+      "bytes": 3412,
+      "sha256": "c3cdb9c3f79aabd8427ede142d817a336cee8b28d0cc6f2d3be4cb30a4ad9aba"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/art.md",
+      "bytes": 3483,
+      "sha256": "102e3d1e06e7173950035c72d0fee32642403ab80362922efaab288b59715719"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/audit.md",
+      "bytes": 4086,
+      "sha256": "a868fdf036094b574e2edff7b3e3fc931a227296eb0f73ae8d503ea75f927429"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/brief.md",
+      "bytes": 4707,
+      "sha256": "41df04eba453dffab932abde6a3017347e494a5ce0f126f4dbbb4919d04673e5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/contracts.md",
+      "bytes": 4696,
+      "sha256": "1f475e2c66737e6b9407c509ab79188a8a8ba48ace10496b67f77d0709e4309a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/controls.md",
+      "bytes": 5484,
+      "sha256": "410c9e6738f28314123ab6c2269d1b2df96c79fc9a3667b06500feca280de444"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/feedback.md",
+      "bytes": 3808,
+      "sha256": "1ec82332a35195103557eb5f906367858621d99ca4cdda4f1809292f821a7faa"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/foundation.md",
+      "bytes": 6180,
+      "sha256": "050d6e0ca2043cf66f730956f3ed26874cbd4b9c41d71c421bf80452802b1202"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/gemini.md",
+      "bytes": 5277,
+      "sha256": "86e58422a5c31c26392bceb58db72c7cac1d0cbfdcdfde8ceff62d798f8ed14b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/layout.md",
+      "bytes": 3948,
+      "sha256": "e749652682193f38149cba259db4ef25e4cd9cf1cf1bf9ab42bec6672ebfd99c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/motion.md",
+      "bytes": 4005,
+      "sha256": "4d0296990bf4e1e6dc2c3a42ceb04039d6d037ef6a7d574faefe1cc9faba81b4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/pixel.md",
+      "bytes": 3280,
+      "sha256": "8a42f4a38d33a000711c3a8413959c5fd0354d93ad9fd05099d3800829a4d938"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/platform.md",
+      "bytes": 4757,
+      "sha256": "98c87f5829931ff7774a283896a8005292cfa0a6c51eed11af595b5d53f9dbab"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/search.md",
+      "bytes": 3767,
+      "sha256": "6af47f140a4f90bc59f1d95ac8c5574b86d9ee2de6b6afe5fe5e38a98ac0d356"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/sources.md",
+      "bytes": 2880,
+      "sha256": "ee7e3f9068d35eeb05904cff2a85a2922d3f7d99ecf0d5fd0f2f619dd54c0b38"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/references/workspace.md",
+      "bytes": 4582,
+      "sha256": "2278cf180b6caeba3e3fbb50e018d80ea73211db0f6c487703439fcf62246425"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/scripts/guide.py",
+      "bytes": 3950,
+      "sha256": "7683f7e3b883b8e7f2756399e432f9ce31ba7f19495c1fb448aaa20513ac9e11"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/google-ui/scripts/theme.py",
+      "bytes": 4628,
+      "sha256": "ecb1a516f9c84653eef3fb1cc204c9cba088e0dfbae192fb5957ea21ea328240"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/gtsh-ui-style-library/SKILL.md",
+      "bytes": 4996,
+      "sha256": "c2657fac0ee83219691b4f10d74cd96dfd7075d98ec8cc2c7daeb0a745af043a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/gtsh-ui-style-library/agents/openai.yaml",
+      "bytes": 274,
+      "sha256": "6f64119e00e1ef1ecff813dabbd6fd2d205a540157289fe115aace750fc93a09"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/SKILL.md",
+      "bytes": 24940,
+      "sha256": "3b7b33c494992aed18afe40909ab74dd2a5db9c31092778bab2717537dcd85a3"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/agents/openai.yaml",
+      "bytes": 316,
+      "sha256": "ef098af2110bb2fec796324e2495e10026ed24efd4efd63c6b91384c15824f7a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/editorial.css",
+      "bytes": 7133,
+      "sha256": "35a3326aaec4bfc38e6ab22ed1527a604f453fdccc08069d1d1329b28ab5f538"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/icons.svg",
+      "bytes": 7449,
+      "sha256": "04ed569c86e43468d1337aa78fa5d580a5a809e9fa3efc53b6c3a9b1c59b6309"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/index.html",
+      "bytes": 34899,
+      "sha256": "9aebeda74b15f2d548c5a91ef828ca40b698527995131c472677e2bcc8ad2a9c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/landscape.svg",
+      "bytes": 44938,
+      "sha256": "d7243347fee2698901f4da7bbefe06485d2feb095e9f582a65ae8daa0a9add10"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/motion.html",
+      "bytes": 6735,
+      "sha256": "e6f654ff7bc578d09cc8cecc96df04ae459fa7d6a74c4887b1db57901ba0bd6a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/motion.js",
+      "bytes": 9663,
+      "sha256": "207116cae1d75649a0062b0d4ed8c85eb9ee3fdd44109ad57de257ee62a5260f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/night.svg",
+      "bytes": 44657,
+      "sha256": "17441b2ec63e42754912c83f8545a46fe0e64e58c4e4f2551df4703c4390b3b4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/anthropic.md",
+      "bytes": 14152,
+      "sha256": "4e4dcfca4371f1e1f721905c3faeb28a5a66d3e7d539ead9d3a0096ca5f9c53f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/composition.md",
+      "bytes": 6066,
+      "sha256": "1fb0d702c577badf47804246a0e13c62fd9e5c7450e1d5a6f91f88e8b6f1b477"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/organic-motion.md",
+      "bytes": 7799,
+      "sha256": "341ae69aba0abdebf2544d6f40703a7d42220311255cd6e5c5b356b3d2dbd009"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/voice.md",
+      "bytes": 8085,
+      "sha256": "30e87865de129f46932b641c6aeae35dd02b0bc2ae222e40ae20204f165dc726"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/SKILL.md",
+      "bytes": 8785,
+      "sha256": "573f9c9febf010a8bf55e8127bbec87d43095bd9e256ecad1ba2d9e0d0f9948a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/agents/openai.yaml",
+      "bytes": 452,
+      "sha256": "6bffb23e8e64eb42d3d3d7566927dadf3115c87a2fe53c2f7f76c655dab0ead6"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/assets/Fluent-Workbench.html",
+      "bytes": 144050,
+      "sha256": "f45a23605e7b79b91df3d16f8b62cf25fbad4b56bd1161a74ddc0931ba31716d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/assets/handbook.html",
+      "bytes": 22071,
+      "sha256": "c44081235e9306285345e26853809a3625d443ea43714c94c434fac0f6887ec2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/assets/icon.svg",
+      "bytes": 1210,
+      "sha256": "49315dda7125ec5fc77ef5f2b96126d8b2121c6e72944b4702972e90f321d3ee"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/assets/theme.json",
+      "bytes": 2838,
+      "sha256": "b6caa913217ceea531f3a4567f637a83b0a8e6c184dd3b9818d82714607438c7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/access.md",
+      "bytes": 4755,
+      "sha256": "ccbc2cc0a3ca512e0314545138c53d98b55c0187c75dab481a294fa21b04fd9b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/audit.md",
+      "bytes": 4486,
+      "sha256": "9e793ecac00ab8d2771870206e8efccfd79e16d09f589a1e299e80cbf76c6853"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/command.md",
+      "bytes": 4338,
+      "sha256": "b7c6184775881d9d28af767db35b84ef1d88135aa6090ffe700f4f0dc8b85fef"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/contracts.md",
+      "bytes": 5070,
+      "sha256": "b048ecb4cf86c922401efe67d2160c0278db31ac8e33a2fc496901d294268898"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/copilot.md",
+      "bytes": 4378,
+      "sha256": "1556644cc45b4af22b85f25279e73df33ffd96f46f974b419c84d77128eabf0c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/data.md",
+      "bytes": 4278,
+      "sha256": "d502249af58cad3eace36e4db07b0ca0341dfa18bc9cc312118101a2e4493c74"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/explorer.md",
+      "bytes": 3930,
+      "sha256": "aff4da4771b786dfd71dbe3836733b6c210d0b8ac6af66f5879d1778e35eb8c8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/feedback.md",
+      "bytes": 4228,
+      "sha256": "a56a3f4728b1146ba05ea659f3a25d217757419083485badef4ff0024483f525"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/implementation.md",
+      "bytes": 5732,
+      "sha256": "3f7576fd0843e503a340b2ee8be3adefcc7d7a7e14fb76ab49989b37cfc04bcb"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/layout.md",
+      "bytes": 4439,
+      "sha256": "4fbe3ce82aac47b59c880ab9d0f377f2bbf92d445cb058473e3e17ea5f2cfd42"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/material.md",
+      "bytes": 5610,
+      "sha256": "7c4acdc7f753a50fbea7483b849b031cdf6402bc1f5dc148062155c7ec9ad83a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/motion.md",
+      "bytes": 4870,
+      "sha256": "7560a54433ecd9d945ec29820a11935a7b29a990284624ddbf497bd8324ac5f1"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/office.md",
+      "bytes": 3717,
+      "sha256": "67f7757448c041c9226169a042fccbfd98debbc4cb94a34cc153e8b031e82317"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/samples.md",
+      "bytes": 5097,
+      "sha256": "e761e0c28edf6c9bb5c28dbad745ca21b5cba906df944b830762d87974e8250f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/settings.md",
+      "bytes": 4325,
+      "sha256": "3a279143afe53d89af7725a42e7729c6faf4da84fd68bf75359c89adfc5249db"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/sources.md",
+      "bytes": 4096,
+      "sha256": "b735ddf34ddcb00c7ed72120366aca23e1750d706b35cbada58dc615ed9abf5d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/system.md",
+      "bytes": 4462,
+      "sha256": "308db78092484737117ab147b4c4773edd650c28ba68c5d76857a84d30598909"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/teams.md",
+      "bytes": 3230,
+      "sha256": "e246e31bcd304f2424395e332bddf821ecd3d0258766e1b3674785507a888262"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/visual.md",
+      "bytes": 6368,
+      "sha256": "3c6b802e2fc5d63bccbefe38c8e73b981471280cda5fe7eb7def7a1643c75c9b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/windows.md",
+      "bytes": 4329,
+      "sha256": "2a3a8c60e048f4a9d2fa1cac96140416237f3dd7d74bfa8af3b9d88df637d978"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/scripts/guide.py",
+      "bytes": 4364,
+      "sha256": "d23b9576e295cc865020210cbad4832540ef16021385623eadb506cc2ec3d422"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/scripts/handbook.py",
+      "bytes": 6097,
+      "sha256": "36de7fc4053b727c6c86e363655942064b5be0097cb2d6e50c34cc2c54760450"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/scripts/layout.py",
+      "bytes": 2358,
+      "sha256": "146f4d95c8df0c64774ca13392b4a2a3e3ecba58badde99dc1027a34c1a84881"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/microsoft-fluent/scripts/theme.py",
+      "bytes": 5293,
+      "sha256": "64e24806b8667b85e31f8cccd7b175df64172047b61d66015627172e8ac06ee2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-terminal/SKILL.md",
+      "bytes": 4584,
+      "sha256": "f3b3f1e7dd1de0a8bdd9c01ac05c6b616a5e51482162f4eef4388bf704920c80"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-terminal/agents/openai.yaml",
+      "bytes": 264,
+      "sha256": "8d34bda89ba82e662f79915750728e1c20e530065de05ad36c3eb5f4e45824ed"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-terminal/assets/column-ore.css",
+      "bytes": 4160,
+      "sha256": "0aa3a1075b4b2fb38d054dd97c165a2d77fafa352d8d7f40404ced2e60c24a31"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-terminal/assets/column.html",
+      "bytes": 36409,
+      "sha256": "a1c478fcc5178174ad5077b30a1f7b09bb078aa7600cd87085b9e2acb39eec71"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/ACCEPTANCE.md",
+      "bytes": 8436,
+      "sha256": "f56604dbaf557fb04d09a4d7c67a7ba3673ae3895d32ce0b27000ec2bab8685b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/README.md",
+      "bytes": 4728,
+      "sha256": "1588b54d215e8129ac6d17d8d3b2d64f98289dd5afb86ce8d7f028c26f3fa7d3"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/SKILL.md",
+      "bytes": 4924,
+      "sha256": "109faf5ea9a7c2cfe608aad7685910adda0dde0e22207756b815fff3fc75e406"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/agents/openai.yaml",
+      "bytes": 259,
+      "sha256": "9f42388e1a5514a368842d552966c894f7ca277c80adf9fc0daf50c82c8ee0ba"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/foundry.svg",
+      "bytes": 33307,
+      "sha256": "29878eae4e9386728819958d5dc38104fbd2b7fbdaa7f43af782b026ab38f382"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/guide-title.svg",
+      "bytes": 17040,
+      "sha256": "89d73e7093eefa59032e4d9afe9e16aafb7e007193041b9750d94b5b511c2c74"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/iron-title.svg",
+      "bytes": 12841,
+      "sha256": "03a77dc2a66a7c8ab0d6c3b59a6f218ac3145e537cdda33e12dbe588fa83891b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/motion-title.svg",
+      "bytes": 15777,
+      "sha256": "d84ef71ab79dd015812c7d92689584e1615dd7beee75160d3d44d2b32901aef6"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/orbit.svg",
+      "bytes": 24892,
+      "sha256": "16f47413c75ab8d77a57961de827b8089cf4ca2ed136d5025a04469101cc5f31"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/themes-title.svg",
+      "bytes": 12952,
+      "sha256": "4edc66146cf85a66365e1437e955566ae99c590f7abb142bb2fc523f1663b28d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/valley.svg",
+      "bytes": 116487,
+      "sha256": "48d903fe7dee3ebdc89e10f745579558a71793bf48a216a8be6cded4d25dc236"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/word-title.svg",
+      "bytes": 9064,
+      "sha256": "da85f5884a0ab29b00de4b0467f1d4ceecd6de56e3477755322bad1641ab7638"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/world-title.svg",
+      "bytes": 13927,
+      "sha256": "2343111d12d009d2fa0f6dbf2c2c687f0340accb9c1397cea43171f61d403df0"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/bag.svg",
+      "bytes": 232,
+      "sha256": "9126016c29468da76b9132341a2813c9196b0ea2a9d1dca945cef99d87e17ced"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/bolt.svg",
+      "bytes": 225,
+      "sha256": "191a5bcd98ed13854af23538e252dd85f296772863dd1821a73af7d179d0e713"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/book.svg",
+      "bytes": 237,
+      "sha256": "b91297b4fb282267aaa801e84a8c779f08a2d84bf816b444ed1b80c90cad14e2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/brick.svg",
+      "bytes": 1644,
+      "sha256": "a2ad832c6e3aa26180c58b849863b6f72a9c46895a120490d874068356cb14a9"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/check.svg",
+      "bytes": 225,
+      "sha256": "7097ed3fe82b7575469ca4d79eea5520eb3fef67ed197f5260111d2fc6e27a56"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/chip.svg",
+      "bytes": 297,
+      "sha256": "f3e38de7d2a67ba9b8cabb511b1405ff274b266a70d0198fa4abe97d67d529f5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/coil.svg",
+      "bytes": 1807,
+      "sha256": "8073ba8fc71a405431ff5b7afa994b0a03584516a52db4765615246effae955d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/crystal.svg",
+      "bytes": 2033,
+      "sha256": "5856616fe2043a3204285699235f06915e04433893369daedfd21f91d8106ed3"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/cursor.svg",
+      "bytes": 240,
+      "sha256": "2a7508594f0d2a807f6b569b9e9711252646322f7545de9a66ad6a97db5e07c6"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/dialog.svg",
+      "bytes": 219,
+      "sha256": "fab3924aaebff87f522ad4f49f936386e7a4467408f64a7fe377edca0f72a108"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/forge.svg",
+      "bytes": 240,
+      "sha256": "b19c6ba3294edb35b7a8e8c18f7b61853f6849c900f22f52a3324362524f3416"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/grid.svg",
+      "bytes": 210,
+      "sha256": "d1723fc18fe359d992bfdd50c79bb2c9f1cff935220cb831dc64b46558e76f24"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/heart.svg",
+      "bytes": 276,
+      "sha256": "08ad0450bb2a03dbfc804160dd83d346e967a8cea07ba6aeb2e624850bc29dcc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/layers.svg",
+      "bytes": 294,
+      "sha256": "2cf2b1cc86ce371d66e61b50788b923c478ee452b38ebb5c6dcf349bcec7351b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/list.svg",
+      "bytes": 233,
+      "sha256": "4dc16c7c461521c22b24755230b0d9f3292e09faa4d9f23f703b0c483186279e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/medal.svg",
+      "bytes": 1724,
+      "sha256": "95c0d7307d03cf466f924ab20cb18cd52bbf947879f0ed0950e28d7fc266f0e9"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/play.svg",
+      "bytes": 219,
+      "sha256": "f116c495b98ea5177d1f69ed8a1e3b754a34d0dfed0d90144ed5d570b0efc6e5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/plus.svg",
+      "bytes": 195,
+      "sha256": "a2138e4f48692f5a928d98399a77f35dd0c7e66e2b43d56f9a29a6e7fdccd584"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/raw.svg",
+      "bytes": 2086,
+      "sha256": "ce9d154f5e3dd906c2ba953165a2ad58679d0c6994b0211478cb30588781f543"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/sign.svg",
+      "bytes": 247,
+      "sha256": "7bc37109b0cd8cff4c9fc9ad432365c64d17adaa907742b98d5e2579c85cf7de"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/icons/tune.svg",
+      "bytes": 222,
+      "sha256": "f05b2fa5ee22f70551d630090921e2d2de55f235bed8e2316f22d810d4480248"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/ore-ui.css",
+      "bytes": 9930,
+      "sha256": "7f56347c76aedc41f0e7c9850b11991aead991051e0ed70cbcd13bbe24bf87dc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/tokens.json",
+      "bytes": 3140,
+      "sha256": "d540d4f20eeb82c958c11a172d191201134de2796c5285bbb2ff6a4c49341afa"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/common.js",
+      "bytes": 8128,
+      "sha256": "07df2ce0aebb77b8f5ee9a9ec3ecd18f40df86bf0a37e51661222ac45a0c5304"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/component-gallery.html",
+      "bytes": 25597,
+      "sha256": "c49d21d3bf7aaa60aafdb9104ef694e203f0455ecce8bf7b0397436fc02d06f5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/examples.css",
+      "bytes": 15787,
+      "sha256": "8db0a78f3dc9fc4743d56effab4e8d06f658308528af16649e0ef238edd0fbb7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/gallery.js",
+      "bytes": 14237,
+      "sha256": "7022ff73b91422a71d06fce21aa0830e2fa6332527f48ff44c484a3afe455475"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/machine-terminal.html",
+      "bytes": 5897,
+      "sha256": "50a35f5ccfb0ff4ae909afaf76ccbe1b5120c3cce96cca18207f1dea38ddce0c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/machine.js",
+      "bytes": 3422,
+      "sha256": "038d4e67d0598aea2ccb90adf2bef7703b2372ea5df9cd7b53ce3de8a1c44696"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/motion-playground.html",
+      "bytes": 5530,
+      "sha256": "af39a48eeaed7667803adf430222cbf1a7187f8196a1e5695585d18cedfae32d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/motion.js",
+      "bytes": 3268,
+      "sha256": "89bff3f65ea7a9d3c5ebae7e0d54862301714e260431541dcd90b92d3929c1a1"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/settings.html",
+      "bytes": 8957,
+      "sha256": "b71caa8b7b3db201f1ab3b731127c258c0ae43dbeafea985bd049e94e047cb74"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/settings.js",
+      "bytes": 4232,
+      "sha256": "fbed4e41862598d9644e17bfbaf2d79023252663632abac8e12b61fb6f40da23"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/theme-preview.html",
+      "bytes": 5495,
+      "sha256": "1f6c4ac5ee403267c5e5ead5abeb9d859072d6ad7339c2818ad5cfa830d6742a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/examples/theme.js",
+      "bytes": 1727,
+      "sha256": "df85954e3f706431fe7606009a23f41ba9facd11cfc9888bd7c0be2575672e28"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/previews/gallery.png",
+      "bytes": 78527,
+      "sha256": "7e57d8b746d99a334564f3726c3f34955dc2a774dba2fd46b90b581414cf8716"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/previews/machine.png",
+      "bytes": 65843,
+      "sha256": "bf9f611007d8f41277cbaeddb4b5e4a204f63ee7c73c8529d559b19ec40b61b7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/previews/mobile.png",
+      "bytes": 66258,
+      "sha256": "0978d3799caf5e86a68b0b71abe3a5d20c160768d3f40829e1d248f07b02bdad"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/previews/motion.png",
+      "bytes": 60660,
+      "sha256": "08272468a7f04b156a5f7d0d14505432c8e9f2174827f5a21ff9607487873040"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/previews/settings.png",
+      "bytes": 67195,
+      "sha256": "52c27981fd57624881a5f358fea4b74fe2c5d505eccc3e6d8c32318a9edb71e1"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/previews/themes.png",
+      "bytes": 126710,
+      "sha256": "acadb5765e583f14c59f57dedf2051afa8cee9133f29f438f977d2a8efd80d8a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/accessibility.md",
+      "bytes": 7794,
+      "sha256": "9812f30bb0eb8941efcd5064cd5da5ece23cad43eca5cee25ed2e31c7bdf675c"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/anti-patterns.md",
+      "bytes": 7333,
+      "sha256": "a5fc9a9f61369cb80a778189bfc00ad067377bc4bbdf9fe3ccc030d1f0b343a5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/color-system.md",
+      "bytes": 8611,
+      "sha256": "65a95baa4c894c00f15129edf73d5c35900b19683c6ca1f7174bbb6d88d1887d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/components.md",
+      "bytes": 64216,
+      "sha256": "958f97d4852c014521d5a81255c6a153e8a787a5788df260f96091108f891fb1"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/design-philosophy.md",
+      "bytes": 3426,
+      "sha256": "7bbd8d55bbbabbba5bda094e2f9a1814c7ff5475158db0c4c2bfe6a75967afa2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/game-ui.md",
+      "bytes": 10774,
+      "sha256": "28e9c8fe11ddc941e5acda2f8db9c6fae4980b8377d05f769f655676949e2935"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/iconography.md",
+      "bytes": 6576,
+      "sha256": "c4ff21a4974ccc479f3d20b00c527c8fd281c872532f9c83e46f39b8d6ff0800"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/implementation.md",
+      "bytes": 12315,
+      "sha256": "cec3caf97da4bc229e008e741c1dd161adef4b6f08341c00d8ab66f8d1efdd1e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/input-navigation.md",
+      "bytes": 8334,
+      "sha256": "174abbfea4428a851aa2b9e0d2eb8ed5a4443f89041ce0717697dee0429cd033"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/interaction-states.md",
+      "bytes": 16715,
+      "sha256": "7033c57cd028cc96aa0260ff4674461e693546d6077b3357366b484f2f9a6abc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/layout-system.md",
+      "bytes": 8173,
+      "sha256": "16a11f274b8b5141712f911546a31bb8697b8cc99824a9924df62d469223635e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/motion-system.md",
+      "bytes": 11580,
+      "sha256": "9788c1b0e7675cff734d4fc50ec65630201150e1343a072565eac8f2536a4e40"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/pixel-rendering.md",
+      "bytes": 8502,
+      "sha256": "1b9a617793c6eff0af5ee62c8c22f4df3da3b990a25b23676212f95090061dd4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/responsive-design.md",
+      "bytes": 6844,
+      "sha256": "84e201700b5074fdf397994ebba15caa8f3e8a7b15edb5dcc5abc1721f30c391"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/review-checklist.md",
+      "bytes": 5381,
+      "sha256": "fa0ee900f2d877f3cb38348a23b9650dd6a00b8128f597919f16ed55813b719a"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/sources.md",
+      "bytes": 13621,
+      "sha256": "c60c31be66c123ade0e177d1a58804489b160cb432d0db16d652b04198b0d8b8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/themes.md",
+      "bytes": 6250,
+      "sha256": "6920422af847cef985d3548809dbc0da01ba77dcdfc5aa45b18e245d8fe298f8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/typography.md",
+      "bytes": 6546,
+      "sha256": "e72fb5a2d9171d2f138cfc9a9c8ed65b367ee68969a0d9b5a9b996860bfed6a7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/visual-language.md",
+      "bytes": 3813,
+      "sha256": "2f45b741702457febabcd9bd98ca388c8609904dfc0a6b6c59b8d97e6e973d26"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/scripts/audit.py",
+      "bytes": 7223,
+      "sha256": "0ff54dc633ba5d443cd62204193299bbbe0ec402dda97c24533d05d82142c1fc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ore-ui/scripts/verify.py",
+      "bytes": 5391,
+      "sha256": "48004281aa368de25510d0f7afa3eb015619d6eac0b38b5f59fc340dc2fedbd5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/star-lifter-ui/SKILL.md",
+      "bytes": 8354,
+      "sha256": "07356beed487d59a7b44f7a7ce1864972848ededd6d2914d9f82f167929d9002"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/star-lifter-ui/agents/openai.yaml",
+      "bytes": 333,
+      "sha256": "ebcc5e13a1bd5ceeecc26c7a2fd00c61b414f0a166327270f616da6944c37a69"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/star-lifter-ui/references/scenes.md",
+      "bytes": 7799,
+      "sha256": "91a7dec7f9eda8cfe03c02dc07e8c2a4a19b6e1667a75571eab8abdaac94385e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
+      "bytes": 4979,
+      "sha256": "c73c3fddae9264204b6f4ec420632c2af50fa816ba11330a2d049aa4876c6f56"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
+      "bytes": 322,
+      "sha256": "f86d62161cd73b7438c433538a39cbe4b6baad12db0fce4f78dc2f36943b3b13"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/SKILL.md",
+      "bytes": 3528,
+      "sha256": "a79fca777c5154ddc8bf35445174e857686a758f1d605bebb41f672cb9887121"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/agents/openai.yaml",
+      "bytes": 448,
+      "sha256": "9b477aea2339533d379408c793373d4ef2bdeabfd317283de0695d664f0f325d"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/assets/icon.svg",
+      "bytes": 2922,
+      "sha256": "fbb6c7314886573cd56c3f86884a65afe3b5f4ce4bf1ee6baeeeb1fa50aea7a4"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/assets/interaction-lab.html",
+      "bytes": 20738,
+      "sha256": "e10e4521eae6fd94b951b0d8b6b7a496d077581bf435d141d873b14b9fbbf9a0"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/controls.md",
+      "bytes": 2586,
+      "sha256": "858730f8b4b2087b564314a480acb1489cf57f0abf7b268351c8e7a52a98afe1"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/interaction.md",
+      "bytes": 2649,
+      "sha256": "a1bed3c84b39ef53e97d61de37bebb1a1b1e21b88340855a7dac9700cb3b95dc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/layout.md",
+      "bytes": 2337,
+      "sha256": "9dc35bfae1f2a5dc9eab249a03c08fbeb5769921e15b5f5e9053a615218b9ff2"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/motion.md",
+      "bytes": 2688,
+      "sha256": "c0e96d7f47ae61314b8b063cb285a703969a5f82cb0d17a8a29d84c98206e9f5"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/surfaces.md",
+      "bytes": 7683,
+      "sha256": "4dc42399b90e05cd05edc3898d5676c868bc5e878180f0f92cf6f9b4e64505d7"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/verification.md",
+      "bytes": 3268,
+      "sha256": "a7bb6cfbe20117b3b9d62c2097ba1a3ebd390027beb68a037f58fac299bf2772"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/vibe-ui-ux/scripts/inspect-ui.js",
+      "bytes": 4022,
+      "sha256": "b490125b34bc16fffce1aa5f0280a578f23689c61a2649cadfc56a32eb587ea6"
+    },
+    {
+      "path": "scripts/build-library-plugin.mjs",
+      "bytes": 2835,
+      "sha256": "3241a1fc678307520ee43800419049cda41bb19146ec902c59e562c93616d23e"
+    },
+    {
       "path": "scripts/build-ore-terminal.mjs",
       "bytes": 2464,
       "sha256": "adaad0433c6733aca7a0251a7e620056a6d425a93423cf26c6afb9a37504be7b"

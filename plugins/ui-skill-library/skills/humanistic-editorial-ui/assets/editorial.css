@@ -1,0 +1,181 @@
+/* Add .he to a local root. Use the custom properties alone or opt into individual classes. */
+.he {
+  --he-paper: #f8f6ef;
+  --he-ink: #25231e;
+  --he-secondary: #645e54;
+  --he-line: #ccc6b9;
+  --he-clay: #a34428;
+  --he-orange: #cf6746; /* illustration only */
+  --he-sage: #a8ae96;
+  --he-mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  --he-base: #eeeae0;
+  --he-panel: #f3f0e7;
+  --he-raised: #faf9f5;
+  --he-field: #fffef9;
+  --he-hover: #e9e3d7;
+  --he-muted: var(--he-secondary);
+  --he-prose: #4f4b43;
+  --he-switch: 190ms;
+  --he-serif: Baskerville, "Times New Roman", "Songti SC", "Noto Serif SC", STSong, SimSun, serif;
+  --he-sans: "Gill Sans", "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --he-margin: clamp(1.25rem, 7vw, 7.5rem);
+  --he-gutter: 1.5rem;
+  --he-columns: 12;
+  --he-measure: 76rem;
+  --he-space: clamp(3.5rem, 6.6vw, 7rem);
+  --he-quick: 150ms;
+  background: var(--he-paper);
+  color: var(--he-ink);
+  font: 400 1.0625rem/1.75 var(--he-sans);
+  overflow-wrap: anywhere;
+}
+.he[data-theme="dark"] {
+  color-scheme: dark;
+  --he-base: #141413;
+  --he-paper: #191919;
+  --he-panel: #1F1F1F;
+  --he-raised: #262624;
+  --he-field: #30302E;
+  --he-hover: #403E3C;
+  --he-muted: #87867F;
+  --he-secondary: #B0AEA5;
+  --he-ink: #FAF9F5;
+  --he-clay: #D97757;
+  --he-line: var(--he-hover);
+  --he-orange: var(--he-clay);
+  --he-prose: var(--he-secondary);
+}
+/* Optional warm palette. For dark mode add data-theme="dark" to the same root. */
+.he[data-he-palette="warm"]:not([data-theme="dark"]) {
+  --he-paper: #f7f5f2;
+  --he-panel: #fcfbf9;
+  --he-ink: #242321;
+  --he-secondary: #645e54; /* also used on hover surfaces */
+  --he-muted: #6f6b65; /* paper and panel only */
+  --he-line: #e5e0d9;
+  --he-orange: #d97757; /* decorative */
+  --he-hover: #f4e4dc;
+  --he-success: #49644d;
+  --he-warning: #84520c;
+  --he-error: #9b3f34;
+}
+.he[data-he-palette="warm"][data-theme="dark"] {
+  --he-orange: #d97757;
+  --he-clay: #f39a79; /* keep small links readable on hover */
+  --he-success: #9fca9f;
+  --he-warning: #edc27d;
+  --he-error: #f79b8a;
+}
+.he[data-he-palette="warm"] .he-status[data-tone="success"] { color: var(--he-success) }
+.he[data-he-palette="warm"] .he-status[data-tone="warning"] { color: var(--he-warning) }
+.he[data-he-palette="warm"] .he-status[data-tone="error"] { color: var(--he-error) }
+.he .he-code { font: 400 1em/1.6 var(--he-mono); letter-spacing: 0; font-variant-ligatures: none }
+.he .he-field {
+  font: inherit; color: var(--he-ink); background: var(--he-field);
+  border: 1px solid var(--he-secondary); border-radius: 8px; padding: .55rem .85rem;
+  min-height: 44px; max-width: 100%;
+}
+.he .he-field:hover { background-color: var(--he-hover) }
+.he .he-field::placeholder { color: var(--he-secondary); opacity: 1 }
+.he *, .he *::before, .he *::after { box-sizing: border-box }
+.he .he-page {
+  width: min(var(--he-measure), 100% - 2 * var(--he-margin));
+  margin-inline: auto;
+}
+.he .he-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--he-columns), minmax(0, 1fr));
+  column-gap: var(--he-gutter);
+}
+.he .he-grid > * { min-width: 0 }
+.he .he-title, .he .he-h1, .he .he-display {
+  font-family: var(--he-serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+  margin: 0;
+}
+.he .he-display { font-size: clamp(2.25rem, 6.2vw, 5.25rem); line-height: 1.08; letter-spacing: -.025em }
+.he .he-display:lang(en) { font-size: clamp(2.45rem, 6.85vw, 6.2rem) }
+.he .he-h1 { font-size: clamp(2.25rem, 4.8vw, 4.25rem); line-height: 1.15; letter-spacing: -.02em }
+.he .he-title { font-size: clamp(1.875rem, 2.8vw, 2.65rem); line-height: 1.25; letter-spacing: -.01em }
+.he .he-copy {
+  max-width: 64ch;
+  font-family: var(--he-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-wrap: pretty;
+  line-break: strict;
+}
+.he .he-copy:lang(zh) { max-width: 36em; line-height: 1.75; letter-spacing: .02em }
+.he .he-copy :lang(en) { letter-spacing: 0 }
+.he .he-note { color: var(--he-secondary); font: 400 .875rem/1.5 var(--he-sans); letter-spacing: .01em }
+.he .he-rule { border-block-start: 1px solid var(--he-line) }
+.he a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px }
+.he :where(button, summary, a) { transition: color var(--he-quick), background-color var(--he-quick) }
+.he :where(button, summary) { color: inherit; font: inherit; cursor: pointer }
+.he :where(a, summary, button):hover { color: var(--he-clay) }
+.he :where(a, summary, button):active { color: var(--he-paper); background: var(--he-clay); transition: none }
+.he :focus-visible { outline: 2px solid var(--he-clay); outline-offset: 4px }
+.he[data-he-palette="warm"] a.he-link {
+  color: var(--he-clay);
+  text-decoration-line: underline;
+  /* Change foreground and background together on release. */
+  transition: none;
+}
+.he[data-he-palette="warm"] a.he-link:hover { text-decoration-thickness: 2px }
+.he[data-he-palette="warm"] a.he-link:active { color: var(--he-paper); background: var(--he-clay) }
+.he[data-he-palette="warm"] .he-field:focus {
+  border-color: var(--he-clay);
+  background: var(--he-panel);
+}
+.he[data-he-palette="warm"] .he-label:focus-within { color: var(--he-clay) }
+.he[data-he-palette="warm"] .he-action { border-radius: 8px }
+.he .he-ui, .he .he-action { font: 500 .9375rem/1.4 var(--he-sans); letter-spacing: 0 }
+.he .he-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 2.875rem;
+  padding: .6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--he-paper);
+  background-color: var(--he-ink);
+  text-decoration: none;
+}
+.he .he-action:hover { background: var(--he-clay) }
+.he .he-action:active { background: #72301b; transition: none }
+.he[data-theme="dark"] .he-action {
+  color: var(--he-ink); background: var(--he-field);
+  border: 1px solid var(--he-muted); border-radius: 8px;
+}
+.he[data-theme="dark"] .he-action:hover { background: var(--he-hover); border-color: var(--he-secondary) }
+.he[data-theme="dark"] .he-action:active { background: var(--he-raised); border-color: var(--he-clay) }
+.he .he-loader { width: 1.7rem; height: 1.7rem; color: var(--he-clay); flex: none }
+@media (prefers-reduced-motion: no-preference) {
+  .he [aria-busy="true"] .he-loader { animation: he-turn 2.4s ease-in-out 2 }
+  @keyframes he-turn {
+    0% { transform: rotate(0) scale(1) }
+    48% { transform: rotate(165deg) scale(.9) }
+    100% { transform: rotate(360deg) scale(1) }
+  }
+}
+@media (max-width: 63.99rem) {
+  .he { --he-gutter: 1.25rem; --he-columns: 8; --he-margin: 5vw }
+}
+@media (max-width: 43.99rem) {
+  .he { --he-gutter: 1rem; --he-columns: 4; --he-margin: max(1rem, 5.4vw); font-size: 1rem }
+  .he .he-display:lang(en) { font-size: clamp(2.38rem, 11.8vw, 4.75rem) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .he { --he-quick: 0s; --he-switch: 0s }
+  .he .he-draw { animation: none !important }
+}
+@media (forced-colors: active) {
+  .he :focus-visible { outline-color: Highlight }
+  .he .he-action { border-color: ButtonText }
+  .he .he-rule { border-color: CanvasText }
+}

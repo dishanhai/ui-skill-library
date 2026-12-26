@@ -1,0 +1,8 @@
+interface:
+  display_name: "Vibe UI/UX · Design and Verification"
+  short_description: "Fix controls, interaction, motion and responsive layouts"
+  default_prompt: "Use $ui-skill-library:vibe-ui-ux to improve this task for its actual surface, inputs and scale. Preserve the style and business rules. Test success, failure and return paths."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

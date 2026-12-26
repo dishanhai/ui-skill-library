@@ -1,0 +1,4 @@
+interface:
+  display_name: "Star Lifter UI"
+  short_description: "Design Star Lifter terminals, recipe views and diagnostics"
+  default_prompt: "Use $ui-skill-library:star-lifter-ui to fit aerospace instruments and industrial typography to this scene. Preserve the host's input, navigation and operating data at the intended scale."

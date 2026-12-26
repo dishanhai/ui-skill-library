@@ -1,0 +1,4 @@
+interface:
+  display_name: "GTSH UI Style Library"
+  short_description: "Route Star Lifter and editorial UI styles"
+  default_prompt: "Use $ui-skill-library:gtsh-ui-style-library to route this GTSH UI task to Star Lifter, Humanistic Editorial, or a deliberate combination."

@@ -1,0 +1,265 @@
+<!doctype html>
+<html class="mf" lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluent Handbook</title>
+<style>
+%%CSS%%
+*{box-sizing:border-box}html{color-scheme:light dark}html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--mf-base);color:var(--mf-text);font:var(--mf-body-size)/1.6 "Segoe UI Variable","Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;min-width:0}button,select{cursor:pointer}
+a{color:var(--mf-link);text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--mf-focus);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+h1,h2,h3,p{margin:0}h1{font-size:1.75rem;line-height:1.3;font-weight:600}h2{font-size:1.2rem;font-weight:600;line-height:1.45}
+button,select,textarea{background:var(--mf-surface);border:1px solid var(--mf-outline);border-radius:var(--mf-radius-control);padding:6px 13px;transition:background var(--mf-time-fast)}
+button:hover{background:var(--mf-hover)}button:active{background:var(--mf-pressed)}
+.primary{background:var(--mf-brand);color:var(--mf-on-brand);border-color:transparent}.primary:hover{background:var(--mf-brand-hover)}.primary:active{background:var(--mf-brand-pressed)}
+.icon{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#frame{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:234px minmax(0,1fr)}
+header{grid-column:1/-1;display:grid;grid-template-columns:218px minmax(180px,520px) 1fr;align-items:center;column-gap:16px;padding:13px 18px}
+.brand{display:flex;gap:11px;align-items:center;color:var(--mf-text);text-decoration:none;font-size:1rem;font-weight:600}
+#toggle{display:none}
+#field{background:var(--mf-surface);display:flex;align-items:center;gap:10px;border:1px solid var(--mf-outline);border-radius:5px;padding-inline:11px;color:var(--mf-secondary);min-height:36px}
+#field:focus-within{border-color:var(--mf-brand);box-shadow:inset 0 -2px var(--mf-brand)}
+#q{width:100%;padding:7px 0;border:0;outline:none;background:none;color:var(--mf-text)}#q::placeholder{color:var(--mf-secondary);opacity:1}
+#theme{justify-self:end;width:auto;max-width:100%}
+nav,main{overflow:auto;min-width:0;scroll-padding:18px}
+nav{padding:4px 10px 24px;scrollbar-width:thin}
+nav a{display:flex;align-items:center;gap:12px;border-radius:5px;min-height:39px;padding:6px 12px;margin-bottom:3px;color:var(--mf-text);text-decoration:none;position:relative}
+nav a:hover{background:var(--mf-hover)}
+nav a[aria-current=page]{background:var(--mf-selected);color:var(--mf-on-selected);font-weight:600}
+nav a[aria-current=page]::before{content:"";width:3px;height:18px;background:var(--mf-brand);position:absolute;left:0;top:calc(50% - 9px);border-radius:4px}
+.group,.kicker,.sub,#live{color:var(--mf-secondary)}.group{font-size:.8rem;font-weight:600;margin:20px 12px 7px}
+main{background:var(--mf-content);border:1px solid var(--mf-divider);border-width:1px 0 0 1px;border-radius:8px 0 0 0}
+.page{max-width:1010px;margin:auto;padding:32px clamp(22px,4.7vw,64px) 68px;overflow-wrap:anywhere}
+.page:not(#home){max-width:950px}
+.kicker{font-size:.83rem;color:var(--mf-link);margin-bottom:8px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 39%;min-height:187px;align-items:center;overflow:hidden;border:1px solid var(--mf-divider);border-radius:8px;background:linear-gradient(105deg,var(--mf-surface) 17%,var(--mf-selected))}
+.hero>div{padding:22px 0 22px 28px}.hero h1{font-size:clamp(1.6rem,2.6vw,2.1rem);margin-bottom:10px}.hero>svg{height:100%;width:100%;min-height:160px;max-height:205px}
+.hero p{color:var(--mf-secondary)}.jump{display:inline-block;font-weight:600;margin-top:16px}
+.headrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:26px 0 12px}
+.card{padding:20px 22px;background:var(--mf-surface);border:1px solid var(--mf-divider);border-radius:8px;min-width:0}
+.flex{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.flex>div{min-width:0}
+label.title,.title{font-weight:600;font-size:1rem}.sub{margin-top:3px}
+#width{width:100%;margin:18px 0 14px;accent-color:var(--mf-brand);min-height:24px}
+#readout{font:600 1.32rem/1.2 "Segoe UI",system-ui;font-variant-numeric:tabular-nums;color:var(--mf-link)}
+#diagram{display:flex;gap:5px;min-height:78px;align-items:stretch;margin-bottom:13px}
+#diagram>div{border-radius:4px;background:var(--mf-panel);min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:flex-grow var(--mf-time-normal) var(--mf-ease-standard);font-variant-numeric:tabular-nums;font-size:.9rem;line-height:1.4;padding-block:6px;overflow:hidden}
+#diagram b{font-size:1rem}#diagram #work{background:var(--mf-selected);color:var(--mf-on-selected)}
+#diagram #rail.mini span{display:none}#diagram #rail.mini{min-width:42px}
+#summary{color:var(--mf-secondary);font-size:.88rem}
+#preset{min-width:136px}
+#route{display:flex;flex-wrap:wrap;gap:8px 18px;margin:15px 0 10px}
+#prompt{display:block;resize:vertical;width:100%;padding:12px 14px;background:var(--mf-panel);line-height:1.65;margin:14px 0}
+.source{display:inline-block;vertical-align:1px;background:var(--mf-selected);color:var(--mf-on-selected);padding:1px 5px;font-weight:600;font-size:.78rem;margin-right:5px;border-radius:3px}
+article>p{margin-top:12px;color:var(--mf-secondary)}
+section{margin-top:26px;padding-block:6px 22px;line-height:1.85;font-size:1rem;border-bottom:1px solid var(--mf-divider);scroll-margin-top:18px}
+section h2{margin-bottom:14px}section p{margin:10px 0}
+ul,ol{padding-inline-start:1.35em}li{margin:.65em 0;padding-inline-start:4px}li::marker{color:var(--mf-link)}
+pre,.table{max-width:100%;overflow-x:auto;border-radius:6px;border:1px solid var(--mf-divider);margin:14px 0}
+pre{background:var(--mf-panel);padding:16px;line-height:1.65;font-size:.88rem}
+code,#route{font-family:Consolas,ui-monospace,monospace}
+table{border-collapse:collapse;width:100%;background:var(--mf-surface);font-size:.9rem;line-height:1.6}
+td,th{padding:10px 14px;text-align:left;border-bottom:1px solid var(--mf-divider);min-width:7.2em;vertical-align:top}th{background:var(--mf-panel);font-weight:600}
+.copy{font-size:.87rem}
+#results a{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--mf-divider);font-size:1rem}
+#results span{display:block;color:var(--mf-secondary);font-size:.88rem;margin-top:5px}
+#toast{position:fixed;bottom:18px;right:18px;max-width:calc(100% - 36px);background:var(--mf-text);color:var(--mf-base);padding:10px 18px;border-radius:5px;z-index:4}#toast:empty{display:none}
+#manual{background:var(--mf-surface);color:var(--mf-text);border:1px solid var(--mf-outline);width:min(92vw,500px);padding:22px;border-radius:8px}#manual textarea{display:block;width:100%;margin:14px 0}
+#landing-note{margin-top:17px;font-size:.82rem;color:var(--mf-secondary)}
+@media(max-width:940px){
+ #frame{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}
+ header{display:flex;gap:10px;flex-wrap:wrap;padding:10px 14px}#toggle{display:flex;padding:9px}#field{flex:1;min-width:150px}#theme{margin-left:auto}
+ nav{grid-row:2;max-height:40dvh;background:var(--mf-base);border-bottom:1px solid var(--mf-divider)}nav:not(.expanded){display:none}
+ main{grid-row:3;border-radius:0;border-left:0}
+ .page{padding:20px 22px 54px}
+}
+@media(max-width:640px){
+ #field{order:5;flex-basis:100%}.page{padding:15px 14px 52px}
+ .brand{font-size:.93rem;gap:6px}.brand svg{width:23px}#theme{max-width:114px;padding-inline:5px}
+ .hero{grid-template-columns:1fr;min-height:0}.hero>div{padding:18px 16px}.hero>svg{display:none}
+ .card{padding:15px}.headrow{margin:21px 0 10px}#diagram>div{font-size:.78rem}#diagram b{font-size:.85rem}
+ #diagram #rail.mini{min-width:32px}section{font-size:.96rem}
+ button,select,nav a,#field{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(forced-colors:active){#field:focus-within,nav a[aria-current=page],#diagram>div{outline:2px solid Highlight}button{border-color:ButtonText}}
+@media print{#frame,main{display:block;height:auto;overflow:visible}header,nav,button,#toast,#results,#home{display:none!important}.page[hidden]{display:block!important}.page{break-before:page;padding:0}pre{white-space:pre-wrap}.table{overflow:visible}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3Z"/></symbol>
+<symbol id="i-system" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M9 10h12"/></symbol>
+<symbol id="i-material" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-visual" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18q3 0 2-3t3-3q5 0 4-5-2-7-9-7ZM7 10h1m3-3h1m4 2h1m-10 5h1"/></symbol>
+<symbol id="i-motion" viewBox="0 0 24 24"><path d="M2 6h8M2 12h5m-5 6h8M11 7a7 7 0 1 1 0 10 M14 9l3 3-3 3"/></symbol>
+<symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M6 6.5h1m2 0h1"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v7h-7zM14 15h7v5h-7z"/></symbol>
+<symbol id="i-command" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM6 10h1m2 0h1m2 0h1m2 0h1m2 0h.1M7 15h10"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4v4h4V4ZM14 10v4h4v-4ZM6 16v4h4v-4Z"/></symbol>
+<symbol id="i-explorer" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v11ZM3 10h18"/></symbol>
+<symbol id="i-office" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6"/></symbol>
+<symbol id="i-teams" viewBox="0 0 24 24"><path d="M8 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6M2 20v-2a6 5 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m1 3q5 0 5 6"/></symbol>
+<symbol id="i-copilot" viewBox="0 0 24 24"><path d="M10 4Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 4ZM18 2v7m-3.5-3.5h7"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><path d="M3 19h18M6 15V9m6 6V4m6 11v-4"/></symbol>
+<symbol id="i-feedback" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h7"/></symbol>
+<symbol id="i-implementation" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><path d="M12 2a2 2 0 1 0 .01 4A2 2 0 0 0 12 2ZM3 8l9 2 9-2m-9 2v5l-5 7m5-7 5 7"/></symbol>
+<symbol id="i-audit" viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 3h6v4H9ZM8 13l3 3 5-6"/></symbol>
+<symbol id="i-contracts" viewBox="0 0 24 24"><path d="M9 3H6v18h3m6-18h3v18h-3M9 10h6m-6 4h6"/></symbol>
+<symbol id="i-samples" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9l3 3-3 3m5 0h3"/></symbol>
+<symbol id="i-sources" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol></svg>
+<div id="frame">
+<header>
+<button aria-controls="nav" aria-expanded="false" id="toggle" aria-label="Toggle contents"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8 16 2l13 6v10L16 24 3 18Z" fill="#458CFF"/><path d="m3 8 13 6v16L3 24Z" fill="#1A61BF"/><path d="m16 14 13-6v16l-13 6Z" fill="#0C3A79"/><path d="M7 15 16 19l9-4v3l-9 4-9-4Z" fill="#CCEAFF"/></svg>Fluent Handbook</a>
+<label id="field"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg><input type="search" id="q" placeholder="Search guides and components" aria-label="Search all sections"></label>
+<select id="theme" aria-label="Theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</header>
+<nav id="nav" aria-label="Handbook contents"><a href="#home" data-page="home"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Workbench</a>
+%%NAV%%
+</nav>
+<main id="body">
+<article id="home" data-name="Workbench" class="page">
+<div class="hero">
+<div><div class="kicker">MICROSOFT FLUENT</div><h1 tabindex="-1">UI design workbench</h1><p>%%MODULES%% topics · %%SECTIONS%% sections · %%SHORTCUTS%% presets</p><a class="jump" href="#system">Start with design principles →</a></div>
+<svg viewBox="0 0 352 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="a0" x1="0" y1="0" x2=".64" y2="1"><stop stop-color="#91C8FF"/><stop offset=".45" stop-color="#3D8AE6"/><stop offset="1" stop-color="#17489F"/></linearGradient>
+<linearGradient id="a1" x1="0" y1=".4" x2="1" y2=".7"><stop stop-color="#D5E9FF"/><stop offset=".37" stop-color="#81B3FF"/><stop offset="1" stop-color="#365BDA"/></linearGradient>
+<linearGradient id="a2" x1=".1" y1=".95" x2="1" y2="0"><stop stop-color="#132666"/><stop offset=".56" stop-color="#306BDA"/><stop offset="1" stop-color="#B1C3FF"/></linearGradient>
+</defs><g transform="translate(13 23)"><g transform="translate(36 107) rotate(-29)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(68 98) rotate(-24.6)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(100 89) rotate(-20.2)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a2)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(132 80) rotate(-15.799999999999999)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(164 71) rotate(-11.399999999999999)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(196 62) rotate(-7)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a2)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(228 53) rotate(-2.599999999999998)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a0)" stroke="#b5dbff" stroke-width="1.2"/></g><g transform="translate(260 44) rotate(1.8000000000000043)"><rect x="-32" y="-68" width="116" height="145" rx="21" fill="url(#a1)" stroke="#b5dbff" stroke-width="1.2"/></g></g></svg>
+</div>
+<div class="headrow"><h2>Window layout</h2><a href="#layout-fit">How sizing works</a></div>
+<div class="card">
+<div class="flex"><label class="title" for="width">Available width</label><output id="readout" for="width">1100 px</output></div>
+<input type="range" id="width" aria-describedby="summary" min="320" max="1600" value="1100" step="1">
+<div id="diagram" aria-hidden="true">
+<div id="rail"><span>Nav</span><b></b></div><div id="work"><span>Workspace</span><b></b></div><div id="inspector"><span>Inspector</span><b></b></div>
+</div>
+<div id="summary"></div>
+</div>
+<div class="headrow"><h2>Prompts by task</h2><a href="#samples-patch">See examples</a></div>
+<div class="card">
+<div class="flex"><label class="title" for="preset">Choose a preset</label><select id="preset">%%SETS%%</select></div>
+<div id="route"></div>
+<textarea aria-label="Editable Codex prompt" rows="3" id="prompt"></textarea>
+<div class="flex"><div id="live" role="status"></div><button id="copyPrompt" class="primary">Copy prompt</button></div>
+</div>
+<p id="landing-note">Independent guide with no Microsoft affiliation. The diagram uses suggested sizes. Measure the actual host before choosing dimensions. The handbook works offline. External references require an internet connection.</p>
+</article>
+<article id="results" class="page" data-name="Search results" hidden><h1 tabindex="-1">Search results</h1><p id="total" role="status"></p><div id="hits"></div><button id="clear">Clear search</button></article>
+%%ARTICLES%%
+</main>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="manual" aria-labelledby="manualLabel"><h2 id="manualLabel">Select and copy the prompt</h2><textarea id="fallback" rows="4" aria-label="Prompt to copy" readonly></textarea><button id="close">Close</button></dialog>
+<script>
+'use strict';
+const topics=%%INDEX%%, dims=%%GEOMETRY%%;
+const $=id=>document.getElementById(id), pages=[...document.querySelectorAll('article.page')], nav=$('nav');
+const index=[...document.querySelectorAll('section[data-topic]')].map(el=>({
+ id:el.id,topic:el.dataset.topic,title:el.closest('article').dataset.name+' · '+el.querySelector('h2').textContent,
+ full:[...el.children].filter(item=>item.tagName!=='BUTTON').map(item=>item.textContent).join(' ').replace(/\s+/g,' ')
+}));
+const q=$('q'),mobile=matchMedia('(max-width:940px)');
+function layout(w,s){
+ for(const pair of [[s.nav,s.detail],[s.rail,s.detail],[s.nav,0],[s.rail,0],[0,0]]){
+   const [n,d]=pair, margin=n?s.margin:s.compactMargin, gap=s.gap*(Number(n>0)+Number(d>0));
+   const c=w-2*margin-n-d-gap;
+   if(c>=s.main||!n)return {n,c,d,margin,gap};
+ }
+}
+function match(items,value){
+ const keys=value.trim().toLowerCase().split(/\s+/);
+ return items.filter(i=>keys.every(k=>(i.title+' '+i.topic+' '+i.full).toLowerCase().includes(k)))
+}
+function draw(){
+ const w=Number($('width').value),{n,c,d,margin,gap}=layout(w,dims);
+ $('readout').textContent=w+' px';
+ for(const [id,x] of [['rail',n],['work',c],['inspector',d]]){
+   const el=$(id);el.hidden=x===0;el.style.flex=x+' 1 0px';el.querySelector('b').textContent=x;
+ }
+ $('rail').classList.toggle('mini',n===dims.rail);
+ const mode=n===dims.nav?'Full navigation '+n:n?'Icon rail '+n:'Navigation in menu';
+ const sentence=mode+' · Workspace '+c+' · '+(d?'Inspector '+d:'Details on a separate page')+'. Side margins '+margin+' each, total gaps '+gap+'.'+(c<dims.main?' Use a single column for the workspace.':'');
+ $('summary').textContent=sentence;$('width').setAttribute('aria-valuetext',w+' pixels. '+sentence);
+}
+function menu(open){nav.classList.toggle('expanded',open);$('toggle').setAttribute('aria-expanded',String(open))}
+function show(kind){
+ pages.forEach(a=>a.hidden=a!==kind);
+ nav.querySelectorAll('[data-page]').forEach(a=>{
+  if(a.dataset.page===kind.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+ });
+ document.title=kind.dataset.name+' · Fluent Handbook';$('body').scrollTop=0;
+}
+function route(focus){
+ const id=location.hash.slice(1),item=index.find(x=>x.id===id);
+ const target=item?$(id):pages.find(a=>a.id===id&&a.id!=='results')||$('home');
+ const page=target.closest('article');
+ show(page);menu(false);q.value='';
+ const header=target.querySelector('h1,h2');
+ if(focus)header.focus({preventScroll:true});
+ if(item)target.scrollIntoView({block:'start'});
+}
+function search(){
+ const query=q.value.trim();
+ if(!query){const raw=q.value;route(false);q.value=raw;return}
+ menu(false);show($('results'));const list=$('hits');list.replaceChildren();
+ const found=match(index,query);
+ $('total').textContent=found.length?found.length+(found.length===1?' matching section':' matching sections'):'No matching sections. Try a shorter term or clear the search.';
+ for(const item of found){
+  const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.title;
+  const s=document.createElement('span');
+  const offset=Math.max(0,item.full.toLowerCase().indexOf(query.toLowerCase().split(/\s+/)[0])-28);
+  s.textContent=(offset?'…':'')+item.full.slice(offset,offset+104)+(offset+104<item.full.length?'…':'');
+  a.append(s);list.append(a)
+ }
+}
+function command(value){
+ return 'Use $microsoft-fluent and read '+value+'. Adapt the UI to the current platform. Preserve business rules and permissions. Check narrow windows, keyboard paths, dark mode and high contrast. Report what you tested.'
+}
+function prepare(){
+ const preset=$('preset').value,selected=topics[preset].split(' ');
+ $('route').replaceChildren();
+ for(const code of selected){
+  const row=index.find(item=>item.topic===code);
+  const a=document.createElement('a');a.href='#'+row.id;a.textContent=row.title;$('route').append(a)
+ }
+ $('prompt').value=command(selected.join(', '));
+ $('live').textContent=preset+'  ·  '+selected.length+' relevant sections'
+}
+let timer;
+async function copyText(value){
+ try{
+  await navigator.clipboard.writeText(value);$('toast').textContent='Prompt copied';
+  clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',1700)
+ }catch(e){
+  $('fallback').value=value;$('manual').showModal();$('fallback').focus();$('fallback').select()
+ }
+}
+$('theme').onchange=e=>document.documentElement.dataset.theme=e.target.value;
+$('toggle').onclick=()=>{const opening=!nav.classList.contains('expanded');menu(opening);if(opening)(nav.querySelector('[aria-current]')||nav.querySelector('a')).focus()};
+mobile.addEventListener('change',()=>{if(mobile.matches&&nav.contains(document.activeElement))$('toggle').focus();menu(false)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.isComposing&&!$('manual').open&&nav.classList.contains('expanded')){menu(false);$('toggle').focus()}
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a&&a.hash===location.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();route(true)}
+});
+addEventListener('hashchange',()=>route(true));
+q.addEventListener('input',e=>{if(!e.isComposing)search()});q.addEventListener('compositionend',search);
+$('clear').onclick=()=>{q.value='';search();q.focus()};
+$('width').oninput=draw;$('preset').onchange=prepare;
+$('copyPrompt').onclick=()=>copyText($('prompt').value);
+document.querySelectorAll('[data-copy]').forEach(el=>el.onclick=()=>copyText(command(el.dataset.copy)));
+$('close').onclick=()=>$('manual').close();
+draw();prepare();route(false);
+</script>
+</body></html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" class="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI studies · Google UI exercises</title>
+<style>
+.gu {
+  --gu-s1: 4px;
+  --gu-s2: 8px;
+  --gu-s3: 12px;
+  --gu-s4: 16px;
+  --gu-s5: 20px;
+  --gu-s6: 24px;
+  --gu-s8: 32px;
+  --gu-s10: 40px;
+  --gu-s12: 48px;
+  --gu-s16: 64px;
+  --gu-r-join: 4px;
+  --gu-r-sm: 8px;
+  --gu-r-md: 12px;
+  --gu-r-lg: 16px;
+  --gu-r-xl: 24px;
+  --gu-r-dialog: 28px;
+  --gu-r-full: 999px;
+  --gu-glyph-sm: 18px;
+  --gu-glyph: 24px;
+  --gu-hit-mouse: 40px;
+  --gu-hit-touch: 48px;
+  --gu-rail: 80px;
+  --gu-nav: 248px;
+  --gu-inspector: 320px;
+  --gu-focus-width: 2px;
+  --gu-focus-gap: 3px;
+  --gu-t-instant: 0ms;
+  --gu-t-hover: 100ms;
+  --gu-t-press: 130ms;
+  --gu-t-exit: 160ms;
+  --gu-t-enter: 220ms;
+  --gu-t-move: 260ms;
+  --gu-t-expand: 320ms;
+  --gu-t-emphasis: 400ms;
+  --gu-ease-standard: cubic-bezier(.2,0,0,1);
+  --gu-ease-arrive: cubic-bezier(.05,.7,.1,1);
+  --gu-ease-depart: cubic-bezier(.3,0,.8,.15);
+  --gu-display-size: 2.75rem;
+  --gu-display-lh: 1.1818;
+  --gu-display-weight: 450;
+  --gu-headline-size: 2rem;
+  --gu-headline-lh: 1.2500;
+  --gu-headline-weight: 450;
+  --gu-section-size: 1.375rem;
+  --gu-section-lh: 1.3636;
+  --gu-section-weight: 500;
+  --gu-title-size: 1.125rem;
+  --gu-title-lh: 1.4444;
+  --gu-title-weight: 500;
+  --gu-body-size: 1rem;
+  --gu-body-lh: 1.6250;
+  --gu-body-weight: 400;
+  --gu-row-size: 0.875rem;
+  --gu-row-lh: 1.5714;
+  --gu-row-weight: 400;
+  --gu-label-size: 0.875rem;
+  --gu-label-lh: 1.4286;
+  --gu-label-weight: 500;
+  --gu-meta-size: 0.75rem;
+  --gu-meta-lh: 1.5000;
+  --gu-meta-weight: 450;
+  --gu-code-size: 0.875rem;
+  --gu-code-lh: 1.5714;
+  --gu-code-weight: 400;
+}
+
+.gu, .gu[data-theme="light"] {
+  --gu-canvas: #F8FAFD;
+  --gu-sheet: #FFFFFF;
+  --gu-low: #F0F4F9;
+  --gu-high: #E8EDF5;
+  --gu-ink: #1F1F1F;
+  --gu-sub: #444746;
+  --gu-line: #C4C7C5;
+  --gu-edge: #707577;
+  --gu-primary: #0B57D0;
+  --gu-on-primary: #FFFFFF;
+  --gu-accent: #D3E3FD;
+  --gu-on-accent: #062E6F;
+  --gu-support: #E9E3FF;
+  --gu-on-support: #392272;
+  --gu-focus: #0A50BD;
+  --gu-danger: #B3261E;
+  --gu-on-danger: #FFFFFF;
+  --gu-danger-soft: #FCE8E6;
+  --gu-on-danger-soft: #7A1B16;
+  --gu-success: #126333;
+  --gu-inverse: #303134;
+  --gu-on-inverse: #F2F2F2;
+  --gu-inverse-action: #A8C7FA;
+  --gu-signal-a: #4285F4;
+  --gu-signal-b: #8965E0;
+  --gu-signal-c: #C15C93;
+}
+
+.gu[data-theme="dark"] {
+  --gu-canvas: #131314;
+  --gu-sheet: #1E1F20;
+  --gu-low: #242629;
+  --gu-high: #2F3237;
+  --gu-ink: #E3E3E3;
+  --gu-sub: #C4C7C5;
+  --gu-line: #444746;
+  --gu-edge: #929699;
+  --gu-primary: #A8C7FA;
+  --gu-on-primary: #062E6F;
+  --gu-accent: #0842A0;
+  --gu-on-accent: #D3E3FD;
+  --gu-support: #45366B;
+  --gu-on-support: #EAE0FF;
+  --gu-focus: #BCD6FF;
+  --gu-danger: #FFB4AB;
+  --gu-on-danger: #690005;
+  --gu-danger-soft: #5E231E;
+  --gu-on-danger-soft: #FFDAD6;
+  --gu-success: #87DA9A;
+  --gu-inverse: #E3E3E3;
+  --gu-on-inverse: #303134;
+  --gu-inverse-action: #0842A0;
+  --gu-signal-a: #92B6FA;
+  --gu-signal-b: #B399FF;
+  --gu-signal-c: #FFACD1;
+}
+
+@media (prefers-color-scheme: dark) {
+.gu:not([data-theme]), .gu[data-theme="auto"] {
+  --gu-canvas: #131314;
+  --gu-sheet: #1E1F20;
+  --gu-low: #242629;
+  --gu-high: #2F3237;
+  --gu-ink: #E3E3E3;
+  --gu-sub: #C4C7C5;
+  --gu-line: #444746;
+  --gu-edge: #929699;
+  --gu-primary: #A8C7FA;
+  --gu-on-primary: #062E6F;
+  --gu-accent: #0842A0;
+  --gu-on-accent: #D3E3FD;
+  --gu-support: #45366B;
+  --gu-on-support: #EAE0FF;
+  --gu-focus: #BCD6FF;
+  --gu-danger: #FFB4AB;
+  --gu-on-danger: #690005;
+  --gu-danger-soft: #5E231E;
+  --gu-on-danger-soft: #FFDAD6;
+  --gu-success: #87DA9A;
+  --gu-inverse: #E3E3E3;
+  --gu-on-inverse: #303134;
+  --gu-inverse-action: #0842A0;
+  --gu-signal-a: #92B6FA;
+  --gu-signal-b: #B399FF;
+  --gu-signal-c: #FFACD1;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.gu {
+  --gu-t-instant: 0ms;
+  --gu-t-hover: 0ms;
+  --gu-t-press: 0ms;
+  --gu-t-exit: 0ms;
+  --gu-t-enter: 0ms;
+  --gu-t-move: 0ms;
+  --gu-t-expand: 0ms;
+  --gu-t-emphasis: 0ms;
+}
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--gu-canvas);color:var(--gu-ink);font:1rem/1.55 "Google Sans","Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;transition:background var(--gu-t-hover),color var(--gu-t-hover),border-radius var(--gu-t-move)}
+button:focus-visible,input:focus-visible{outline:var(--gu-focus-width) solid var(--gu-focus);outline-offset:var(--gu-focus-gap)}
+svg{display:block;flex:none}svg.i{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,p{margin:0}h1{font-size:clamp(1.6rem,2.7vw,2.1rem);font-weight:500}h2{font-size:1.17rem;font-weight:500}
+#frame{max-width:1550px;margin:auto;padding:0 22px 24px;display:grid;grid-template-columns:208px minmax(0,1fr);gap:0 20px}
+header{display:flex;align-items:center;gap:20px;grid-column:1/-1;min-height:92px}
+.brand{display:flex;align-items:center;gap:12px;padding-inline:10px;font-size:1.32rem;font-weight:500;width:208px;flex:none}
+.find{display:flex;align-items:center;gap:12px;background:var(--gu-low);border-radius:32px;padding:0 6px 0 20px;width:min(100%,690px);min-height:54px;color:var(--gu-sub)}
+.find:focus-within{outline:2px solid var(--gu-focus);background:var(--gu-sheet)}
+.find input:focus-visible{outline:none}.find input{border:0;background:none;min-width:0;width:100%;outline:none;color:var(--gu-ink);padding:10px 0}
+.find input::placeholder{color:var(--gu-sub);opacity:1}
+.round{border-radius:50%;display:grid;place-items:center;width:46px;height:46px;flex:none;color:var(--gu-sub)}
+.round[aria-pressed=true]{color:var(--gu-primary)}.round[aria-pressed=true] .i{fill:currentColor}
+#theme{margin-inline-start:auto}
+nav{padding-top:14px;display:flex;flex-direction:column;gap:5px}
+nav button{display:flex;align-items:center;gap:15px;border-radius:32px;padding:0 18px;min-height:50px;font-size:.93rem;font-weight:500;text-align:start}
+nav button[aria-pressed=true]{background:var(--gu-accent);color:var(--gu-on-accent)}
+nav small{margin-inline-start:auto;font-variant-numeric:tabular-nums;font-size:.85em}
+main{background:var(--gu-sheet);border-radius:var(--gu-r-xl);padding:28px clamp(18px,2.8vw,48px);min-width:0;min-height:calc(100dvh - 116px)}
+#intro{margin:6px 0 24px;color:var(--gu-sub);font-size:.95rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--gu-low);text-align:start;border-radius:20px;padding:6px;min-width:0}
+.tile>svg{width:100%;height:clamp(120px,11vw,172px);border-radius:15px;transition:transform var(--gu-t-move) var(--gu-ease-standard)}
+.tile strong,.tile span{display:block;padding-inline:12px;overflow-wrap:anywhere}
+.tile strong{font-weight:550;font-size:1.12rem;margin-top:10px}.tile span{color:var(--gu-sub);margin:1px 0 12px;font-size:.87rem}
+.tile{position:relative}.tile[aria-pressed=true]::after{content:"✓";position:absolute;top:12px;right:12px;width:24px;height:24px;line-height:24px;background:var(--gu-primary);color:var(--gu-on-primary);text-align:center;border-radius:50%}.tile[aria-pressed=true]{box-shadow:0 0 0 2px var(--gu-primary);background:var(--gu-accent)}
+.tile[aria-pressed=true] :is(strong,span){color:var(--gu-on-accent)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:30px 0 8px}
+.count{font-size:.9rem;color:var(--gu-sub)}
+.row{display:flex;align-items:center;border-top:1px solid var(--gu-line);padding:5px 0;gap:10px;min-height:70px}
+.open{display:flex;align-items:center;text-align:start;flex:1;gap:16px;min-width:0;border-radius:10px;padding:9px 10px}
+.open .tag{color:var(--gu-sub);font-size:.86rem;margin-inline-start:auto;min-width:7.5rem}
+.txt{overflow-wrap:anywhere;min-width:0;font-size:.97rem}
+.badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.b0{background:#D8E7FF;color:#124593}.b1{background:#D2EED9;color:#105C36}.b2{background:#FFE7BA;color:#77400A}.b3{background:#E8DFFF;color:#503290}
+#nothing{padding:48px 10px;text-align:center}#nothing p{color:var(--gu-sub);margin-bottom:16px}
+.solid{background:var(--gu-primary);color:var(--gu-on-primary);min-height:46px;padding:10px 22px;border-radius:40px;font-size:.94rem;font-weight:500}
+dialog{border:0;border-radius:var(--gu-r-dialog);background:var(--gu-sheet);color:var(--gu-ink);width:min(92vw,540px);padding:28px;max-height:88dvh;overflow:auto}
+dialog::backdrop{background:rgb(12 19 31 / .44)}
+dialog[open]{animation:enter var(--gu-t-enter) var(--gu-ease-arrive)}
+@keyframes enter{from{transform:translateY(9px);opacity:0}to{transform:none;opacity:1}}
+dialog h2{font-size:1.56rem;margin:12px 0}dialog p{line-height:1.8}
+dialog .try{background:var(--gu-low);border-radius:16px;padding:18px;margin:20px 0;font-size:.95rem}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+#keep{display:flex;align-items:center;gap:8px;font-size:.93rem;color:var(--gu-primary);padding:10px 4px;min-height:46px}
+#kind{font-size:.9rem;color:var(--gu-sub)}
+[hidden]{display:none!important}
+@media(hover:hover){.round:hover,nav button[aria-pressed=false]:hover,.open:hover,.tile:hover{background:var(--gu-high)}.tile:hover>svg{transform:scale(.97)}}
+@media(max-width:1080px){
+ #frame{grid-template-columns:minmax(0,1fr)}header{min-height:80px}.brand{width:auto}
+ nav{flex-direction:row;padding:0 0 16px;flex-wrap:wrap}nav button{min-height:46px;gap:8px}nav small{margin-inline-start:4px}
+ main{min-height:0}
+}
+@media(max-width:760px){
+ #frame{padding:0 12px 16px}header{flex-wrap:wrap;gap:8px;padding:10px 0}.brand{padding-left:5px;font-size:1.16rem}.find{order:3;width:100%;min-height:48px}
+ nav{padding:2px 0 12px;gap:4px}nav button{padding:0 13px;font-size:.88rem}nav .i{width:19px!important}
+ main{padding:19px 15px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile>svg{height:105px}.tile strong,.tile span{padding-inline:7px}.tile strong{font-size:1rem}.tile span{font-size:.79rem;margin-bottom:8px}
+ .open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;padding-inline:2px}.open .tag{grid-column:2;margin:0;min-width:0;font-size:.79rem}.badge{grid-row:1/3;width:34px;height:34px}
+ #intro{font-size:.88rem;margin-bottom:16px}.bar{margin-top:22px}dialog{padding:21px}
+}
+@media(max-width:370px){nav button{padding:0 10px}nav small{display:none}.tile>svg{height:76px}.tiles{gap:9px}.tile strong{font-size:.9rem}.tile span{font-size:.75rem}.row{gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}button{border:1px solid ButtonText}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 16h16M9 3v13"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2.7l3 6.1 6.7 1-4.85 4.75 1.15 6.65-6-3.16-6 3.16 1.15-6.65L2.3 9.8l6.7-1Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.9"/><path d="M15 15l5.5 5.5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></symbol>
+<symbol id="motion" viewBox="0 0 24 24"><path d="M2 13q4-12 8 0t8 0"/><circle cx="19" cy="7" r="3"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 3zM8 9h8M8 13h5"/></symbol>
+</svg>
+<div id="frame">
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3h17v17H3Z" fill="#4C80EF"/><path d="M22 3q15 0 15 17H22Z" fill="#E75B4D"/><circle cx="11.5" cy="29.5" r="8.5" fill="#F7BC36"/><path d="M22 22h15q0 15-15 15Z" fill="#409F62"/></svg>UI studies</div>
+<div class="find" role="search"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input id="q" aria-label="Search exercises" placeholder="Search exercises" autocomplete="off"><button type="button" id="clear" class="round" aria-label="Clear search" hidden><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+<button class="round" id="theme" type="button" aria-label="Switch theme"></button>
+</header>
+<nav aria-label="Choose a scope">
+<button id="all" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#book"/></svg>All exercises<small id="total"></small></button>
+<button id="saved" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#star"/></svg>Saved<small id="n">0</small></button>
+</nav>
+<main>
+<h1>Google UI exercises</h1>
+<p id="intro">Pick a topic, then open an exercise to see what to try and how to test it. Saved items last until you reload this page.</p>
+<div class="tiles" role="group" aria-label="Filter by topic. Select again to clear.">
+<button class="tile" aria-pressed="false">
+<svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="220" height="150" fill="#D4E5FF"/><circle cx="88" cy="59" r="56" fill="#B5D1FF"/><path d="M119 85l44 41" stroke="#153C86" stroke-width="19" stroke-linecap="round"/><circle cx="97" cy="66" r="40" fill="#F6FAFF" stroke="#3977E5" stroke-width="15"/><circle cx="85" cy="57" r="10" fill="#F9B532"/><path d="M168 20v28m-14-14h28" stroke="#4575D2" stroke-width="6" stroke-linecap="round"/></svg>
+<strong>Search</strong><span>Queries and suggestions</span></button>
+<button class="tile" aria-pressed="false">
+<svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="220" height="150" fill="#D5EEDB"/><path d="M44 44q0-10 10-10h39l16 13h58q10 0 10 10v60H44Z" fill="#17684A"/><g transform="rotate(-10 110 65)"><rect x="73" y="20" width="78" height="82" rx="7" fill="#FFF"/><path d="M88 37h44M88 50h31" stroke="#89BAA2" stroke-width="6" stroke-linecap="round"/></g><path d="M40 72q-1-9 9-9h124q10 0 8 11l-6 44q-2 10-12 10H60q-12 0-13-10Z" fill="#38A16B"/><circle cx="147" cy="95" r="13" fill="#FCE19F"/></svg>
+<strong>Workspace</strong><span>Layout and teamwork</span></button>
+<button class="tile" aria-pressed="false">
+<svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="220" height="150" fill="#FFE8C3"/><g transform="translate(110 75)" fill="#F7983E"><rect x="-25" y="-61" width="50" height="122" rx="25"/><rect x="-25" y="-61" width="50" height="122" rx="25" transform="rotate(45)"/><rect x="-25" y="-61" width="50" height="122" rx="25" transform="rotate(90)"/><rect x="-25" y="-61" width="50" height="122" rx="25" transform="rotate(135)"/></g><circle cx="110" cy="75" r="35" fill="#FFF4D9"/><path d="M110 51v24l19 8" stroke="#753A27" stroke-width="8" stroke-linecap="round"/><circle cx="110" cy="75" r="6" fill="#B95324"/></svg>
+<strong>Pixel</strong><span>Shape and motion</span></button>
+<button class="tile" aria-pressed="false">
+<svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="wave" x1="0" y1=".3" x2="1" y2=".7"><stop stop-color="#396FF4"/><stop offset=".57" stop-color="#9552D9"/><stop offset="1" stop-color="#DA6992"/></linearGradient></defs>
+<rect width="220" height="150" fill="#E8DFFF"/><path d="M-12 123Q50 23 109 75T233 24" stroke="#CAB6FD" fill="none" stroke-width="42"/><path d="M-10 91Q40 147 105 82T230 71" stroke="url(#wave)" fill="none" stroke-width="26"/><path d="M96 17Q99 61 139 66Q99 69 96 114Q92 70 52 66Q92 61 96 17" fill="#FFF"/><circle cx="155" cy="102" r="8" fill="#754CD5"/></svg>
+<strong>Gemini</strong><span>Chat and feedback</span></button>
+</div>
+<div class="bar"><h2 id="scope">All exercises</h2><span class="count" id="count" role="status"></span></div>
+<div id="rows" aria-labelledby="scope" role="list"></div>
+<div id="nothing" hidden><p id="why"></p><button class="solid" id="reset">Show all exercises</button></div>
+</main>
+</div>
+<dialog aria-labelledby="subject" id="detail">
+<div class="actions"><span id="kind"></span><button class="round" id="exit" aria-label="Close details" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button></div>
+<h2 id="subject"></h2><p id="lesson"></p><div class="try"><strong>Try it</strong><p id="test"></p></div>
+<div class="actions"><button id="keep" aria-label="Save this exercise"></button><button class="solid" id="done">Done</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), tiles=[...document.querySelectorAll('.tile')];
+const topics=['Search','Workspace','Pixel','Gemini'], glyphs=['search','grid','motion','chat'];
+const data=[
+[0,"Keep search scope visible","Show the current folder or global scope beside the input. When the scope changes, keep the query and update the scope and matches.","Enter a keyword and switch folders. Check that the query, scope and latest results agree."],
+[1,"Give the task room","Set the main workspace against a subtle background. Group list items on a shared surface with aligned columns and spacing.","Narrow the window to 360 pixels. Can you still find the title, current object and primary action?"],
+[2,"Use shape to show selection","Give grouped buttons a shared outline and straighter inner edges. Pair a new fill with a checkmark or text when selected.","Switch to grayscale. Can you still identify the selection?"],
+[3,"Keep your place as text streams","Check whether the reader is at the bottom. Stop following when they scroll up, but keep appending new text at the end.","Scroll up two screens during a long reply and select a sentence. Verify that the position and text selection hold."],
+[0,"Handle IME composition and suggestions","Wait for Chinese text composition to end before searching. Accept suggestions only for the latest query and scope.","Press Enter to accept a candidate and again to search. The first press must not submit."],
+[1,"Make bulk actions explicit","Show the selection count in the toolbar. State whether Select all covers this page or every match. Preserve selection by stable ID during sorting.","Select two records and sort. Compare the toolbar count with the actual selection."],
+[2,"Reverse an animation in progress","If the user closes a panel as it opens, reverse from the current position. With reduced motion, go straight to the final state.","Toggle the panel three times, then switch the reduced motion setting. Check focus, hit areas and visible content together."],
+[3,"Retire the waiting indicator as text arrives","Use one subtle indicator beside the input or avatar. Reduce motion once the first text appears so the reader can concentrate.","Enable reduced motion. Distinguish waiting, receiving and complete from the status text alone."],
+[0,"Distinguish no results from failure","If filters exclude every result, preserve the query and offer to clear the filters. If the network fails, explain that results are unavailable and keep the input.","Try a query with no matches, then try going offline. Verify that each state offers the right recovery action."],
+[1,"Tie save status to the revision","Allow editing during a save. A reply for an earlier revision cannot mark later changes as saved.","Make two edits and delay the first save response. Check the status of the latest edit."],
+[2,"Separate touch area from icon size","Keep the icon small and give its outer control room for a finger. Avoid overlapping the hit areas of adjacent buttons.","Tap the facing edges of two buttons. Check which action fires each time."],
+[3,"Keep failed attachments and new drafts","Show progress per file. Retry only the failed upload and keep ready files and text intact.","Upload two files and fail one. Edit the draft, retry the failed file and verify everything else is still there."]
+];
+const marks=new Set(),rows=$('rows'),modal=$('detail'),input=$('q'),system=matchMedia('(prefers-color-scheme: dark)');
+let group=-1, saved=false, current=-1;
+const icon=name=>'<svg class="i" aria-hidden="true"><use href="#'+name+'"/></svg>';
+function isDark(){return document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':system.matches}
+function theme(){
+ const dark=isDark();
+ $('theme').innerHTML=icon(dark?'sun':'moon');
+ $('theme').title=dark?'Switch to light mode':'Switch to dark mode';
+ $('theme').setAttribute('aria-label',$('theme').title);
+}
+$('theme').onclick=()=>{document.documentElement.dataset.theme=isDark()?'light':'dark';theme()};
+system.addEventListener('change',theme);theme();
+data.forEach(([g,title],i)=>{
+ const row=document.createElement('div');row.className='row';row.setAttribute('role','listitem');
+ row.innerHTML='<button class="open" aria-haspopup="dialog"><span class="badge b'+g+'">'+icon(glyphs[g])+'</span><span class="txt"></span><span class="tag"></span></button><button class="round mark" aria-label="Save"></button>';
+ row.querySelector('.txt').textContent=title;row.querySelector('.tag').textContent=topics[g];
+ row.firstElementChild.onclick=()=>show(i);
+ const b=row.lastElementChild;b.innerHTML=icon('star');b.setAttribute('aria-label','Save “'+title+'”');b.onclick=()=>toggle(i);rows.append(row)
+});
+function matches(query, category, favoriteOnly, isFavorite, itemGroup, words){
+ return (!favoriteOnly||isFavorite)&&(category===-1||category===itemGroup)&&words.join(' ').toLowerCase().includes(query.trim().toLowerCase());
+}
+function render(){
+ $('total').textContent=data.length;
+ const query=input.value.trim().toLowerCase();
+ $('clear').hidden=!input.value;$('n').textContent=marks.size;
+ $('all').setAttribute('aria-pressed',!saved);$('saved').setAttribute('aria-pressed',saved);
+ tiles.forEach((t,j)=>t.setAttribute('aria-pressed',j===group));
+ $('scope').textContent=(group===-1?'':topics[group]+' · ')+(saved?'Saved':query?'Search results':'All exercises');
+ let n=0;
+ data.forEach(([g,...words],i)=>{
+ const row=rows.children[i];row.hidden=!matches(query,group,saved,marks.has(i),g,[...words,topics[g],tiles[g].textContent]);
+ if(!row.hidden)n++;
+ row.lastElementChild.setAttribute('aria-pressed',marks.has(i))
+ });
+ $('count').textContent=n+(n===1?' exercise':' exercises');$('nothing').hidden=n!==0;
+ $('why').textContent=saved&&!marks.size?'No saved exercises yet. Select the star next to an exercise to save it.':'No exercises match these filters.';
+}
+function restore(i){
+ const visible=[...rows.children].filter(r=>!r.hidden);
+ const next=visible.find(r=>[...rows.children].indexOf(r)>i)||visible.at(-1);
+ (next?next.lastElementChild:$('reset')).focus()
+}
+function toggle(i){
+ marks.has(i)?marks.delete(i):marks.add(i);
+ render();
+ if(modal.open){detailState()}else if(rows.children[i].hidden){restore(i)}
+}
+function detailState(){
+ $('keep').innerHTML=icon('star')+(marks.has(current)?'Remove from saved':'Save');
+ $('keep').setAttribute('aria-pressed',marks.has(current))
+}
+function show(i){
+ current=i;const [g,title,desc,check]=data[i];
+ $('kind').textContent=topics[g];$('subject').textContent=title;$('lesson').textContent=desc;$('test').textContent=check;
+ detailState();modal.showModal();modal.scrollTop=0;
+}
+$('keep').onclick=()=>toggle(current);
+$('exit').onclick=$('done').onclick=()=>modal.close();
+modal.onclose=()=>{if(rows.children[current].hidden)restore(current);else rows.children[current].firstElementChild.focus()};
+$('saved').onclick=()=>{saved=true;render()};$('all').onclick=()=>{saved=false;render()};
+tiles.forEach((t,i)=>t.onclick=()=>{group=group===i?-1:i;render()});
+$('reset').onclick=()=>{saved=false;group=-1;input.value='';render();input.focus()};
+$('clear').onclick=()=>{input.value='';render();input.focus()};
+input.oninput=e=>{if(!e.isComposing)render()};input.oncompositionend=render;
+input.onkeydown=e=>{if(!e.isComposing&&e.key==='Escape')$('clear').click()};
+render();
+</script>
+</body>
+</html>

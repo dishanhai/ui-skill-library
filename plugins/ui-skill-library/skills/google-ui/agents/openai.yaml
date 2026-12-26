@@ -1,0 +1,8 @@
+interface:
+  display_name: "Google UI"
+  short_description: "Design, build and review Google UI with Material 3 and Gemini"
+  default_prompt: "Use $ui-skill-library:google-ui to adapt Google styling to this task and platform. Preserve existing functionality and check input, scaling, keyboard access and state feedback."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

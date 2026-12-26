@@ -1,0 +1,42 @@
+# Verification and tools
+
+## Risk → action → evidence
+
+Reproduce with the same version, target, data and window. Change only the candidate build for retest. Simulate faults in isolation to avoid real charges, messages or data damage. Distinguish static inference, simulation and on-device results.
+
+| Risk | Minimum check |
+|---|---|
+| Controls and Back | Select → execute → inspect → open and close overlay → return. Check exclusivity, commit point, focus path and scroll restoration |
+| Duplicate execution | With slow replies, double-click, mix keyboard and touch, then hold a key across a reply. Count inputs, commands and actual writes separately. Check final state. Multiple requests alone do not prove multiple writes |
+| Failure or race | Inject rejection, timeout, late reply after switching objects and edits during save. Check recovery, current object and newer draft |
+| Obstruction | Test minimum, typical and wide windows, both sides of breakpoints, short height, long text and enlarged type. Compare same-state screenshots, geometry and real hits |
+| Motion jump | Reverse midway → close → reopen quickly. Repeat with reduced motion. Inspect consecutive frames and test focus and scrim behavior |
+| Performance | Repeat on the same device with equivalent load and sampling windows. Compare frame times. Without traces, report observable symptoms only |
+
+Lead with confirmed blockers, wrong results and data risks, then errors, reachability and timing. List suspected risks separately with missing evidence. Claim a time to task completion only after observing users.
+
+## Web checks
+
+[inspect-ui.js](../scripts/inspect-ui.js) is a read-only browser expression with no Node CLI. Evaluate it on an authorized local page after layout settles, with an overlay open and after an error. Use DevTools or an existing Playwright `page` and absolute `skillRoot`.
+
+```js
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+const src = await readFile(join(skillRoot, 'scripts', 'inspect-ui.js'), 'utf8')
+const { counts, hints, omitted } = await page.evaluate(src)
+console.log(counts, hints, omitted)
+```
+
+- `check-name` / `hidden-focus` ⇒ inspect the accessibility tree and keyboard order.
+- `document-overflow-x` / `check-clipping` ⇒ distinguish page overflow, local scrolling and intentional truncation.
+- `check-occlusion` ⇒ only in-viewport centers are sampled. Dismiss the overlay and click again.
+- `duplicate-id` / `nested-control` ⇒ check label associations, event bubbling and keyboard behavior.
+
+Scope is the current light DOM, excluding iframe contents, shadow trees and canvas internals. `xywh` uses CSS pixels. Details stop at 100, with the rest counted in `omitted`. Verify hints manually even when counts are empty. Redact before sharing.
+
+## Offline lab
+
+Open [Orbital Collector](../assets/interaction-lab.html). Keep the simulation out of production.
+
+- Improved ⇒ choose Boost → 0 requests. Start → rejection, 1 request, still Idle. Choose Standard and start → 2 requests, Running after confirmation.
+- Counterexample ⇒ keep Standard checked, add Boost → start → premature success → rejection. Even here `counts` may be empty. Compare selected values, command count and reply order.

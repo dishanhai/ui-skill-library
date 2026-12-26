@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product section studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f7;color:#19191c;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,main{width:min(1160px,94%);margin:auto}
+header,nav,.end,.steps{display:flex;align-items:center;justify-content:space-between}
+header{padding:20px 0;gap:12px;flex-wrap:wrap}
+header strong{font-size:19px;letter-spacing:-.04em}
+nav{gap:9px}
+select,a{font:inherit;color:inherit}
+nav a,select{display:grid;place-items:center;border:1px solid #d1d1d5;height:44px;background:white;border-radius:23px}
+nav a{width:44px;text-decoration:none;font-size:20px}
+select{padding:0 14px;max-width:58vw}
+:focus-visible,label:has(:focus-visible){outline:3px solid currentColor;outline-offset:4px}
+article{--tone:#ffd69a;position:relative;isolation:isolate;display:grid;grid-template-columns:42% 58%;align-items:center;min-height:444px;border-radius:32px;background:#142439;color:#fff;overflow:hidden}
+.copy{position:relative;z-index:1;padding:48px 0 48px clamp(26px,5vw,72px)}
+small{font-size:14px;font-weight:600;color:var(--tone);letter-spacing:.04em}
+h1{font-size:clamp(34px,4.25vw,58px);line-height:1.16;letter-spacing:-.045em;margin:17px 0}
+p{margin:0}
+.copy p{max-width:24em;font-size:17px;min-height:3.2em;text-wrap:balance}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;padding:0;border:0;margin:28px 0 0}
+legend,input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+label{display:grid;place-items:center;padding:8px 16px;border-radius:32px;border:1px solid currentColor;min-height:44px;font-weight:550;font-size:15px;cursor:pointer}
+label:has(:checked){background:var(--tone);color:#111;border-color:transparent;text-decoration:underline 2px;text-underline-offset:5px}
+label:hover{box-shadow:inset 0 0 0 1px currentColor}
+label:has(:focus-visible){outline-color:var(--tone)}
+label:active{opacity:.78}
+figure{margin:0;padding:16px;min-width:0}
+svg{width:100%;display:block;overflow:visible}
+text{font-family:system-ui,"Microsoft YaHei",sans-serif;font-weight:600;fill:currentColor}
+[data-product="mac"],[data-product="ipad"],[data-product="homepod"]{background:#fff;color:#202124;--tone:#b8e4ff}
+:is([data-product="mac"],[data-product="ipad"],[data-product="homepod"]) small{color:#34516b}
+:is([data-product="mac"],[data-product="ipad"],[data-product="homepod"]) label:has(:focus-visible){outline-color:#154279}
+:is([data-product="mac"],[data-product="homepod"],[data-product="airpods"],[data-product="music"]){grid-template-columns:58% 42%}
+:is([data-product="mac"],[data-product="homepod"],[data-product="airpods"],[data-product="music"]) figure{grid-area:1/1}
+:is([data-product="mac"],[data-product="homepod"],[data-product="airpods"],[data-product="music"]) .copy{padding:48px 44px 48px 20px}
+[data-product="ipad"]{background:#f7eddb;--tone:#fbc491}
+[data-product="watch"]{background:#151818;--tone:#c7fa5d}
+[data-product="airpods"]{background:radial-gradient(ellipse at 22% 20%,#164456,#0b1624 75%);--tone:#91ecff}
+[data-product="vision"]{background:linear-gradient(125deg,#201b35,#544372);--tone:#ebd6ff}
+[data-product="homepod"]{background:#e3eeea;--tone:#8cdfc1}
+[data-product="tv"]{background:#0b0b12;--tone:#c7ceff}
+[data-product="music"]{background:linear-gradient(140deg,#692032,#270c24);--tone:#ffd1de}
+section{padding:26px 3% 30px}
+h2{font-size:20px;margin:0 0 18px}
+.steps{align-items:stretch;gap:16px;list-style:none;margin:0 0 25px;padding:0}
+li{flex:1;border-top:2px solid #c5c6cb;padding-top:10px;color:#55565c}
+li.active{border-color:#1759aa;color:#12539f}
+li span{display:block;font-size:13px;margin-bottom:4px}
+li b{font-size:18px}
+.end{gap:20px;align-items:baseline;flex-wrap:wrap}
+.end p{max-width:54em}
+.end a{color:#134e9a;text-underline-offset:4px;white-space:nowrap}
+footer{color:#65656d;font-size:14px;margin-top:16px}
+@media(min-width:1090px){
+ [data-product="iphone"] figure{padding:0;align-self:stretch;position:relative;mask-image:linear-gradient(90deg,transparent,#000 23%)}
+ [data-product="iphone"] svg{position:absolute;inset:0;height:100%;transform:scale(1.06)}
+}
+@media(min-width:841px){
+ [data-product="mac"],[data-product="tv"]{display:flex;flex-direction:column}
+ [data-product="mac"] .copy,[data-product="tv"] .copy{width:100%;padding:32px 6% 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px}
+ :is([data-product="mac"],[data-product="tv"]) h1{font-size:clamp(34px,3.5vw,46px);margin:0;grid-column:1}
+ :is([data-product="mac"],[data-product="tv"]) h1 br{display:none}
+ :is([data-product="mac"],[data-product="tv"]) fieldset{grid-area:2/2;margin:0}
+ :is([data-product="mac"],[data-product="tv"]) .copy p{min-height:0;max-width:none;grid-column:1/-1}
+ [data-product="mac"] figure{width:min(100%,620px);padding:0 10px 16px}
+ [data-product="tv"] figure{width:min(100%,680px)}
+ [data-product="watch"]{grid-template-columns:50% 50%}
+ [data-product="watch"] .copy p{max-width:20em}
+}
+@media(max-width:840px){
+ article[data-product]{grid-template-columns:1fr}
+ article[data-product] .copy{grid-area:1/1;padding:28px 6% 0}
+ article[data-product] figure{grid-area:2/1;width:min(100%,560px);margin:auto;padding:12px 8px}
+ .copy p{max-width:100%}
+ h1 br{display:none}
+ fieldset{margin-top:18px}
+ h1{margin:10px 0}
+ .steps{display:grid;grid-template-columns:repeat(2,1fr)}
+ header{padding:12px 0}nav{width:100%}select{flex:1}
+}
+@media(max-width:520px){h1 br{display:initial}label{padding:7px 11px}.copy p{font-size:16px}article{border-radius:22px}.steps{gap:12px}li b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){figure svg{animation:reveal .18s ease-out}@keyframes reveal{from{opacity:.65}}}
+@media(forced-colors:active){label:has(:checked){outline:2px solid Highlight;outline-offset:-5px}svg{forced-color-adjust:none}}
+</style>
+<header><strong>Product section studies</strong>
+<nav aria-label="Product"><a id="prev" aria-label="Previous product">←</a><select aria-label="Choose a product"></select><a id="next" aria-label="Next product">→</a></nav></header>
+<main>
+<article>
+<div class="copy">
+<small></small>
+<h1></h1>
+<p aria-live="polite" aria-atomic="true"></p>
+<fieldset><legend>Change the example state</legend></fieldset>
+</div>
+<figure aria-hidden="true"></figure>
+</article>
+<section aria-label="Page structure">
+<h2>Page sections</h2>
+<ol class="steps"></ol>
+<div class="end"><p></p><a target="_blank" rel="noopener noreferrer">View on Apple ↗</a></div>
+<footer>Independent studies of one section per product. Graphics and figures are illustrative. They do not document actual measurements or official interfaces.</footer>
+</section>
+</main>
+<script>
+const products = [
+  ["iphone","iPhone","iphone-18-pro","Focus comparison","Shift the focus. <br>Change the story.","View the shot|Choose a model|Compare focus|Check conditions",2,"Near|Far|Both",["The sailboat is sharp against soft mountains. Only the focus changes.","The mountains come into focus as the boat softens.","Both boat and ridge are sharp, making depth easy to compare."],"Hold the frame still so the difference stands out. On narrow screens, move the choices above the image and keep the crop."],
+  ["mac","Mac","macbook-pro","Side by side","One job. <br>Two setups.","Pick a task|Compare setups|Check compatibility|Choose a setup",1,"Edit|Build|Render",["Editing the same footage takes 48 s on A and 36 s on B.","Building the same code takes 54 s on A and 27 s on B.","Rendering the same scene takes 56 s on A and 42 s on B."],"Use the same baseline, units and scale. Shorter is faster. On narrow screens, compare one metric per row and keep both setup names visible."],
+  ["ipad","iPad","ipad-pro","Creative workflow","A mountain, <br>stroke by stroke.","Open canvas|Try tools|View artwork|Choose accessories",1,"Sketch|Color|Detail",["Draw two ridges, leaving room for the sky.","Add color within the outlines to separate the two peaks.","Sunlight and birds turn the sketch into an illustration."],"Use one artwork to connect the tools. On narrow screens, show guidance for the current step and keep the canvas aspect ratio."],
+  ["watch","Apple Watch","apple-watch-ultra-4","Activity stages","One glance <br>at your wrist.","Get ready|Check progress|Review workout",1,"Start|Run|Finish",["Check that the timer has started. Example time 00:08.","Check your pace mid-run. Here it is 5 min 24 s per km.","Review the distance at the finish. This run covered 5.00 km."],"Match the primary reading to the activity stage. Keep units with values. These web controls illustrate the sequence. Use native navigation on a watch."],
+  ["airpods","AirPods","airpods-pro","Sound illustration","One street. <br>Layers of sound.","Enter the scene|Compare sound|Check fit|See battery life",1,"Ambient|Quiet|Voice",["The two sets of lines represent ambient sound and speech.","Fewer outer lines suggest less background noise.","The central waveform stands out as speech becomes clearer."],"Pair diagrams with text to explain an invisible change. Make it work without sound or motion. The waveform is illustrative."],
+  ["vision","Apple Vision Pro","apple-vision-pro","Spatial scale","Same room. <br>Wider view.","Explore space|Resize view|Step inside|Book a demo",1,"Window|Wide|Immersive",["A small window shows distant peaks beside the desk.","The view expands horizontally while the desk stays in place.","The scene fills both sides. The desk remains a landmark. Select Window to return."],"Keep the desk fixed as the view grows. With reduced motion, switch between still frames without moving the camera."],
+  ["homepod","HomePod","homepod-2nd-generation","Scope","From one room <br>to the whole home.","Meet the speaker|Choose rooms|Check groups|Confirm devices",1,"Study|Lounge|Both",["The study lights up. The lounge stays quiet.","Sound moves to the lounge and the study clears.","Both rooms are selected. This preview controls no real devices."],"Move from one object to its surroundings. Keep room names and selection marks on narrow screens. Explain which rooms a real action affects."],
+  ["tv","Apple TV 4K","https://www.apple.com/apple-tv-4k/","Viewing at a distance","Clear from <br>the couch.","Enter the scene|Browse titles|Explore audio|Connect devices",1,"Ridge|Tide|Night",["The white outline rests on Ridge. The preview shows a sunset behind the hills.","The outline moves to Tide and the preview shows the sea.","The outline moves to Night and the moon appears. Browsing never starts playback."],"Separate visible focus from playback. Keep titles and outlines at smaller sizes. Test remote navigation on a TV."],
+  ["music","Apple Music","apple-music","Music discovery","From one song <br>to the album.","Discover music|Browse tracks|See devices|Compare plans",1,"Dawn|Space|Breeze",["Dawn opens the album with an amber sunrise on the cover.","Space, the second track, uses pale blue curves.","Breeze closes the set with a violet dusk."],"Let the artwork set the colors. Keep track names and order legible. This study is silent. A real preview needs a deliberate play action."]
+];
+const $ = s => document.querySelector(s);
+const memories = new Map();
+const render = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
+const translate = (x,y,art) => '<g transform="translate('+x+' '+y+')">'+art+'</g>';
+const rect = (x,y,w,h,fill,r=0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+const dot = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const path = (d,fill,stroke='none',width=2) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round"/>`;
+const type = (x,y,size,s,c='currentColor',anchor='middle') => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" style="fill:${c}">${s}</text>`;
+const grad = (a,b) => `<defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const paint='url(#paint)';
+function landscape(i){
+  return grad(['#a6bbdf','#76dedc','#20154f'][i],['#ffc695','#087790','#bd87da'][i])+
+    rect(0,0,560,340,paint)+dot(375,116,52,'#fff1c9')+
+    path('M0 228L92 108L167 200L285 132L395 208L500 145L560 182V340H0Z',['#804d60','#23698a','#524481'][i])+
+    path('M0 238 Q120 212 290 250 T560 220V340H0Z',['#412b46','#144359','#251942'][i])+
+    render(7,k=>path('M'+(320+k*5)+' '+(262+8*k)+'h'+(126-11*k),'none','#fff5'));
+}
+function artwork(id,i){
+  switch(id){
+    case 'iphone':
+      return `<defs><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <g ${i===0?'filter="url(#soft)"':''}>${landscape(0)}</g>
+        <g transform="translate(128 134)" ${i===1?'filter="url(#soft)"':''}>`+
+        path('M0 133H129L103 151H24Z','#b24a24')+path('M67 0V125H3Z','#fff9eb')+
+        path('M75 22V125H122Z','#ffcb80')+'</g>'+
+        translate(i===1?298:102,i===1?40:126,path('M0 34V0H34 M138 0H172V34 M172 138V172H138 M34 172H0V138','none','#fff',3));
+    case 'mac':
+      return render(5,k=>path('M'+(82+k*105)+' 40v250','none','#d1d6dc')+type(82+k*105,320,21,k*15,'#445563'))+
+        render(2,k=>{
+          const v=[[48,36],[54,27],[56,42]][i][k];
+          return translate(0,65+k*121,type(40,59,26,k?'B':'A')+rect(82,10,7*v,76,k?'#145eae':'#163344',12)+type(69+7*v,60,27,v+' s','#fff','end'));
+        });
+    case 'ipad':
+      return rect(0,0,560,340,'#fff9ea')+render(16,k=>render(9,j=>dot(k*36+9,j*39+13,1.5,'#ba98745c')))+
+       (i===2?dot(377,114,67,'#f6a337'):'')+
+       path('M-4 259Q59 244 135 136T352 177T570 91V360H-4Z',i?'#7aa69b':'none','#215851',5)+
+       path('M-4 212Q101 155 196 231T417 213T570 149V350H-4Z',i?'#214a46':'none','#1b4544',5)+
+       (i===2?render(4,k=>translate(107+38*k,63+(k%2)*25,path('M0 0q8 -1 13 8q4 -10 13 -10','none','#1b4544',3))):'');
+    case 'watch':
+      return render(60,k=>`<g transform="rotate(${k*6} 280 170)">${rect(276,8,8,k%5?17:26,k<[7,32,60][i]?'#c7fa5d':'#455051',4)}</g>`)+
+       type(280,112,24,['Elapsed','Pace','Distance'][i],'#c7fa5d')+type(280,195,74,['00:08','5′24″','5.00'][i])+type(280,242,24,['min · sec','per km','km'][i]);
+    case 'airpods':
+      return render(7,k=>`<ellipse cx="280" cy="170" rx="${63+k*33}" ry="${54+k*17}" fill="none" stroke="${k<[7,2,4][i]?'#63dae988':'#63dae915'}" stroke-width="2"/>`)+
+       render(49,k=>{
+         const a=6+Math.abs(Math.sin(k*1.87)*Math.cos(k*.17))*[46,46,97][i]*Math.sin(k*Math.PI/48);
+         return rect(61+k*9,170-a,5,a*2,'#e5fcff',3);
+       });
+    case 'vision':
+      return grad('#c8b5d9','#ffdbba')+rect(0,0,560,340,paint)+path('M0 262H560V340H0Z','#705972')+
+        `<g transform="translate(280 133) scale(${[.37,.68,1][i]}) translate(-280 -170)" clip-path="url(#frame)">${landscape(2)}</g>`+
+        path('M121 280H445L513 312H53Z','#f8d7b4')+rect(53,312,460,12,'#7d5458')+rect(86,324,9,20,'#432b3c')+rect(458,324,9,20,'#432b3c')+rect(374,253,34,42,'#fbf4dc',6);
+    case 'homepod':
+      return render(2,k=>{
+        const on=i===k||i===2,w=k?294:224;
+        return translate(k?245:10,24,rect(0,0,w,292,on?'#105548':'#c4dbd5',16)+type(w/2,54,28,(on?'✓  ':'')+(k?'Lounge':'Study'),on?'#fff':'#223631')+
+          (on?render(3,n=>`<circle cx="${w/2}" cy="162" r="${44+24*n}" fill="none" stroke="#9aead1" opacity="${1-n*.23}" stroke-width="2"/>`):'')+
+          dot(w/2,162,25,on?'#aeffda':'#708981'));
+      });
+    case 'tv':
+      return `<g transform="translate(29 -34) scale(.9)">${landscape(i)}</g>`+rect(0,215,560,125,'#10101b')+
+        render(3,k=>translate(20+k*176,230,rect(0,0,166,92,i===k?'white':'#26263d',12)+rect(5,5,156,82,['#562e3a','#16495b','#392a57'][k],8)+type(83,56,27,['Ridge','Tide','Night'][k])));
+    case 'music':
+      return dot(366,170,154,'#100e14')+render(20,k=>`<circle cx="366" cy="170" r="${64+k*4}" stroke="#272230" fill="none"/>`)+
+        dot(366,170,61,'#d59b88')+dot(366,170,8,'#261128')+
+        grad(['#fead5b','#b7e5fb','#d565aa'][i],['#a7361d','#46709e','#491141'][i])+rect(36,8,324,324,paint,4)+
+        dot(194,153,68,'#fff1d4')+render(14,k=>path('M36 '+(148+k*10)+' q75 -53 165 0t159 0','none',['#7b291d','#224f7c','#621049'][i],4))+
+        type(57,65,30,'0'+(i+1),'#2a1227','start');
+  }
+}
+const menu=$('select');
+for(const [id,name] of products) menu.add(new Option(name,id));
+menu.onchange=()=>{location.hash=menu.value};
+function show(){
+  const pos=Math.max(0,products.findIndex(p=>p[0]===location.hash.slice(1)));
+  const [id,name,url,mode,title,steps,current,choices,captions,note]=products[pos];
+  menu.value=id;
+  document.title=name+' · Product section studies';
+  $('#prev').href='#'+products[(pos+products.length-1)%products.length][0];
+  $('#next').href='#'+products[(pos+1)%products.length][0];
+  $('article').dataset.product=id;
+  $('small').textContent=name+'  /  '+mode;
+  $('h1').innerHTML=title;
+  $('.steps').innerHTML=steps.split('|').map((step,j)=>`<li class="${j===current?'active':''}"><span>0${j+1}${j===current?' · Featured':''}</span><b>${step}</b></li>`).join('');
+  $('.end p').textContent=note;
+  $('.end a').href=url.startsWith('https:')?url:'https://www.apple.com.cn/'+url+'/';
+  const field=$('fieldset');
+  const selected=memories.get(id)??0;
+  field.innerHTML='<legend>'+mode+'</legend>'+choices.split('|').map((choice,j)=>`<label><input type="radio" name="choice" value="${j}" ${selected===j?'checked':''}><span>${choice}</span></label>`).join('');
+  function draw(i){
+    memories.set(id,i);
+    $('.copy p').textContent=captions[i].replace(/(\d) (?=s\b|min\b|km\b)/g,'$1\u00a0');
+    $('figure').innerHTML='<svg viewBox="0 0 560 340"><defs><clipPath id="frame"><rect width="560" height="340" rx="22"/></clipPath></defs><g clip-path="url(#frame)">'+artwork(id,i)+'</g></svg>';
+    if(id==='iphone') $('figure svg').setAttribute('preserveAspectRatio','xMidYMid slice');
+  }
+  field.onchange=e=>draw(Number(e.target.value));
+  draw(selected);
+}
+window.addEventListener('hashchange',show);
+show();
+</script>
+</html>

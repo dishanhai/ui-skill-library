@@ -1,0 +1,178 @@
+/* Generated color block from tokens.json. See scripts/audit.py. */
+:root, [data-theme="classic"] {
+  --ore-background: #202324;
+  --ore-surface: #343738;
+  --ore-surface-raised: #464A4B;
+  --ore-surface-recessed: #191C1D;
+  --ore-border: #101213;
+  --ore-highlight: #FFFFFF;
+  --ore-shadow: #515457;
+  --ore-primary: #307820;
+  --ore-secondary: #D7D9DA;
+  --ore-destructive: #B33239;
+  --ore-warning: #FFD46B;
+  --ore-success: #9BE87E;
+  --ore-disabled: #393E3F;
+  --ore-focus: #FFFFFF;
+  --ore-selected: #A0E573;
+  --ore-text-primary: #FFFFFF;
+  --ore-text-secondary: #D1D5D6;
+  --ore-text-disabled: #B5BABC;
+  --ore-ink: #171B1C;
+  --ore-on-action: #FFFFFF;
+  --ore-edge: #A6ACAD;
+  --ore-primary-rim: #79BA50;
+  --ore-primary-base: #174711;
+  --ore-danger-rim: #F28583;
+  --ore-danger-base: #761B28;
+  --ore-error: #FFABAB;
+  --ore-secondary-base: #737779;
+  --ore-wash: #505456;
+}
+[data-theme="industrial"] {
+  --ore-background: #151C21;
+  --ore-surface: #2C353B;
+  --ore-surface-raised: #404B50;
+  --ore-surface-recessed: #10181D;
+  --ore-border: #090E11;
+  --ore-highlight: #FFF3D1;
+  --ore-shadow: #444F54;
+  --ore-primary: #95500B;
+  --ore-secondary: #D1D6D3;
+  --ore-destructive: #AB3530;
+  --ore-warning: #FFD478;
+  --ore-success: #A8E893;
+  --ore-disabled: #313A3F;
+  --ore-focus: #FFF8D9;
+  --ore-selected: #FFBD60;
+  --ore-text-primary: #F6F9F9;
+  --ore-text-secondary: #CBD4D8;
+  --ore-text-disabled: #B6C1C4;
+  --ore-ink: #10181B;
+  --ore-on-action: #FFFFFF;
+  --ore-edge: #ACB9BB;
+  --ore-primary-rim: #FCB658;
+  --ore-primary-base: #592B05;
+  --ore-danger-rim: #FF9887;
+  --ore-danger-base: #661C18;
+  --ore-error: #FFADA4;
+  --ore-secondary-base: #6D787D;
+  --ore-wash: #4A565C;
+}
+[data-theme="cosmic"] {
+  --ore-background: #10172B;
+  --ore-surface: #202C46;
+  --ore-surface-raised: #34405A;
+  --ore-surface-recessed: #0D1324;
+  --ore-border: #060C18;
+  --ore-highlight: #F2F7FF;
+  --ore-shadow: #3D4966;
+  --ore-primary: #425AB1;
+  --ore-secondary: #DAE4FF;
+  --ore-destructive: #A73150;
+  --ore-warning: #FFD596;
+  --ore-success: #8DEAD9;
+  --ore-disabled: #303A54;
+  --ore-focus: #F4FBFF;
+  --ore-selected: #C4BAFF;
+  --ore-text-primary: #F3F7FF;
+  --ore-text-secondary: #C9D7EF;
+  --ore-text-disabled: #B3BEDB;
+  --ore-ink: #0C162A;
+  --ore-on-action: #FFFFFF;
+  --ore-edge: #A4B8DD;
+  --ore-primary-rim: #91ACFF;
+  --ore-primary-base: #283579;
+  --ore-danger-rim: #FF8FA4;
+  --ore-danger-base: #641632;
+  --ore-error: #FFB3C8;
+  --ore-secondary-base: #727F9F;
+  --ore-wash: #414E70;
+}
+/* Reusable primitives. Use .ore on a root or on the UI subtree. */
+.ore {
+  --ore-hit:44px; --ore-depth:4px; --ore-ring:2px; --ore-release:80ms; --ore-toggle:120ms; --ore-modal:160ms;
+  background:var(--ore-background);color:var(--ore-text-primary);
+  font: 1rem/1.5 "Bahnschrift","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere; color-scheme:dark;
+}
+.ore *, .ore *::before, .ore *::after { box-sizing:border-box; min-inline-size:0 }
+.ore [hidden] {display:none!important}
+.ore :is(input,select,button,textarea) { font:inherit; color:inherit; border-radius:0; max-width:100% }
+.ore :is(a,button,input,select,summary) {touch-action:manipulation;scroll-margin:12px;}
+.ore :is(button,select,summary,input:is([type=range],[type=checkbox],[type=radio])){cursor:pointer}
+.ore :is(a,button,summary){-webkit-tap-highlight-color:transparent}
+.ore :focus-visible,.ore [data-sample=focus-visible],.ore.pad :focus {
+  outline:var(--ore-ring) solid var(--ore-focus);outline-offset:2px;
+  box-shadow:0 0 0 2px var(--ore-border),0 0 0 5px var(--ore-border);z-index:3;
+}
+.ore img {image-rendering:pixelated;max-width:100%}
+.ore .ore-button, .ore select {
+ --face:var(--ore-secondary);--base:var(--ore-secondary-base);--rim:var(--ore-highlight);
+ --side:var(--ore-depth);
+ appearance:none;text-decoration:none;text-align:center;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;vertical-align:middle;
+ min-height:var(--ore-hit); padding:7px 16px calc(7px + var(--side));position:relative;
+ border:2px solid var(--ore-border);background:var(--face); color:var(--ore-ink);
+ box-shadow:inset 0 2px var(--rim),inset 0 calc(-1 * var(--side)) var(--base),inset 2px 0 #fff3,inset -2px 0 #0001;
+ font-weight:700;line-height:1.3;user-select:none;
+}
+.ore select {appearance:auto;display:block;text-align:start;max-width:100%;color-scheme:light;padding-inline:10px}
+.ore .ore-button.primary {--face:var(--ore-primary);--base:var(--ore-primary-base);--rim:var(--ore-primary-rim);color:var(--ore-on-action)}
+.ore .ore-button.danger {--face:var(--ore-destructive);--base:var(--ore-danger-base);--rim:var(--ore-danger-rim);color:var(--ore-on-action)}
+.ore .hero-button {font-size:1.25rem;min-height:56px;padding-inline:24px;letter-spacing:.02em}
+.ore .ore-button[aria-pressed=true],.ore .ore-button[data-sample=selected]{--face:var(--ore-selected);color:var(--ore-ink);--base:var(--ore-shadow)}
+@media (hover:hover){
+ .ore :is(.ore-button:not(:disabled),select):hover{outline:2px solid var(--ore-focus);outline-offset:0}
+ .ore :is(.ore-button,select):hover:focus-visible{outline-offset:3px}
+}
+.ore .ore-button[data-sample=hover]{outline:2px solid var(--ore-focus)}
+.ore .ore-button {transition:padding-block var(--ore-release) steps(3,end)}
+.ore .ore-button:is(:enabled:active,a:active,[data-pressed=true],[data-sample=pressed]):not([aria-disabled=true]) {
+ --side:1px; --rim:var(--face);transition:none;padding-block:10px 8px;
+ box-shadow:inset 0 -1px var(--base), inset 0 3px var(--ore-border);
+}
+@media (hover:hover) {
+ .ore .ore-button:active:not(:hover):not(:focus-visible) {
+   padding-block:7px 11px; --side:var(--ore-depth);
+   box-shadow:inset 0 2px #ffffff50,inset 0 -4px var(--base);
+ }
+}
+.ore :is(button,input,select):disabled,.ore button.ore-button:disabled,.ore button.ore-button[aria-disabled=true]{
+ --face:var(--ore-disabled);--base:var(--ore-border);--rim:var(--ore-shadow);
+ background:var(--ore-disabled);color:var(--ore-text-disabled);cursor:not-allowed;
+}
+.ore .ore-field{display:block;width:100%;min-height:var(--ore-hit);padding:8px 12px;
+ background:var(--ore-surface-recessed);border:2px solid var(--ore-edge);
+ color:var(--ore-text-primary);box-shadow:inset 0 3px var(--ore-border)}
+.ore .ore-field::placeholder{color:var(--ore-text-secondary)}
+.ore .ore-field[aria-invalid=true]{border-color:var(--ore-error)}
+.ore .ore-panel {background:var(--ore-surface);border:2px solid var(--ore-border);
+ box-shadow:inset 0 2px #ffffff24,0 4px var(--ore-border);padding:20px}
+.ore .well {background:var(--ore-surface-recessed);border:2px solid var(--ore-border);box-shadow:inset 0 3px #0005;padding:12px}
+.ore .switch {display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--ore-hit);cursor:pointer}
+.ore .switch input {appearance:none;margin:0;width:56px;flex:none;height:28px;
+ border:2px solid var(--ore-edge);background:var(--ore-surface-recessed);position:relative}
+.ore .switch input:before {content:"";position:absolute;top:-4px;left:-2px;width:28px;height:32px;border:2px solid var(--ore-border);
+ background:var(--ore-secondary);box-shadow:inset 0 2px var(--ore-highlight),inset 0 -4px var(--ore-secondary-base);
+ transition:transform var(--ore-toggle) steps(7,end)}
+.ore .switch input:checked{background:var(--ore-primary);border-color:var(--ore-selected)}
+.ore .switch input:checked:before{transform:translateX(28px)}
+.ore .switch input:checked:after {content:"";position:absolute;inset:4px auto auto 4px;width:16px;height:16px;background:var(--ore-on-action);clip-path:polygon(0 40%,25% 40%,25% 60%,40% 60%,40% 40%,55% 40%,55% 25%,70% 25%,70% 10%,100% 10%,100% 40%,85% 40%,85% 55%,70% 55%,70% 70%,55% 70%,55% 90%,25% 90%,25% 75%,0 75%)}
+.ore input[type=range]{width:100%;margin:0;min-height:var(--ore-hit);appearance:none;background:transparent}
+.ore input[type=range]::-webkit-slider-runnable-track{height:12px;background:var(--ore-surface-recessed);border:2px solid var(--ore-edge)}
+.ore input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:32px;background:var(--ore-secondary);border:2px solid var(--ore-border);margin-top:-12px;box-shadow:inset 0 -4px var(--ore-secondary-base),inset 0 2px var(--ore-highlight)}
+.ore input[type=range]::-moz-range-track{height:10px;background:var(--ore-surface-recessed);border:2px solid var(--ore-edge)}
+.ore input[type=range]::-moz-range-thumb{width:22px;height:30px;background:var(--ore-secondary);border:2px solid var(--ore-border);border-radius:0}
+.ore progress {appearance:none;width:100%;height:20px;background:var(--ore-surface-recessed);border:2px solid var(--ore-edge);vertical-align:middle}
+.ore progress::-webkit-progress-bar{background:var(--ore-surface-recessed)}
+.ore progress::-webkit-progress-value{background:var(--fill,var(--ore-selected));box-shadow:inset 0 -4px #0003}
+.ore progress::-moz-progress-bar{background:var(--fill,var(--ore-selected))}
+.ore dialog {color:inherit;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}
+.ore dialog::backdrop{background:#05080cc9}
+.ore dialog[open]{animation:ore-open var(--ore-modal) steps(4,end)}
+@keyframes ore-open{from{transform:translateY(8px)}to{transform:none}}
+@media(pointer:coarse){.ore{--ore-hit:48px}}
+@media(prefers-reduced-motion:reduce){.ore *,.ore *::before,.ore *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ore[data-motion=reduce] *,.ore[data-motion=reduce] *::before,.ore[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(forced-colors:active){.ore :is(input,select,.switch input,input[type=range]){appearance:auto}.ore .switch input::before,.ore .switch input::after{display:none}.ore :focus-visible{outline:3px solid Highlight!important}.ore [aria-pressed=true]{outline:2px dashed Highlight}}

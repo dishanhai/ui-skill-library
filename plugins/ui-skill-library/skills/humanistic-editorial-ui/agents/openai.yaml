@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanistic Editorial UI"
+  short_description: "Design warm editorial UI with type, ink icons and organic motion"
+  default_prompt: "Use $ui-skill-library:humanistic-editorial-ui to adapt editorial type, spacing and ink accents to the task, controls and viewing distance of my interface."

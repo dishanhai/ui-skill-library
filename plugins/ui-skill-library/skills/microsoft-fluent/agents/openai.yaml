@@ -1,0 +1,8 @@
+interface:
+  display_name: "Microsoft Fluent"
+  short_description: "Design, build & review Fluent 2, Windows 11 and Microsoft 365 UI"
+  default_prompt: "Use $ui-skill-library:microsoft-fluent to adapt Fluent styling to this UI's workflow, preserve its navigation and behavior, and test the main task with the intended input at the target scale."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

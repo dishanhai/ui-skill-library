@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-ghui="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Issues · folio-labs / atlas</title>
+<script>
+const media = matchMedia('(prefers-color-scheme: dark)');
+document.documentElement.dataset.ghui = media.matches ? 'dark' : 'light';
+</script>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--gh-canvas);color:var(--gh-ink);font: .875rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI",sans-serif}
+h1,h2,p,ul{margin:0}ul{list-style:none;padding:0}button,input,select,textarea{color:inherit;font:inherit;min-width:0}
+button,select{cursor:pointer}button,input,select,textarea{border:1px solid var(--gh-edge);border-radius:6px;background:var(--gh-canvas);padding:5px 10px;min-height:34px}
+button,select{background-color:var(--gh-control);font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background-color .1s ease}
+button{overflow-wrap:anywhere}button:hover,select:hover{background-color:var(--gh-hover)}button:active{background-color:var(--gh-press)}
+button:disabled{cursor:wait}button.primary{color:var(--gh-on-primary);background:var(--gh-primary);border-color:transparent;padding-inline:14px;font-weight:600}
+button.primary:hover{background:var(--gh-primary-hover)}button.primary:active{background:var(--gh-primary-press)}
+:focus-visible{outline:2px solid var(--gh-link);outline-offset:2px}
+svg{display:inline-block;width:16px;height:16px;flex:none;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sprite{position:absolute;width:0;height:0}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+header{background:var(--gh-subtle);border-bottom:1px solid var(--gh-line)}
+.top,.tools,.bar,.action,.filters,.author,.scope,.trail,footer,.rowhead,.head,.info{display:flex;align-items:center;gap:8px}
+.top{justify-content:space-between;min-height:64px;padding:12px 24px}
+.trail{min-width:0;flex-wrap:wrap;overflow-wrap:anywhere;gap:10px}
+.logo{display:grid;place-items:center;width:32px;height:32px;color:var(--gh-canvas);background:var(--gh-ink);border-radius:9px;margin-right:3px}
+.logo svg{width:22px;height:22px}.brand{display:inline-flex;gap:8px;align-items:center}
+.offline{font-size:.75rem;color:var(--gh-muted);border:1px solid var(--gh-line);border-radius:100px;padding:1px 8px;font-weight:500}
+#theme,#dismiss,#cancel{background:transparent;border-color:var(--gh-line);padding:6px;min-width:34px}
+#theme:hover,#dismiss:hover,#cancel:hover{background:var(--gh-hover)}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 24px}
+.scope{gap:4px;flex-wrap:wrap}
+.scope button,.plain,.title{background:none;border-color:transparent}
+.scope button{position:relative;padding:6px 12px;margin:0 0 6px;min-height:34px;gap:8px}
+.scope button:hover,.plain:hover{background:var(--gh-hover)}
+.scope svg{color:var(--gh-muted)}
+.scope [aria-pressed=true],.filters [aria-pressed=true]{color:var(--gh-ink);font-weight:600}
+.scope [aria-pressed=true]:after{content:"";position:absolute;bottom:-7px;inset-inline:-1px;height:2px;background:var(--gh-mark)}
+.num{font-size:.75rem;min-width:20px;line-height:20px;padding:0 6px;background:var(--gh-press);border-radius:100px;font-variant-numeric:tabular-nums}
+main.wrap{padding-top:26px}
+.head{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:1.5rem;line-height:1.35;font-weight:600}
+.tools{margin-bottom:16px;gap:10px}
+.search{flex:auto;min-width:0;position:relative;display:flex;align-items:center}
+.search input{width:100%;padding:6px 12px 6px 34px}
+.search svg{color:var(--gh-muted);position:absolute;left:11px;pointer-events:none}
+::placeholder{color:var(--gh-muted);opacity:1}
+select{max-width:100%;padding-right:4px;min-height:35px}
+.frame{border:1px solid var(--gh-line);border-radius:7px}
+.bar{border-radius:6px 6px 0 0;background:var(--gh-subtle);padding:8px 16px 8px 9px;justify-content:space-between;flex-wrap:wrap}
+.filters{gap:0;flex-wrap:wrap}.filters .plain{padding:4px 7px;color:var(--gh-muted)}
+.filters [aria-pressed=true].plain{color:var(--gh-ink)}
+.filters svg{width:16px;height:16px}
+.sub,.meta,footer,#result{color:var(--gh-muted);font-size:.8125rem}
+#items li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;padding:14px 16px;border-top:1px solid var(--gh-line);align-items:start}
+#items li:last-child{border-radius:0 0 6px 6px}
+#items li:hover{background:var(--gh-subtle)}
+.state{margin-top:4px;color:var(--gh-good)}
+.done{color:var(--gh-done)}
+.rowhead{align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.title{display:inline;text-align:left;font-size:1rem;font-weight:600;border:0;border-radius:2px;line-height:1.45;min-height:24px;padding:0;max-width:100%;overflow-wrap:anywhere}
+.title:hover,.title:focus-visible{color:var(--gh-link);background:none;text-decoration:underline;text-underline-offset:3px}
+.meta{margin-top:3px;overflow-wrap:anywhere}
+.tag{font-size:.75rem;line-height:18px;border-radius:20px;border:1px solid var(--gh-line);padding:0 8px;color:var(--gh-ink);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tag:before{content:"";background:var(--dot);width:8px;height:8px;border-radius:50%}
+.author{gap:17px;margin-top:2px}.avatar{height:23px;width:23px;display:block;overflow:hidden;border-radius:50%}
+.replies{color:var(--gh-muted);font-size:.8125rem;display:flex;align-items:center;gap:5px;min-width:38px;justify-content:flex-end}
+#empty{padding:54px 16px;text-align:center;border-top:1px solid var(--gh-line)}
+#empty h2{font-size:1.125rem;margin-bottom:8px}#empty p{margin:0 auto 16px}
+footer{justify-content:space-between;flex-wrap:wrap;padding:17px 0 30px;font-size:.75rem}
+dialog{width:min(550px,calc(100% - 24px));max-width:100%;max-height:90dvh;padding:0;border:1px solid var(--gh-line);background:var(--gh-canvas);color:var(--gh-ink);border-radius:12px;box-shadow:0 14px 55px #0003;overflow-wrap:anywhere}
+dialog::backdrop{background:rgb(9 19 34 / 45%)}
+dialog[open]{animation:appear .2s cubic-bezier(.3,.8,.6,1)}
+@keyframes appear{from{opacity:0;transform:translateY(-4px)}}
+dialog .head{padding:13px 16px;border-bottom:1px solid var(--gh-line);margin:0;flex-wrap:nowrap}
+dialog h2{font-size:1rem}dialog h3{font-size:1.25rem;margin:0 0 10px;line-height:1.45}
+.body{padding:18px}.info{flex-wrap:wrap;margin-bottom:14px}#body{white-space:pre-wrap;font-size:1rem}
+.field{display:grid;gap:6px;font-weight:600;margin-bottom:14px}
+.field input,.field textarea{width:100%;font-weight:400;background:var(--gh-inset)}
+textarea{resize:vertical;min-height:108px}
+#problem{color:var(--gh-bad);margin-bottom:12px}
+.check{display:flex;align-items:center;gap:6px;font-size:.8125rem;cursor:pointer;min-height:32px}
+.check input{margin:0;width:16px;height:16px;min-height:16px;accent-color:var(--gh-link)}
+.action{justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){
+ .wrap{padding-inline:16px}.top{padding:12px 16px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .search{grid-column:span 2}.tools select{width:100%}.scope{gap:2px}.scope button{padding-inline:8px}.scope svg{display:none}
+ #items li{grid-template-columns:16px minmax(0,1fr);padding:12px;gap:5px 9px}
+ .author{grid-column:2;gap:10px;margin:0}.avatar{width:19px;height:19px}.replies{justify-content:start}
+ .offline{display:none}.bar{padding:6px}.bar #result{padding-inline:8px}
+ .filters{gap:3px}.filters .plain{padding-inline:5px}
+ main.wrap{padding-top:18px}.top{min-height:56px}.head{margin-bottom:14px}
+ .brand{flex-wrap:wrap}.title{min-height:30px}.scope .num{display:none}
+}
+@media(pointer:coarse){button,select,.search input,#theme,#dismiss,#cancel,.check{min-height:44px}#theme,#dismiss,#cancel{min-width:44px}.title{padding-block:6px}}
+@media(max-width:420px){dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.scope button{font-size:.8125rem}.bar #result{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}button,select{transition:none}}
+@media(forced-colors:active){button.primary{border-color:ButtonText}.scope [aria-pressed=true]:after{background:Highlight}.filters [aria-pressed=true]{text-decoration:underline}.tag:before{border:1px solid CanvasText}.state{color:CanvasText}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="stack" viewBox="0 0 16 16"><path d="M1 5 8 1.5 15 5 8 8.5zM1 8.5 8 12l7-3.5M1 12l7 3.5 7-3.5"/></symbol>
+<symbol id="issue" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6"/><path d="m5 8 2 2 4-4"/></symbol>
+<symbol id="person" viewBox="0 0 16 16"><circle cx="8" cy="5" r="3.1"/><path d="M2 14c.4-6.5 11.6-6.5 12 0"/></symbol>
+<symbol id="pen" viewBox="0 0 16 16"><path d="m1.5 14.5 1-4 9-9 3 3-9 9zM10 3l3 3"/></symbol>
+<symbol id="glass" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="5"/><path d="m10.5 10.5 4 4"/></symbol>
+<symbol id="plus" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11"/></symbol>
+<symbol id="cross" viewBox="0 0 16 16"><path d="m3 3 10 10M3 13 13 3"/></symbol>
+<symbol id="moon" viewBox="0 0 16 16"><path d="M7 1.5a6.6 6.6 0 1 0 7.5 7.6A5.6 5.6 0 0 1 7 1.5Z"/></symbol>
+<symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1M8 14v1M1 8h1M14 8h1M3 3l.8.8M12.2 12.2l.8.8M3 13l.8-.8M12.2 3.8l.8-.8"/></symbol>
+<symbol id="bubble" viewBox="0 0 16 16"><path d="M3 2h10q1.5 0 1.5 1.5v7Q14.5 12 13 12H7l-3 2.5V12H3q-1.5 0-1.5-1.5v-7Q1.5 2 3 2Z"/></symbol>
+</svg>
+<header>
+ <div class="top">
+  <div class="trail"><span class="logo"><svg aria-hidden="true"><use href="#stack"/></svg></span><span class="brand">folio-labs <span class="sub">/</span> <strong>atlas</strong></span><span class="offline">Offline demo</span></div>
+  <button id="theme" aria-label="Switch theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+ </div>
+ <div class="wrap scope" role="group" aria-label="Issue views">
+  <button id="all" aria-pressed="true"><svg aria-hidden="true"><use href="#issue"/></svg>All issues <span class="num">10</span></button>
+  <button id="mine" aria-pressed="false"><svg aria-hidden="true"><use href="#person"/></svg>Assigned to me <span class="num"></span></button>
+  <button id="written" aria-pressed="false"><svg aria-hidden="true"><use href="#pen"/></svg>Created by me <span class="num"></span></button>
+ </div>
+</header>
+<main class="wrap">
+ <div class="head"><h1>Issues</h1><button class="primary" id="new"><svg aria-hidden="true"><use href="#plus"/></svg>New issue</button></div>
+ <div class="tools">
+  <label class="search"><svg aria-hidden="true"><use href="#glass"/></svg><input type="search" id="q" aria-label="Search title, number or author" placeholder="Search title, number or author" autocomplete="off"></label>
+  <select id="tag" aria-label="Filter by label"><option value="">All labels</option><option>Bug</option><option>Feature</option><option>UX</option><option>Docs</option><option>Performance</option></select>
+  <select id="sort" aria-label="Sort by"><option value="new">Newest</option><option value="old">Oldest</option><option value="popular">Most comments</option></select>
+ </div>
+ <section class="frame" aria-label="Issue results">
+  <div class="bar">
+   <div class="filters" role="group" aria-label="Filter by state">
+    <button id="opened" class="plain" aria-pressed="true"><svg aria-hidden="true"><use href="#issue"/></svg>Open <span></span></button>
+    <button id="closed" class="plain" aria-pressed="false"><svg aria-hidden="true"><use href="#check"/></svg>Closed <span></span></button>
+   </div>
+   <span id="result" role="status"></span>
+  </div>
+  <ul id="items"></ul>
+  <div id="empty" hidden><h2></h2><p class="sub"></p><button id="reset">Clear filters</button></div>
+ </section>
+ <footer><span>Local demo · Reload to reset the sample data</span><span>GitHub UI · Issues</span></footer>
+</main>
+<dialog id="detail" aria-labelledby="subject">
+ <div class="head"><h2 id="number"></h2><button id="dismiss" aria-label="Close details" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <div class="body"><h3 id="subject"></h3><div class="info sub" id="info"></div><p id="body"></p></div>
+</dialog>
+<dialog id="composer" aria-labelledby="compose-title" aria-describedby="notice">
+ <form id="form">
+  <div class="head"><h2 id="compose-title">New issue</h2><button type="button" id="cancel" aria-label="Close and keep draft"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div class="body">
+   <p class="sub" id="notice">Issues exist only on this page. Closing this dialog keeps your draft.</p>
+   <label class="field">Title<input id="name" required autofocus maxlength="160"></label>
+   <label class="field">Description<textarea id="desc" maxlength="6000" placeholder="Describe what happened and what you expected"></textarea></label>
+   <label class="check"><input type="checkbox" id="simulate">Simulate a failed submission</label>
+   <p id="problem" role="alert" hidden></p>
+   <div class="action"><button type="button" id="later">Save for later</button><button class="primary" id="create">Create issue</button></div>
+  </div>
+ </form>
+</dialog>
+<script src="issues.js"></script>
+</body>
+</html>
