@@ -1,10 +1,10 @@
 # UI Skill Library
 
-Sixteen portable skills for illustration, painting, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
+Seventeen portable skills for illustration, painting, space rendering, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
 
 ## UI Skill Library for Codex
 
-Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all sixteen skills](#skills), [Ore Terminal](#ore-terminal-for-codex) and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all seventeen skills](#skills), [Ore Terminal](#ore-terminal-for-codex) and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
 
 With a Codex CLI that supports plugins, register this repository once and install the full package.
 
@@ -31,10 +31,11 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 | `$ui-skill-library:google-ui 评审这个手机文件列表的触控和返回行为。` | Apply Google conventions to the app's existing navigation. |
 | `$ui-skill-library:ore-terminal 用 Industrial Ore 设计一台能定位堵塞出口的机器。` | Combine the two game skills and try the local three-theme study. |
 | `$ui-skill-library:sci-fi-game-ui 设计轨道站驾驶舱和检修界面，让玩家定位堵塞的冷却管。` | Keep the approach clear in flight and show the affected branch during maintenance. |
+| `$ui-skill-library:space-rendering 只改驾驶舱外的星空，让银河暗带更清楚，保留准星和航向提示。` | Shape the dust lanes behind the existing HUD. Check the reticle against the brightest part of the sky. |
 | `$ui-skill-library:hand-drawn 只把菜单背景改成 HDEL 版画，保留现有文字和操作。` | Place directional hatching around the live foreground and test a still frame. |
 | `$ui-skill-library:ore-ui 用 MC Pixel Art 检查物品图标的孔洞、数量遮挡和动画漂移。` | Check the item at slot size and keep the inventory theme. |
 
-For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the sixteen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the seventeen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
 
 ### Review a UI across styles
 
@@ -151,21 +152,25 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes seven guides covering the [shared audit](vibe-ui-ux/references/audit.md) and supporting checks, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
 - [`game-terminal-ui/`](game-terminal-ui/SKILL.md) — in-game HUDs, menus, inventories, world interactions and [machine terminals](game-terminal-ui/references/terminals.md). Includes a [Minecraft integration checklist](game-terminal-ui/references/minecraft.md) and a playable two-tower simulation.
 - [`sci-fi-game-ui/`](sci-fi-game-ui/SKILL.md) — [seven styles](sci-fi-game-ui/references/styles.md) for spacecraft instruments, industrial terminals, equipment screens and cargo. Trace a blocked branch in the [station engineering guide](sci-fi-game-ui/references/engineering.md).
+- [`space-rendering/`](space-rendering/SKILL.md) — research, design, implement or review starfields, galaxies and nebulae. Choose a [rendering approach](space-rendering/references/rendering.md) for the camera path. The [source guide](space-rendering/references/sources.md) separates astronomical imagery and public implementations from visual observations of commercial and closed-source work.
 - [`ore-ui/`](ore-ui/SKILL.md) — Minecraft Bedrock-style menus, inventories and machine terminals. Includes 53 components, three themes and six offline examples with [Chinese guides](ore-ui/README.md). See the [component gallery](ore-ui/previews/gallery.png) and [machine terminal](ore-ui/previews/machine.png).
 - `gtsh-ui-style-library/` — combined entrypoint and current GTSH routing rules.
 - `star-lifter-ui/` — Star Lifter machine terminals, observation, recipes and diagnostics.
 - `humanistic-editorial-ui/` — Humanistic Editorial UI, type, ink illustration, composition, organic motion, and [Anthropic-inspired writing guidance](humanistic-editorial-ui/references/voice.md) for page copy, controls and status messages.
 - `artwork/` — two completed long-form PNG references and provenance notes. Artwork is optional reference material, not a claim of live-runtime acceptance.
 
-### Three offline studies
+### Four offline studies
 
 Open the HTML files from a local checkout or the matching plugin skill folder. The studies use original vector drawings, procedural shading and hand-placed pixels. They load no external assets and include no game screenshots, resource pack textures, player submissions or third-party example code. All readings and item states are simulated.
 
 | Study | Try it | Read with MCP via `read_ui_guide` |
 | --- | --- | --- |
 | [Sci-Fi Game UI · Orbital station](sci-fi-game-ui/assets/console.html) | Switch between the seven views. Clear the B2 filter and compare the net flow with A1 still operating. Preview a chip that exceeds capacity, then cancel. | `{"skill":"sci-fi-game-ui","guide":"engineering"}` or use `styles` |
+| [Space Rendering · Galactic dust](space-rendering/assets/sky.html) | Hide the bright stars and switch to grayscale. Toggle the dust to see where it breaks up the luminous band. | `{"skill":"space-rendering","guide":"rendering"}` or use `sources` |
 | [HDEL · Crossing the strait](hand-drawn/assets/hdel.html) | Pause the water and toggle the engraved strokes. The [illustration guide](hand-drawn/references/hdel.md) explains how to protect the caption. A static SVG is available without WebGL 2. | `{"skill":"hand-drawn","guide":"hdel"}` |
 | [MC Pixel Art · Key workshop](ore-ui/assets/pixel-art.html) | Compare the same key at 1×, 3× and 12×. Introduce a broken shaft or step through anchor drift. See the [slot checklist](ore-ui/references/pixel-art.md). | `{"skill":"ore-ui","guide":"pixel-art"}` |
+
+For a standalone starfield, call `read_ui_guide` with `{"skill":"space-rendering"}`. For a new cockpit HUD over a rendered galaxy, use `get_ui_brief` with `{"surface":"game-hud","style":"sci-fi-game-ui","art":"space-rendering","inputs":["gamepad"]}`. Omit `style` to keep an existing HUD.
 
 For a sci-fi game terminal with an illustrated sky, call `get_ui_brief` with `{"surface":"game-terminal","style":"sci-fi-game-ui","art":"hand-drawn","inputs":["gamepad"]}`. Read the HDEL guide for the sky. For changes to icons alone, read the pixel art guide directly and keep the existing skin.
 
@@ -211,7 +216,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-Copy any of the first thirteen folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
+Copy any of the first fourteen folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -222,6 +227,7 @@ Copy any of the first thirteen folders below into `.codex/skills/` to use that s
 .codex/skills/ore-ui/
 .codex/skills/game-terminal-ui/
 .codex/skills/sci-fi-game-ui/
+.codex/skills/space-rendering/
 .codex/skills/logo-design/
 .codex/skills/hand-drawn/
 .codex/skills/oil-painting/
@@ -248,7 +254,7 @@ Invoke `$gtsh-ui-style-library`, `$star-lifter-ui`, or `$humanistic-editorial-ui
 
 ## Style boundary
 
-Hand-drawn and Oil Painting guide the requested artwork. The host keeps its layout, input and feedback. Use Logo Design for the identifying form of a mark. A reference to a painting in a catalog leaves the catalog's theme intact.
+Hand-drawn, Oil Painting and Space Rendering guide the requested artwork. The host keeps its layout, input and feedback. Use Logo Design for the identifying form of a mark. A painting title or a mention of a galaxy in a catalog leaves the catalog's theme intact.
 
 Game Terminal UI covers gameplay and operator decisions across themes. Ore UI supplies tactile, block-based controls when requested. Within GTSH, Star Lifter owns machine-terminal hierarchy, 3D observation, production data, recipes, diagnostics and operator actions. Humanistic Editorial owns warm-dark editorial content, hand-drawn/ink assets, long-form announcements, image-text composition and quiet organic motion. Explicit user direction wins. The GTSH defaults use deep-space silver-blue and cold white, restrained lavender, amber warnings only, no new green or cyan, native host fonts, no fake glass or full-screen blur, and no invented telemetry.
 

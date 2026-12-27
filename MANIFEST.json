@@ -1,7 +1,7 @@
 {
   "name": "GTSH UI Skill Library",
   "slug": "ui-skill-library",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
   "purpose": "Portable illustration, painting, space rendering, logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
@@ -46,8 +46,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 28079,
-      "sha256": "9a8e7eae774cd791a229856a4fe14bd5a28704d3c10e80ee3ce39db54e69a6c7"
+      "bytes": 29335,
+      "sha256": "8533f6d1a05f617b1b122e6d25edbc7ae100275cc03deef4941e27ef71fde9c0"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -802,7 +802,7 @@
     {
       "path": "npm-shrinkwrap.json",
       "bytes": 43328,
-      "sha256": "963b523709551ff52431f70c177d0c8a413ede342ebf0b968333410fb73a876c"
+      "sha256": "308e67bc78e1a5235b2cd9baf8a802bc23963c5f3a60ea878af6996ee53bb943"
     },
     {
       "path": "oil-painting/SKILL.md",
@@ -1216,8 +1216,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 673,
-      "sha256": "f81ea297ad21b97fa356d80ddb90bde117a29fde9ed010ee868f27c723022ab5"
+      "bytes": 690,
+      "sha256": "e2582afe3b0411dd9637030f7dea35c1b6800143f441541d90141313b92829d0"
     },
     {
       "path": "plugins/ui-skill-library/assets/icon.svg",

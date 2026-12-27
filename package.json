@@ -1,8 +1,8 @@
 {
   "name": "ui-skill-library-mcp",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
-  "description": "Read-only illustration, painting, logo and UI design guidance for game, native, embedded and web surfaces",
+  "description": "Read-only illustration, painting, space rendering, logo and UI design guidance for game, native, embedded and web surfaces",
   "repository": "github:dishanhai/ui-skill-library",
   "bin": {
     "ui-skill-library-mcp": "mcp/server.mjs"
