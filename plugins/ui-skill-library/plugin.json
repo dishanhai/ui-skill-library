@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.4.1",
-  "description": "Design interfaces and run eight-step UI/UX audits for games, native apps, embedded panels and the web. Includes Ore Terminal for Minecraft, hand-drawn illustration, oil painting and logo design.",
+  "version": "1.5.0",
+  "description": "Design and audit interfaces for games, native apps, embedded panels and the web. Includes Sci-Fi Game UI, Ore Terminal, MC Pixel Art for slots, HDEL illustration, painting and logo design.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
-  "keywords": ["ui-design", "ux-audit", "hand-drawn", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "ore-terminal", "minecraft", "ore-ui", "game-terminal-ui", "desktop", "mobile", "embedded", "web"],
+  "keywords": ["ui-design", "ux-audit", "hand-drawn", "hdel", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "sci-fi-game-ui", "ore-terminal", "minecraft", "mc-pixel-art", "ore-ui", "game-terminal-ui", "desktop", "mobile", "embedded", "web"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "UI Skill Library",
-        "shortDescription": "跨平台界面设计、八步审查、手绘、油画与品牌标志",
-        "longDescription": "按八步标准逐屏审查 UI/UX，按用户影响排序，给出证据、改进建议与复验方法。为跨平台界面分别选择控件风格与插画画法。研究手绘与油画笔触，校验标志和系列图标，离线对照 ROG 与 ASUS 的产品展示、性能控制和掌机导航。含全库指南、Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "shortDescription": "跨平台与科幻游戏界面、八步审查、插画与品牌标志",
+        "longDescription": "按八步标准逐屏审查 UI/UX，给出证据、建议和复验方法。用原创离线示例比较七种科幻游戏界面、HDEL 手绘版画和 MC Pixel Art 槽位图标。按需组合控件风格与手绘、油画，校验品牌标志，对照 ROG 和 ASUS 的产品展示与设备操作。含 Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],

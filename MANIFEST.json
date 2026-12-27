@@ -41,12 +41,12 @@
     {
       "path": "Install-Codex.cmd",
       "bytes": 1852,
-      "sha256": "9f2ab5964a11ea32a4659c9654d7a0f1567b0eca1c79bfe775923ae60e6682fa"
+      "sha256": "ea98f002dd0ee503c198d5067351e1b83918a812c004d3d091343073841edbbc"
     },
     {
       "path": "README.md",
       "bytes": 28079,
-      "sha256": "5873f2b2b98f72f2fc801217c1bbb684686c148fd6d13203dc1b209d34537f68"
+      "sha256": "9a8e7eae774cd791a229856a4fe14bd5a28704d3c10e80ee3ce39db54e69a6c7"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -1226,12 +1226,12 @@
     {
       "path": "plugins/ui-skill-library/mcp.json",
       "bytes": 429,
-      "sha256": "5b41173e1be0c55e2d3f258d6ccf2cbe6736489a6b6017c1761ecfa9ff36656a"
+      "sha256": "c6173dfddeffaa5e75a61fd0f75ec0a346a6abf395831cfccc3fe1552cec0e59"
     },
     {
       "path": "plugins/ui-skill-library/plugin.json",
-      "bytes": 1925,
-      "sha256": "02598eff9d6c3d9baa441657065ab46682915abd197b05f05606eb068a3af0d4"
+      "bytes": 1945,
+      "sha256": "ee6ee8011eb03a98dd55cbb33f06a614ba25eeb4bf23dc24bcee07b62d021f47"
     },
     {
       "path": "plugins/ui-skill-library/skills/apple-ui/SKILL.md",
