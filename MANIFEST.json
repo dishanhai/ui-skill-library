@@ -1347,8 +1347,8 @@
     },
     {
       "path": "plugins/ui-skill-library/plugin.json",
-      "bytes": 2155,
-      "sha256": "40ea2d20ca20102ffbe3d6a63410aa4324f3b1d799870885c88ae8f9153f69b2"
+      "bytes": 2188,
+      "sha256": "bc96273d549ca1a3446d1aea5ea005fbb85dd4b5dbc50743276af960f611fd79"
     },
     {
       "path": "plugins/ui-skill-library/skills/apple-ui/SKILL.md",

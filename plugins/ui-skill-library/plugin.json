@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Choose layouts and typography by task. Check CJK, fallback, alignment and interaction across game, native, embedded and web interfaces. Includes Space Rendering, Sci-Fi Game UI, Ore Terminal, MC Pixel Art, HDEL illustration, painting and logo design.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "UI Skill Library",
         "shortDescription": "中英排版校样、任务布局、八步 UI 审查与游戏界面",
-        "longDescription": "按任务选字体和布局，保留现有主题。用离线校样比较标题、中英混排、数字宽度和基线，用只读检查器定位样式差异与裁切风险。支持九类任务布局、八步审查、七种科幻游戏界面、Ore Terminal、MC Pixel Art、星空渲染、HDEL 手绘版画、油画、品牌标志、ROG 和 ASUS 产品设计。20 个技能均配独立图标。首次启动只读 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "longDescription": "按任务选字体和布局，保留现有主题。用离线校样比较标题、中英混排、数字宽度和基线，用只读检查器定位样式差异与裁切风险。支持九类任务布局、八步审查、七种科幻游戏界面、Ore Terminal、MC Pixel Art、星空渲染、HDEL 手绘版画、油画、品牌标志、ROG 和 ASUS 产品设计。20 个技能各有一套手绘图标，列表小图单独绘制。首次启动只读 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],
