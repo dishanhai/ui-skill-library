@@ -119,6 +119,8 @@ TYPE_ROLE := {
 }
 TYPE_RULES := [
   line=unitless_multiplier, track=em_letter_spacing (never additive),
+  negative_heading_track @ Latin_specimen,
+  language∈{zh,ja,ko} => track(display,heading_1,heading_2)=normal,
   default(display,heading_2)=400, use(real_available_weights),
   ¬faux_thin ∧ ¬faux_italic, semantic_heading_level ⟂ visual_role,
   preserve(document_outline), measure(body)≈{zh:30..38_ideographs,en:55..72_chars},

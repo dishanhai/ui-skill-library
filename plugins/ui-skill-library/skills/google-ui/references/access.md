@@ -2,7 +2,7 @@
 
 ## measure · Quantitative checks
 [W] Selected WCAG 2.2 A/AA criteria follow. Full conformance needs a criterion-by-criterion review of the actual scope. Assess Android dp and web CSS px separately.
-- 1.4.3 Normal text contrast ≥4.5:1. Large text ≥3:1 at ≥18pt regular or ≥14pt bold, about 24 or 18.67 CSS px. Check applicable exceptions. Never round up to pass.
+- 1.4.3 Normal text contrast ≥4.5:1. Large text ≥3:1 at ≥18pt regular or ≥14pt bold, about 24 or 18.67 CSS px. For CJK, check the [equivalent large-print size](https://www.w3.org/TR/WCAG22/#dfn-large-scale) for the script. When unsure, use 4.5:1. Check applicable exceptions. Never round up to pass.
 - 1.4.11 Essential visual cues for controls, states and graphics need ≥3:1 against adjacent colors, subject to exceptions. 1.4.1 Convey meaning beyond color. Measure screenshots and themes across hover, focus, selected, error, gradients and composited transparency.
 - 2.5.8 AA pointer targets generally need ≥24×24 CSS px. Check spacing, equivalent controls, inline, user agent and essential exceptions. 2.5.5 sets 44×44 at AAA. [D] Prefer 44–48 on touch web, 36–40 for compact mouse UI. [G] Android recommends ≥48×48dp hit areas. Keep adjacent targets disjoint.
 - 1.4.4 Support 200% text resizing. 1.4.10 Test reflow at 320 CSS px wide for vertical scrolling and 256 CSS px high for horizontal scrolling. Essential two-dimensional content may qualify locally. Test 400% zoom and 200% text separately.

@@ -29,7 +29,7 @@ These are user-level defaults, not permission to expand scope:
 - Machine-terminal hierarchy: page/state/primary action must be findable in about three seconds; readouts and units stay stable and aligned.
 - Deep-space silver-blue and cold white are the base; use restrained lavender; amber is for warnings only. Do not add green or cyan accents. If a bundled source token is cyan, map it to the approved silver-blue/cold-white role instead of introducing cyan.
 - Use real, optically grounded glass only when the host supports it: preserve background readability and local refraction/micro-blur. Do not use flat fake transparency or full-screen blur. Humanistic Editorial surfaces normally remain matte/tonal unless the brief explicitly asks for glass.
-- Use native host fonts (Windows Microsoft YaHei, macOS PingFang, Linux/system game font). Do not bundle a font or force a web font.
+- For in-game text, measure and draw with the active renderer and its loaded font providers. Check glyph coverage at the target GUI scale. On native desktop surfaces use available host fonts (Windows Microsoft YaHei, macOS PingFang, Linux system font). Do not bundle a font or force a web font.
 - Keep real data separate from material animation. Never invent telemetry, state, recipe values, or server acknowledgements. Mark preview/offline evidence separately from live in-game evidence.
 - Preserve keyboard focus, pointer hit areas, reduced-motion behavior, scale/long-text handling, and responsive narrow layouts.
 

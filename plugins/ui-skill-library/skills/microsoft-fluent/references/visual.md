@@ -28,7 +28,7 @@
 |Large title|Title Large 40/52|Title 1 32/40 or another role as needed|
 - On Windows, prefer the system's Segoe UI Variable and language fallbacks. For the web, choose available project fonts from Segoe UI, system-ui, Microsoft YaHei UI, PingFang SC and Noto Sans CJK SC. Never substitute images for missing glyphs or redistribute commercial fonts in the package.
 - Inspect optical sizing in variable Latin fonts at actual sizes. For small Chinese text, check strokes and baselines first. Increase line height and font size as needed. Try 16/24 for long-form paragraphs. Favor regular and semibold weights. Avoid entire screens of bold text.
-- Right-align numeric columns, use tabular figures and keep symbols and units aligned. Preserve filename extensions and the current and parent segments of long paths. Reserve monospace for code, key names and necessary identifiers.
+- End-align comparable quantities. Check support for tabular figures and reserve room for signs, grouping and units. Align mixed precision at the decimal separator without changing the values. Keep identifiers in reading order. Preserve filename extensions and the current and parent segments of long paths. Reserve monospace for code, key names and necessary identifiers.
 - Test long translations, bidirectional text, Chinese punctuation, emoji, missing fonts and 200% text enlargement separately. On the web, use rem and unitless line height. Respect native text scaling. Allow labels and values to wrap. Automatic truncation alone cannot fix layout.
 
 ## geometry · Spacing, radii and density

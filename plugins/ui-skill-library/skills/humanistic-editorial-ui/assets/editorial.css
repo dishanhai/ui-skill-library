@@ -99,6 +99,7 @@
 .he .he-display:lang(en) { font-size: clamp(2.45rem, 6.85vw, 6.2rem) }
 .he .he-h1 { font-size: clamp(2.25rem, 4.8vw, 4.25rem); line-height: 1.15; letter-spacing: -.02em }
 .he .he-title { font-size: clamp(1.875rem, 2.8vw, 2.65rem); line-height: 1.25; letter-spacing: -.01em }
+.he :is(.he-display, .he-h1, .he-title):where(:lang(zh), :lang(ja), :lang(ko)) { letter-spacing: normal }
 .he .he-copy {
   max-width: 64ch;
   font-family: var(--he-sans);

@@ -441,8 +441,8 @@
     },
     {
       "path": "google-ui/references/access.md",
-      "bytes": 3412,
-      "sha256": "c3cdb9c3f79aabd8427ede142d817a336cee8b28d0cc6f2d3be4cb30a4ad9aba"
+      "bytes": 3548,
+      "sha256": "449ae3e8e04b937c4be81ff86c5d4f46c724d0662b0fd31df7b66e19a3593499"
     },
     {
       "path": "google-ui/references/art.md",
@@ -531,8 +531,8 @@
     },
     {
       "path": "gtsh-ui-style-library/SKILL.md",
-      "bytes": 5184,
-      "sha256": "6ede9c654e92fbc9dd3c23f8a0d616e6322b41a795f78e9713bc910f168be921"
+      "bytes": 5346,
+      "sha256": "5266bba2dc2f461db276be9edbaafa2e8d00dfe95762204c9be76ca741973383"
     },
     {
       "path": "gtsh-ui-style-library/agents/openai.yaml",
@@ -581,8 +581,8 @@
     },
     {
       "path": "humanistic-editorial-ui/SKILL.md",
-      "bytes": 25171,
-      "sha256": "e661fd70088441cfbdadba871c29cd19f67b8bada39fd3b4ef7f17ae98ac02d8"
+      "bytes": 25284,
+      "sha256": "11c11df30d8ddd0f1a0cd84a675f9fb090f9636d43aa02cfb5caf34b0f815c69"
     },
     {
       "path": "humanistic-editorial-ui/agents/openai.yaml",
@@ -591,8 +591,8 @@
     },
     {
       "path": "humanistic-editorial-ui/assets/editorial.css",
-      "bytes": 7133,
-      "sha256": "35a3326aaec4bfc38e6ab22ed1527a604f453fdccc08069d1d1329b28ab5f538"
+      "bytes": 7239,
+      "sha256": "b99d5022d9bf0fe6e571b7d7427b431c100325f0627254f48b5d77811dfedcc3"
     },
     {
       "path": "humanistic-editorial-ui/assets/icon.svg",
@@ -631,8 +631,8 @@
     },
     {
       "path": "humanistic-editorial-ui/references/anthropic.md",
-      "bytes": 14152,
-      "sha256": "4e4dcfca4371f1e1f721905c3faeb28a5a66d3e7d539ead9d3a0096ca5f9c53f"
+      "bytes": 14230,
+      "sha256": "239cce637c2074890ff9553dc7126002aee773edca149dfa62cf24ffc065d986"
     },
     {
       "path": "humanistic-editorial-ui/references/composition.md",
@@ -721,8 +721,8 @@
     },
     {
       "path": "microsoft-fluent/references/access.md",
-      "bytes": 4755,
-      "sha256": "ccbc2cc0a3ca512e0314545138c53d98b55c0187c75dab481a294fa21b04fd9b"
+      "bytes": 4891,
+      "sha256": "dfd41ec0a63d8364268ef4dfd5a27f39e65607028ccb0900845aec20df6be5c7"
     },
     {
       "path": "microsoft-fluent/references/audit.md",
@@ -811,8 +811,8 @@
     },
     {
       "path": "microsoft-fluent/references/visual.md",
-      "bytes": 6368,
-      "sha256": "3c6b802e2fc5d63bccbefe38c8e73b981471280cda5fe7eb7def7a1643c75c9b"
+      "bytes": 6509,
+      "sha256": "3c1b3962db97573c62bedb5c05a36403adab2eec99ab0a5ee98f88993fdf59c8"
     },
     {
       "path": "microsoft-fluent/references/windows.md",
@@ -1676,8 +1676,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/google-ui/references/access.md",
-      "bytes": 3412,
-      "sha256": "c3cdb9c3f79aabd8427ede142d817a336cee8b28d0cc6f2d3be4cb30a4ad9aba"
+      "bytes": 3548,
+      "sha256": "449ae3e8e04b937c4be81ff86c5d4f46c724d0662b0fd31df7b66e19a3593499"
     },
     {
       "path": "plugins/ui-skill-library/skills/google-ui/references/art.md",
@@ -1766,8 +1766,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/gtsh-ui-style-library/SKILL.md",
-      "bytes": 5184,
-      "sha256": "6ede9c654e92fbc9dd3c23f8a0d616e6322b41a795f78e9713bc910f168be921"
+      "bytes": 5346,
+      "sha256": "5266bba2dc2f461db276be9edbaafa2e8d00dfe95762204c9be76ca741973383"
     },
     {
       "path": "plugins/ui-skill-library/skills/gtsh-ui-style-library/agents/openai.yaml",
@@ -1816,8 +1816,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/SKILL.md",
-      "bytes": 25171,
-      "sha256": "e661fd70088441cfbdadba871c29cd19f67b8bada39fd3b4ef7f17ae98ac02d8"
+      "bytes": 25284,
+      "sha256": "11c11df30d8ddd0f1a0cd84a675f9fb090f9636d43aa02cfb5caf34b0f815c69"
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/agents/openai.yaml",
@@ -1826,8 +1826,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/editorial.css",
-      "bytes": 7133,
-      "sha256": "35a3326aaec4bfc38e6ab22ed1527a604f453fdccc08069d1d1329b28ab5f538"
+      "bytes": 7239,
+      "sha256": "b99d5022d9bf0fe6e571b7d7427b431c100325f0627254f48b5d77811dfedcc3"
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/assets/icon.svg",
@@ -1866,8 +1866,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/anthropic.md",
-      "bytes": 14152,
-      "sha256": "4e4dcfca4371f1e1f721905c3faeb28a5a66d3e7d539ead9d3a0096ca5f9c53f"
+      "bytes": 14230,
+      "sha256": "239cce637c2074890ff9553dc7126002aee773edca149dfa62cf24ffc065d986"
     },
     {
       "path": "plugins/ui-skill-library/skills/humanistic-editorial-ui/references/composition.md",
@@ -1946,8 +1946,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/access.md",
-      "bytes": 4755,
-      "sha256": "ccbc2cc0a3ca512e0314545138c53d98b55c0187c75dab481a294fa21b04fd9b"
+      "bytes": 4891,
+      "sha256": "dfd41ec0a63d8364268ef4dfd5a27f39e65607028ccb0900845aec20df6be5c7"
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/audit.md",
@@ -2036,8 +2036,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/visual.md",
-      "bytes": 6368,
-      "sha256": "3c6b802e2fc5d63bccbefe38c8e73b981471280cda5fe7eb7def7a1643c75c9b"
+      "bytes": 6509,
+      "sha256": "3c1b3962db97573c62bedb5c05a36403adab2eec99ab0a5ee98f88993fdf59c8"
     },
     {
       "path": "plugins/ui-skill-library/skills/microsoft-fluent/references/windows.md",
@@ -2611,8 +2611,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/SKILL.md",
-      "bytes": 8550,
-      "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
+      "bytes": 8681,
+      "sha256": "87685c7adcf80df1a755667802f9744e13764a222affec3a514a6fd8f78c3aab"
     },
     {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/agents/openai.yaml",
@@ -2836,8 +2836,8 @@
     },
     {
       "path": "star-lifter-ui/SKILL.md",
-      "bytes": 8550,
-      "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
+      "bytes": 8681,
+      "sha256": "87685c7adcf80df1a755667802f9744e13764a222affec3a514a6fd8f78c3aab"
     },
     {
       "path": "star-lifter-ui/agents/openai.yaml",
