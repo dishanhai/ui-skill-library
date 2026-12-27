@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossing the strait · HDEL</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #eae5d7; color: #152f31; font: 1rem/1.45 Georgia, serif }
+main { width: min(93%, 72rem); margin: clamp(1rem, 4vw, 4rem) auto }
+header, footer, nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
+header, footer { justify-content: space-between; padding-block: .9rem }
+header, small { font: bold .76rem/1.4 system-ui, sans-serif; letter-spacing: .11em; text-transform: uppercase }
+header { border-top: 2px solid; margin-bottom: .35rem }
+header span, small { color: #8b3826 }
+figure { position: relative; margin: 0; background: #f6eed8; isolation: isolate }
+.print { aspect-ratio: 2; position: relative; overflow: hidden; pointer-events: none }
+svg, canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+figcaption { position: absolute; top: 9%; left: 5%; z-index: 1; width: 36% }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); font-weight: normal; line-height: .95; letter-spacing: -.055em; margin: .22em 0 }
+em { font-weight: normal }
+footer { border-bottom: 1px solid; gap: 1rem }
+button { font: 600 .94rem/1.2 system-ui, sans-serif; color: inherit; background: transparent; border: 1px solid; padding: .7rem 1rem; min-height: 2.8rem; cursor: pointer }
+button[aria-pressed=true] { background: #183c40; color: #fff9e9; border-color: #183c40 }
+button:hover { box-shadow: inset 0 -3px currentColor }
+button:active { transform: translateY(1px) }
+button:focus-visible { outline: 3px solid #9a3b21; outline-offset: 3px }
+[hidden] { display: none }
+p { max-width: 40em; font-size: 1.1rem }
+@media (max-width: 48rem) {
+  figcaption { position: static; width: auto; padding: 1.3rem 6% .3rem }
+  h1 { font-size: clamp(2rem, 9vw, 4rem) }
+  h1 br { display: none }
+  .print { aspect-ratio: 1.32 }
+  svg { left: auto; width: 151.515% }
+}
+@media (forced-colors: active) {
+  button[aria-pressed=true] { outline: 2px solid ButtonText; outline-offset: -5px }
+}
+</style>
+<main>
+  <header>HDEL &nbsp; / &nbsp; Ink studies <span>01 &nbsp; The tide</span></header>
+  <figure>
+    <figcaption><small>Field notes &nbsp; / &nbsp; At sea</small>
+      <h1>Crossing <br><em>the strait</em></h1>
+    </figcaption>
+    <div class="print" role="img" aria-label="A cream sail cuts across the copper reflection of a setting sun, between two dark blue headlands.">
+      <svg viewBox="0 0 1000 500" aria-hidden="true">
+        <defs>
+          <pattern id="waves" width="92" height="15" patternUnits="userSpaceOnUse">
+            <path d="M3 3q25-3 63 0M32 11h48" fill="none" stroke="#dce2cd" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="rock" width="10" height="9" patternUnits="userSpaceOnUse">
+            <path d="M-1 10 11-1" stroke="#f5e8c8" stroke-width="1.4"/>
+          </pattern>
+        </defs>
+        <path fill="#f6eed8" d="M0 0h1000v500H0z"/>
+        <circle cx="748" cy="174" r="108" fill="#cc502f"/>
+        <path fill="#78968d" d="M0 295l205-75 249 80 150-33 128 27 194-108 74 24v140H0z"/>
+        <g fill="#224649">
+          <path id="land" d="M0 202l89 38 54 4 215 82h436l90-76 60-12 56-58v158H0z"/>
+        </g>
+        <use href="#land" fill="url(#rock)"/>
+        <path fill="#296167" d="M0 322H1000V500H0z"/>
+        <path fill="#db7b49" d="M664 322h158l36 178H606z"/>
+        <path fill="url(#waves)" d="M0 322H1000V500H0z"/>
+        <path fill="#153338" d="M507 355q90 12 216-6l-20 24-169 4zM638 147h5v216h-5z"/>
+        <path fill="#fff7df" stroke="#183b40" stroke-width="3" d="M630 163q-28 113-95 174l95 10zM650 213l57 124-57 6z"/>
+        <path fill="url(#rock)" d="M640 308l60 23-60 9z"/>
+        <path fill="#cf4b29" d="M638 149l-56 7 56 8z"/>
+        <path stroke="#1c3e40" stroke-width="4" fill="none" d="M464 147l16 6 12-12m26-30 14 4 10-9m-23 71 9 4 7-7"/>
+      </svg>
+      <canvas hidden aria-hidden="true"></canvas>
+    </div>
+  </figure>
+  <footer>
+    <span id="mode" role="status">Static print · SVG</span>
+    <nav aria-label="Print controls" hidden>
+      <button id="cuts" aria-pressed="true">Hatching</button>
+      <button id="pause">Pause water</button>
+    </nav>
+  </footer>
+  <p>The sail catches the last light. Follow the cuts down the ridge, around the canvas and out across the water.</p>
+</main>
+<script id="etch" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform vec2 size;
+uniform float time, cuts;
+out vec4 color;
+const vec3 paper = vec3(.965,.933,.847), ink = vec3(.055,.176,.195), copper = vec3(.82,.30,.16);
+float hash(vec2 p) {
+  vec3 v = fract(p.xyx * vec3(.115,.107,.153));
+  v += dot(v, v.yzx + 31.17);
+  return fract((v.x + v.y) * v.z);
+}
+float fiber(float x) {
+  float a = floor(x);
+  return mix(hash(vec2(a,4)),hash(vec2(a+1.,4)),smoothstep(0.,1.,fract(x))) - .5;
+}
+float inside(float d) {
+  float aa = max(.01, fwidth(d)*.6);
+  return 1. - smoothstep(-aa,aa,d);
+}
+float cut(float phase, float width) {
+  float fringe = max(.005,fwidth(phase)*.52);
+  float d = abs(fract(phase)-.5);
+  return cuts*(1.-smoothstep(.19,.45,fringe))*(1.-smoothstep(width-fringe,width+fringe,d));
+}
+float bird(vec2 p) {
+  float x = abs(p.x);
+  return inside(max(x-1., abs(p.y+.23*x+.23*sin(3.*x)+.18*p.x)-.11*(1.-x)));
+}
+void main() {
+  vec2 p = vec2(1000.,500.) - vec2(size.x-gl_FragCoord.x,gl_FragCoord.y)*(500./size.y);
+  float x = p.x, y = p.y;
+  float grain = hash(floor(gl_FragCoord.xy))-.5;
+  float tooth = grain*.7+fiber(x*.33);
+  vec2 sun = p-vec2(748.,174.);
+  float radius = length(sun);
+  vec3 col = mix(paper,vec3(.92,.77,.56),smoothstep(45.,323.,y)*.63);
+  float glow = cut((radius+tooth*.35)/6.,.095)*(1.-smoothstep(110.,258.,radius));
+  col = mix(col,copper,glow*.53);
+  col = mix(col,copper,inside(radius-108.+tooth));
+  col = mix(col,paper,cut((y+sin(x*.04)+tooth*.4)/5.5,.14)*inside(radius-107.)*smoothstep(142.,300.,y));
+  float flock = bird((p-vec2(467,147))/18.)+bird((p-vec2(529,115))/11.)+bird((p-vec2(522,184))/9.);
+  col = mix(col,ink,flock);
+
+  // A broken edge and a family of diagonal cuts on each headland.
+  float ridge = 279.+22.*sin(x*.009+3.)+26.*sin(x*.005)+7.*fiber(x*.085)+23.*fiber(x*.023);
+  col = mix(col,vec3(.47,.60,.57),inside(ridge-y+tooth));
+  float slope = min(x,1000.-x);
+  float face = 191.+slope*.44+30.*fiber(x*.027)+9.*fiber(x*.14)+12.*sin(.03*x);
+  float carving = cut((slope+.75*y+6.*sin(y*.055+x*.02)+tooth*.45)/7.,.14);
+  vec3 cliff = mix(ink,vec3(.53,.67,.61),carving*(1.-smoothstep(8.,130.,y-face)));
+  col = mix(col,cliff,inside(face-y+tooth));
+
+  // Broken wavelets steer the reflection. Only the sea depends on time.
+  float depth = max(0.,y-322.);
+  float row = sqrt(depth+10.)*2.6;
+  float phase = x*.048 + 4.*sin(y*.51) + time*1.25;
+  float swell = sin(phase)+.54*sin(x*.117-time*.85+y*.24);
+  float gleam = inside(abs(x-748.+swell*(19.+depth*.24))-68.+swell*14.);
+  vec3 sea = mix(vec3(.23,.48,.48),vec3(.06,.21,.25),depth/180.);
+  sea = mix(sea,vec3(.91,.49,.25),gleam*.93);
+  float lines = cut(row+.17*sin(x*.03+time)+.09*sin(x*.084-y*.072),.13);
+  sea = mix(sea,paper,lines*smoothstep(-1.,.65,swell)*.95);
+  sea = mix(sea,ink,inside(abs(x-612.+21.*swell)-93.+(y-370.)*.9)*smoothstep(365.,375.,y)*(.3+.3*sin(phase)));
+  col = mix(col,sea,inside(322.+tooth-y));
+
+  // Broad sail curves into the wind. A line of untouched paper rims the edge.
+  float u = (y-155.)/189.;
+  float edge = 631.-29.*u-76.*u*u;
+  float sail = max(max(edge-x,x-631.),max(155.-y,y-346.+.1*(631.-x)))+tooth*.44;
+  float jib = max(max(650.-x,x-650.-(y-201.)*.43),max(201.-y,y-345.+.13*(x-650.)));
+  float seams = cut((y+25.*pow(abs((x-630.)/100.),2.)+tooth*.3)/6.,.12);
+  float shadow = smoothstep(.0,1.,(x-edge)/68.)*smoothstep(190.,350.,y);
+  col = mix(col,ink,inside(min(sail,jib)-1.4));
+  col = mix(col,mix(paper,ink,(.05+seams*.74)*shadow),inside(sail));
+  col = mix(col,mix(paper,copper,.21+seams*.43),inside(jib));
+  col = mix(col,ink,inside(max(abs(x-640.)-2.,abs(y-252.)-107.)));
+  col = mix(col,copper,inside(max(abs(y-155.+2.*sin(x*.09))-(x-583.)*.16,x-639.)));
+  float z = (x-614.)/108.;
+  float hull = max(max(358.-6.*z*z-3.*z-y,y-376.+5.*z*z),abs(x-614.)-109.+.92*(y-350.));
+  col = mix(col,ink,inside(hull+tooth));
+  col = mix(col,paper,inside(abs(y-363.+6.*z*z+3.*z)-.85)*inside(hull+2.));
+  color = vec4(col+grain*.058,1.);
+}
+</script>
+<script>
+const canvas = document.querySelector('canvas')
+const controls = document.querySelector('nav')
+const mode = document.querySelector('#mode')
+const cuts = document.querySelector('#cuts')
+const pause = document.querySelector('#pause')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let gl, program, frame, last, elapsed = 0, paused = reduced.matches
+function draw(now) {
+  cancelAnimationFrame(frame)
+  if (!program || document.hidden) return
+  const box = canvas.parentElement.getBoundingClientRect()
+  const density = Math.min(devicePixelRatio, 2, 1800/box.width)
+  const w = Math.round(box.width*density), h = Math.round(box.height*density)
+  if (w !== canvas.width || h !== canvas.height) {
+    canvas.width = w
+    canvas.height = h
+    gl.viewport(0, 0, w, h)
+  }
+  if (last != null && now != null) elapsed += Math.min(.1, (now-last)/1000)
+  last = now
+  gl.uniform2f(gl.getUniformLocation(program,'size'), w, h)
+  gl.uniform1f(gl.getUniformLocation(program,'time'), elapsed)
+  gl.uniform1f(gl.getUniformLocation(program,'cuts'), Number(cuts.getAttribute('aria-pressed') === 'true'))
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+  if (!paused) frame = requestAnimationFrame(draw)
+}
+function sync() {
+  last = undefined
+  canvas.hidden = controls.hidden = !program
+  pause.textContent = paused ? 'Play water' : 'Pause water'
+  mode.textContent = program ? 'WebGL 2 · ' + (paused ? 'Still' : 'In motion') : 'Static print · SVG'
+  draw()
+}
+function start() {
+  try {
+    gl = canvas.getContext('webgl2', {alpha:false, antialias:false})
+    if (!gl) return
+    program = gl.createProgram()
+    function attach(type, source) {
+      const shader = gl.createShader(type)
+      gl.shaderSource(shader, source)
+      gl.compileShader(shader)
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader))
+      gl.attachShader(program, shader)
+      gl.deleteShader(shader)
+    }
+    attach(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}')
+    attach(gl.FRAGMENT_SHADER, document.querySelector('#etch').textContent)
+    gl.linkProgram(program)
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
+    gl.useProgram(program)
+  } catch(error) {
+    console.error(error)
+    program = null
+  }
+  sync()
+}
+pause.onclick = () => { paused = !paused; sync() }
+cuts.onclick = () => {
+  cuts.setAttribute('aria-pressed', String(cuts.getAttribute('aria-pressed') !== 'true'))
+  draw()
+}
+reduced.onchange = () => { paused = reduced.matches; sync() }
+document.addEventListener('visibilitychange', sync)
+canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); program = null; sync() })
+canvas.addEventListener('webglcontextrestored', start)
+new ResizeObserver(() => draw()).observe(canvas.parentElement)
+start()
+</script>
+</html>

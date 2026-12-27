@@ -519,18 +519,28 @@
     },
     {
       "path": "hand-drawn/SKILL.md",
-      "bytes": 3334,
-      "sha256": "d9f8c99c421397224005328c056e90c10aed0700649398731cb9f632edec1102"
+      "bytes": 3890,
+      "sha256": "8f0ee49cf0976f22ec364784ab9518d4bed16fd58a092c29c308f70974e9d5a3"
     },
     {
       "path": "hand-drawn/agents/openai.yaml",
-      "bytes": 349,
-      "sha256": "0c151808d4d7216d3ea99fc15817fd0ee965ce2de8dcd57f6c00da596fefcb57"
+      "bytes": 351,
+      "sha256": "5f598e20dbb6ff15fef3b353cf382d82afecf7c5dffbd4d4de53ae6d6308e10e"
+    },
+    {
+      "path": "hand-drawn/assets/hdel.html",
+      "bytes": 11326,
+      "sha256": "210ed9cb48b1b2ab3f6b909e0b1f9bcd2397af82242a48ba81c7adc76a9d2a25"
     },
     {
       "path": "hand-drawn/references/cases.md",
       "bytes": 4362,
       "sha256": "86a91c1194447b65278e4b4e1ea40d6974886c90c428a245f93f5b023be6d101"
+    },
+    {
+      "path": "hand-drawn/references/hdel.md",
+      "bytes": 3281,
+      "sha256": "fab9c50f93b345d0fe3aa64bf941311bd4f2e3a07e241ce54b0de3705e46ae10"
     },
     {
       "path": "hand-drawn/references/media.md",
@@ -1684,18 +1694,28 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/hand-drawn/SKILL.md",
-      "bytes": 3334,
-      "sha256": "d9f8c99c421397224005328c056e90c10aed0700649398731cb9f632edec1102"
+      "bytes": 3890,
+      "sha256": "8f0ee49cf0976f22ec364784ab9518d4bed16fd58a092c29c308f70974e9d5a3"
     },
     {
       "path": "plugins/ui-skill-library/skills/hand-drawn/agents/openai.yaml",
-      "bytes": 366,
-      "sha256": "91274ec1701f7c5e519ceab5bdcccb7dc92a8c57d34f00fdb004fec9ab018456"
+      "bytes": 368,
+      "sha256": "4b05156c7960366f94d26f8603069db31e40d98abea8ddcda8c721357f359afa"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/hand-drawn/assets/hdel.html",
+      "bytes": 11326,
+      "sha256": "210ed9cb48b1b2ab3f6b909e0b1f9bcd2397af82242a48ba81c7adc76a9d2a25"
     },
     {
       "path": "plugins/ui-skill-library/skills/hand-drawn/references/cases.md",
       "bytes": 4362,
       "sha256": "86a91c1194447b65278e4b4e1ea40d6974886c90c428a245f93f5b023be6d101"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/hand-drawn/references/hdel.md",
+      "bytes": 3281,
+      "sha256": "fab9c50f93b345d0fe3aa64bf941311bd4f2e3a07e241ce54b0de3705e46ae10"
     },
     {
       "path": "plugins/ui-skill-library/skills/hand-drawn/references/media.md",
