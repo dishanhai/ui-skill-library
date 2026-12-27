@@ -24,8 +24,8 @@
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
-      "bytes": 664,
-      "sha256": "bfed54f8100aeabbb93ec39fbde13f5aa5242fc354cc2d52504235ba781d3edb"
+      "bytes": 387,
+      "sha256": "38f1ceed3e059d0ef5e3572625f0e47e3dfac56a78ac4c867f0e02af8ef3dd5b"
     },
     {
       "path": ".gitattributes",
@@ -44,8 +44,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 25835,
-      "sha256": "79f08311b6dd3a4fc21162a5beba8e008b8413c5d97a55ad19eb4b36ec1e0fd7"
+      "bytes": 25615,
+      "sha256": "059bf6ed3ac3b7ae9653fc62d7f6a20c36bcb824cf9018ebbfebfbffa4595931"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -1196,36 +1196,6 @@
       "path": "package.json",
       "bytes": 673,
       "sha256": "6eab3192e6b8262455e5be42e7e4f4bf4d81e76f56240256a39a3d70ba41e7ff"
-    },
-    {
-      "path": "plugins/ore-terminal/assets/icon.svg",
-      "bytes": 1136,
-      "sha256": "bee6f0d5f37c78440c52fa843cb39cc7f25cb40401b3aac64a0e885a8fc1d37d"
-    },
-    {
-      "path": "plugins/ore-terminal/plugin.json",
-      "bytes": 1387,
-      "sha256": "311ab3bba4d8ae1c62002ca060cd38333e76fcf1c8227d2b4f6f6557d4bae9b3"
-    },
-    {
-      "path": "plugins/ore-terminal/skills/ore-terminal/SKILL.md",
-      "bytes": 4584,
-      "sha256": "f3b3f1e7dd1de0a8bdd9c01ac05c6b616a5e51482162f4eef4388bf704920c80"
-    },
-    {
-      "path": "plugins/ore-terminal/skills/ore-terminal/agents/openai.yaml",
-      "bytes": 260,
-      "sha256": "fbf1f3f42bddd0b3081df796a038deff0a9f3e28ed07e7426d5a632610b58d7b"
-    },
-    {
-      "path": "plugins/ore-terminal/skills/ore-terminal/assets/column-ore.css",
-      "bytes": 4160,
-      "sha256": "0aa3a1075b4b2fb38d054dd97c165a2d77fafa352d8d7f40404ced2e60c24a31"
-    },
-    {
-      "path": "plugins/ore-terminal/skills/ore-terminal/assets/column.html",
-      "bytes": 36409,
-      "sha256": "a1c478fcc5178174ad5077b30a1f7b09bb078aa7600cd87085b9e2acb39eec71"
     },
     {
       "path": "plugins/ui-skill-library/assets/icon.svg",
@@ -2554,13 +2524,13 @@
     },
     {
       "path": "scripts/build-library-plugin.mjs",
-      "bytes": 3229,
-      "sha256": "6f8695d5df99f611888abb3493740b997218b4c78ca6d799a87d005f6b84fad2"
+      "bytes": 2502,
+      "sha256": "3bc4a59cfb03459dcf0c8edc4157422d46b17f78e1a4c73001ddb2bb9c18280b"
     },
     {
       "path": "scripts/build-ore-terminal.mjs",
-      "bytes": 2464,
-      "sha256": "adaad0433c6733aca7a0251a7e620056a6d425a93423cf26c6afb9a37504be7b"
+      "bytes": 2468,
+      "sha256": "9c18c3b8181939fcfebf6a0e6c5d60eaea501d9421b6b0524a1702309d3b819f"
     },
     {
       "path": "star-lifter-ui/SKILL.md",
@@ -2589,13 +2559,13 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 7508,
-      "sha256": "3675996c8907fc1688f5eaa3c1e4d7710f5cf43b0030f757b622c8abc51ed60d"
+      "bytes": 7674,
+      "sha256": "4a59e5082bfe779cfad02b8e1033293374682afa3ca79bbab24b5faf697e5c90"
     },
     {
       "path": "tests/plugin.test.mjs",
-      "bytes": 2898,
-      "sha256": "14135e5e555e19e1299f8f716184c0714ba7a98a671418c9bd42152d1aaaf8c0"
+      "bytes": 2547,
+      "sha256": "a9a1fe2ca0fbeaa64e8c2e6f0ff3f2368325e646c67b924fe609a90cee1ca4df"
     },
     {
       "path": "tests/server.test.mjs",

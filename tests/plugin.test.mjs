@@ -1,29 +1,25 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { brief, documents, skills } from '../mcp/library.mjs'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n')
-const folder = 'plugins/ore-terminal/'
-const workflow = folder + 'skills/ore-terminal/'
+const workflow = 'plugins/ui-skill-library/skills/ore-terminal/'
 
-test('the local marketplace exposes one portable workflow without a second server', () => {
-  const market = JSON.parse(read('.agents/plugins/marketplace.json'))
-  const plugin = JSON.parse(read(folder + 'plugin.json'))
-  assert.equal(market.name, 'dishanhai-ui')
-  const entry = market.plugins.find(p => p.name === plugin.name)
-  assert.deepEqual(entry.source, { source: 'local', path: './plugins/ore-terminal' })
-  assert.equal(plugin.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
-  const ui = plugin.extensions['com.openai'].interface
-  assert.equal(entry.category, ui.category)
-  assert.ok(ui.shortDescription.length <= 30)
-  for (const asset of [ui.logo, ui.composerIcon]) assert.ok(read(folder + asset).includes('<svg'))
-  const files = readdirSync(new URL(folder, root))
-  assert.ok(!files.includes('mcp.json') && !files.includes('.mcp.json'))
-  assert.deepEqual(readdirSync(new URL(folder + 'skills/', root)), ['ore-terminal'])
-  assert.match(read(workflow + 'SKILL.md'), /^---\nname: ore-terminal\n/)
+test('Ore Terminal ships only as a UI Skill Library workflow with a local study', () => {
+  assert.ok(!existsSync(new URL('plugins/ore-terminal/', root)))
+  const { files } = JSON.parse(read('MANIFEST.json'))
+  assert.ok(!files.some(({ path }) => path.startsWith('plugins/ore-terminal/')))
   assert.ok(!skills.includes('ore-terminal'))
+  const body = read(workflow + 'SKILL.md')
+  assert.match(body, /^---\nname: ore-terminal\n/)
+  for (const asset of ['column.html', 'column-ore.css']) {
+    assert.ok(body.includes('](assets/' + asset + ')'), asset)
+  }
+  const readme = read('README.md')
+  assert.ok(readme.includes('$ui-skill-library:ore-terminal'))
+  assert.doesNotMatch(readme, /codex plugin add ore-terminal@dishanhai-ui|plugins\/ore-terminal\//)
 })
 
 test('the plugin example calls resolve to the published Ore and terminal guides', () => {

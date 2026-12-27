@@ -4,7 +4,7 @@ Fifteen portable skills for illustration, painting, logo and UI design, plus a r
 
 ## UI Skill Library for Codex
 
-Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all fifteen skills](#skills), Ore Terminal and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all fifteen skills](#skills), [Ore Terminal](#ore-terminal-for-codex) and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
 
 With a Codex CLI that supports plugins, register this repository once and install the full package.
 
@@ -13,7 +13,9 @@ codex plugin marketplace add dishanhai/ui-skill-library --ref main
 codex plugin add ui-skill-library@dishanhai-ui
 ```
 
-If you already registered `dishanhai-ui` from this repository, use `codex plugin marketplace upgrade dishanhai-ui` in place of the first command. The plugin declares the [same pinned MCP](plugins/ui-skill-library/mcp.json) as the standalone setup. It needs Node.js 22.12+, npm and a network connection for the first MCP launch. Skip separate MCP registration for this plugin. Local skills and their bundled files remain usable without MCP. No separate Ore Terminal install is required.
+If you have the old Ore Terminal plugin, follow the [migration steps](#ore-terminal-for-codex) below. Otherwise, if you already registered `dishanhai-ui` from this repository, use `codex plugin marketplace upgrade dishanhai-ui` in place of the first command.
+
+The plugin declares the [same pinned MCP](plugins/ui-skill-library/mcp.json) as the standalone setup. It needs Node.js 22.12+, npm and a network connection for the first MCP launch. Skip separate MCP registration for this plugin. Local skills and their bundled files remain usable without MCP.
 
 In a new conversation select **UI Skill Library**, or invoke a specific skill by its qualified name.
 
@@ -39,26 +41,25 @@ Start with the requested screens, tasks and available evidence. A review stays r
 
 ### Maintain the full package
 
-Edit the top-level skills, artwork and specialist plugin at their source. Keep the published source paths and skill IDs current in `MANIFEST.json`. When the Ore study changes, regenerate it first with `node scripts/build-ore-terminal.mjs`. Then run `node scripts/build-library-plugin.mjs` and `npm test`. The builder preserves sibling paths, qualifies prompts and omits the legacy all-products list in plugin copies. Review stale files reported by the tests before removing them. Maintain only the general workflow and its comparison page, plugin icon and manifests directly inside [the full plugin](plugins/ui-skill-library/). Bump its plugin version when shipping changes and refresh the tracked file hashes. The standalone MCP version is independent.
+For local development, pass the checkout root to `codex plugin marketplace add` instead of the GitHub source.
+
+Edit the fifteen portable skills and artwork at the repository root. Keep the published source paths and skill IDs current in `MANIFEST.json`. Run `node scripts/build-library-plugin.mjs` to copy these files into the plugin. The builder preserves sibling paths, qualifies prompts and omits the legacy all-products list in plugin copies.
+
+Maintain `ui-design`, `ore-terminal`, their local assets, the plugin icon and manifests inside [UI Skill Library](plugins/ui-skill-library/). After editing the base tower, Ore CSS or theme list, run `node scripts/build-ore-terminal.mjs` to regenerate the two-tower HTML directly in the plugin. Run `npm test` and review any stale files before removing them. Bump the plugin version when shipping changes and refresh the tracked file hashes. The standalone MCP version is independent.
 
 ## Ore Terminal for Codex
 
-This smaller, optional plugin remains available for people who only want the Minecraft workflow.
+[Ore Terminal](plugins/ui-skill-library/skills/ore-terminal/SKILL.md) is part of **UI Skill Library**. It combines [Ore UI](ore-ui/SKILL.md) controls with the [Game Terminal UI](game-terminal-ui/SKILL.md) machine workflow. It preserves the current theme unless you request an Ore reskin.
 
-[Ore Terminal](plugins/ore-terminal/skills/ore-terminal/SKILL.md) combines the [Ore UI](ore-ui/SKILL.md) controls and the [Game Terminal UI](game-terminal-ui/SKILL.md) machine workflow. The plugin supplies one local skill and a [two-tower study](plugins/ore-terminal/skills/ore-terminal/assets/column.html) with Classic, Industrial and Cosmic themes. It reuses the existing `ui-skill-library` MCP for full guides. Without MCP, the core checks and offline study still work. Installing the plugin leaves standalone skills and server registrations alone.
+In a new conversation, select **UI Skill Library** or invoke `$ui-skill-library:ore-terminal` directly. Try “Use Industrial Ore for a Minecraft distillation tower. Show me which outlet is full and how I can recover if the server rejects a setting.”
 
-With a Codex CLI that supports `codex plugin add`, register this repository once and install the plugin. If `dishanhai-ui` is already listed, check its source before skipping the first command.
+To try Classic, Industrial and Cosmic themes offline, open [column.html](plugins/ui-skill-library/skills/ore-terminal/assets/column.html) with [column-ore.css](plugins/ui-skill-library/skills/ore-terminal/assets/column-ore.css) beside it. Toggle B 罐已满, change the draft, then change the theme. Submit a change and switch towers before the reply arrives. The pending edit stays with its original tower. This simulation runs locally without MCP or a game client.
 
-```sh
-codex plugin marketplace add dishanhai/ui-skill-library --ref main
-codex plugin add ore-terminal@dishanhai-ui
-```
+**Migrating from the standalone plugin**
 
-In a new conversation, select **Ore Terminal** in the plugin picker. Try “Use Industrial Ore for a Minecraft distillation tower. Show me which outlet is full and how I can recover if the server rejects a setting.” The plugin preserves the current theme for requests without an Ore reskin. Invoke the plugin skill directly as `$ore-terminal:ore-terminal` in clients using qualified skill names.
-
-To try the simulated controls, open `column.html` with `column-ore.css` beside it. Toggle B 罐已满, change the draft, then change the theme. Switch towers before a reply arrives. The pending edit stays with its original tower. This exercise runs locally with simulated data.
-
-For local development, pass the checkout root to `codex plugin marketplace add` instead of the GitHub source. After editing the base tower, Ore CSS or theme list, regenerate the bundled HTML with `node scripts/build-ore-terminal.mjs` and run `npm test`. To uninstall just this plugin, use `codex plugin remove ore-terminal@dishanhai-ui`.
+1. Install UI Skill Library with `codex plugin add ui-skill-library@dishanhai-ui` if needed. Confirm that `$ui-skill-library:ore-terminal` works in a new conversation.
+2. Remove the old plugin with `codex plugin remove ore-terminal@dishanhai-ui`.
+3. Run `codex plugin marketplace upgrade dishanhai-ui` to refresh the Git marketplace. Check `codex plugin list --marketplace dishanhai-ui` for a single enabled entry, **UI Skill Library**.
 
 ## Quick start with MCP
 

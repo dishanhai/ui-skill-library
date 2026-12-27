@@ -8,6 +8,7 @@ import { libraryFiles } from '../scripts/build-library-plugin.mjs'
 const root = resolve(import.meta.dirname, '..')
 const plugin = 'plugins/ui-skill-library/'
 const entry = plugin + 'skills/ui-design/'
+const ore = plugin + 'skills/ore-terminal/'
 const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
 const json = path => JSON.parse(read(path))
 const normalize = (file, bytes) => bytes.includes(0) || /\.(jpg|png)$/.test(file)
@@ -17,7 +18,8 @@ test('the full plugin is self-contained and mirrors published sources, including
   const files = libraryFiles()
   const expected = [
     ...files.keys(), plugin + 'assets/icon.svg', plugin + 'plugin.json', plugin + 'mcp.json',
-    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html'
+    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html',
+    ore + 'SKILL.md', ore + 'agents/openai.yaml', ore + 'assets/column.html', ore + 'assets/column-ore.css'
   ]
   const actual = []
   for (const file of readdirSync(join(root, plugin), { recursive: true, withFileTypes: true })) {
@@ -105,15 +107,16 @@ for (const [skill, guides, page] of [
   })
 }
 
-test('the marketplace offers both plugins and the full package uses the pinned CLI server', () => {
+test('the marketplace offers only UI Skill Library with the pinned CLI server', () => {
   const market = json('.agents/plugins/marketplace.json')
   const pkg = json(plugin + 'plugin.json')
   const card = pkg.extensions['com.openai'].interface
-  const match = market.plugins.filter(e => e.name === pkg.name)
-  assert.equal(match.length, 1)
-  assert.deepEqual(match[0].source, { source: 'local', path: './plugins/ui-skill-library' })
-  assert.ok(market.plugins.some(e => e.name === 'ore-terminal'))
-  assert.equal(match[0].category, card.category)
+  assert.equal(market.name, 'dishanhai-ui')
+  assert.equal(pkg.name, 'ui-skill-library')
+  assert.deepEqual(market.plugins.map(p => p.name), [pkg.name])
+  const [listing] = market.plugins
+  assert.deepEqual(listing.source, { source: 'local', path: './plugins/ui-skill-library' })
+  assert.equal(listing.category, card.category)
   assert.equal(pkg.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json')
   assert.equal(card.displayName, 'UI Skill Library')
   assert.ok(card.shortDescription.length <= 30)

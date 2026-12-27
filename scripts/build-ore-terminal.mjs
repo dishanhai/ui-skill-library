@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n')
 const example = file => read('game-terminal-ui/examples/column.' + file)
-const target = new URL('plugins/ore-terminal/skills/ore-terminal/assets/column.html', root)
+const target = new URL('plugins/ui-skill-library/skills/ore-terminal/assets/column.html', root)
 
 export function renderPreview() {
   const tokens = JSON.parse(read('ore-ui/assets/tokens.json'))
