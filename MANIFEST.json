@@ -1209,8 +1209,8 @@
     },
     {
       "path": "plugins/ui-skill-library/plugin.json",
-      "bytes": 1838,
-      "sha256": "fe08f56f10b7a3cbac4b05a0ab949401dbeb1e98a83e3afe50606c712c315660"
+      "bytes": 1925,
+      "sha256": "02598eff9d6c3d9baa441657065ab46682915abd197b05f05606eb068a3af0d4"
     },
     {
       "path": "plugins/ui-skill-library/skills/apple-ui/SKILL.md",
@@ -1969,8 +1969,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-terminal/SKILL.md",
-      "bytes": 4701,
-      "sha256": "c0e0f7ca8f2d925cb60a27c6026304b33b3a131bd3bde8f1899913cb1bc4bc92"
+      "bytes": 4714,
+      "sha256": "7621f446b6fb524170afd7fd2ec0ca1acfc02dacc90ff686577ef3ea7c2b789b"
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-terminal/agents/openai.yaml",
@@ -2564,8 +2564,8 @@
     },
     {
       "path": "tests/plugin.test.mjs",
-      "bytes": 2547,
-      "sha256": "a9a1fe2ca0fbeaa64e8c2e6f0ff3f2368325e646c67b924fe609a90cee1ca4df"
+      "bytes": 2886,
+      "sha256": "d1fbe6ba69a5fc75abc533ebe01506ee0417741cdfc011794da412f69bfaaebf"
     },
     {
       "path": "tests/server.test.mjs",

@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.4.0",
-  "description": "Design interfaces and run eight-step UI/UX audits for games, native apps, embedded panels and the web. Includes hand-drawn illustration, oil painting and logo design.",
+  "version": "1.4.1",
+  "description": "Design interfaces and run eight-step UI/UX audits for games, native apps, embedded panels and the web. Includes Ore Terminal for Minecraft, hand-drawn illustration, oil painting and logo design.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
-  "keywords": ["ui-design", "ux-audit", "hand-drawn", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "desktop", "mobile", "embedded", "web"],
+  "keywords": ["ui-design", "ux-audit", "hand-drawn", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "ore-terminal", "minecraft", "ore-ui", "game-terminal-ui", "desktop", "mobile", "embedded", "web"],
   "extensions": {
     "com.openai": {
       "interface": {

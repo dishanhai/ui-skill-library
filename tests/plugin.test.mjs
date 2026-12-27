@@ -14,6 +14,8 @@ test('Ore Terminal ships only as a UI Skill Library workflow with a local study'
   assert.ok(!skills.includes('ore-terminal'))
   const body = read(workflow + 'SKILL.md')
   assert.match(body, /^---\nname: ore-terminal\n/)
+  assert.ok(body.includes('](../ore-ui/assets/tokens.json)'))
+  assert.deepEqual(JSON.parse(read(workflow + '../ore-ui/assets/tokens.json')), JSON.parse(read('ore-ui/assets/tokens.json')))
   for (const asset of ['column.html', 'column-ore.css']) {
     assert.ok(body.includes('](assets/' + asset + ')'), asset)
   }
@@ -35,6 +37,8 @@ test('the plugin example calls resolve to the published Ore and terminal guides'
     } else {
       const key = args.skill + '/references/' + args.guide
       assert.ok(documents.has(key + '.md'), key)
+      assert.ok(body.includes('](../' + key + '.md)'), key)
+      assert.equal(read(workflow + '../' + key + '.md'), documents.get(key + '.md'), key)
       loaded.add(key)
     }
   }

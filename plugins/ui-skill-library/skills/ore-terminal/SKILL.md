@@ -24,21 +24,21 @@ For UI reviews, apply the [eight-step audit](../vibe-ui-ux/references/audit.md) 
 
 An HTML demonstration of a machine uses the machine surface. A public mod website uses web guidance outside any playable insert. Keep pure Ore menus with Ore UI. Skip machine controls where there is no process. A machine alone does not imply an Ore reskin. Use Classic for an Ore request with no variant. Use Industrial or Cosmic only when chosen. In a project with a fixed palette, preserve it unless explicitly changing it.
 
-## Use the existing UI Skill Library
+## Choose the machine guides
 
-When available, call `ui-skill-library` for the matching brief. Replace the example surface and input methods with the real ones. Omit `style` to retain an existing theme. For an Ore Minecraft machine use the first call, then read only the guides needed for this interaction.
+Use the linked guides in this plugin offline or request them from the read-only `ui-skill-library` MCP. Read only the sections needed for the interaction. For an MCP brief, replace the example surface and input methods with the real ones. Omit `style` to retain an existing theme.
 
 `get_ui_brief` `{"surface":"game-terminal","style":"ore-ui","inputs":["keyboard","pointer"]}`
 
-`read_ui_guide` `{"skill":"game-terminal-ui","guide":"terminals"}` for topology, branch failures and independent command outcomes.
+`read_ui_guide` `{"skill":"game-terminal-ui","guide":"terminals"}` for [topology, branch failures and independent command outcomes](../game-terminal-ui/references/terminals.md).
 
-`read_ui_guide` `{"skill":"game-terminal-ui","guide":"minecraft"}` for scaled bounds, slots and JEI.
+`read_ui_guide` `{"skill":"game-terminal-ui","guide":"minecraft"}` for [scaled bounds, slots and JEI](../game-terminal-ui/references/minecraft.md).
 
-`read_ui_guide` `{"skill":"ore-ui","guide":"themes"}` for the requested material and interaction depth.
+`read_ui_guide` `{"skill":"ore-ui","guide":"themes"}` for [Ore themes, materials and interaction depth](../ore-ui/references/themes.md).
 
-`read_ui_guide` `{"skill":"ore-ui","guide":"game-ui"}` for authoritative state, inventory and recovery.
+`read_ui_guide` `{"skill":"ore-ui","guide":"game-ui"}` for [authoritative state, inventory and recovery](../ore-ui/references/game-ui.md).
 
-Consult the installed `ore-ui` skill's `assets/tokens.json` or the bundled [study](assets/column.html) for exact theme values. If the MCP is unavailable, use the installed guides when present and the checks below. State which sources were actually used. No extra server, account or game installation is required for the study.
+Read the bundled [theme tokens](../ore-ui/assets/tokens.json) for exact values. State which sources you used. The study runs locally without a server, account or game installation.
 
 ## Build the interaction
 
