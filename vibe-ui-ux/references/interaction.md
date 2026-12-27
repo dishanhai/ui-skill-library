@@ -16,6 +16,8 @@ Reuse existing state management. Navigation, focus and animation must not overwr
 
 ## Races and saves
 
+Partial completion ⇒ reconcile per item and operation. Keep completed work out of retries. Distinguish an explicit rejection from a missing reply and apply permission checks per target. A batch status must account for exceptions. Verify actual effects after reopening and after a late reply, including items no longer visible under the current filter.
+
 - Search previews ⇒ latest input wins. Writes ⇒ reconcile each result by target and operation. A balance change alone cannot prove a particular debit. Request ID ≠ business revision. Reread through the existing API when order is uncertain.
 - Submit on A → switch to B → A replies late ⇒ leave B alone. A newer operation on A ⇒ old replies, timeouts and `finally` blocks cannot clear its pending state or steal focus. Page-local guards cannot ensure one write across windows.
 - Save v1 → edit v2 ⇒ success acknowledges only v1. Failure must preserve v2. Keep the unsaved indicator and use existing conflict resolution. Limit optimistic updates to low-risk reversible changes.

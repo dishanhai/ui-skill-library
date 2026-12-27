@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod'
-import { artStyles, brief, catalog, documents, inputs, skills, surfaces } from './library.mjs'
+import { artStyles, brief, catalog, documents, inputs, skills, surfaces, tasks } from './library.mjs'
 
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const server = new McpServer({ name: 'ui-skill-library', version }, {
@@ -13,15 +13,16 @@ const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint
 const text = value => ({ content: [{ type: 'text', text: value }] })
 
 server.registerTool('list_ui_skills', {
-  description: 'List available design skills, artwork treatments, surface IDs, input methods and guide names.',
+  description: 'List design skills, artwork treatments, surface IDs, tasks, input methods and guides.',
   inputSchema: {},
   annotations
 }, () => text(catalog()))
 
 server.registerTool('get_ui_brief', {
-  description: 'Start UI design or review here. Set review to true for the eight-step UI/UX audit. Combine layout, input checks, visual style and optional artwork. Pick game-terminal for in-game machines, even in HTML demos.',
+  description: 'Start UI design or review here. Add task to choose a layout by user goal. Set review to true for the eight-step UI/UX audit. Pick game-terminal for in-game machines, even in HTML demos.',
   inputSchema: {
     surface: z.enum(surfaces).describe('Where the action happens. Use game for unspecified game screens or unknown if the host is unclear.'),
+    task: z.enum(tasks).optional().describe('Dominant user goal in this region, e.g. compare readings, monitor a process or recover a failed import. Omit when unclear.'),
     review: z.boolean().optional().describe('Include the shared UI/UX audit for reviews, cleanup or acceptance. Request once across surfaces.'),
     style: z.enum(skills).optional().describe('Requested style ID. Omit to keep existing visuals.'),
     art: z.enum(artStyles).optional().describe('Optional artwork or sky background, independent of the interface style. Omit when no artwork is requested.'),

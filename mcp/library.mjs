@@ -16,7 +16,7 @@ for (const { path } of manifest.files) {
   documents.set(path, readFileSync(file, 'utf8').replaceAll('\r\n', '\n'))
 }
 
-// Only the surface guide defines public IDs. The playbook supplies a matching exercise.
+// The surface and task guides own their public IDs. The playbook follows the game IDs.
 function readSections(path) {
   const [intro, ...parts] = documents.get(path).split(/^## /m)
   const sections = new Map()
@@ -30,6 +30,8 @@ function readSections(path) {
   return { intro: intro.trim(), sections }
 }
 const { intro, sections } = readSections('vibe-ui-ux/references/surfaces.md')
+const { intro: taskIntro, sections: taskGuides } = readSections('vibe-ui-ux/references/tasks.md')
+export const tasks = [...taskGuides.keys()]
 const { sections: playbook } = readSections('game-terminal-ui/references/playbook.md')
 const audit = documents.get('vibe-ui-ux/references/audit.md')
 if (!audit?.trim()) throw new Error('Missing UI/UX audit in the library catalog')
@@ -52,6 +54,7 @@ export function catalog() {
   return [
     'Choose the final surface before the style. Use unknown if the context is unresolved.',
     'Surfaces · ' + surfaces.join(', '),
+    'Optional task · ' + tasks.join(', '),
     'Inputs · ' + inputs.join(', '),
     'Optional art layer · ' + artStyles.join(', '),
     'Skills and optional guide names for read_ui_guide',
@@ -59,12 +62,16 @@ export function catalog() {
   ].join('\n')
 }
 
-export function brief({ surface, style = 'vibe-ui-ux', art, inputs = [], review = false }) {
+export function brief({ surface, task, style = 'vibe-ui-ux', art, inputs = [], review = false }) {
   const result = [intro, 'Selected surface · ' + surface]
   if (surface.startsWith('game-')) result.push(surfaceSection('game'))
   result.push(surfaceSection(surface))
   if (playbook.has(surface)) result.push(playbook.get(surface))
   for (const input of new Set(inputs)) result.push(surfaceSection('input-' + input))
+  if (task !== undefined) {
+    if (!taskGuides.has(task)) throw new Error('Unknown UI task')
+    result.push(taskIntro, '## ' + task + '\n\n' + taskGuides.get(task))
+  }
   result.push(
     '## ' + style + ' · Adapt only examples that fit ' + surface,
     directions.get(style),

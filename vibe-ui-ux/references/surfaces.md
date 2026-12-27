@@ -4,6 +4,8 @@ Name the action in one sentence. For example, “While steering with both thumbs
 
 Preserve explicit requirements and the host's existing behavior. A style can supply type hierarchy, value contrast, icon weight, spacing rhythm and feedback. Before reusing a specimen's structure, name the user action served by each region. Remove unrequested navigation bars, marketing headers, metric cards and sidebars that have no such action. If a monochrome sketch still looks like an unrelated dashboard, redraw it around the action before polishing.
 
+For layout choices, pair the host with the dominant user task. The same collection can call for a gallery, a comparison or a queue of failures. Use the task section when supplied or read `vibe-ui-ux` guide `tasks`. For unnecessary repetition and alternate layouts, see `patterns`.
+
 ## unknown
 
 Check the active screen, parent window, nearby controls, bindings and project dependencies. A style name, PNG reference or HTML demo alone cannot identify the target. If the difference matters, ask where the action happens and how it is controlled. Until then, describe the selection, decision, result and recovery without committing to a layout or framework.

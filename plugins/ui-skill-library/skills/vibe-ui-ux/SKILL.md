@@ -1,6 +1,6 @@
 ---
 name: vibe-ui-ux
-description: "Use when designing, building, fixing or reviewing game HUDs, inventory, terminals, embedded panels, native desktop, mobile or web UI. Includes UI/UX audits, visual noise, generic AI layouts, controls, navigation, focus, async feedback, motion and on-device tests. 适用于界面审查、去除 AI 味、交互与响应式验收。Skip palette-only work, standalone art, noninteractive animation and backend-only tasks."
+description: "Design, fix or review game, desktop, mobile, embedded and web UI. Choose layouts by task, reduce generic AI patterns, test interaction, focus, motion and recovery. 用于 UI/UX 排版误判、去除 AI 味、重复文案、低效操作、布局选择与验收。Skip standalone art, palette-only requests and backend-only tasks."
 ---
 
 # Vibe UI/UX
@@ -10,6 +10,8 @@ description: "Use when designing, building, fixing or reviewing game HUDs, inven
 ## Target surface
 
 Start with the action in its final setting. Check the brief, existing screen, input bindings and viewport before picking a layout. Separate the target from the preview technology and the requested style. A React mockup of a game inventory still needs slot interaction. A game's download site still needs a usable web page.
+
+For layout decisions, pair the surface with one [dominant task](references/tasks.md) per region. Identify what must stay together, what could go wrong and the visible sign of success. Explain tradeoffs through observable actions. Label expected benefits as predictions until measured. For generic or wasteful designs use the [worked cases](references/patterns.md) before restyling. Keep useful repetition and intentional brand cues.
 
 Choose the matching [surface and inputs](references/surfaces.md) before opening a specimen. If context is missing, check the project first. Ask one focused question when the choice changes navigation or input. Meanwhile describe the objects, states and actions without assuming a website. Carry forward the host's controls and scale. Borrow only visual and interaction details that fit the task.
 
@@ -37,6 +39,7 @@ Press ⇒ respond immediately. Accepted ≠ complete. Remote success requires a 
 - Async work, submission, races, back ⇒ [Interaction](references/interaction.md)
 - Control choice, forms, focus ⇒ [Controls](references/controls.md)
 - Hierarchy, narrow windows, missed clicks ⇒ [Layout](references/layout.md)
+- Compare two working layouts for the same import failures ⇒ [Offline imports](assets/imports.html). Use the [verification guide](references/verification.md) to evaluate the result.
 - Jumps, reversal, camera, jank ⇒ [Motion](references/motion.md)
 - Acceptance, disputed evidence, web checks, offline lab ⇒ [Verification](references/verification.md). Use the lab to study state transitions. Its page layout belongs to the demonstration.
 

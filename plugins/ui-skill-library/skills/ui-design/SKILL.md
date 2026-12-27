@@ -1,10 +1,10 @@
 ---
 name: ui-design
 description: >-
-  Use when reviewing UI/UX, reducing visual noise or generic AI layouts,
+  Use when reviewing UI/UX, choosing task layouts, reducing redundant content or generic AI patterns,
   choosing styles for design, implementation or prototypes, combining platforms,
   pairing illustration, a rendered sky or brand identity with an interface, or using the full
-  UI Skill Library. 用于 UI/UX 审查、去除 AI 味、通用界面设计、跨场景适配、
+  UI Skill Library. 用于 UI/UX 审查、去除 AI 味、布局误判、无效重复、操作低效、跨场景适配、
   手绘、油画、星空渲染或品牌标志和界面的组合。
   For a single named style use its own skill directly. Exclude unrelated API,
   repository and hardware operations.
@@ -38,6 +38,8 @@ Read the relevant section of [surfaces and inputs](../vibe-ui-ux/references/surf
 | Target unresolved | `unknown` | Check context and ask only if the distinction affects the work |
 
 Separate independently controlled regions. A mod's public issue page uses `web`. Its playable inventory uses `game-inventory`. A phone racing overlay uses `game-hud` with touch. A desktop hardware monitor uses `desktop`. Keep web navigation outside the playable region.
+
+For layout work, choose the [dominant task](../vibe-ui-ux/references/tasks.md) per region. A thumbnail browser, a comparison and a recovery queue may use the same data. Choose what must stay visible together before styling. If the brief says “去 AI 味”, “make this premium” or “too many steps”, use the [worked cases](../vibe-ui-ux/references/patterns.md) to identify the actual cost. Keep the user's intentional style. Test [two layouts with identical import results](../vibe-ui-ux/assets/imports.html) when a demonstration would help.
 
 ## Load the smallest useful set
 
@@ -87,6 +89,8 @@ Open the [ROG and ASUS comparison](assets/compare.html) when a visual example he
 ## Use the read-only MCP when available
 
 Use `get_ui_brief` per surface. Omit `style` when keeping an existing theme. Use the bare IDs from `list_ui_skills` for style and guide calls. The plugin prefix, `ui-design` and `ore-terminal` are invocation names outside that catalog. Use actual supported inputs from `keyboard`, `pointer`, `touch` and `gamepad`. Describe other devices separately.
+
+When a layout decision is in scope, add the optional `task` from `list_ui_skills`, for example `{"surface":"web","task":"recover","review":true}`. Leave it out when unclear. Older servers may omit the field or ignore it. Use the bundled task section if missing. For the worked cases request `{"skill":"vibe-ui-ux","guide":"patterns"}` with `read_ui_guide`.
 
 For artwork inside an interface, add `art` with `hand-drawn`, `oil-painting` or `space-rendering` independently of the control style. For just the sky behind an existing cockpit, use `{"surface":"game-hud","art":"space-rendering"}`. For a standalone starfield, call `read_ui_guide` with `{"skill":"space-rendering"}`. Leave `art` out for ordinary UI work. Older servers can lack the field or skill. Check discovery and use the bundled specialist if the brief lacks its guidance.
 

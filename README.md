@@ -43,6 +43,12 @@ The [eight-step UI/UX audit](vibe-ui-ux/references/audit.md) applies to interfac
 
 Start with the requested screens, tasks and available evidence. A review stays read-only. For authorized fixes, compare equivalent states before and after. A major redesign without a chosen direction calls for three distinct structures and a decision before implementation. Standalone artwork keeps its own review criteria.
 
+### Choose a layout by task
+
+The same 30 files can serve a photographer identifying an image, an editor comparing sizes or an operator resolving failures. Choose the [dominant task](vibe-ui-ux/references/tasks.md) per region and use the [worked cases](vibe-ui-ux/references/patterns.md) to decide which panels, copy and repeated actions earn their space.
+
+Open [Lake imports](vibe-ui-ux/assets/imports.html) offline. Switch between a list and thumbnails with the same records. Resolve the unconfirmed item, then replace both rejected samples. Expect two simulated writes and one status check. Switch layouts mid-task to check that completed work stays complete. No uploads or external data are involved.
+
 ### Maintain the full package
 
 For local development, pass the checkout root to `codex plugin marketplace add` instead of the GitHub source.
@@ -109,11 +115,13 @@ For clients using `mcpServers`, merge this entry with your existing configuratio
 
 | Tool | When to use it |
 | --- | --- |
-| `get_ui_brief` | Start with the final `surface`. Add `inputs`, `style` and `art` independently. Omit `style` to keep the existing theme. Set `review` to `true` for the eight-step UI/UX audit. |
+| `get_ui_brief` | Start with the final `surface`. Add `task`, `inputs`, `style` and `art` independently. Omit `style` to keep the existing theme. Set `review` to `true` for the eight-step UI/UX audit. |
 | `list_ui_skills` | Discover surface, input, skill, artwork and guide IDs. |
 | `read_ui_guide` | Read a full skill by `skill` ID, or supply a `guide` such as `surfaces` for `vibe-ui-ux`. The same documents are available as MCP resources. |
 
 For an audit of a game inventory, use `get_ui_brief` with `{"surface":"game-inventory","inputs":["keyboard","pointer"],"review":true}`. The response includes the host checks and the shared standard. For multiple surfaces, include the standard once. To read it separately, use `read_ui_guide` with `{"skill":"vibe-ui-ux","guide":"audit"}`. If an older server lacks the guide, use the plugin’s local copy.
+
+For the import example, call `get_ui_brief` with `{"surface":"web","task":"recover","inputs":["keyboard"],"review":true}`. Change just `task` to `browse` when choosing images by appearance. The optional values are `read`, `browse`, `compare`, `edit`, `configure`, `monitor`, `operate`, `recover` and `showcase`. Omit it for an undecided task or an older server. Read the local guides above or request `tasks` and `patterns` under `vibe-ui-ux`.
 
 ## Choose the surface before the style
 
@@ -149,7 +157,7 @@ See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, t
 - [`google-ui/`](google-ui/SKILL.md) — Material Design 3, Material 3 Expressive, Pixel, Workspace, Search and Gemini-inspired UI design and review. Includes 16 reference modules, theme tokens, two offline helper scripts, and an [interactive study](google-ui/assets/Google-UI-Study.html).
 - [`microsoft-fluent/`](microsoft-fluent/SKILL.md) — Fluent 2, Windows 11 / WinUI, Microsoft 365, Explorer, Teams, and Copilot UI. Includes 20 reference modules, four offline helpers and an [interactive Fluent Workbench](microsoft-fluent/assets/Fluent-Workbench.html).
 - [`github-ui/`](github-ui/SKILL.md) — GitHub and Primer-inspired repositories, issues, pull requests, Actions, Projects, review and developer workflows. Includes 23 reference modules, 38 presets including `@game`, contrast checks, and an [interactive issue workspace](github-ui/assets/issues.html).
-- [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — cross-style UI/UX foundations for target surfaces, control semantics, state and async feedback, responsive layout, motion, and evidence-based acceptance. Includes seven guides covering the [shared audit](vibe-ui-ux/references/audit.md) and supporting checks, a [read-only web inspection helper](vibe-ui-ux/scripts/inspect-ui.js), and an [offline interaction lab](vibe-ui-ux/assets/interaction-lab.html).
+- [`vibe-ui-ux/`](vibe-ui-ux/SKILL.md) — task layouts, control semantics, state, motion and acceptance across styles. Includes nine guides covering the [shared audit](vibe-ui-ux/references/audit.md) and supporting checks, a [read-only web inspector](vibe-ui-ux/scripts/inspect-ui.js), [import comparison](vibe-ui-ux/assets/imports.html) and [interaction lab](vibe-ui-ux/assets/interaction-lab.html).
 - [`game-terminal-ui/`](game-terminal-ui/SKILL.md) — in-game HUDs, menus, inventories, world interactions and [machine terminals](game-terminal-ui/references/terminals.md). Includes a [Minecraft integration checklist](game-terminal-ui/references/minecraft.md) and a playable two-tower simulation.
 - [`sci-fi-game-ui/`](sci-fi-game-ui/SKILL.md) — [seven styles](sci-fi-game-ui/references/styles.md) for spacecraft instruments, industrial terminals, equipment screens and cargo. Trace a blocked branch in the [station engineering guide](sci-fi-game-ui/references/engineering.md).
 - [`space-rendering/`](space-rendering/SKILL.md) — research, design, implement or review starfields, galaxies and nebulae. Choose a [rendering approach](space-rendering/references/rendering.md) for the camera path. The [source guide](space-rendering/references/sources.md) separates astronomical imagery and public implementations from visual observations of commercial and closed-source work.

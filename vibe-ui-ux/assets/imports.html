@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>素材导入 · 布局对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#fff;--bg:#f6f5f9;--ink:#222135;--quiet:#645f72;--line:#dedce6;--purple:#6040b1;--active:#eee9ff;--bad:#9a3e25;--warn:#805407;--good:#146354}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{container-type:inline-size;max-width:66rem;margin:clamp(1rem,5vh,4rem) auto;padding:0 clamp(12px,4vw,2.4rem)}
+header,.bar,.group,.row,footer{display:flex;align-items:center;gap:.5rem}
+header,.bar,footer{justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:.65rem}
+.brand{font-weight:650;display:flex;align-items:center;gap:.55em}
+.brand svg{color:var(--purple);width:1.7em;height:1.7em}
+h1{font-size:clamp(1.6rem,4.5vw,2.45rem);line-height:1.28;margin:1em 0 .2em;letter-spacing:-.025em}
+p{margin:0}
+button{background:none;color:inherit;border:1px solid transparent;font:inherit;font-size:.93rem;line-height:1.4;min-height:2.55rem;padding:.42em .85em;border-radius:.55rem;cursor:pointer}
+button:hover{background:var(--active);color:var(--purple)}
+button:active{box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.quiet,footer,#totals{color:var(--quiet)}
+.bar{margin:1.85rem 0 .65rem;gap:.75rem}
+.group{flex-wrap:wrap;gap:.25rem}
+.mode{background:var(--paper);border:1px solid var(--line);padding:.18rem;border-radius:.75rem}
+.mode button{min-height:2.2rem}
+[aria-pressed=true]{background:var(--active);color:var(--purple);font-weight:700;border-color:currentColor}
+#batch{border:1px solid var(--line);border-radius:.8rem;background:var(--paper);list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:4rem minmax(0,1.1fr) minmax(0,1fr) 9rem;gap:1.1rem;padding:1.25rem}
+.row+.row{border-top:1px solid var(--line)}
+.row svg{width:100%;aspect-ratio:4/3;border-radius:.4rem;display:block}
+strong{font-weight:650;overflow-wrap:anywhere}
+.state,footer{font-size:.88rem}
+.state{color:var(--bad)}
+.check{color:var(--warn)}
+.done{color:var(--good)}
+.act{border-color:var(--line);color:var(--purple);justify-self:end;font-weight:600}
+#batch.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem;border:none;background:none}
+.grid .row{display:flex;flex-direction:column;align-items:stretch;gap:.6rem;border:1px solid var(--line);border-radius:.8rem;background:var(--paper);padding:1rem}
+.grid .act{align-self:start;margin-top:auto}
+#empty{border:1px solid var(--line);background:var(--paper);padding:2rem;text-align:center;border-radius:.8rem}
+[hidden]{display:none!important}
+footer{margin-top:1rem;gap:.6rem}
+#notice{color:var(--ink);overflow-wrap:anywhere}
+@container (width < 43rem){
+  .row{grid-template-columns:3.2rem minmax(0,1fr);gap:.5rem .8rem;padding:1rem}
+  .state,.act{grid-column:2;justify-self:start}
+  button{padding-inline:.65em}
+}
+@container (width < 17rem){
+  h1{margin-top:.6em}
+  .bar{margin-top:.8rem}
+  .row,.grid .row{padding:.55rem;display:flex;flex-direction:column;align-items:stretch;gap:.4rem}
+  .row svg{max-width:3.4rem}
+  .grid .row svg{max-width:none}
+  .mode{max-width:100%}
+  button{padding-inline:.38em;overflow-wrap:anywhere}
+  .brand svg{flex:none;width:1em}
+  .brand{gap:.25em}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#21212c;--bg:#171720;--ink:#f7f6ff;--quiet:#bcb9cf;--line:#48455a;--purple:#c6b4ff;--active:#3b3058;--bad:#ffad98;--warn:#f5ca79;--good:#87dccc}
+}
+@media(forced-colors:active){[aria-pressed=true]{border:2px solid Highlight;text-decoration:underline}button{border-color:ButtonText}}
+</style>
+<main>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28"><path fill="currentColor" d="M4 3h8v11l-8 5zM15 3h9v7l-9 4zM4 22l20-9v10a2 2 0 0 1-2 2H4z"/></svg>素材导入 · 离线示例</div>
+    <button id="reset" class="quiet">重置样例</button>
+  </header>
+  <h1>湖岸采风</h1>
+  <p id="totals"></p>
+  <div class="bar">
+    <div role="group" aria-label="筛选文件" class="group">
+      <button id="open" aria-pressed="true">待处理</button>
+      <button id="all" aria-pressed="false">全部</button>
+    </div>
+    <div role="group" aria-label="显示方式" class="group mode">
+      <button id="list" aria-pressed="true">列表</button>
+      <button id="grid" aria-pressed="false">缩略图</button>
+    </div>
+  </div>
+  <ul id="batch" aria-label="本批文件"></ul>
+  <p id="empty" tabindex="-1" hidden>没有待处理文件。选择「全部」查看结果。</p>
+  <footer>
+    <p role="status" id="notice"></p>
+    <p id="counts"></p>
+  </footer>
+</main>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const batch = el('batch')
+const palettes = [
+  ['#f4c7a2','#ef865c','#935058','#513a51'],
+  ['#afe0ed','#e6f5ec','#3a999a','#215671'],
+  ['#c9c2eb','#fff1c8','#7663b2','#484470'],
+  ['#f0d88d','#fff5d5','#839972','#325d53']
+]
+// Original landscape thumbnails. Only local sample indices and constants reach the template.
+function thumbnail(n) {
+  const [sky, sun, far, near] = palettes[(n + Math.floor(n / 4)) % palettes.length]
+  return `<svg viewBox="0 0 160 120" aria-hidden="true">
+    <path fill="${sky}" d="M0 0h160v120H0z"/>
+    <circle fill="${sun}" cx="${30+n*41%100}" cy="35" r="18"/>
+    <path fill="${far}" d="M0 78L${n*17%70} 29 90 74l41-32 29 20v45H0z"/>
+    <path fill="${near}" d="M0 ${50+n*9%45}Q80 96 160 66v54H0z"/>
+    <path fill="${sky}" d="M13 88h110l-30 5H34zm56 12h71l-16 4H84z"/>
+  </svg>`
+}
+const samples = ['山脚来风','午后码头','松影','湖畔远山','日落前的栈桥','雾中归船']
+let files, pendingOnly, grid, writes, checks
+function reset() {
+  files = Array.from({length:30}, (_, i) => {
+    const n = i + 1
+    const status = n === 8 || n === 23 ? 'bad' : n === 19 ? 'unknown' : 'done'
+    const title = n === 23 ? '东岸芦苇荡与越冬候鸟栖息地全景_最终修订版' : samples[i % samples.length]
+    return {n, title, status, ext:status === 'bad' ? 'tif' : 'jpg'}
+  })
+  pendingOnly = true
+  grid = false
+  writes = checks = 0
+  render('用样例替换格式错误的文件，核对超时项。')
+}
+function nameOf(f) {
+  return f.title + '_' + String(f.n).padStart(2, '0') + '.' + f.ext
+}
+function row(f) {
+  const name = nameOf(f)
+  const bad = f.status === 'bad'
+  const done = f.status === 'done'
+  const description = done ? '已导入' : bad ? '不支持 TIFF，请换用 JPG 或 PNG' : '请求超时，结果待确认'
+  const action = bad ? '换用 JPG' : '核对结果'
+  return `<li class="row">
+    ${thumbnail(f.n)}
+    <strong>${name}</strong>
+    <div class="state ${done ? 'done' : bad ? '' : 'check'}">${description}</div>
+    ${done ? '' : `<button class="act" data-file="${f.n}" aria-label="${action}，${name}">${action}</button>`}
+  </li>`
+}
+function render(message) {
+  const bad = files.filter(f => f.status === 'bad').length
+  const unknown = files.filter(f => f.status === 'unknown').length
+  const unresolved = bad + unknown
+  el('totals').textContent = ['已导入 ' + (files.length - unresolved) + ' 个', bad && bad + ' 个需更换格式', unknown && unknown + ' 个待确认'].filter(Boolean).join(' · ')
+  el('open').textContent = '待处理 ' + unresolved
+  el('all').textContent = '全部 ' + files.length
+  for (const [id, value] of Object.entries({open:pendingOnly, all:!pendingOnly, list:!grid, grid})) {
+    el(id).setAttribute('aria-pressed', String(value))
+  }
+  const visible = files.filter(f => !pendingOnly || f.status !== 'done')
+  batch.classList.toggle('grid', grid)
+  batch.innerHTML = visible.map(row).join('')
+  batch.hidden = visible.length === 0
+  el('empty').hidden = !batch.hidden
+  el('counts').textContent = '模拟写入 ' + writes + ' 次 · 核对 ' + checks + ' 次'
+  el('notice').textContent = message
+}
+for (const id of ['open','all','list','grid']) {
+  el(id).onclick = () => {
+    if (id === 'all' || id === 'open') pendingOnly = id === 'open'
+    else grid = id === 'grid'
+    render('已切换至' + el(id).textContent)
+  }
+}
+// Do not carry a held activation key into the next file after focus moves.
+batch.onkeydown = event => {
+  if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault()
+}
+batch.onclick = event => {
+  const button = event.target.closest('button[data-file]')
+  if (!button) return
+  const f = files.find(file => file.n === Number(button.dataset.file))
+  if (!f || f.status === 'done') return
+  const original = nameOf(f)
+  const checking = f.status === 'unknown'
+  if (checking) checks++
+  else {
+    writes++
+    f.ext = 'jpg'
+  }
+  f.status = 'done'
+  render(original + (checking ? ' 已导入，无需重传。' : ' 已用 JPG 样例替换并导入。'))
+  const actions = [...batch.querySelectorAll('button')]
+  const next = actions.find(b => Number(b.dataset.file) > f.n) || actions.at(-1)
+  const focusTarget = next || (batch.hidden ? el('empty') : el('all'))
+  focusTarget.focus()
+}
+el('reset').onclick = reset
+reset()
+</script>
+</html>

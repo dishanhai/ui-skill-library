@@ -37,6 +37,40 @@ test('clients discover the catalog, the brief and the read tool', async () => {
   assert.match(index, /surfaces/)
 })
 
+test('task selects one layout independently of host, inputs, style, art and review', async () => {
+  const expected = ['read', 'browse', 'compare', 'edit', 'configure', 'monitor', 'operate', 'recover', 'showcase']
+  const tool = (await client.listTools()).tools.find(t => t.name === 'get_ui_brief')
+  assert.deepEqual(tool.inputSchema.properties.task.enum, expected)
+  assert.ok(!tool.inputSchema.required.includes('task'))
+  const catalog = await call('list_ui_skills')
+  assert.ok(catalog.includes('Optional task · ' + expected.join(', ')))
+  const guide = await call('read_ui_guide', { skill: 'vibe-ui-ux', guide: 'tasks' })
+  const [intro, ...choices] = guide.split(/^## /m).map(x => x.trim())
+  assert.deepEqual(choices.map(c => c.split('\n')[0]), expected)
+  const audit = read('vibe-ui-ux/references/audit.md').trim()
+  for (const args of [
+    { surface: 'web', inputs: ['touch'] },
+    { surface: 'game-terminal', inputs: ['gamepad'], style: 'sci-fi-game-ui', art: 'space-rendering', review: true }
+  ]) {
+    const original = await call('get_ui_brief', args)
+    assert.ok(!original.includes(intro))
+    for (const [i, task] of expected.entries()) {
+      const output = await call('get_ui_brief', { ...args, task })
+      const added = intro + '\n\n## ' + choices[i] + '\n\n'
+      assert.ok(output.includes(added))
+      assert.equal(output.replace(added, ''), original)
+      assert.equal(output.split(audit).length - 1, Number(!!args.review))
+      for (const [j, choice] of choices.entries()) assert.equal(output.includes(choice), i === j)
+    }
+  }
+  for (const task of ['dashboard', '', true, ['edit'], '../audit', 'toString']) {
+    const result = await client.callTool({ name: 'get_ui_brief', arguments: { surface: 'web', task } })
+    assert.equal(result.isError, true)
+  }
+  assert.equal(await call('read_ui_guide', { skill: 'vibe-ui-ux', guide: 'patterns' }),
+    read('vibe-ui-ux/references/patterns.md'))
+})
+
 test('every named style keeps the requested surface and returns its own guidance', async () => {
   for (const style of library.skills) {
     const brief = await call('get_ui_brief', { surface: 'game-hud', style, inputs: ['gamepad'] })

@@ -2,6 +2,8 @@
 
 ## Hierarchy and breakpoints
 
+Choose [the task](tasks.md) before choosing density. Reserve the object and decision cues first. A cover grid helps visual recognition, aligned rows help numerical comparison, and an inspector helps repeated edits. Sketch with real labels, comparable units, the longest meaningful error and actual height. Preserve a reading measure in prose and an unobstructed canvas in an editor.
+
 Keep the target, confirmed state, critical inputs, primary action and blockers in view. Tight space ⇒ trim decoration → collapse secondary details → reflow frequent comparisons. Keep details reachable and units paired with values. Reuse type and spacing. Group by alignment, reserving strong boundaries for independent work areas.
 
 - `available = container − safe insets − padding − persistent bars − dividers`. Deduct each once.

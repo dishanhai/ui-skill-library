@@ -46,6 +46,7 @@
     if (el.id) ids.add(el.id);
   }
   let inspected = 0, centerTests = 0;
+  const inViewport = {full:0, partial:0, outside:0};
   const scrollWidth = (doc.scrollingElement || doc.documentElement).scrollWidth;
   if (scrollWidth > width + 1) note('document-overflow-x', doc.documentElement, {excess:scrollWidth-width});
   for (const el of doc.querySelectorAll(controls)) {
@@ -54,6 +55,9 @@
     if (!r.width || !r.height || css.visibility !== 'visible' || el.closest('[inert]')) continue;
     if (css.opacity === '0' && !el.labels?.length) continue;
     inspected++;
+    const outside = r.right <= 0 || r.bottom <= 0 || r.left >= width || r.top >= height;
+    const full = r.left >= 0 && r.top >= 0 && r.right <= width && r.bottom <= height;
+    inViewport[outside ? 'outside' : full ? 'full' : 'partial']++;
     if (!hasNameHint(el)) note('check-name', el);
     if (el.matches('button,a[href],[role="button"]') && el.querySelector(controls)) note('nested-control', el);
     if (el.closest('[aria-hidden="true"]') && el.tabIndex >= 0 && !el.matches(':disabled')) note('hidden-focus', el);
@@ -61,7 +65,12 @@
         ['hidden','clip'].includes(css.overflowX) && !el.matches('input,textarea,select')) {
       note('check-clipping', el, {excess:el.scrollWidth-el.clientWidth});
     }
+    if (el.clientHeight && el.scrollHeight > el.clientHeight + 1 &&
+        ['hidden','clip'].includes(css.overflowY) && !el.matches('input,textarea,select')) {
+      note('check-clipping-y', el, {excess:el.scrollHeight-el.clientHeight});
+    }
     if (el.matches(':disabled,[aria-disabled="true"]') || css.pointerEvents === 'none') continue;
+    if (r.width < 24 || r.height < 24) note('check-small-target', el);
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
     if (x < 0 || x >= width || y < 0 || y >= height) continue;
     centerTests++;
@@ -71,7 +80,7 @@
   }
   const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
   return {
-    viewport:{width,height}, inspected, centerTests, counts, hints,
+    viewport:{width,height}, inspected, inViewport, centerTests, counts, hints,
     omitted:total-hints.length,
     scope:'Current document, light DOM, current scroll position. Confirm each hint manually.'
   };

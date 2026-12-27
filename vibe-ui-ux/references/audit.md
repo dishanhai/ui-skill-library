@@ -10,6 +10,8 @@ Use this standard for interface reviews, cleanup and acceptance across styles. A
 
 ## 1. Make the words earn their place
 
+For a generic or inefficient screen, identify the [dominant task](tasks.md) and the first expensive mistake. Use the [worked cases](patterns.md) to decide what to keep, combine, move, defer or remove. Cover a candidate and name what the user loses. Repeated row actions, units, field labels, accessible names and a navigable error summary can be necessary.
+
 - Read the screen as a first-time user. Say each fact once, in the audience’s vocabulary. Reconcile synonyms across screens. Cut restated headings, captions, storage or engineering jargon, slogans, pep talks and forced contrasts.
 - Give each field one persistent label. Keep required formats, consequences and recovery instructions visible. Put optional background in accessible help. Name an action by its outcome, e.g. “Submit” → “Invite editor” only if it sends the invitation.
 - Remove ornamental kickers, all-caps labels and padded sequence numbers. Use grouping and spacing in place of decorative punctuation. Preserve real identifiers.
@@ -46,6 +48,8 @@ Use this standard for interface reviews, cleanup and acceptance across styles. A
 
 ## 7. Decide before changing the design
 
+Hold data, viewport, labels and visual style constant when comparing structures. Vary what stays visible, the route to detail or the location of the command. For each option identify the slow step, the likely mistake and the check that could change your recommendation. A theme change alone offers no structural alternative.
+
 Revisit the audience and highest-cost task. Compare relevant product patterns using available references such as Mobbin or the host’s own successful flows. Explain what transfers and what would break identity or behavior. Critique the proposed fix, then simplify it again before presenting.
 
 | Decision | Next action |
@@ -56,6 +60,8 @@ Revisit the audience and highest-cost task. Compare relevant product patterns us
 | Direction already selected | Follow it within the granted scope. Preserve the agreed behavior. |
 
 ## 8. Verify the result and its limits
+
+For each material promise, pair a trigger with an observable result. Check the [task comparison](verification.md) before claiming fewer errors, faster work or improved completion. If only the route changed, describe that change and leave user outcomes unmeasured.
 
 - For authorized implementation, change one cause at a time at the shared owner. Check all consumers before retiring styles, imports, state or event paths. Preserve APIs, schemas, authentication and permissions. Keep real functionality connected.
 - Exercise affected buttons, menus, forms, filters and return paths with supported inputs. Cover loading, confirmed empty, populated, error and disabled states. Check duplicate activation, retry, keyboard focus, narration, high contrast and reduced motion. Run applicable type checks, lint, builds and regression tests.
