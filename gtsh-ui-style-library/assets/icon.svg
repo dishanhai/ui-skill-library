@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Mountains above a jade sea</title>
+  <circle cx="24" cy="24" r="21.5" fill="#184951" stroke="#64aaa8" stroke-width="1.4"/>
+  <circle cx="32.5" cy="14.5" r="6" fill="#ffbd63"/>
+  <path d="m5 29 14-19 9 12 4-4 11 11-11 5-14 2Z" fill="#b7f6de"/>
+  <path d="m19 10-2 14-10 8 17 4 10-6Z" fill="#4ac9b5"/>
+  <path d="M3 30Q12 24 24 29T45 29Q42 45 24 46 8 45 3 30" fill="#138896"/>
+  <path d="M5 30Q13 25 24 30T43 30M12 37q6-3 13 0t12 0" fill="none" stroke="#e2fff1" stroke-width="3" stroke-linecap="round"/>
+</svg>

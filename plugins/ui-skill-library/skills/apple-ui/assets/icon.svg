@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Silver controls with a floating leaf</title>
+  <defs>
+    <linearGradient id="silver" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#e3eaf2"/><stop offset="1" stop-color="#a2aec3"/>
+    </linearGradient>
+  </defs>
+  <path d="M26 11C25 4.8 31 1 39 2c-1 6-6 10-13 9Z" fill="#8da2bd"/>
+  <rect x="4" y="12" width="40" height="33" rx="12" fill="url(#silver)" stroke="#8594a9" stroke-width="1.4"/>
+  <path d="M9 19c2-3 4-4 9-4h13" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="10" y="21" width="28" height="15" rx="7.5" fill="#337aee"/>
+  <circle cx="30" cy="28.5" r="5.5" fill="#fff"/>
+</svg>

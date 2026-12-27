@@ -2,3 +2,5 @@ interface:
   display_name: "Oil Painting · 油画设计"
   short_description: "研究梵高和油画技法，设计笔触、色彩、厚涂肌理与界面插画，检查构图和缩放"
   default_prompt: "使用 $ui-skill-library:oil-painting 为海岸灯塔设计原创油画封面，参考梵高如何组织笔触，保留左侧标题空间，检查缩略图辨识度。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"

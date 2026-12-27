@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Split workspace with an amber pointer</title>
+  <rect x="3" y="5" width="41" height="35" rx="7" fill="#3c61b3" stroke="#759de7" stroke-width="1.4"/>
+  <rect x="7" y="10" width="33" height="25" rx="3" fill="#e4efff"/>
+  <path d="M7 14a4 4 0 0 1 4-4h5v25h-5a4 4 0 0 1-4-4Z" fill="#9ac9ff"/>
+  <path d="M21 15h14m-14 6h7" stroke="#4983d4" stroke-linecap="round" stroke-width="3"/>
+  <path d="m27 23 18 9-7 2 5 8-5 3-5-8-5 5Z" fill="#ffb056" stroke="#724329" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

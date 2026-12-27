@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Open pages and a vermilion ribbon</title>
+  <path d="M3 9q10-4 21 2 11-6 21-2v31q-11-3-21 2-10-5-21-2Z" fill="#a85334" stroke="#a85334" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M4 7q10-4 20 2v29q-10-6-20-3Z" fill="#fff0cc" stroke="#d9a570" stroke-width="1.4"/>
+  <path d="M44 7q-10-4-20 2v29q10-6 20-3Z" fill="#f7d9ab" stroke="#d9a570" stroke-width="1.4"/>
+  <path d="M9 15q5-1 10 1M9 21q5-1 10 1M9 27q4-1 7 .5" fill="none" stroke="#955636" stroke-width="2" stroke-linecap="round"/>
+  <path d="M30 6q4-1 8-1v21l-4-4-4 5Z" fill="#c14432"/>
+</svg>

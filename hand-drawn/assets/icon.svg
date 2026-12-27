@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Ochre pencil and loose ink</title>
+  <path d="M6 38q3 6 14 1c13-5 1 10 22 0" fill="none" stroke="#c47741" stroke-width="3.5" stroke-linecap="round"/>
+  <g transform="rotate(42 24 22)" stroke-linejoin="round">
+    <path d="M17 6q0-6 7-6t7 6v28l-7 14-7-14Z" fill="#754123"/>
+    <rect x="17" y="0" width="14" height="11" rx="5" fill="#ed7565"/>
+    <path d="M17 8h14v5H17Z" fill="#e2e4f9"/>
+    <path d="M17 12h14v22H17Z" fill="#ffb632"/>
+    <path d="M17 12h5v22h-5Z" fill="#ffdf71"/>
+    <path d="M26 12h5v22h-5Z" fill="#df761e"/>
+    <path d="M17 34 21 32l3 2 3-2 4 2-4 8h-6Z" fill="#ffddb5"/>
+  </g>
+</svg>

@@ -49,6 +49,10 @@ The same 30 files can serve a photographer identifying an image, an editor compa
 
 Open [Lake imports](vibe-ui-ux/assets/imports.html) offline. Switch between a list and thumbnails with the same records. Resolve the unconfirmed item, then replace both rejected samples. Expect two simulated writes and one status check. Switch layouts mid-task to check that completed work stays complete. No uploads or external data are involved.
 
+### Skill icons
+
+All 19 plugin entries use an original SVG for both icon sizes. The 17 portable skills carry their own drawings. The two plugin workflows keep theirs alongside the workflow. The icons identify independent design guides. Brand references describe the subject of each guide and imply no endorsement. The drawings use interface motifs such as a switch, a laptop, revision branches and layered panes. No official brand artwork is bundled as a skill icon.
+
 ### Maintain the full package
 
 For local development, pass the checkout root to `codex plugin marketplace add` instead of the GitHub source.

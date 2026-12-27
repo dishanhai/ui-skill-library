@@ -19,8 +19,8 @@ test('the full plugin is self-contained and mirrors published sources, including
   const files = libraryFiles()
   const expected = [
     ...files.keys(), plugin + 'assets/icon.svg', plugin + 'plugin.json', plugin + 'mcp.json',
-    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html',
-    ore + 'SKILL.md', ore + 'agents/openai.yaml', ore + 'assets/column.html', ore + 'assets/column-ore.css'
+    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html', entry + 'assets/icon.svg',
+    ore + 'SKILL.md', ore + 'agents/openai.yaml', ore + 'assets/icon.svg', ore + 'assets/column.html', ore + 'assets/column-ore.css'
   ]
   const actual = []
   for (const file of readdirSync(join(root, plugin), { recursive: true, withFileTypes: true })) {
@@ -38,6 +38,31 @@ test('the full plugin is self-contained and mirrors published sources, including
   for (const name of ['SOURCES.md', 'millennium-long-form.png', 'asteria-long-form.png']) {
     assert.ok(files.has(plugin + 'skills/artwork/' + name))
   }
+})
+
+test('every skill resolves both icon sizes to a distinct local drawing', () => {
+  const drawings = new Set()
+  const ids = [...skills, 'ui-design', 'ore-terminal']
+  for (const id of ids) {
+    const base = plugin + 'skills/' + id + '/'
+    const metadata = read(base + 'agents/openai.yaml')
+    for (const size of ['small', 'large']) {
+      const pattern = new RegExp('^  icon_' + size + ': "([^"]+)"$', 'gm')
+      const paths = [...metadata.matchAll(pattern)].map(m => m[1])
+      assert.deepEqual(paths, ['./assets/icon.svg'], id + '/' + size)
+    }
+    const svg = read(base + 'assets/icon.svg')
+    assert.match(svg, /<svg [^>]*viewBox="0 0 48 48"/, id)
+    assert.doesNotMatch(svg, /<(?:script|image|foreignObject|text|style|use)\b|\son\w+=|\bhref=|url\((?!#)/i, id)
+    const drawing = svg.replace(/<title>.*?<\/title>/g, '').replace(/#[a-f0-9]{6}\b/gi, '#').replace(/\s+/g, ' ')
+    assert.ok(!drawings.has(drawing), id)
+    drawings.add(drawing)
+    if (skills.includes(id)) {
+      assert.equal(read(id + '/assets/icon.svg'), svg)
+      assert.ok(!documents.has(id + '/assets/icon.svg'))
+    }
+  }
+  assert.equal(drawings.size, ids.length)
 })
 
 test('all specialist entries can be selected directly and reached from the general workflow', () => {

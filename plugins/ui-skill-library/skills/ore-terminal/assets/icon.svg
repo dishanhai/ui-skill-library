@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Bronze terminal with a live signal</title>
+  <path d="M8 4h32v4h5v30h-5v5H8v-5H3V8h5Z" fill="#94512d"/>
+  <path d="M7 6h34v4h3v25h-4v4H8v-4H4V10h3Z" fill="#d88c42"/>
+  <path d="M8 6h32v4H8ZM4 10h4v24H4Z" fill="#ffd28a"/>
+  <path d="M9 11h30v21H9Z" fill="#233e43"/>
+  <path d="M10 11h28v3H10Z" fill="#162638"/>
+  <path d="M13 22h5l4-6 5 11 3-5h5" fill="none" stroke="#7bfbb4" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M10 34h13v3H10Z" fill="#714022"/>
+  <path d="M32 34h6v3h-6Z" fill="#fff3a4"/>
+</svg>
