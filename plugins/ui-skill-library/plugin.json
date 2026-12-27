@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.7.0",
-  "description": "Choose layouts by user task and audit UI for games, native apps, embedded panels and the web. Includes Space Rendering, Sci-Fi Game UI, Ore Terminal, MC Pixel Art for slots, HDEL illustration, painting and logo design.",
+  "version": "1.8.0",
+  "description": "Choose layouts and typography by task. Check CJK, fallback, alignment and interaction across game, native, embedded and web interfaces. Includes Space Rendering, Sci-Fi Game UI, Ore Terminal, MC Pixel Art, HDEL illustration, painting and logo design.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
-  "keywords": ["ui-design", "ux-audit", "hand-drawn", "hdel", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "sci-fi-game-ui", "space-rendering", "starfield", "nebula", "ore-terminal", "minecraft", "mc-pixel-art", "ore-ui", "game-terminal-ui", "desktop", "mobile", "embedded", "web"],
+  "keywords": ["ui-design", "ux-audit", "ui-typography", "fonts", "cjk", "hand-drawn", "hdel", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "sci-fi-game-ui", "space-rendering", "starfield", "nebula", "ore-terminal", "minecraft", "mc-pixel-art", "ore-ui", "game-terminal-ui", "desktop", "mobile", "embedded", "web"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "UI Skill Library",
-        "shortDescription": "九类任务布局、八步 UI 审查、游戏终端与品牌设计",
-        "longDescription": "按浏览、比较、排障等九类任务选择布局，找出重复信息、无效操作和交互误判。用八步审查核对实际效果，在离线导入示例中比较列表与缩略图。提供七种科幻游戏界面、Ore Terminal、MC Pixel Art 槽位图标、星空渲染、HDEL 手绘版画和油画参考，支持品牌标志校验、ROG 和 ASUS 产品展示与设备操作。19 个技能均配独立图标。首次启动只读 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "shortDescription": "中英排版校样、任务布局、八步 UI 审查与游戏界面",
+        "longDescription": "按任务选字体和布局，保留现有主题。用离线校样比较标题、中英混排、数字宽度和基线，用只读检查器定位样式差异与裁切风险。支持九类任务布局、八步审查、七种科幻游戏界面、Ore Terminal、MC Pixel Art、星空渲染、HDEL 手绘版画、油画、品牌标志、ROG 和 ASUS 产品设计。20 个技能均配独立图标。首次启动只读 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],
