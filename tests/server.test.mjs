@@ -86,7 +86,7 @@ test('game briefs combine Sci-Fi Game UI with hand-drawn art and keep pixel art 
   const { tools } = await client.listTools()
   const styles = tools.find(t => t.name === 'get_ui_brief').inputSchema.properties.style.enum
   assert.deepEqual(styles, library.skills)
-  assert.equal(new Set(styles).size, 16)
+  assert.equal(new Set(styles).size, 17)
   const index = await call('list_ui_skills')
   for (const [style, surface, input, art] of [
     ['sci-fi-game-ui', 'game-terminal', 'gamepad', 'hand-drawn'],

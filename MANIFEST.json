@@ -3,7 +3,7 @@
   "slug": "ui-skill-library",
   "version": "1.8.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable illustration, painting, logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
+  "purpose": "Portable illustration, painting, space rendering, logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
@@ -20,7 +20,8 @@
     "oil-painting",
     "rog-ui",
     "asus-ui",
-    "sci-fi-game-ui"
+    "sci-fi-game-ui",
+    "space-rendering"
   ],
   "files": [
     {
@@ -2464,6 +2465,31 @@
       "sha256": "7955d6bbfc762a8ed34e8796aea843c16baa14d10ac46a326d45533aca33c5e3"
     },
     {
+      "path": "plugins/ui-skill-library/skills/space-rendering/SKILL.md",
+      "bytes": 2976,
+      "sha256": "0b524f3f26e62367fbcf9d2076bdac09055cc41dd28944c828f864094cf8be04"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/space-rendering/agents/openai.yaml",
+      "bytes": 372,
+      "sha256": "9fb30c0ebff70b701e9c66a200ca98ed67a32f29cb951f6a1db41f724aac743e"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/space-rendering/assets/sky.html",
+      "bytes": 19658,
+      "sha256": "eda843eeb10804595ac4a34f55072fecd5165e11204a7ab2c33d447f239cdc61"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/space-rendering/references/rendering.md",
+      "bytes": 5147,
+      "sha256": "99007d3b7290be0cdc793a9267b98b659dd2f36b382e59a26fb9b271f26a42cb"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/space-rendering/references/sources.md",
+      "bytes": 6547,
+      "sha256": "831a4f65e2bbb7c4fe15a0cedab8d116c0e7d24274d24c5569a0be921ee6ba3e"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/SKILL.md",
       "bytes": 8550,
       "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
@@ -2480,8 +2506,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 9770,
-      "sha256": "0c7d4a943bea94cae8f778a8833f05967f978d04b9f0c508a9c0809aa89c7622"
+      "bytes": 10648,
+      "sha256": "e09cb783b40b80701e496123ea89888863ec5ce82a8fd3d6d2c4ec00a67f0a6b"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2624,6 +2650,31 @@
       "sha256": "9c18c3b8181939fcfebf6a0e6c5d60eaea501d9421b6b0524a1702309d3b819f"
     },
     {
+      "path": "space-rendering/SKILL.md",
+      "bytes": 2976,
+      "sha256": "0b524f3f26e62367fbcf9d2076bdac09055cc41dd28944c828f864094cf8be04"
+    },
+    {
+      "path": "space-rendering/agents/openai.yaml",
+      "bytes": 355,
+      "sha256": "71484df0a5e840fbd6950b87570703b47cbbac0a68b0d7d581b9ac855a3d10cd"
+    },
+    {
+      "path": "space-rendering/assets/sky.html",
+      "bytes": 19658,
+      "sha256": "eda843eeb10804595ac4a34f55072fecd5165e11204a7ab2c33d447f239cdc61"
+    },
+    {
+      "path": "space-rendering/references/rendering.md",
+      "bytes": 5147,
+      "sha256": "99007d3b7290be0cdc793a9267b98b659dd2f36b382e59a26fb9b271f26a42cb"
+    },
+    {
+      "path": "space-rendering/references/sources.md",
+      "bytes": 6547,
+      "sha256": "831a4f65e2bbb7c4fe15a0cedab8d116c0e7d24274d24c5569a0be921ee6ba3e"
+    },
+    {
       "path": "star-lifter-ui/SKILL.md",
       "bytes": 8550,
       "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
@@ -2650,8 +2701,8 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 8011,
-      "sha256": "1258adbcf1754f4c85ac762166275f1e772695986d9b9f9d03c1abd895a16940"
+      "bytes": 8086,
+      "sha256": "0f7a7e70de8a6748a8e325ade3fb049d60efacd6ebdd669f9c692b95d78e0d89"
     },
     {
       "path": "tests/plugin.test.mjs",
@@ -2661,7 +2712,7 @@
     {
       "path": "tests/server.test.mjs",
       "bytes": 11696,
-      "sha256": "584f72f450fb253483cb36d2bedf1d85e00fb5dbed8fd871a2f6aef7be5533aa"
+      "sha256": "065d3f7ba2e9003b66fae9088b58bbec90fb21dc30563106f97ec8a8c5325259"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",

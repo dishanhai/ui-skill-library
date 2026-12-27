@@ -50,7 +50,7 @@ test('all specialist entries can be selected directly and reached from the gener
   }
   const expected = [...skills, 'ore-terminal']
   assert.deepEqual(links.filter(l => l.endsWith('/SKILL.md')).sort(), expected.map(k => '../' + k + '/SKILL.md').sort())
-  for (const name of ['Sci-Fi Game UI', 'HDEL', 'MC Pixel Art']) {
+  for (const name of ['Sci-Fi Game UI', 'Space Rendering', 'HDEL', 'MC Pixel Art']) {
     assert.ok(router.toLowerCase().includes(name.toLowerCase()), name)
   }
   for (const id of [...expected, 'ui-design']) {
@@ -91,6 +91,7 @@ for (const [skill, guides, page] of [
   ['rog-ui', ['showcase', 'controls', 'sources'], 'console'],
   ['asus-ui', ['showcase', 'controls', 'sources'], 'studio'],
   ['sci-fi-game-ui', ['styles', 'engineering'], 'console'],
+  ['space-rendering', ['rendering', 'sources'], 'sky'],
   ['ore-ui', ['pixel-art'], 'pixel-art'],
   ['hand-drawn', ['media', 'cases', 'hdel'], 'hdel'],
   ['oil-painting', ['paint', 'van-gogh'], 'study']

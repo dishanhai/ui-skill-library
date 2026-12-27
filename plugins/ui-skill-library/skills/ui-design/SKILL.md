@@ -3,9 +3,9 @@ name: ui-design
 description: >-
   Use when reviewing UI/UX, reducing visual noise or generic AI layouts,
   choosing styles for design, implementation or prototypes, combining platforms,
-  pairing illustration or brand identity with an interface, or using the full
+  pairing illustration, a rendered sky or brand identity with an interface, or using the full
   UI Skill Library. 用于 UI/UX 审查、去除 AI 味、通用界面设计、跨场景适配、
-  手绘与油画插画、品牌标志和界面的组合。
+  手绘、油画、星空渲染或品牌标志和界面的组合。
   For a single named style use its own skill directly. Exclude unrelated API,
   repository and hardware operations.
 ---
@@ -52,6 +52,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 | Preserve existing visuals, fix interaction or check accessibility | [Vibe UI/UX](../vibe-ui-ux/SKILL.md) |
 | Any game layer, including machinery under another skin | [Game Terminal UI](../game-terminal-ui/SKILL.md) and the matching [playbook section](../game-terminal-ui/references/playbook.md) |
 | Science-fiction games with cockpit instruments, equipment displays or industrial stations | [Sci-Fi Game UI](../sci-fi-game-ui/SKILL.md) and [seven approaches](../sci-fi-game-ui/references/styles.md) |
+| Research, design, implementation or review of starfields, galaxies and nebulae | [Space Rendering](../space-rendering/SKILL.md) |
 | Apple platform conventions, type or materials | [Apple UI](../apple-ui/SKILL.md) |
 | Google, Material, Workspace or Gemini | [Google UI](../google-ui/SKILL.md) |
 | Windows, WinUI, Microsoft 365 or Fluent | [Microsoft Fluent](../microsoft-fluent/SKILL.md) |
@@ -69,6 +70,8 @@ For GTSH, keep operating data and actions in the Star Lifter shell and editorial
 
 For a sci-fi cockpit, keep the flight path clear. When a pilot opens maintenance, center the affected part and retain its identifier. Compare both tasks in the [orbital station](../sci-fi-game-ui/assets/console.html). Use the [engineering guide](../sci-fi-game-ui/references/engineering.md) for flow and fault recovery.
 
+For a requested sky, choose a [rendering approach](../space-rendering/references/rendering.md) for the camera path. In the [offline sky](../space-rendering/assets/sky.html), hide bright stars to inspect the dust lanes. Keep the host's controls, warning colors and targeting cues intact. A space setting alone leaves the existing theme in place. Use the [source guide](../space-rendering/references/sources.md) for comparisons and limit commercial or closed-source references to visible qualities in public images.
+
 Keep a background-only HDEL request behind the live controls. Try [directional hatching](../hand-drawn/assets/hdel.html) with motion paused. For pixel icons, compare the [slot study](../ore-ui/assets/pixel-art.html) at native size before zooming. Preserve the host's existing theme when only the artwork changes.
 
 For a hand-drawn field guide, keep wash behind the text and redraw map symbols at their smallest size. For oil-painted art select the [Van Gogh studies](../oil-painting/references/van-gogh.md) only when relevant. An illustrative background in a game menu must leave selection, errors and return prompts readable through every crop. Use the [offline comparison](../oil-painting/assets/study.html) to separate silhouettes, color and relief.
@@ -85,7 +88,7 @@ Open the [ROG and ASUS comparison](assets/compare.html) when a visual example he
 
 Use `get_ui_brief` per surface. Omit `style` when keeping an existing theme. Use the bare IDs from `list_ui_skills` for style and guide calls. The plugin prefix, `ui-design` and `ore-terminal` are invocation names outside that catalog. Use actual supported inputs from `keyboard`, `pointer`, `touch` and `gamepad`. Describe other devices separately.
 
-For artwork inside an interface, add `art` with `hand-drawn` or `oil-painting` independently of the control style. Leave it out for ordinary UI work. Older servers can lack the field or skill. Check discovery and use the bundled specialist if the brief lacks its guidance.
+For artwork inside an interface, add `art` with `hand-drawn`, `oil-painting` or `space-rendering` independently of the control style. For just the sky behind an existing cockpit, use `{"surface":"game-hud","art":"space-rendering"}`. For a standalone starfield, call `read_ui_guide` with `{"skill":"space-rendering"}`. Leave `art` out for ordinary UI work. Older servers can lack the field or skill. Check discovery and use the bundled specialist if the brief lacks its guidance.
 
 Use `style: "sci-fi-game-ui"` for a requested science-fiction treatment. Read `styles` or `engineering` under that skill. HDEL is the `hdel` guide under `hand-drawn`. MC Pixel Art is the `pixel-art` guide under `ore-ui`. Read either guide directly when you only need its technique.
 

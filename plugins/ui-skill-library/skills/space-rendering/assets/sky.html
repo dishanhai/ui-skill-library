@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深空图谱 · Space Rendering</title>
+<style>
+:root{color-scheme:dark;--paper:#f6f3ec;--muted:#b2b9c8;--gold:#f3d5a6;--line:#ffffff36;
+  --gutter:clamp(22px,4.5vw,90px);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);background:#040610}
+main{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;
+  padding:clamp(24px,5vh,64px) var(--gutter) clamp(20px,4.5vh,56px)}
+canvas,.shade{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.shade{z-index:-1;background:radial-gradient(ellipse 52% 55% at 0 20%,#040610bd,transparent),
+  linear-gradient(#04061082,transparent 24%,transparent 66%,#04061090 82%,#040610f7)}
+[data-mono] .shade{filter:grayscale(1)}
+header,.brand,.controls,.views,.adjust,.layers,.exposure,button,.actions{display:flex;align-items:center}
+header,.controls{justify-content:space-between;gap:20px}
+.brand,.actions,.exposure{gap:14px}
+.brand{font-size:17px;font-weight:600;letter-spacing:.18em}
+.brand svg{color:var(--gold)}
+small,.eyebrow,output,.num{font:500 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.14em}
+small{color:var(--muted);font-size:11px}
+button{color:inherit;border:none;cursor:pointer;background:none;font:inherit;min-height:44px;
+  gap:9px;padding:0 6px;border-radius:4px;white-space:nowrap}
+button:active{background:#ffffff2b}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+button:hover{color:white;background-color:#ffffff14}
+svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:36px;height:36px;stroke-width:1.2}
+.actions button{font-size:14px}
+#clean{border:1px solid var(--line);border-radius:24px;padding:0 18px;background:#05091470}
+#clean:hover{border-color:var(--gold)}
+.intro{margin-top:clamp(34px,9vh,160px);text-shadow:0 1px 13px #000}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--gold);letter-spacing:.19em}
+.eyebrow::before{content:"";width:30px;height:1px;background:currentColor}
+h1{font:normal clamp(40px,4.5vw,90px)/1.2 Georgia,"Songti SC",SimSun,serif;letter-spacing:.1em;margin:15px 0 18px}
+p{max-width:23em;margin:0;color:#e1e4ed;font-size:clamp(14px,1.12vw,19px);line-height:1.9;letter-spacing:.04em}
+.space{flex:1;min-height:clamp(80px,21vh,180px)}
+#progress{margin-bottom:1em;min-height:1.5em;color:var(--gold);font-size:14px}
+.controls{border-top:1px solid var(--line);padding-top:clamp(12px,2vh,28px)}
+.views,.adjust,.layers{gap:clamp(10px,1.6vw,30px)}
+.views button{font-size:16px;position:relative;color:var(--muted)}
+.num{letter-spacing:.04em;color:inherit;opacity:.8}
+.views [aria-pressed=true]{color:var(--gold)}
+.views [aria-pressed=true]::before{content:"";position:absolute;left:1px;right:1px;top:calc(clamp(12px,2vh,28px) * -1 - 1px);
+  background:var(--gold);height:2px}
+.adjust{gap:clamp(18px,3vw,64px);font-size:14px}
+.layers button{color:#c1c6d1;padding:0 4px;gap:8px}
+.layers [aria-pressed=true]{color:var(--paper)}
+.layers svg{width:17px;height:17px;border-radius:50%;border:1px solid #bcc5dbab;stroke:transparent}
+.layers [aria-pressed=true] svg{background:var(--gold);stroke:#131623;stroke-width:2.6;border-color:var(--gold)}
+.exposure{white-space:nowrap;gap:12px}
+.exposure::before{content:"";height:22px;border-left:1px solid var(--line);margin-right:clamp(6px,1vw,18px)}
+input{cursor:pointer;margin:0;accent-color:var(--gold);width:clamp(98px,10vw,200px);height:36px}
+output{letter-spacing:.01em;color:var(--gold);width:6ch;min-width:54px}
+[data-clean] :is(.brand,#reset,.intro,.controls,.shade){visibility:hidden}
+[data-clean] #clean{opacity:.25}
+[data-clean] #clean:is(:focus-visible,:hover){opacity:1}
+@media(max-width:950px){
+  .controls{flex-direction:column;align-items:stretch;gap:12px}
+  .views{justify-content:space-around}
+  .adjust{justify-content:space-between}
+  .layers{gap:20px}
+  .shade{background:linear-gradient(#040610bd,#04061061 33%,transparent 46%,transparent 54%,#040610cc 78%,#040610)}
+}
+@media(max-width:620px){
+  main{padding-top:18px}
+  small,#reset span{display:none}
+  .actions{gap:6px}.brand{gap:8px;font-size:15px}.brand svg{width:30px}
+  #clean{padding:0 12px;font-size:13px}
+  .intro{margin-top:32px}
+  .eyebrow{font-size:11px}
+  h1{margin:10px 0}
+  p{max-width:19em}
+  .views,.layers{gap:0;justify-content:space-between}
+  .views button{font-size:15px;gap:5px}
+  .adjust{display:block}
+  .layers button{padding:0 6px}
+  .exposure{margin:6px 6px 0}
+  .exposure::before{display:none}
+  input{flex:1;min-width:0}
+  #progress{margin-bottom:.5em}
+  .controls{gap:0}
+}
+@media(max-width:360px){.num,.actions span{display:none}.brand{letter-spacing:.06em}}
+@media(max-height:650px) and (max-width:620px){
+  .intro{margin-top:16px}
+  .shade{background:linear-gradient(#040610bd,#04061095 34%,transparent 49%,#04061028 57%,#040610ed 76%,#040610)}
+}
+@media(max-height:550px) and (min-width:700px){
+  main{padding-block:10px}.intro{margin-top:10px}.space{min-height:40px}
+  h1{font-size:32px;margin:5px 0}.controls{gap:0;padding-top:7px}.intro p{font-size:13px}
+  .views [aria-pressed=true]::before{top:-8px}
+  #progress{margin:0}
+}
+@media(forced-colors:active){
+  button{border:1px solid ButtonText}
+  button[aria-pressed=true]{outline:2px solid Highlight}
+  button:focus-visible,input:focus-visible{outline:3px dashed Highlight}
+  .layers [aria-pressed=false] svg{visibility:hidden}
+  .layers [aria-pressed=true] svg{stroke:ButtonText;background:ButtonFace}
+  [data-clean] #clean{opacity:1}
+}
+</style>
+</head>
+<body>
+<main>
+  <canvas role="img" aria-label="程序生成的深空静帧"></canvas>
+  <div class="shade"></div>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="13"/><ellipse cx="18" cy="18" rx="19" ry="5" transform="rotate(-36 18 18)"/>
+        <path d="M18 9Q18 18 10 18Q18 18 18 27Q18 18 26 18Q18 18 18 9" fill="currentColor"/>
+        <circle cx="29" cy="6" r="1.6" fill="currentColor"/>
+      </svg>
+      深空图谱 <small lang="en">SPACE ATLAS</small>
+    </div>
+    <div class="actions">
+      <button type="button" id="reset" aria-label="重置图层与曝光" title="重置图层与曝光">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3.5 10.5A8.5 8.5 0 1 1 5 17"/></svg><span>重置</span>
+      </button>
+      <button type="button" id="clean" aria-pressed="false" aria-label="纯净视图" title="隐藏界面，再按一次或按 Esc 恢复">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        <span>纯净视图</span>
+      </button>
+    </div>
+  </header>
+  <section class="intro" aria-live="polite" aria-atomic="true">
+    <div class="eyebrow" lang="en">01 / GALACTIC CORE</div>
+    <h1>银河暗带</h1>
+    <p>关掉亮星，沿着银心追踪分叉的尘埃。<br>再切换灰度，看看暗带在哪里断开。</p>
+  </section>
+  <div class="space"></div>
+  <div id="progress" role="status"></div>
+  <footer class="controls">
+    <div class="views" role="group" aria-label="选择模拟天区">
+      <button type="button" aria-pressed="true"><span class="num">01</span>银心</button>
+      <button type="button" aria-pressed="false"><span class="num">02</span>星云</button>
+      <button type="button" aria-pressed="false"><span class="num">03</span>星系</button>
+    </div>
+    <div class="adjust">
+      <div class="layers" role="group" aria-label="图层与色彩">
+        <button type="button" id="stars" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-9"/></svg>亮星</button>
+        <button type="button" id="dust" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-9"/></svg>尘埃</button>
+        <button type="button" id="mono" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 4 4 8-9"/></svg>灰度</button>
+      </div>
+      <label class="exposure">曝光
+        <input type="range" min="-2" max="2" step="0.1" value="0" aria-label="曝光补偿（EV）">
+        <output>0.0 EV</output>
+      </label>
+    </div>
+  </footer>
+  <noscript>请启用 JavaScript 查看本地生成的星空。</noscript>
+</main>
+<script>
+'use strict'
+// A deterministic, fixed-view study. No catalog data, image files or network access.
+const $ = selector => document.querySelector(selector)
+const main = $('main'), canvas = $('canvas'), ctx = canvas.getContext('2d', { alpha: false })
+const views = [...document.querySelectorAll('.views button')]
+const stars = $('#stars'), dust = $('#dust'), mono = $('#mono'), ev = $('input'), clean = $('#clean')
+const scenes = [
+  ['GALACTIC CORE', '银河暗带', '关掉亮星，沿着银心追踪分叉的尘埃。', '再切换灰度，看看暗带在哪里断开。'],
+  ['EMISSION NEBULA', '星云边缘', '从明亮的气体边缘找到深色的云柱。', '降低曝光，观察亮边上的细丝。'],
+  ['EDGE-ON GALAXY', '星系侧影', '从侧面看星盘如何向两端变薄。', '移去尘埃，比较亮核的上下两侧。']
+]
+const on = button => button.getAttribute('aria-pressed') === 'true'
+const press = (button, value) => button.setAttribute('aria-pressed', String(value))
+function randomSource(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+}
+const rand = randomSource(73)
+const grid = Float32Array.from({length: 256 * 256}, () => 2 * rand() - 1)
+function noise(x, y) {
+  const i = Math.floor(x), j = Math.floor(y)
+  const a = (j & 255) << 8, b = ((j + 1) & 255) << 8
+  const l = i & 255, r = (i + 1) & 255
+  let u = x - i, v = y - j
+  u *= u * (3 - 2 * u)
+  v *= v * (3 - 2 * v)
+  return (1 - v) * (grid[a+l] * (1-u) + grid[a+r] * u) + v * (grid[b+l] * (1-u) + grid[b+r] * u)
+}
+function cloud(x, y, octaves) {
+  let weight = .59, sum = 0
+  for (let k = 0; k < octaves; k++) {
+    sum += weight * noise(x, y)
+    const next = 1.68*x - 1.19*y + 7.7
+    y = 1.19*x + 1.68*y + 15.1
+    x = next
+    weight *= .565
+  }
+  return sum
+}
+const sq = x => x*x
+const bell = x => Math.exp(-x*x)
+const cut = x => Math.max(0, Math.min(1, x))
+
+// Far field stores linear RGB plus dust transmission. Foreground stars use a
+// separate plane so the same dust can cover the distant light without dimming them.
+function paintRow(frame, row, scene, random) {
+  const {w, h, far, scale} = frame
+  const dy = (row - h * (w < h ? .49 : .51)) / scale
+  for (let col = 0, i = 4*row*w; col < w; col++, i += 4) {
+    const dx = (col - w * (w < h ? .52 : .56)) / scale
+    const x = dx*.921 - dy*.39
+    const y = dx*.39 + dy*.921
+    const curl = cloud(3*x+21, 4*y+63, 5)
+    const wisp = cloud(8*x+3*curl, 10*y+curl, 7)
+    const filaments = cloud(32*x+2*wisp, 44*y+1.8*curl, 5)
+    const grit = cloud(119*x + 2*filaments, 156*y + 2*wisp, 3)
+    const clumps = Math.max(.04, 1 + .8*wisp + .64*filaments + .25*grit)
+    const grain = random()
+    let r = .001, g = .0018, b = .004, depth = 0, density = .015
+    if (scene === 0) {
+      // Broad unresolved light, a warm bulge and two intersecting dust lanes.
+      const a = y + .065*curl + .02*wisp
+      const m = a + .026*wisp + .018*filaments + .009*grit
+      const center = bell((x-.09)*3.1)
+      const halo = bell(a*4.8) * (.3 + .7*center)
+      const band = bell(a*9) * (1+.33*curl) * clumps
+      const core = center * bell((a+.012)*8.3) * (.47 + clumps*.53)
+      const pink = sq(Math.max(0, .45 + wisp)) * band
+      const knot = (1+.4*filaments) * center * bell((a+.012)*17)
+      r += .035*halo + .05*band + .78*core + .29*knot + .089*pink
+      g += .058*halo + .092*band + .425*core + .155*knot + .019*pink
+      b += .159*halo + .27*band + .12*core + .09*knot + .093*pink
+      const fork = y + .06*Math.sin(6*x+.4) + .054*curl - .014*filaments + .006*grit
+      depth = (bell((m-.014)*29)*3.05 + bell((fork+.03)*42)*1.42 +
+        bell(m*10)*Math.max(0, 1.4*filaments - wisp + .33 + .41*grit)) * (.83-.42*wisp+.42*curl)
+      density += .19*band + .28*core + .04*halo
+    } else if (scene === 1) {
+      // An eroded rim and a column reaching into the ionized cavity.
+      const cutout = Math.hypot((x-.18)*.68, y+.115)
+      const ridge = .255 - cutout + .161*curl + .068*wisp + .022*filaments + .008*grit
+      const tip = Math.min(y+.134+.055*curl, .058 - Math.abs(x-.015+.36*y+.045*wisp+.021*filaments+.005*grit))
+      const rim = Math.min(ridge, -tip)
+      const gas = cut(1 - Math.abs(rim)*3) * clumps * (.65 + .47*curl)
+      const light = bell((x-.14)*3) * (.52 + .48*bell((y+.08)*6))
+      const cavity = cut(.48+rim*8) * (.8+.35*filaments+.33*wisp) * light
+      const veil = bell((rim-.014)*28) * gas * (.26 + .74*light)
+      const edge = bell(rim*118) * gas * (.22 + .78*light)
+      const front = Math.max(0, 1 + .7*curl + .7*wisp - .55*filaments)
+      r += .027*gas + .01*cavity + 1.25*veil + 1.45*edge + .048*gas*front
+      g += .024*gas + .233*cavity + .31*veil + .88*edge + .016*gas*front
+      b += .141*gas + .85*cavity + .12*veil + .29*edge + .098*gas*front
+      depth = cut(.43-rim*28) * (1.42+.94*filaments-.84*wisp+.48*grit) + 1.54*bell((rim+.036)*40)
+      density += .05*gas + .071*cavity
+    } else {
+      const u = x*.95 + y*.31, v = y*.95 - x*.31
+      const radius = Math.abs(u)
+      const size = w < h ? .72 : 1
+      const lane = v - .019*u + size*(.003*wisp + .002*filaments + .002*grit)
+      const disk = bell(u*2.9/size) * bell(v*22/size) * clumps
+      const bulge = Math.exp(-Math.hypot(u*8, v*15)/size)
+      const nucleus = bell(radius*19/size) * bell(v*32/size)
+      const outer = bell(u*2.5/size) * bell(v*10/size)
+      r += bulge*.94 + disk*.28 + 1.7*nucleus + .042*outer
+      g += bulge*.58 + disk*.24 + 1.28*nucleus + .057*outer
+      b += bulge*.29 + disk*.31 + .85*nucleus + .12*outer
+      depth = bell((lane/size-.004)*90) * bell(u*2.4/size) * (3.3 + 1.46*filaments + .61*wisp)
+      density += .28*disk + .17*outer
+    }
+    const grainLight = 1 + .15*(grain-.5)
+    const faint = random() < density ? .001 + .28*Math.pow(random(), 8) : 0
+    far[i] = r*grainLight + faint*.88
+    far[i+1] = g*grainLight + faint*.95
+    far[i+2] = b*grainLight + faint*1.2
+    far[i+3] = Math.exp(-Math.max(0, depth))
+  }
+}
+
+function scatter({w, h, near}, seed) {
+  const random = randomSource(seed)
+  const count = Math.round(w*h*.0016)
+  for (let n = 0; n < count; n++) {
+    const x = random()*w, y = random()*h
+    const hot = random()
+    const flux = .08 + .29*random() + 1.2*Math.pow(random(), 6) + 5*Math.pow(random(), 120)
+    const red = hot < .24 ? 1.18 : hot < .72 ? .82 : .46
+    const green = hot < .24 ? .71 : hot < .72 ? .91 : .69
+    const blue = hot < .24 ? .36 : hot < .72 ? 1.12 : 1.28
+    const radius = .43 + .34*Math.sqrt(flux)
+    const bright = flux > 1.28
+    const extent = Math.ceil(bright ? radius*22 : radius*4)
+    for (let j = Math.max(0, Math.floor(y)-extent); j <= Math.min(h-1,y+extent); j++) {
+      for (let k = Math.max(0, Math.floor(x)-extent); k <= Math.min(w-1,x+extent); k++) {
+        const dx = (k-x)/radius, dy = (j-y)/radius, d = dx*dx + dy*dy
+        let energy = flux*(Math.exp(-d) + .067*Math.exp(-d*.17))
+        if (bright) {
+          energy += flux*.014*Math.exp(-Math.sqrt(d)*.25)
+          if (flux > 2) energy += .09*flux*Math.exp(-Math.abs(dx*dy)*1.3-.012*d)
+        }
+        const i = (j*w+k)*3
+        near[i] += red*energy
+        near[i+1] += green*energy
+        near[i+2] += blue*energy
+      }
+    }
+  }
+}
+
+// Tone-map after compositing. Sliders only recombine the cached layers.
+const display = Uint8Array.from({length: 65536}, (_, i) => {
+  const linear = i / (i + 8192)
+  return Math.round(255 * (linear < .0031308 ? 12.92*linear : 1.055*Math.pow(linear, 1/2.4) - .055))
+})
+let frame, nextPaint, revision = 0, scene = 0
+function composite() {
+  if (!frame) return
+  const {far, near, image} = frame
+  const gray = on(mono), showDust = on(dust), showStars = on(stars)
+  const gain = 8192 * Math.pow(2, ev.valueAsNumber)
+  const pixels = image.data
+  for (let i = 0, j = 0; i < pixels.length; i += 4, j += 3) {
+    const transmission = showDust ? far[i+3] : 1
+    let r = far[i]*transmission + (showStars ? near[j] : 0)
+    let g = far[i+1]*transmission + (showStars ? near[j+1] : 0)
+    let b = far[i+2]*transmission + (showStars ? near[j+2] : 0)
+    if (gray) r = g = b = .2126*r + .7152*g + .0722*b
+    pixels[i] = display[Math.min(65535, Math.round(r*gain))]
+    pixels[i+1] = display[Math.min(65535, Math.round(g*gain))]
+    pixels[i+2] = display[Math.min(65535, Math.round(b*gain))]
+    pixels[i+3] = 255
+  }
+  ctx.putImageData(image, 0, 0)
+}
+function repaint() {
+  const value = ev.valueAsNumber
+  main.toggleAttribute('data-mono', on(mono))
+  $('output').textContent = (value > 0 ? '+' : '') + value.toFixed(1) + ' EV'
+  cancelAnimationFrame(nextPaint)
+  nextPaint = requestAnimationFrame(composite)
+}
+
+const tick = () => new Promise(resolve => requestAnimationFrame(resolve))
+async function render() {
+  const job = ++revision
+  const index = scene
+  const {width, height} = main.getBoundingClientRect()
+  const dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(2050000/(width*height)))
+  const w = Math.max(1, Math.round(width*dpr)), h = Math.max(1, Math.round(height*dpr))
+  if (frame && frame.w === w && frame.h === h && frame.index === index) {
+    $('#progress').textContent = ''
+    return
+  }
+  $('#progress').textContent = '正在绘制' + scenes[index][1] + '…'
+  await tick()
+  if (job !== revision) return
+  const field = {w, h, index, scale: Math.max(w*.66, h*.8), far: new Float32Array(4*w*h),
+    near: new Float32Array(3*w*h), image: ctx.createImageData(w,h)}
+  const random = randomSource(1421)
+  let last = performance.now()
+  for (let row = 0; row < h; row++) {
+    paintRow(field, row, index, random)
+    if (row % 16 === 0 && performance.now() - last > 24) {
+      await tick()
+      if (job !== revision) return
+      last = performance.now()
+    }
+  }
+  scatter(field, 921)
+  frame = field
+  canvas.width = w
+  canvas.height = h
+  composite()
+  const [name, title, first, second] = scenes[index]
+  $('.eyebrow').textContent = '0' + (index+1) + ' / ' + name
+  $('h1').textContent = title
+  $('p').replaceChildren(first, document.createElement('br'), second)
+  canvas.setAttribute('aria-label', '程序生成的' + title + '静帧')
+  $('#progress').textContent = ''
+}
+
+views.forEach((button, index) => button.addEventListener('click', () => {
+  if (scene === index) return
+  scene = index
+  views.forEach((item, i) => press(item, i === scene))
+  render()
+}))
+for (const button of [stars, dust, mono]) button.addEventListener('click', () => {
+  press(button, !on(button))
+  repaint()
+})
+ev.addEventListener('input', repaint)
+$('#reset').addEventListener('click', () => {
+  press(stars, true)
+  press(dust, true)
+  press(mono, false)
+  ev.value = 0
+  repaint()
+})
+function cleanView(active) {
+  main.toggleAttribute('data-clean', active)
+  press(clean, active)
+  $('#clean span').textContent = active ? '显示界面' : '纯净视图'
+  clean.setAttribute('aria-label', active ? '显示界面' : '纯净视图')
+}
+clean.addEventListener('click', () => cleanView(!on(clean)))
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && on(clean)) cleanView(false)
+})
+let timer
+new ResizeObserver(() => {
+  clearTimeout(timer)
+  timer = setTimeout(render, 120)
+}).observe(main)
+</script>
+</body>
+</html>
