@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
+  <title>Type on a shared baseline</title>
+  <rect x="2" y="3" width="44" height="42" rx="10" fill="#f5ead3"/>
+  <path d="M9 9h19v8h-2l-2-5h-3v19l3 1v2H13v-2l3-1V12h-3l-2 5H9Z" fill="#253945"/>
+  <path fill-rule="evenodd" d="M26 19h15v3h-6v3h5v9H27v-9h5v-3h-6Zm4 9v3h7v-3Z" fill="#b44e30"/>
+  <path d="M8 37h33" stroke="#b44e30" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

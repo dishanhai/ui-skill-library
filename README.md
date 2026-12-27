@@ -1,10 +1,10 @@
 # UI Skill Library
 
-Seventeen portable skills for illustration, painting, space rendering, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
+Eighteen portable skills for typography, illustration, painting, space rendering, logo and UI design, plus a read-only MCP server for games, desktop apps, mobile apps, embedded panels and the web. Choose a medium for a standalone image or combine it with an interface's existing controls.
 
 ## UI Skill Library for Codex
 
-Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all seventeen skills](#skills), [Ore Terminal](#ore-terminal-for-codex) and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
+Install **UI Skill Library** for the [general design workflow](plugins/ui-skill-library/skills/ui-design/SKILL.md), [all eighteen skills](#skills), [Ore Terminal](#ore-terminal-for-codex) and the read-only MCP. The plugin includes the full guides, local examples, scripts and artwork. It works across games, desktop, mobile, embedded panels and websites. You can select individual skills without loading the entire library into a conversation.
 
 With a Codex CLI that supports plugins, register this repository once and install the full package.
 
@@ -21,6 +21,7 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 
 | Try | Expected behavior |
 | --- | --- |
+| `$ui-skill-library:ui-typography 审查中文、API 名称和实时读数。为什么同为 16px 看起来不齐？请保留现有主题。` | Inspect roles, actual fallback, baselines and digit widths, separating unverified causes from observations. |
 | `$ui-skill-library:ui-design 按八步标准审查项目列表和归档页，先只列问题、证据和复验方法。` | Rank user impact across both views. Separate reported risks from reproduced failures and leave files unchanged. |
 | `$ui-skill-library:ui-design 用 Fluent 做桌面配方编辑器和游戏内配方选择器的 HTML 原型。` | Keep window commands in the editor and playable slots in the selector. |
 | `$ui-skill-library:hand-drawn 给观鸟图鉴画水彩扉页和 20 px 地图图标。` | Keep the pose recognizable and redraw the gaps in the small silhouette. |
@@ -35,7 +36,7 @@ In a new conversation select **UI Skill Library**, or invoke a specific skill by
 | `$ui-skill-library:hand-drawn 只把菜单背景改成 HDEL 版画，保留现有文字和操作。` | Place directional hatching around the live foreground and test a still frame. |
 | `$ui-skill-library:ore-ui 用 MC Pixel Art 检查物品图标的孔洞、数量遮挡和动画漂移。` | Check the item at slot size and keep the inventory theme. |
 
-For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the seventeen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
+For other direct calls, append the folder name from [Skills](#skills) to `$ui-skill-library:`. MCP uses the eighteen bare skill IDs. The additional `ui-design` and `ore-terminal` workflows combine those skills inside the plugin. To remove only the full plugin, use `codex plugin remove ui-skill-library@dishanhai-ui`.
 
 ### Review a UI across styles
 
@@ -49,9 +50,15 @@ The same 30 files can serve a photographer identifying an image, an editor compa
 
 Open [Lake imports](vibe-ui-ux/assets/imports.html) offline. Switch between a list and thumbnails with the same records. Resolve the unconfirmed item, then replace both rejected samples. Expect two simulated writes and one status check. Switch layouts mid-task to check that completed work stays complete. No uploads or external data are involved.
 
+### Choose and verify type
+
+Use [UI Typography](ui-typography/SKILL.md) alongside the selected theme. Compare [the same copy in six situations](ui-typography/references/cases.md). Use the [focused checks](ui-typography/references/checks.md) to distinguish a design choice from missing glyphs, a substituted weight or a shifting number. Consult [the evidence](ui-typography/references/sources.md) for the font measurements and their limits.
+
+Open [Type Proof · 排印校样](ui-typography/assets/specimen.html) locally. Change the title face, compare `1111` with `8888`, then try `9.99` and `10.00`. Switch to the baseline experiment to compare a centered unit with an aligned one. Both samples use the same Chinese text and local fonts. Measurements vary by machine. The optional [read-only browser probe](ui-typography/scripts/inspect-type.js) highlights differences between marked roles, native controls and possible clipping. Follow the [verification guide](ui-typography/references/verification.md) for limits and rendered font checks. The server only returns Markdown.
+
 ### Skill icons
 
-All 19 plugin entries use an original SVG for both icon sizes. The 17 portable skills carry their own drawings. The two plugin workflows keep theirs alongside the workflow. The icons identify independent design guides. Brand references describe the subject of each guide and imply no endorsement. The drawings use interface motifs such as a switch, a laptop, revision branches and layered panes. No official brand artwork is bundled as a skill icon.
+All 20 plugin entries use an original SVG for both icon sizes. The 18 portable skills carry their own drawings. The two plugin workflows keep theirs alongside the workflow. The icons identify independent design guides. Brand references describe the subject of each guide and imply no endorsement. The drawings use interface motifs such as a switch, a laptop, revision branches and layered panes. No official brand artwork is bundled as a skill icon.
 
 ### Maintain the full package
 
@@ -119,13 +126,15 @@ For clients using `mcpServers`, merge this entry with your existing configuratio
 
 | Tool | When to use it |
 | --- | --- |
-| `get_ui_brief` | Start with the final `surface`. Add `task`, `inputs`, `style` and `art` independently. Omit `style` to keep the existing theme. Set `review` to `true` for the eight-step UI/UX audit. |
-| `list_ui_skills` | Discover surface, input, skill, artwork and guide IDs. |
+| `get_ui_brief` | Start with the final `surface`. Add `task`, `inputs`, `style`, `typography` and `art` independently. Omit `style` to keep the existing theme. Set `review` to `true` for the eight-step UI/UX audit. |
+| `list_ui_skills` | Discover surface, task, input, skill, typography, artwork and guide IDs. |
 | `read_ui_guide` | Read a full skill by `skill` ID, or supply a `guide` such as `surfaces` for `vibe-ui-ux`. The same documents are available as MCP resources. |
 
 For an audit of a game inventory, use `get_ui_brief` with `{"surface":"game-inventory","inputs":["keyboard","pointer"],"review":true}`. The response includes the host checks and the shared standard. For multiple surfaces, include the standard once. To read it separately, use `read_ui_guide` with `{"skill":"vibe-ui-ux","guide":"audit"}`. If an older server lacks the guide, use the plugin’s local copy.
 
 For the import example, call `get_ui_brief` with `{"surface":"web","task":"recover","inputs":["keyboard"],"review":true}`. Change just `task` to `browse` when choosing images by appearance. The optional values are `read`, `browse`, `compare`, `edit`, `configure`, `monitor`, `operate`, `recover` and `showcase`. Omit it for an undecided task or an older server. Read the local guides above or request `tasks` and `patterns` under `vibe-ui-ux`.
+
+For a machine readout try `{"surface":"game-terminal","task":"monitor","style":"ore-ui","typography":["mixed-script","numbers"]}`. Choose one to six checks from `choose`, `hierarchy`, `mixed-script`, `alignment`, `numbers` and `loading`. The list is optional. Repeated names are shown once. If your server lacks the field, use the local guide. With `read_ui_guide` request `{"skill":"ui-typography","guide":"verification"}` for the test procedure.
 
 ## Choose the surface before the style
 
@@ -151,6 +160,8 @@ Keep the machine's slots, quantities, focus and Esc behavior. Borrow the visual 
 See [surface and input guidance](vibe-ui-ux/references/surfaces.md) for menus, terminals, desktop, mobile, embedded panels and source notes. The same decisions apply when using a skill directly. An HTML study illustrates a particular task.
 
 ## Skills
+
+- [`ui-typography/`](ui-typography/SKILL.md) — choose type, test CJK and Latin together, and verify baselines, digit advances and font loading across hosts.
 
 - [`hand-drawn/`](hand-drawn/SKILL.md) — choose a [medium and scale](hand-drawn/references/media.md) for illustrations, patterns and icons. Compare [five groups of works](hand-drawn/references/cases.md) through water, negative space, birds, borders and gesture.
 - [`oil-painting/`](oil-painting/SKILL.md) — plan light, edges, brush direction and relief. Study [paint handling and digital brushes](oil-painting/references/paint.md) or [five Van Gogh comparisons](oil-painting/references/van-gogh.md).
@@ -228,7 +239,7 @@ Open [Sonora](apple-ui/assets/sonora/index.html) from a local copy of the comple
 
 Manual installation lets you use the skills and offline examples independently of MCP.
 
-Copy any of the first fourteen folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
+Copy any of the first fifteen folders below into `.codex/skills/` to use that skill independently. For the GTSH router, install the last three folders together. A complete install has this layout.
 
 ```text
 .codex/skills/apple-ui/
@@ -236,6 +247,7 @@ Copy any of the first fourteen folders below into `.codex/skills/` to use that s
 .codex/skills/microsoft-fluent/
 .codex/skills/github-ui/
 .codex/skills/vibe-ui-ux/
+.codex/skills/ui-typography/
 .codex/skills/ore-ui/
 .codex/skills/game-terminal-ui/
 .codex/skills/sci-fi-game-ui/
@@ -272,7 +284,7 @@ Game Terminal UI covers gameplay and operator decisions across themes. Ore UI su
 
 ## Validation
 
-Run `npm ci --ignore-scripts` and `npm test` in the checkout. Tests launch the server over stdio, exercise the public tools, compare resources against source documents and decode the installation links. Keep the `Target surface` section in each skill and the lowercase section IDs in the surface guide stable. Match each game ID in the playbook. The server reads those sections directly.
+Run `npm ci --ignore-scripts` and `npm test` in the checkout. Tests launch the server over stdio, exercise the public tools, compare resources against source documents and decode the installation links. Keep the `Target surface` section in each skill and the lowercase section IDs in the surface, task and typography checks guides stable. Match each game ID in the playbook. The server reads those sections directly.
 
 For behavior checks, replay the [paired design briefs](tests/design-briefs.md) in fresh sessions. Protocol tests alone cannot establish the quality of an assistant's design.
 

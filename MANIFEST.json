@@ -3,7 +3,7 @@
   "slug": "ui-skill-library",
   "version": "1.10.0",
   "created_utc": "2026-12-19T16:35:32.3498482Z",
-  "purpose": "Portable illustration, painting, space rendering, logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
+  "purpose": "Portable illustration, painting, space rendering, typography, logo and UI design skills for game, desktop, mobile, embedded and web interfaces with a read-only MCP server",
   "skills": [
     "gtsh-ui-style-library",
     "star-lifter-ui",
@@ -13,6 +13,7 @@
     "microsoft-fluent",
     "github-ui",
     "vibe-ui-ux",
+    "ui-typography",
     "ore-ui",
     "game-terminal-ui",
     "logo-design",
@@ -46,8 +47,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 30917,
-      "sha256": "5ba00f1a18d81eeaf152ece24090555e5ebcf068cb66f9329519b44a0b6358fb"
+      "bytes": 32955,
+      "sha256": "fac4d369e20eecc76cc77773d49cee9a9fbdd9af0f8e8088a1faa6e8f34041f5"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -681,13 +682,13 @@
     },
     {
       "path": "mcp/library.mjs",
-      "bytes": 4289,
-      "sha256": "b71a0736d9891a6c3e866c10530dea4af960e4412a7266f4e7b3257c9b528f3d"
+      "bytes": 4746,
+      "sha256": "d91368c6b399c5aa26ceb5a94b42a3e0b744d00c136007adb15fed7ca139086b"
     },
     {
       "path": "mcp/server.mjs",
-      "bytes": 3371,
-      "sha256": "858d9194400300801f5e4c4d855b1d11f09eda67122f337b204d18c8ffe4ebd4"
+      "bytes": 3743,
+      "sha256": "2a26d0ba9c25b50f4dd9a14b5d070fbe6a45a4bd349073992b4a9943d2ab9419"
     },
     {
       "path": "microsoft-fluent/SKILL.md",
@@ -2631,8 +2632,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 11611,
-      "sha256": "d2ab44f105b76941a17ed8f4abf4081958dd86fbdbce1972d35bf3d61a11bc89"
+      "bytes": 12331,
+      "sha256": "29fa9e041a264979500f86573202b225b9e5264ca3fbac2aa177057f75893258"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2650,9 +2651,54 @@
       "sha256": "901ab9b4a37bc986d6b89f12eef90271a9cce599ee1a770101fc8d0b4690f77d"
     },
     {
+      "path": "plugins/ui-skill-library/skills/ui-typography/SKILL.md",
+      "bytes": 3388,
+      "sha256": "c77aee0ffd6faf4887a6701fc503511e6d8f26866799366b3f6d3ac8873d99bf"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/agents/openai.yaml",
+      "bytes": 484,
+      "sha256": "7fa618f3763233954b67d4df4d437b0251cb7e4c2c98e1e334d68729cf4755bb"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/assets/icon.svg",
+      "bytes": 476,
+      "sha256": "21264ea4776862aab36eb279fb90dcc9a4bc3320a00289585dbd1f873ca615d0"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/assets/specimen.html",
+      "bytes": 15295,
+      "sha256": "bf7d113a17fc9f23a9e0c0c4370a4e36cae807ed128bec89e4a9cb24aad18bb8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/references/cases.md",
+      "bytes": 5968,
+      "sha256": "fd97bf2a4e8bafd9bb9e1bb082cee026cf053e9a670dea2ccae0e62b6f6ef12f"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/references/checks.md",
+      "bytes": 3731,
+      "sha256": "00a60854d612725daf21db838aac5a3ed39fd85448efefd819c3a688a84c7b65"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/references/sources.md",
+      "bytes": 5309,
+      "sha256": "ccca7fa639e0b32aca5788bda484e63994805f30c8348306f8a0cac69e1d6aad"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/references/verification.md",
+      "bytes": 6498,
+      "sha256": "55c943b60e54c98f3326d334d935e74996f26884b66ff52c2bd555687fba799b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/ui-typography/scripts/inspect-type.js",
+      "bytes": 4923,
+      "sha256": "a0114527ce87acd2ea437fc56cf97a78da83f2cece0eb5212e497e702d0ab1dc"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/vibe-ui-ux/SKILL.md",
-      "bytes": 4347,
-      "sha256": "c720a4cff573bca1fd7750e819406b76728a9158e19a927bc054d2e8bafe4870"
+      "bytes": 4622,
+      "sha256": "448c522d3acf52799cbf2ca87107c68901371c84c00e177ee816d974b5af0093"
     },
     {
       "path": "plugins/ui-skill-library/skills/vibe-ui-ux/agents/openai.yaml",
@@ -2676,8 +2722,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/audit.md",
-      "bytes": 11169,
-      "sha256": "3bb8ab10b63d1ac3fdbbaf11f2e70135ae12f2be758d968c5d34a37a26357d57"
+      "bytes": 11352,
+      "sha256": "18231ea70575b5bb6dc8215a43ad27232b0596aa65c9e0e67be5e3f43549172b"
     },
     {
       "path": "plugins/ui-skill-library/skills/vibe-ui-ux/references/controls.md",
@@ -2856,8 +2902,13 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 13568,
-      "sha256": "a5da6055a51b279a97b293cefb45d8dd14ab3ba9189ef4c07dba701a8507a86f"
+      "bytes": 14605,
+      "sha256": "cf2566faf3761085b53a8a5ea6eed9a44cc139e9501de6128d9aeceaf606f569"
+    },
+    {
+      "path": "tests/inspect-type.test.mjs",
+      "bytes": 7265,
+      "sha256": "216916a403c585cdbe4cb9b9906a50871d950159df9861e09aa378f3bb8f6bea"
     },
     {
       "path": "tests/install.test.mjs",
@@ -2866,8 +2917,8 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 9372,
-      "sha256": "0725a74744c9e777e148b88ef4cd999c819b3616c168c974f431c68fc2bc1521"
+      "bytes": 9453,
+      "sha256": "f4a5a560adbe3a1d92fffc30e96f38c749453c9a4676439977250d542bf87db5"
     },
     {
       "path": "tests/plugin.test.mjs",
@@ -2876,13 +2927,58 @@
     },
     {
       "path": "tests/server.test.mjs",
-      "bytes": 14112,
-      "sha256": "ff4117390abfd4800f5841cc4fec3c4ae258991eec31f6f30240dbb93dd9edc6"
+      "bytes": 16400,
+      "sha256": "5b87705e71636e98dea1a482987ee05c6176a83a413743ce423f2f622f465e85"
+    },
+    {
+      "path": "ui-typography/SKILL.md",
+      "bytes": 3388,
+      "sha256": "c77aee0ffd6faf4887a6701fc503511e6d8f26866799366b3f6d3ac8873d99bf"
+    },
+    {
+      "path": "ui-typography/agents/openai.yaml",
+      "bytes": 467,
+      "sha256": "95763001459b7f3987804a475bc8b4ef4ebc61b0e615e9a136d85bdbd98c0f14"
+    },
+    {
+      "path": "ui-typography/assets/icon.svg",
+      "bytes": 476,
+      "sha256": "21264ea4776862aab36eb279fb90dcc9a4bc3320a00289585dbd1f873ca615d0"
+    },
+    {
+      "path": "ui-typography/assets/specimen.html",
+      "bytes": 15295,
+      "sha256": "bf7d113a17fc9f23a9e0c0c4370a4e36cae807ed128bec89e4a9cb24aad18bb8"
+    },
+    {
+      "path": "ui-typography/references/cases.md",
+      "bytes": 5968,
+      "sha256": "fd97bf2a4e8bafd9bb9e1bb082cee026cf053e9a670dea2ccae0e62b6f6ef12f"
+    },
+    {
+      "path": "ui-typography/references/checks.md",
+      "bytes": 3731,
+      "sha256": "00a60854d612725daf21db838aac5a3ed39fd85448efefd819c3a688a84c7b65"
+    },
+    {
+      "path": "ui-typography/references/sources.md",
+      "bytes": 5309,
+      "sha256": "ccca7fa639e0b32aca5788bda484e63994805f30c8348306f8a0cac69e1d6aad"
+    },
+    {
+      "path": "ui-typography/references/verification.md",
+      "bytes": 6498,
+      "sha256": "55c943b60e54c98f3326d334d935e74996f26884b66ff52c2bd555687fba799b"
+    },
+    {
+      "path": "ui-typography/scripts/inspect-type.js",
+      "bytes": 4923,
+      "sha256": "a0114527ce87acd2ea437fc56cf97a78da83f2cece0eb5212e497e702d0ab1dc"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",
-      "bytes": 4347,
-      "sha256": "c720a4cff573bca1fd7750e819406b76728a9158e19a927bc054d2e8bafe4870"
+      "bytes": 4622,
+      "sha256": "448c522d3acf52799cbf2ca87107c68901371c84c00e177ee816d974b5af0093"
     },
     {
       "path": "vibe-ui-ux/agents/openai.yaml",
@@ -2906,8 +3002,8 @@
     },
     {
       "path": "vibe-ui-ux/references/audit.md",
-      "bytes": 11169,
-      "sha256": "3bb8ab10b63d1ac3fdbbaf11f2e70135ae12f2be758d968c5d34a37a26357d57"
+      "bytes": 11352,
+      "sha256": "18231ea70575b5bb6dc8215a43ad27232b0596aa65c9e0e67be5e3f43549172b"
     },
     {
       "path": "vibe-ui-ux/references/controls.md",

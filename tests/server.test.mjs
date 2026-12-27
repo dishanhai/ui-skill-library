@@ -71,6 +71,43 @@ test('task selects one layout independently of host, inputs, style, art and revi
     read('vibe-ui-ux/references/patterns.md'))
 })
 
+test('type checks compose with an existing theme, task and audit without restyling', async () => {
+  const expected = ['choose', 'hierarchy', 'mixed-script', 'alignment', 'numbers', 'loading']
+  const schema = (await client.listTools()).tools.find(t => t.name === 'get_ui_brief').inputSchema
+  assert.deepEqual(schema.properties.typography?.items?.enum, expected)
+  assert.ok(!schema.required.includes('typography'))
+  assert.ok((await call('list_ui_skills')).includes('Optional typography · ' + expected.join(', ')))
+  const skill = 'ui-typography'
+  const guide = await call('read_ui_guide', { skill, guide: 'checks' })
+  const [intro, ...checks] = guide.split(/^## /m).map(part => part.trim())
+  assert.deepEqual(checks.map(c => c.split('\n')[0]), expected)
+  const audit = read('vibe-ui-ux/references/audit.md').trim()
+  for (const args of [
+    { surface: 'web', task: 'read' },
+    { surface: 'desktop', style: 'microsoft-fluent', inputs: ['keyboard'], review: true },
+    { surface: 'game-terminal', task: 'monitor', style: 'ore-ui', art: 'hand-drawn', inputs: ['gamepad'] },
+    { surface: 'game-hud', style: skill, review: true }
+  ]) {
+    const original = await call('get_ui_brief', args)
+    assert.ok(!original.includes(intro))
+    for (const typography of [...expected.map(id => [id]), ['numbers', 'mixed-script', 'numbers'], expected]) {
+      const withType = await call('get_ui_brief', { ...args, typography })
+      const requested = [...new Set(typography)]
+      const section = [intro, ...requested.map(id => '## ' + checks[expected.indexOf(id)])].join('\n\n')
+      assert.equal(withType.replace(section + '\n\n', ''), original)
+      assert.equal(withType.split(audit).length - 1, Number(!!args.review))
+      for (const [i, check] of checks.entries()) {
+        assert.equal(withType.split(check).length - 1, Number(requested.includes(expected[i])))
+      }
+    }
+  }
+  for (const typography of [[], true, 'choose', ['numbers', 'unknown'], ['../audit'], [...expected, 'numbers']]) {
+    const result = await client.callTool({ name: 'get_ui_brief', arguments: { surface: 'web', typography } })
+    assert.equal(result.isError, true)
+  }
+  assert.equal(await call('read_ui_guide', { skill, guide: 'verification' }), read(skill + '/references/verification.md'))
+})
+
 test('every named style keeps the requested surface and returns its own guidance', async () => {
   for (const style of library.skills) {
     const brief = await call('get_ui_brief', { surface: 'game-hud', style, inputs: ['gamepad'] })
@@ -121,7 +158,7 @@ test('game briefs combine cockpit or terminal controls with the requested art an
   const { tools } = await client.listTools()
   const styles = tools.find(t => t.name === 'get_ui_brief').inputSchema.properties.style.enum
   assert.deepEqual(styles, library.skills)
-  assert.equal(new Set(styles).size, 17)
+  assert.equal(new Set(styles).size, 18)
   const index = await call('list_ui_skills')
   for (const [style, surface, input, art] of [
     ['sci-fi-game-ui', 'game-terminal', 'gamepad', 'hand-drawn'],

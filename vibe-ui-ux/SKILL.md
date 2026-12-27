@@ -13,6 +13,8 @@ Start with the action in its final setting. Check the brief, existing screen, in
 
 For layout decisions, pair the surface with one [dominant task](references/tasks.md) per region. Identify what must stay together, what could go wrong and the visible sign of success. Explain tradeoffs through observable actions. Label expected benefits as predictions until measured. For generic or wasteful designs use the [worked cases](references/patterns.md) before restyling. Keep useful repetition and intentional brand cues.
 
+For text choices, compare the same line in its actual role, size and language. Inspect fallback before resizing. Use [UI Typography](../ui-typography/SKILL.md) when available for type selection, CJK, baseline alignment, dynamic numbers or loading. Keep the requested style.
+
 Choose the matching [surface and inputs](references/surfaces.md) before opening a specimen. If context is missing, check the project first. Ask one focused question when the choice changes navigation or input. Meanwhile describe the objects, states and actions without assuming a website. Carry forward the host's controls and scale. Borrow only visual and interaction details that fit the task.
 
 ## Scope

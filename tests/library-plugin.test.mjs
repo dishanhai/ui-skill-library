@@ -113,6 +113,7 @@ test('all direct plugin entries can resolve the same UI audit offline, including
 
 for (const [skill, guides, page] of [
   ['vibe-ui-ux', ['tasks', 'patterns', 'verification', 'audit'], 'imports'],
+  ['ui-typography', ['checks', 'cases', 'verification', 'sources'], 'specimen'],
   ['logo-design', ['cases', 'production'], 'proof'],
   ['rog-ui', ['showcase', 'controls', 'sources'], 'console'],
   ['asus-ui', ['showcase', 'controls', 'sources'], 'studio'],

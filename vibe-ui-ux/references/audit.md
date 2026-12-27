@@ -30,8 +30,8 @@ For a generic or inefficient screen, identify the [dominant task](tasks.md) and 
 
 ## 4. Normalize type and spacing
 
-- Inventory computed faces, sizes, weights, line heights and contrast by role. Give peers equal emphasis. Reduce competing bold and oversized text. Use the body face in menus and pickers. Keep fixed-width type for machine-readable strings or established control themes.
-- Compare gaps, insets and corner radii of equivalent components against existing tokens. Align numeric columns and units. Tighten wasted space until scanning improves, preserving legibility, touch targets and focus rings.
+- Compare peer roles in the same language, state, density and breakpoint. Separate declared stacks from rendered faces. Check actual weights, size, leading, tracking and contrast. Preserve host control styles. Check fallback, mixed scripts and long labels before resizing. A screenshot alone cannot identify the loaded font.
+- Compare gaps and insets with existing tokens. Check text baselines separately from icon boxes. Compare `1111 ↔ 8888` and `9.99 → 10.00` for moving units and actions. Preserve meaningful precision, legibility, touch targets and focus rings. For type issues use the matching [type checks](../../ui-typography/references/checks.md) when available.
 
 ## 5. Exercise the interaction
 

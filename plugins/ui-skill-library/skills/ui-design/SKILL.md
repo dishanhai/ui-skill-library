@@ -2,10 +2,10 @@
 name: ui-design
 description: >-
   Use when reviewing UI/UX, choosing task layouts, reducing redundant content or generic AI patterns,
-  choosing styles for design, implementation or prototypes, combining platforms,
+  choosing styles or combining typography and platform guidance for designs, code or prototypes,
   pairing illustration, a rendered sky or brand identity with an interface, or using the full
   UI Skill Library. 用于 UI/UX 审查、去除 AI 味、布局误判、无效重复、操作低效、跨场景适配、
-  手绘、油画、星空渲染或品牌标志和界面的组合。
+  字体与界面风格搭配、手绘、油画、星空渲染或品牌标志和界面的组合。
   For a single named style use its own skill directly. Exclude unrelated API,
   repository and hardware operations.
 ---
@@ -47,6 +47,7 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 
 | Intent | Local entry |
 | --- | --- |
+| Type choices, visual hierarchy, mixed scripts, aligned readings or fallback in any style | [UI Typography](../ui-typography/SKILL.md) |
 | Logos, bilingual wordmarks, branded app icons or product families | [Logo Design](../logo-design/SKILL.md) |
 | Sketches, ink, watercolor, drawn controls, field guides or patterns | [Hand-drawn](../hand-drawn/SKILL.md) |
 | Engraved backgrounds or hand-drawn editorial scenes | [HDEL editorial illustration](../hand-drawn/references/hdel.md) |
@@ -91,6 +92,8 @@ Open the [ROG and ASUS comparison](assets/compare.html) when a visual example he
 Use `get_ui_brief` per surface. Omit `style` when keeping an existing theme. Use the bare IDs from `list_ui_skills` for style and guide calls. The plugin prefix, `ui-design` and `ore-terminal` are invocation names outside that catalog. Use actual supported inputs from `keyboard`, `pointer`, `touch` and `gamepad`. Describe other devices separately.
 
 When a layout decision is in scope, add the optional `task` from `list_ui_skills`, for example `{"surface":"web","task":"recover","review":true}`. Leave it out when unclear. Older servers may omit the field or ignore it. Use the bundled task section if missing. For the worked cases request `{"skill":"vibe-ui-ux","guide":"patterns"}` with `read_ui_guide`.
+
+For font work, combine the [relevant checks](../ui-typography/references/checks.md) with the named style. For example, `{"surface":"game-terminal","task":"monitor","style":"ore-ui","typography":["mixed-script","numbers"]}` keeps the host and skin. If the server lacks the field, use the local guide. Compare [identical copy](../ui-typography/references/cases.md) before proposing a new face. Verify actual glyphs in the target renderer. The [offline specimen](../ui-typography/assets/specimen.html) demonstrates browser behavior only.
 
 For artwork inside an interface, add `art` with `hand-drawn`, `oil-painting` or `space-rendering` independently of the control style. For just the sky behind an existing cockpit, use `{"surface":"game-hud","art":"space-rendering"}`. For a standalone starfield, call `read_ui_guide` with `{"skill":"space-rendering"}`. Leave `art` out for ordinary UI work. Older servers can lack the field or skill. Check discovery and use the bundled specialist if the brief lacks its guidance.
 

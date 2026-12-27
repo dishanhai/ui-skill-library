@@ -1,0 +1,8 @@
+interface:
+  display_name: "UI Typography · 字体与排版"
+  short_description: "Choose type by task and verify CJK, baselines and live numbers"
+  default_prompt: "Use $ui-skill-library:ui-typography to review this interface's hierarchy, mixed-script fallback and alignment at the intended size. Keep the theme and distinguish observed problems from design suggestions."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+policy:
+  allow_implicit_invocation: true

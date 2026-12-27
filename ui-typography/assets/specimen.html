@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排印校样 · Type Proof</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  --paper:#f8f5eb; --ink:#24251f; --ash:#5f5c51; --line:#c4beac;
+  --clay:#9c3b22; --wash:#efe3d4; --focus:#005f80;
+  --song:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,serif;
+  --sans:"Segoe UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  color-scheme:light;
+}
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.6 var(--sans); overflow-wrap:anywhere }
+main { max-width:76rem; margin:auto; padding:clamp(1rem,4vh,3rem) clamp(1rem,4vw,3.25rem) 3rem; container-type:inline-size }
+h1,h2,p,dl,dd { margin:0 }
+button,input { font:inherit; color:inherit; accent-color:var(--clay); cursor:pointer }
+button,label { min-block-size:2.75rem; display:inline-flex; align-items:center; gap:.52rem; cursor:pointer }
+button { background:none; border:1px solid currentColor; padding:.35em .9em; border-radius:3px }
+button svg { width:1.1em; height:1.1em; fill:none; stroke:currentColor; stroke-width:1.6 }
+button:hover,.choice:hover { background:var(--wash) }
+button:active,.choice:active { box-shadow:inset 0 0 0 2px currentColor }
+:focus-visible,.choice:has(input:focus-visible) { outline:3px solid var(--focus); outline-offset:3px }
+.choice input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0 }
+header,.tools,.group,.byline,.measure,summary { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem }
+header,.tools,.measure { justify-content:space-between }
+header { padding-block-end:1.25rem; gap:1rem }
+h1 { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:.5em; font:400 clamp(1.8rem,4vw,2.7rem)/1.22 var(--song) }
+h1 i { color:var(--clay); font:italic .72em/1.2 Georgia,serif }
+.mark { width:.82em; height:.82em; margin-inline-end:-.2em; align-self:center }
+.engraving { display:none; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round }
+@container (min-width:52rem) {
+  .engraving { display:block; width:min(31cqi,19rem); margin:auto 1.5rem -1.25rem auto }
+}
+.tools { padding-block:.65rem; border-block-start:2px solid; font-size:.94rem }
+.tools + .tools { border-block-start:1px solid var(--line) }
+.group { gap:.3rem .75rem; min-width:0; max-width:100% }
+.group-name { color:var(--ash) }
+.choice { position:relative; padding:.45em .72em; border:1px solid transparent; border-radius:3px }
+.choice:has(input:checked) { border-color:var(--ink); background:var(--ink); color:var(--paper) }
+.choices { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem }
+.numbers { font-family:"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums; font-size:1rem }
+input[type=range] { inline-size:clamp(6rem,10vw,9rem); min-block-size:2.75rem; margin:0 }
+input[type=checkbox] { width:1.5rem; height:1.5rem; margin:0 }
+.spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--ink) }
+.page {
+  min-inline-size:0; padding:1.2rem 0 0;
+  display:grid; grid-row:span 7; grid-template-rows:subgrid; position:relative;
+}
+.page:first-child { padding-inline-end:clamp(1rem,3vw,2.75rem) }
+.page + .page { padding-inline-start:clamp(1rem,3vw,2.75rem) }
+.page + .page::before { content:""; position:absolute; inset:0 auto 0 0; border-inline-start:1px solid var(--line) }
+.byline { gap:.6rem; color:var(--ash); font-size:.9rem }
+.byline b { color:var(--clay); font:italic 1.65rem/1.2 Georgia,serif }
+.byline::after { content:""; flex:1; border-top:1px solid var(--line) }
+.title {
+  margin:.25em 0; display:flex; gap:0 .25em; flex-wrap:wrap; align-items:baseline;
+  font:400 clamp(2.2rem,6.5cqi,5rem)/1.3 var(--sans); min-block-size:1.4em;
+}
+.title span { color:var(--clay) }
+[data-mode=title] #b .title { font-family:var(--song) }
+[data-mode=title] #b .title span { font-family:Georgia,"Times New Roman",serif }
+.copy { font-size:var(--body-size,1.0625rem); line-height:1.75; line-break:strict; text-wrap:pretty; align-self:start }
+.spaced .copy { letter-spacing:.12em; word-spacing:.16em; margin-block-end:2em }
+.caption { color:var(--ash); font-size:.875rem; margin-block-start:1.15rem }
+.reading { display:flex; flex-wrap:wrap; gap:0 .65rem; align-items:baseline; margin-bottom:1.1rem }
+.digits { font:400 clamp(2rem,5.1cqi,4rem)/1.3 "Segoe UI",Arial,sans-serif; font-variant-numeric:proportional-nums }
+[data-mode=digits] #b .digits { font-variant-numeric:tabular-nums }
+[data-mode=baseline] #a .reading { align-items:center }
+.unit { font-size:1.35rem }
+.digit,.unit { position:relative }
+.pin { display:inline-block; width:0; height:0; vertical-align:baseline }
+[data-mode=baseline] .pin::after { content:""; position:absolute; inset-inline:0; border-block-start:1px solid var(--clay); opacity:.75 }
+.unit .pin::after { inset-inline-start:-.65rem }
+.measure { border-block-start:1px dashed var(--line); padding:1rem 0 1.2rem; gap:.75rem }
+.measure dt { color:var(--ash); font-size:.825rem }
+.measure dd { font:1.05rem/1.7 "Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums }
+.probe { visibility:hidden; block-size:0; overflow:hidden; white-space:nowrap }
+.probe span { display:inline-block }
+.result { margin:1.2rem 0 .6rem; font-size:1rem }
+summary { display:list-item; cursor:pointer; width:fit-content; padding:.6em 0; color:var(--clay) }
+details { color:var(--ash); font-size:.92rem }
+details p { max-width:48em; margin:.4em 0 }
+@container (max-width:41rem) {
+  .spread { grid-template-columns:minmax(0,1fr) }
+  .page:first-child,.page + .page { display:block; grid-row:auto; padding-inline:0 }
+  .page + .page { border-block-start:1px solid }
+  .page + .page::before { display:none }
+  .title { font-size:clamp(2.2rem,14cqi,5rem) }
+  .digits { font-size:clamp(2rem,11cqi,4rem) }
+  .group { gap:.25rem .5rem }
+  .choice { padding-inline:.55em }
+  h1 i { display:none }
+  .tools { gap:.2rem 1rem }
+  .caption { margin-block-start:.8rem }
+}
+@container (max-width:17rem) {
+  h1 { font-size:1.45rem }
+  .mark { display:none }
+}
+@media (forced-colors:active) {
+  .choice:has(input:checked) { border:2px solid Highlight; text-decoration:underline }
+  .choice { border:1px solid ButtonText }
+  :focus-visible,.choice:has(input:focus-visible) { outline-color:Highlight }
+}
+</style>
+<main>
+  <form id="settings">
+    <header>
+      <h1>
+        <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M1 1h38v38H1z" fill="var(--clay)"/>
+          <g stroke="var(--paper)" stroke-width="2">
+            <circle cx="20" cy="20" r="12"/>
+            <path d="M20 3v10m0 14v10M3 20h10m14 0h10"/>
+          </g>
+          <circle cx="20" cy="20" r="2" fill="var(--paper)"/>
+        </svg>
+        排印校样 <i lang="en">Type Proof</i>
+      </h1>
+      <svg class="engraving" aria-hidden="true" viewBox="0 0 304 74">
+        <g stroke="var(--clay)" stroke-width="1.25">
+          <path d="M156 23v8m-4-4h8M146 26a10 10 0 0 1 20-1m-1 7a10 10 0 0 1-15 3"/>
+          <path d="M138 31a19 19 0 0 1 27-21m5 4a19 19 0 0 1 2 23M131 12a29 29 0 0 0 6 37m45-34a29 29 0 0 1-2 27"/>
+          <path d="M120 21a37 37 0 0 0 4 24m61-41a37 37 0 0 1 8 24m-1 7-1 4M111 32a45 45 0 0 1 6-28m81 7a45 45 0 0 1 2 25"/>
+          <path d="M102 25a54 54 0 0 0 4 22m102-33a54 54 0 0 1 1 22M93 21l1-5m-1 13a63 63 0 0 0 2 13"/>
+        </g>
+        <path d="m1 73 19-3 14-7 8-1 15-9 16 2 14-12 7-1 13 8 8-2 16 9 15 4 13 10 9 2m-137 0 26-16 8 4 19-9 7-6 9 9 26 10 10 8"/>
+        <path d="m134 58 20-9 7 2 8-7 19 6 12-10 7 1 14-9 20 16 11 1 13 9 12 1 8 7 18 7M161 71l12-9 16-4 28-19-6 11-15 11-6 12"/>
+        <path fill="currentColor" d="m221 33 6 13 11 7 8 10 15 4 8 6h26l-15-5-17-8-12-9-10-1zM86 46 69 58l-8 9-16 6h13l10-9z"/>
+        <path stroke-width=".8" d="m77 60-14 13m17-13L68 73m15-14L71 73m16-14L75 73m14-11L80 73m13-10-8 10m11-7-6 7m10-7-5 7m10-4-3 4m74-8 17-7-14 9 19-8-16 11m23-20-20 12m10 11 13-19-9 19 17-25-13 25 19-29-13 29 15-23-10 23 14-20-9 20 12-17-7 17 10-14-5 14 9-10-4 10 9-8-4 8 9-6-4 6"/>
+      </svg>
+      <button type="reset">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7 7 0 1 1 .8 6M3 2v6h6"/></svg>重置
+      </button>
+    </header>
+    <div class="tools">
+      <div class="group" role="radiogroup" aria-labelledby="which">
+        <span class="group-name" id="which">B 样实验</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="mode" value="title" checked>换标题字体</label>
+          <label class="choice"><input type="radio" name="mode" value="digits">等宽数字</label>
+          <label class="choice"><input type="radio" name="mode" value="baseline">对齐基线</label>
+        </div>
+      </div>
+      <div class="group" role="radiogroup" aria-labelledby="what">
+        <span class="group-name" id="what">曝光秒数</span>
+        <div class="choices numbers">
+          <label class="choice"><input type="radio" name="seconds" value="1111" checked>1111</label>
+          <label class="choice"><input type="radio" name="seconds" value="8888">8888</label>
+          <label class="choice"><input type="radio" name="seconds" value="9.99">9.99</label>
+          <label class="choice"><input type="radio" name="seconds" value="10.00">10.00</label>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="group">
+        <label for="size">正文字号</label>
+        <input type="range" id="size" min="14" max="24" value="17" step="1">
+        <span class="numbers" id="sizeLabel"></span>
+      </div>
+      <label><input type="checkbox" id="spacing">两样正文同时增距</label>
+    </div>
+  </form>
+  <noscript>请启用 JavaScript，在本地浏览器中对照字样并测量宽度。</noscript>
+  <div class="spread" id="proof"></div>
+  <template id="plate">
+    <section class="page">
+      <p class="byline"><b></b><span></span></p>
+      <h2 class="title" data-type-role="title">星轨 <span lang="en">Trails</span></h2>
+      <p class="copy" data-type-role="copy">把相机架在山脊上，镜头朝北。底片（ISO 100）洗出来时，繁星已经划出一圈圈细弧。沿着微亮的天际线，还能辨认出被风吹动的树梢，和远处屋顶上的一道炊烟。</p>
+      <p class="caption">曝光时间</p>
+      <div class="reading">
+        <span class="digits digit" data-type-role="reading"><i class="pin"></i><span></span></span>
+        <span class="unit"><i class="pin"></i>s</span>
+      </div>
+      <div class="probe digits" aria-hidden="true"><span>1111</span><span>8888</span></div>
+      <dl class="measure">
+        <div><dt>正文行数</dt><dd class="lines"></dd></div>
+        <div><dt>当前数字宽</dt><dd class="width"></dd></div>
+        <div><dt>基线差</dt><dd class="offset"></dd></div>
+      </dl>
+    </section>
+  </template>
+  <p class="result" role="status" aria-atomic="true"></p>
+  <details>
+    <summary>测量方法与局限</summary>
+    <p>两样使用同一份摄影说明和模拟曝光值。每次只比较一项。标题实验中，A 用无衬线字，B 请求宋体与西文衬线字。数字实验比较比例数字和等宽数字。基线实验中，A 将读数和单位的框居中，B 对齐文字基线。字体由本机提供，浏览器可能回退。</p>
+    <p>红线标记数字与单位的文字基线。基线差是两个标记的垂直距离。若单位换行，距离也包含换行的高度。数字宽度取自当前页面的排版框，包含字距。数字实验另用同样式测量两串四位数。宽度相同无法单独证明等宽功能生效。</p>
+    <p>正文字号随浏览器的根字号缩放。增距将字距设为 0.12em，词距设为 0.16em，段后距设为 2em。正文行高保持字号的 1.75 倍。所有尺寸均以 CSS 像素计，未鉴定具体字体文件。</p>
+  </details>
+</main>
+<script>
+const settings = document.querySelector('#settings')
+const proof = document.querySelector('#proof')
+const result = document.querySelector('.result')
+const size = document.querySelector('#size')
+const spacing = document.querySelector('#spacing')
+const variants = { title: '宋体与西文衬线标题', digits: '请求等宽数字', baseline: '数字与单位共用基线' }
+const [a, b] = ['A', 'B'].map(letter => {
+  const page = document.querySelector('#plate').content.firstElementChild.cloneNode(true)
+  page.id = letter.toLowerCase()
+  page.querySelector('.byline').id = page.id + '-name'
+  page.setAttribute('aria-labelledby', page.id + '-name')
+  page.querySelector('.byline b').textContent = letter
+  proof.append(page)
+  return page
+})
+a.querySelector('.byline span').textContent = '参照样'
+const width = node => node.getBoundingClientRect().width
+const px = n => n.toFixed(2) + ' px'
+
+function measure(page) {
+  const copy = page.querySelector('.copy')
+  const lines = Math.round(copy.getBoundingClientRect().height / parseFloat(getComputedStyle(copy).lineHeight))
+  const digit = page.querySelector('.digit')
+  const [value, unit] = page.querySelectorAll('.pin')
+  const offset = Math.abs(value.getBoundingClientRect().top - unit.getBoundingClientRect().top)
+  const [ones, eights] = page.querySelectorAll('.probe span')
+  page.querySelector('.lines').textContent = lines
+  page.querySelector('.width').textContent = px(width(digit))
+  page.querySelector('.offset').textContent = px(offset)
+  return Math.abs(width(ones) - width(eights))
+}
+
+function report() {
+  const sizeText = parseFloat(getComputedStyle(a.querySelector('.copy')).fontSize).toFixed(1) + ' px'
+  document.querySelector('#sizeLabel').textContent = sizeText
+  size.setAttribute('aria-valuetext', sizeText)
+  const first = measure(a)
+  const second = measure(b)
+  const mode = proof.dataset.mode
+  let message
+  if (mode === 'digits') {
+    message = '1111 与 8888 的宽差，A 为 ' + px(first) + '，B 为 ' + px(second) + '。'
+    if (px(first) === px(second)) message += '本机两种请求的宽差相同，可能已有等宽数字或字体不支持切换。'
+    else if (second > .01) message += 'B 仍有宽差，请检查字体支持。'
+    else message += '再比较 9.99 和 10.00，观察多出一位时单位的位置。'
+  } else if (mode === 'baseline') {
+    message = '沿红线比较数字和单位。A 将两个框居中，B 对齐文字基线。'
+  } else {
+    message = '比较“星轨”和 Trails 的笔画与重心。正文和读数保持一致。'
+  }
+  if (result.textContent !== message) result.textContent = message
+}
+
+function render() {
+  const mode = settings.elements.mode.value
+  proof.dataset.mode = mode
+  proof.classList.toggle('spaced', spacing.checked)
+  proof.style.setProperty('--body-size', Number(size.value) / 16 + 'rem')
+  b.querySelector('.byline span').textContent = variants[mode]
+  for (const page of [a, b]) page.querySelector('.digit span').textContent = settings.elements.seconds.value
+  report()
+}
+settings.addEventListener('input', render)
+settings.addEventListener('reset', () => requestAnimationFrame(render))
+render()
+const observer = new ResizeObserver(report)
+for (const node of proof.querySelectorAll('.copy, .reading, .digit, .probe span')) observer.observe(node)
+document.fonts.ready.then(report)
+</script>
+</html>
