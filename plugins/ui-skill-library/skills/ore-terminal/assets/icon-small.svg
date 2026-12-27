@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A copper machine with a hand lever</title>
+  <g>
+    <path d="M4 36 4 19Q4 14 10 14L11 9 17 9 19 14 23 14 24 9 30 9 31 14Q36 13 36 23L41 24 41 36 35 36 33 41 8 41Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M36 27 42 12" stroke="#fff3da" stroke-width="6.5"/>
+    <circle cx="41" cy="11" r="3.4" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M4 36 4 19Q4 14 10 14L11 9 17 9 19 14 23 14 24 9 30 9 31 14Q36 13 36 23L41 24 41 36 35 36 33 41 8 41Z" fill="#c36931" stroke="#452926" stroke-width="2.05"/>
+    <path d="M8 16Q25 14 35 16L35 39 8 39Z" fill="#f19542" stroke="#452926" stroke-width="1.65"/>
+    <path d="M11 32C8 15 34 13 32 32Z" fill="#fff1c8" stroke="#452926" stroke-width="2"/>
+    <path d="M14 26 16 28M21 20 21 23M28 26 26 28" stroke="#452926" stroke-width="1.6"/>
+    <path d="M21 31 28 24" stroke="#d7472c" stroke-width="2.5"/>
+    <circle cx="21" cy="31" r="1.85" fill="#452926"/>
+    <path d="M36 27 42 12" stroke="#452926" stroke-width="3.9"/>
+    <path d="M36 27 42 12" stroke="#fff2cf" stroke-width="1.4"/>
+    <circle cx="41" cy="11" r="3.4" fill="#ef422c" stroke="#452926" stroke-width="1.8"/>
+    <path d="M12 36 15 36M27 36 30 36" stroke="#ffe494" stroke-width="1.7"/>
+  </g>
+</svg>

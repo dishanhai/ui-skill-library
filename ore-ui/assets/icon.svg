@@ -1,9 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Pixel-cut emerald</title>
-  <path d="M15 3h18v4h6v6h4v21h-5v5h-7v5H17v-5h-7v-5H5V13h4V7h6Z" fill="#19584d"/>
-  <path d="M16 6h16v4h5v6h3v14h-5v6h-6v5H19v-5h-6v-6H8V16h4v-6h4Z" fill="#43c883"/>
-  <path d="M8 16h7v12h3v5h-5v-3H8Zm31 0h-6v12h-3v6h5v-4h5Z" fill="#1c936d"/>
-  <path d="M19 13h11v4h3v10h-3v5H18v-5h-3V17h4Z" fill="#83fbaa"/>
-  <path d="M16 6h15v4H16zm-4 4h4v6h-4zm7 7h7v4h-4v4h-4Z" fill="#e7ffd0"/>
-  <path d="M20 32h9v8h-9Z" fill="#32ac81"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A cluster of new emeralds</title>
+  <defs>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
+  </defs>
+  <g transform="scale(.16)">
+    <path d="M78 220 53 157 73 123 103 141 129 204Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M112 194 113 81 173 36 210 71 197 212Z" fill="none" stroke="#fff3d6" stroke-width="14"/>
+    <path d="M167 222 202 153 235 135 251 173 219 242Z" fill="none" stroke="#fff3d6" stroke-width="13.7"/>
+    <path d="M24 250 38 203 57 193 75 211 99 204 137 178Q151 176 174 213L195 202 218 217 248 203 270 246 241 251 217 266 155 262 145 255 77 262Z" fill="none" stroke="#fff3d6" stroke-width="13.5"/>
+    <path d="M237 82 246 65M246 93 266 79M258 105 271 103" fill="none" stroke="#fff3d6" stroke-width="12.7"/>
+    <path d="M78 220 53 157 73 123 103 141 129 204Z" fill="#279478" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M78 220 53 157 73 123 103 141 129 204Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M78 209 61 157 84 158 110 203Z" fill="#71d09c"/>
+    <path d="M78 209 61 157 84 158 110 203Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M59 155 74 129 85 155Z" fill="#dfefb5"/>
+    <path d="M95 146 87 157 106 198" stroke="#18554d" stroke-width="3.7"/>
+    <path d="M112 194 113 81 173 36 210 71 197 212Z" fill="#359778" stroke="#264037" stroke-width="7"/>
+    <path d="M112 194 113 81 173 36 210 71 197 212Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M119 86 145 108 145 192 118 191Z" fill="#6fd8a2"/>
+    <path d="M119 86 145 108 145 192 118 191Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M120 83 173 40 205 72 144 108Z" fill="#acf1c7"/>
+    <path d="M120 83 173 40 205 72 144 108Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M128 81 169 48 142 93 136 87 121 86 142 103 178 50 175 90 206 73 143 111 122 99ZM123 120 128 140 130 122 140 113 130 110 130 98Z" fill="#fcffe2"/>
+    <path d="M182 85 204 75 194 195 158 209Z" fill="#0a705e"/>
+    <path d="M182 85 204 75 194 195 158 209Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M148 114 181 91 154 183 146 190Z" fill="#42c18f"/>
+    <path d="M148 114 181 91 154 183 146 190Z" fill="url(#pencil)" opacity="0.84"/>
+    <path d="M144 106 141 179M157 123 168 101M175 45 187 77" stroke="#e3ffcd" stroke-width="4.7"/>
+    <path d="M167 222 202 153 235 135 251 173 219 242Z" fill="#208e79" stroke="#2b4138" stroke-width="6.7"/>
+    <path d="M167 222 202 153 235 135 251 173 219 242Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M206 156 233 141 222 174Z" fill="#c7f8bf"/>
+    <path d="M205 161 221 175 197 226 174 220Z" fill="#5edb9e"/>
+    <path d="M205 161 221 175 197 226 174 220Z" fill="url(#pencil)" opacity="0.9"/>
+    <path d="M209 159 222 174 245 168M221 177 206 211" stroke="#e9ffda" stroke-width="4"/>
+    <path d="M24 250 38 203 57 193 75 211 99 204 137 178Q151 176 174 213L195 202 218 217 248 203 270 246 241 251 217 266 155 262 145 255 77 262Z" fill="#9a7966" stroke="#4a2c25" stroke-width="6.5"/>
+    <path d="M24 250 38 203 57 193 75 211 99 204 137 178Q151 176 174 213L195 202 218 217 248 203 270 246 241 251 217 266 155 262 145 255 77 262Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M51 251 80 211 89 215 71 255ZM109 258 145 202 155 243 188 212 172 259 151 250ZM209 259 232 234 244 237 242 248Z" fill="#574645"/>
+    <path d="M51 251 80 211 89 215 71 255ZM109 258 145 202 155 243 188 212 172 259 151 250ZM209 259 232 234 244 237 242 248Z" fill="url(#pencil)" opacity="0.6"/>
+    <path d="M82 230 133 186 149 186 129 209 108 213 102 226ZM155 247 194 211 215 223 192 225Z" fill="#d7bc9c"/>
+    <path d="M82 230 133 186 149 186 129 209 108 213 102 226ZM155 247 194 211 215 223 192 225Z" fill="url(#pencil)" opacity="0.97"/>
+    <path d="M28 248 40 211 60 198 75 210 57 237 44 227 39 247ZM229 220 246 209 261 242 247 234Z" fill="#9ca23d"/>
+    <path d="M28 248 40 211 60 198 75 210 57 237 44 227 39 247ZM229 220 246 209 261 242 247 234Z" fill="url(#pencil)" opacity="0.9"/>
+    <path d="M237 82 246 65M246 93 266 79M258 105 271 103" stroke="#4a2c25" stroke-width="5.7"/>
+  </g>
 </svg>

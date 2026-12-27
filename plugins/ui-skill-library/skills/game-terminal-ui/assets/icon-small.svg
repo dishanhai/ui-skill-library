@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A wired coral gamepad</title>
+  <g>
+    <path d="M24 19C20 6 33 4 35 10C37 16 28 14 31 10Q42 9 39 4" stroke="#fff3da" stroke-width="4.8"/>
+    <path d="M4 35Q9 9 20 18H28C39 8 48 37 43 41Q39 46 32 37L16 37Q10 46 5 41Q3 39 4 35Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M24 19C20 6 33 4 35 10C37 16 28 14 31 10Q42 9 39 4" stroke="#452926" stroke-width="2.2"/>
+    <path d="M4 35Q9 9 20 18H28C39 8 48 37 43 41Q39 46 32 37L16 37Q10 46 5 41Q3 39 4 35Z" fill="#ff7356" stroke="#452926" stroke-width="2.05"/>
+    <path d="M8 28Q10 15 21 22L29 22Q39 16 40 29Q40 35 29 33H19Q7 36 8 28Z" fill="#ffefd2"/>
+    <path d="M15 24V31M11.5 27.5H18.5" stroke="#452926" stroke-width="3.6"/>
+    <circle cx="32" cy="25" r="2.1" fill="#358874" stroke="#452926" stroke-width="1.2"/>
+    <circle cx="36" cy="29" r="2.1" fill="#6a913b" stroke="#452926" stroke-width="1.2"/>
+    <circle cx="29" cy="30" r="2" fill="#f59e33" stroke="#452926" stroke-width="1"/>
+    <path d="M7 34 6.6 37M39 21 41 26" stroke="#ffd6aa" stroke-width="1.6"/>
+  </g>
+</svg>

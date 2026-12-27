@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A folded blue ribbon butterfly</title>
+  <g>
+    <path d="M23 25 12 25 10 34 20 41Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M26 25 40 24 43 30 40 40 30 34Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M23 23Q17 12 4 12L6 25Q9 28 23 25Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M26 24 33 11 44 6 43 22 30 25Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M24 13 22 10M27 13 29 9" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M23 25 12 25 10 34 20 41Z" fill="#78d9bc" stroke="#452926" stroke-width="2.05"/>
+    <path d="M26 25 40 24 43 30 40 40 30 34Z" fill="#4ca0ef" stroke="#452926" stroke-width="2.05"/>
+    <path d="M23 23Q17 12 4 12L6 25Q9 28 23 25Z" fill="#3b75d8" stroke="#452926" stroke-width="2.05"/>
+    <path d="M26 24 33 11 44 6 43 22 30 25Z" fill="#41c6b4" stroke="#452926" stroke-width="2.05"/>
+    <path d="M6 14 16 16 22 23Z" fill="#97caff"/>
+    <path d="M29 21 34 12 42 8Z" fill="#ceffe3"/>
+    <path d="M19 39 22 27 15 35ZM29 27 39 37 31 33Z" fill="#2962b3"/>
+    <path d="M5 13 22 24M43 7 27 24M22 25 12 34M28 25 41 30" stroke="#21457b" stroke-width="1.5"/>
+    <path d="M21 20Q23 17 26 19L28 33Q26 36 24 33Z" fill="#fdd89f" stroke="#452926" stroke-width="1.65"/>
+    <path d="M24 13 22 10M27 13 29 9" stroke="#452926" stroke-width="1.85"/>
+  </g>
+</svg>

@@ -2,5 +2,5 @@ interface:
   display_name: "Logo Design · 标志设计"
   short_description: "设计和评审品牌标志、中英文字标与系列应用图标，检查缩放、单色和深浅底表现"
   default_prompt: "使用 $ui-skill-library:logo-design 为我的品牌设计原创标志，用页眉和小图标比较方案，说明保留了哪些识别特征、如何验证。"
-  icon_small: "./assets/icon.svg"
+  icon_small: "./assets/icon-small.svg"
   icon_large: "./assets/icon.svg"

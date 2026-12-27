@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>UI Skill Library</title>
+  <g>
+    <path d="M4 39 7 11 16 6 21 8 18 39 13 42Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M14 42 17 12 26 8 31 10 28 39 24 43Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M26 18 35 10 44 37 38 42 33 43Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M4 39 7 11 16 6 21 8 18 39 13 42Z" fill="#305aa0" stroke="#452926" stroke-width="2.05"/>
+    <path d="M7 11 16 6 21 8 15 12Z" fill="#ffde99" stroke="#452926" stroke-width="1.55"/>
+    <path d="M8 16 15 17M7 35 13 36" stroke="#ffc04d" stroke-width="2"/>
+    <path d="M14 42 17 12 26 8 31 10 28 39 24 43Z" fill="#e05036" stroke="#452926" stroke-width="2.05"/>
+    <path d="M17 12 26 8 31 10 26 13Z" fill="#ffeab1" stroke="#452926" stroke-width="1.6"/>
+    <path d="M17 16 25 17M16 38 23 39" stroke="#ffc565" stroke-width="2"/>
+    <path d="M19 33 22 22M21 26 19 23M20 30 24 27" stroke="#ffe09b" stroke-width="1.75"/>
+    <path d="M26 18 35 10 44 37 38 42 33 43Z" fill="#869535" stroke="#452926" stroke-width="2.05"/>
+    <path d="M26 18 35 10 35 15Z" fill="#ffe5ac" stroke="#452926" stroke-width="1.45"/>
+    <path d="M29 21 35 19M35 37 40 35" stroke="#ffdf65" stroke-width="2.2"/>
+    <circle cx="34" cy="27" r="2" fill="#ffdb61"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Two type blocks on a shared baseline</title>
+  <g>
+    <path d="M4 11 11 7 25 6 29 10 28 34 23 41 5 40Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M22 24 28 19 41 18 44 21 44 36 40 41 22 41Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M4 11 11 7 25 6 29 10 28 34 23 41 5 40Z" fill="#bc7140" stroke="#452926" stroke-width="2.05"/>
+    <path d="M6 12 12 8 24 7 21 12Z" fill="#eaad54"/>
+    <path d="M4 12 22 10 23 40 5 40Z" fill="#ffe2a1" stroke="#452926" stroke-width="1.7"/>
+    <path d="M8 19V16L19 15V18M13 17 14 34M11 34H17" stroke="#233852" stroke-width="3.3"/>
+    <path d="M22 24 28 19 41 18 44 21 44 36 40 41 22 41Z" fill="#c66a45" stroke="#452926" stroke-width="1.8"/>
+    <path d="M22 24 40 23 40 41H22Z" fill="#ec5a42" stroke="#452926" stroke-width="1.45"/>
+    <path d="M25 29 37 28M31 26V33M27 33H35V38H27ZM27 38H35" stroke="#fff0c2" stroke-width="2.2"/>
+  </g>
+</svg>

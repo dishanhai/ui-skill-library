@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A kestrel in a red slipstream</title>
+  <g>
+    <path d="M5 41 12 29 4 32Q12 22 20 20L10 21Q14 17 23 14L15 13Q36 4 41 20L38 25Q31 27 35 40L28 35 26 41 23 34 14 42 16 36Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M5 41 12 29 4 32Q12 22 20 20L10 21Q14 17 23 14L15 13Q36 4 41 20L38 25Q31 27 35 40L28 35 26 41 23 34 14 42 16 36Z" fill="#ef4323" stroke="#612720" stroke-width="2"/>
+    <path d="M8 38 19 26 14 34ZM10 29 22 21 17 27Z" fill="#ac2a24"/>
+    <path d="M17 29 29 21 26 25 39 22Q29 29 33 37L27 32 27 37 24 32 18 36 23 27Z" fill="#fff1c8"/>
+    <path d="M21 16Q32 15 38 21L26 25 28 22Z" fill="#54232a"/>
+    <circle cx="32" cy="19" r="3.3" fill="#ffca33" stroke="#452926" stroke-width="1.2"/>
+    <circle cx="33" cy="19" r="1.8" fill="#452926"/>
+    <circle cx="32" cy="18" r="0.65" fill="#fffcee"/>
+    <path d="M20 12Q33 8 39 19L28 15 19 15Z" fill="#f96839"/>
+    <path d="M22 13Q31 11 36 16" stroke="#ffc187" stroke-width="1.5"/>
+    <path d="M33 25 40 19Q46 22 43 29Q41 24 33 25Z" fill="#ffbc2b" stroke="#452926" stroke-width="1.65"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Green peaks rising from a breaking wave</title>
+  <g>
+    <circle cx="30" cy="15" r="10.2" stroke="#fff3da" stroke-width="4.0"/>
+    <path d="M4 37Q5 29 9 21L12 25 18 9Q21 4 24 18Q27 9 30 20L33 28 36 22 43 38Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M4 40Q10 40 21 33C27 29 32 30 36 34Q30 36 43 39Q36 45 23 41L17 39Q11 43 4 40Z" stroke="#fff3da" stroke-width="4.3"/>
+    <circle cx="30" cy="15" r="10.2" fill="#ff8452" stroke="#ae4c2d" stroke-width="1.4"/>
+    <path d="M4 37Q5 29 9 21L12 25 18 9Q21 4 24 18Q27 9 30 20L33 28 36 22 43 38Z" fill="#40927b" stroke="#254842" stroke-width="1.85"/>
+    <path d="M9 34 20 10 17 24 20 21 17 34ZM23 31 27 17 29 28 26 25 26 31Z" fill="#a5ce87"/>
+    <path d="M4 31Q6 26 9 28Q13 21 17 27L21 29Q17 33 4 31Z" fill="#fff4cd" stroke="#b97241" stroke-width="1.1"/>
+    <path d="M4 40Q10 40 21 33C27 29 32 30 36 34Q30 36 43 39Q36 45 23 41L17 39Q11 43 4 40Z" fill="#20ada7" stroke="#25514b" stroke-width="1.65"/>
+    <path d="M6 40Q15 36 22 33Q31 29 35 34Q25 33 31 42Q23 40 27 35Q20 39 6 40Z" fill="#fff7da"/>
+  </g>
+</svg>

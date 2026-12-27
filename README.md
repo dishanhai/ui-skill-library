@@ -58,7 +58,17 @@ Open [Type Proof · 排印校样](ui-typography/assets/specimen.html) locally. C
 
 ### Skill icons
 
-All 20 plugin entries use an original SVG for both icon sizes. The 18 portable skills carry their own drawings. The two plugin workflows keep theirs alongside the workflow. The icons identify independent design guides. Brand references describe the subject of each guide and imply no endorsement. The drawings use interface motifs such as a switch, a laptop, revision branches and layered panes. No official brand artwork is bundled as a skill icon.
+<p>
+  <img src="apple-ui/assets/icon.svg" width="72" alt="Apple UI, a smiling computer with a sprout">
+  <img src="github-ui/assets/icon.svg" width="72" alt="GitHub UI, a kitten in a box marked with a branch">
+  <img src="humanistic-editorial-ui/assets/icon.svg" width="72" alt="Humanistic Editorial UI, an open book with a sprig">
+  <img src="plugins/ui-skill-library/skills/ore-terminal/assets/icon.svg" width="72" alt="Ore Terminal, a copper machine with a lever">
+  <img src="space-rendering/assets/icon.svg" width="72" alt="Space Rendering, a ringed violet planet">
+</p>
+
+Each of the 20 skills and the library itself has two hand-drawn SVGs. The larger drawing (`assets/icon.svg`) uses ink contours and coloured-pencil hatching. The compact drawing (`assets/icon-small.svg`) opens up small gaps and simplifies details for lists. Compare the [detailed kitten](github-ui/assets/icon.svg) with the [compact kitten](github-ui/assets/icon-small.svg).
+
+Keep each pair with its skill. The 18 portable skills own their source artwork at the repository root. The two plugin workflows and the library mark live in the plugin directory. The drawings are original illustrations for independent design guides. Brand names identify the subject of each guide and imply no endorsement.
 
 ### Maintain the full package
 

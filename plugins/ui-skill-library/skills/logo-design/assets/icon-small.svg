@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A fountain pen dipping into indigo ink</title>
+  <g>
+    <path d="M10 32Q9 30 16 28L17 23 30 23 31 28Q35 29 36 33L36 42Q24 44 10 42Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M20 23 19 13 31 4 35 16 27 25Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M36 22 40 20M37 26 42 27" stroke="#fff3da" stroke-width="4.8"/>
+    <path d="M10 32Q9 30 16 28L17 23 30 23 31 28Q35 29 36 33L36 42Q24 44 10 42Z" fill="#324c83" stroke="#452926" stroke-width="2.05"/>
+    <path d="M12 35 34 33V41L12 42Z" fill="#192d59"/>
+    <path d="M15 32 29 31M18 27 26 27" stroke="#97bcf1" stroke-width="1.8"/>
+    <path d="M14 36 14 39" stroke="#fffcee" stroke-width="2.4"/>
+    <path d="M20 23 19 13 31 4 35 16 27 25Z" fill="#ffc12a" stroke="#452926" stroke-width="2"/>
+    <path d="M31 5 26 15M18 22 28 25" stroke="#452926" stroke-width="2"/>
+    <circle cx="26" cy="15" r="2.25" fill="#452926"/>
+    <path d="M22 15 26 11" stroke="#ffef89" stroke-width="1.6"/>
+    <path d="M36 22 40 20M37 26 42 27" stroke="#452926" stroke-width="2.2"/>
+  </g>
+</svg>

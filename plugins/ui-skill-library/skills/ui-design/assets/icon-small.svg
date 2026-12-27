@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A wireframe taped to the drawing board</title>
+  <g>
+    <path d="M8 9Q24 7 40 9L43 39Q23 42 5 39Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M5 11 12 5 15 8 7 14ZM32 7 35 4 42 10 39 13Z" stroke="#fff3da" stroke-width="4.1"/>
+    <path d="M25 27 41 33 36 35 41 40 37 43 32 37 29 40Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M8 9Q24 7 40 9L43 39Q23 42 5 39Z" fill="#fff1cd" stroke="#452926" stroke-width="2.05"/>
+    <path d="M5 11 12 5 15 8 7 14ZM32 7 35 4 42 10 39 13Z" fill="#ffc234" stroke="#975126" stroke-width="1.45"/>
+    <path d="M10 16 37 15M11 20 24 20 24 30 10 30ZM29 20 36 20M29 25 34 25M11 35 19 35" stroke="#278777" stroke-width="2.1"/>
+    <path d="M12 22 22 22 22 29Z" fill="#97cfb1"/>
+    <path d="M25 27 41 33 36 35 41 40 37 43 32 37 29 40Z" fill="#f95637" stroke="#452926" stroke-width="1.85"/>
+  </g>
+</svg>

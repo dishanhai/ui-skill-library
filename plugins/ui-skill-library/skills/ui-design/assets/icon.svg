@@ -1,8 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Split workspace with an amber pointer</title>
-  <rect x="3" y="5" width="41" height="35" rx="7" fill="#3c61b3" stroke="#759de7" stroke-width="1.4"/>
-  <rect x="7" y="10" width="33" height="25" rx="3" fill="#e4efff"/>
-  <path d="M7 14a4 4 0 0 1 4-4h5v25h-5a4 4 0 0 1-4-4Z" fill="#9ac9ff"/>
-  <path d="M21 15h14m-14 6h7" stroke="#4983d4" stroke-linecap="round" stroke-width="3"/>
-  <path d="m27 23 18 9-7 2 5 8-5 3-5-8-5 5Z" fill="#ffb056" stroke="#724329" stroke-width="1.6" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A wireframe taped to the drawing board</title>
+  <defs>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
+  </defs>
+  <g transform="scale(.16)">
+    <path d="M19 259Q34 150 45 54Q138 67 265 59Q247 174 281 254Q146 266 19 259Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M27 73 69 41 86 60 39 94Z" fill="none" stroke="#fff3d6" stroke-width="12.6"/>
+    <path d="M203 57 223 40 258 74 244 91Z" fill="none" stroke="#fff3d6" stroke-width="12.6"/>
+    <path d="M174 178 246 213 225 221 249 249 232 264 207 237 192 254Z" fill="none" stroke="#fff3d6" stroke-width="14"/>
+    <path d="M219 184 213 169M234 191 243 178M243 202 255 201" fill="none" stroke="#fff3d6" stroke-width="12.6"/>
+    <path d="M19 259Q34 150 45 54Q138 67 265 59Q247 174 281 254Q146 266 19 259Z" fill="#fff0ca" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M19 259Q34 150 45 54Q138 67 265 59Q247 174 281 254Q146 266 19 259Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M28 253 39 236 220 239 258 177 274 250Q179 262 28 253Z" fill="#ffe6af"/>
+    <path d="M28 253 39 236 220 239 258 177 274 250Q179 262 28 253Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M27 73 69 41 86 60 39 94Z" fill="#ffc636" stroke="#9a5026" stroke-width="5.6"/>
+    <path d="M27 73 69 41 86 60 39 94Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M203 57 223 40 258 74 244 91Z" fill="#ffc636" stroke="#9a5026" stroke-width="5.6"/>
+    <path d="M203 57 223 40 258 74 244 91Z" fill="url(#pencil)" opacity="0.91"/>
+    <ellipse cx="75" cy="84" rx="6.4" ry="6.8" fill="#28a693" stroke="#11705f" stroke-width="2.8"/>
+    <ellipse cx="95" cy="84" rx="6.4" ry="6.8" fill="#28a693" stroke="#11705f" stroke-width="2.8"/>
+    <ellipse cx="117" cy="84" rx="6.4" ry="6.8" fill="#28a693" stroke="#11705f" stroke-width="2.8"/>
+    <path d="M60 100Q122 102 227 94" stroke="#107c76" stroke-width="5.2"/>
+    <path d="M59 116 159 113 159 176 53 180Z" fill="#fff6e2" stroke="#107c76" stroke-width="5.5"/>
+    <path d="M59 116 159 113 159 176 53 180Z" fill="url(#pencil)" opacity="0.88"/>
+    <path d="M60 118 156 173M56 177 156 116" stroke="#378e7e" stroke-width="4"/>
+    <path d="M181 119 237 117M179 138 229 134M180 155 209 155" stroke="#218573" stroke-width="6"/>
+    <path d="M51 201 85 200 86 229 51 229ZM106 200 139 199 140 229 104 228Z" stroke="#3d9683" stroke-width="5.2"/>
+    <path d="M174 178 246 213 225 221 249 249 232 264 207 237 192 254Z" fill="#f65d3f" stroke="#4a2c25" stroke-width="7"/>
+    <path d="M174 178 246 213 225 221 249 249 232 264 207 237 192 254Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M182 186 196 240 209 224 236 255 240 250Z" fill="#f48a52"/>
+    <path d="M182 186 196 240 209 224 236 255 240 250Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M186 190 197 196" stroke="#ffd9a1" stroke-width="3.8"/>
+    <path d="M219 184 213 169M234 191 243 178M243 202 255 201" stroke="#4a2c25" stroke-width="5.6"/>
+  </g>
 </svg>

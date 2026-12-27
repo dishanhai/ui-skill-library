@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A loaded brush and maple palette</title>
+  <g>
+    <path d="M41 21C47 27 30 22 36 31Q43 41 27 43C5 44 -2 25 11 14Q23 3 35 12Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M24 25Q39 3 43 5Q45 8 28 29Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M41 21C47 27 30 22 36 31Q43 41 27 43C5 44 -2 25 11 14Q23 3 35 12Z" fill="#eda557" stroke="#452926" stroke-width="2.05"/>
+    <path d="M8 30Q4 19 20 12L29 11Q13 19 8 30Z" fill="#ffc97e"/>
+    <circle cx="16" cy="17" r="3.9" fill="#f93c2b" stroke="#a23821" stroke-width="1.2"/>
+    <circle cx="25" cy="14" r="3.7" fill="#ffda24" stroke="#c97820" stroke-width="1.1"/>
+    <circle cx="11" cy="25" r="3.6" fill="#749632" stroke="#515f20" stroke-width="1.2"/>
+    <circle cx="15" cy="33" r="4" fill="#3148a7" stroke="#1b385b" stroke-width="1.1"/>
+    <circle cx="31" cy="36" r="3.3" fill="#fff2cf" stroke="#8e4826" stroke-width="1.6"/>
+    <path d="M24 25Q39 3 43 5Q45 8 28 29Z" fill="#e54c26" stroke="#452926" stroke-width="1.9"/>
+    <path d="M22 28 26 23 31 27 27 32Z" fill="#f1deaf" stroke="#452926" stroke-width="1.35"/>
+    <path d="M17 39Q21 37 22 30Q27 28 27 33Q27 38 17 39Z" fill="#1e56b7" stroke="#452926" stroke-width="1.45"/>
+  </g>
+</svg>

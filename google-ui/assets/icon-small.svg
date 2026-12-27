@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A four-colour folded paper windmill</title>
+  <g>
+    <path d="M25 22 21 43" stroke="#fff3da" stroke-width="6.7"/>
+    <path d="M25 22Q15 28 4 30L15 35 29 30Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M17 16Q22 11 34 8L44 14Q31 15 25 23Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M25 22 34 18Q39 21 40 28L34 39Q32 30 25 22Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M25 22 17 26 8 17 12 4Q19 13 25 22Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M25 22 21 43" stroke="#452926" stroke-width="4"/>
+    <path d="M25 22 21 43" stroke="#ffca5a" stroke-width="1.7"/>
+    <path d="M25 22Q15 28 4 30L15 35 29 30Z" fill="#86bb38" stroke="#452926" stroke-width="2.05"/>
+    <path d="M22 24 15 34 6 30Z" fill="#4a9628"/>
+    <path d="M17 16Q22 11 34 8L44 14Q31 15 25 23Z" fill="#3882e1" stroke="#452926" stroke-width="2.05"/>
+    <path d="M26 21 34 9 41 13Q34 14 26 21Z" fill="#2151a2"/>
+    <path d="M25 22 34 18Q39 21 40 28L34 39Q32 30 25 22Z" fill="#ffce22" stroke="#452926" stroke-width="2.05"/>
+    <path d="M27 23 39 28 34 36Z" fill="#f38d22"/>
+    <path d="M25 22 17 26 8 17 12 4Q19 13 25 22Z" fill="#ff5639" stroke="#452926" stroke-width="2.05"/>
+    <path d="M10 18 23 22 17 25Z" fill="#c63023"/>
+    <circle cx="24.5" cy="22" r="3.2" fill="#ffdc67" stroke="#452926" stroke-width="1.65"/>
+  </g>
+</svg>

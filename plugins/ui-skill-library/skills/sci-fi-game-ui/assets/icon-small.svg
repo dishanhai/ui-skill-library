@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A point of starlight in a pilot visor</title>
+  <g>
+    <path d="M7 42 11 34H36L41 41Q25 45 7 42Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M6 25Q6 7 24 5Q42 5 42 26Q41 38 27 39L13 38Q5 36 6 25Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M37 19C45 14 46 32 38 33Q33 31 37 19Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M7 42 11 34H36L41 41Q25 45 7 42Z" fill="#ffd597" stroke="#452926" stroke-width="1.9"/>
+    <path d="M6 25Q6 7 24 5Q42 5 42 26Q41 38 27 39L13 38Q5 36 6 25Z" fill="#ffedc8" stroke="#452926" stroke-width="2.05"/>
+    <path d="M30 8Q41 12 41 26L32 37Q40 19 30 8Z" fill="#efa767"/>
+    <path d="M7 26C7 10 29 6 33 22Q36 35 20 35Q6 36 7 26Z" fill="#243662" stroke="#452926" stroke-width="2.1"/>
+    <path d="M24 17 25.6 22 30 24 26 25 24 30 22.5 25 18 24 22.5 22Z" fill="#ffca38"/>
+    <path d="M12 21Q13 17 18 16M11 25 11.5 25" stroke="#fffcee" stroke-width="2.5"/>
+    <path d="M37 19C45 14 46 32 38 33Q33 31 37 19Z" fill="#ff8c26" stroke="#452926" stroke-width="1.8"/>
+    <path d="M40 23 40 28" stroke="#9f441f" stroke-width="1.8"/>
+  </g>
+</svg>

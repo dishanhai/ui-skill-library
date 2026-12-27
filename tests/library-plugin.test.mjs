@@ -9,6 +9,7 @@ const root = resolve(import.meta.dirname, '..')
 const plugin = 'plugins/ui-skill-library/'
 const entry = plugin + 'skills/ui-design/'
 const ore = plugin + 'skills/ore-terminal/'
+const icons = { small: 'assets/icon-small.svg', large: 'assets/icon.svg' }
 const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
 const json = path => JSON.parse(read(path))
 const externalAsset = /(?:\b(?:src|srcset|href|poster)\s*=|\b(?:url|fetch|import)\s*\()\s*["']?(?:https?:)?\/\/|@import\b/i
@@ -18,9 +19,10 @@ const normalize = (file, bytes) => bytes.includes(0) || /\.(jpg|png)$/.test(file
 test('the full plugin is self-contained and mirrors published sources, including binary assets', () => {
   const files = libraryFiles()
   const expected = [
-    ...files.keys(), plugin + 'assets/icon.svg', plugin + 'plugin.json', plugin + 'mcp.json',
-    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html', entry + 'assets/icon.svg',
-    ore + 'SKILL.md', ore + 'agents/openai.yaml', ore + 'assets/icon.svg', ore + 'assets/column.html', ore + 'assets/column-ore.css'
+    ...files.keys(), plugin + 'plugin.json', plugin + 'mcp.json',
+    ...[plugin, entry, ore].flatMap(base => Object.values(icons).map(file => base + file)),
+    entry + 'SKILL.md', entry + 'agents/openai.yaml', entry + 'assets/compare.html',
+    ore + 'SKILL.md', ore + 'agents/openai.yaml', ore + 'assets/column.html', ore + 'assets/column-ore.css'
   ]
   const actual = []
   for (const file of readdirSync(join(root, plugin), { recursive: true, withFileTypes: true })) {
@@ -40,29 +42,41 @@ test('the full plugin is self-contained and mirrors published sources, including
   }
 })
 
-test('every skill resolves both icon sizes to a distinct local drawing', () => {
+test('the library and each skill have separate compact and detailed drawings', () => {
   const drawings = new Set()
   const ids = [...skills, 'ui-design', 'ore-terminal']
+  function checkDrawing(file) {
+    const svg = read(file)
+    assert.match(svg, /<svg [^>]*viewBox="0 0 48 48"/, file)
+    assert.doesNotMatch(svg, /<(?:script|image|foreignObject|text|style|use)\b|\son\w+=|\bhref=|url\((?!#)/i, file)
+    // Ignore colour, strokes and hatch patterns when checking for reused shapes.
+    const body = svg.replace(/<defs>[\s\S]*?<\/defs>/g, '')
+    const paths = [...body.matchAll(/\bd="([^"]+)"/g)].map(m => m[1])
+    assert.ok(paths.length, file)
+    const drawing = [...new Set(paths)].join('|')
+    assert.ok(!drawings.has(drawing), file)
+    drawings.add(drawing)
+    return svg
+  }
+  const card = json(plugin + 'plugin.json').extensions['com.openai'].interface
+  assert.equal(card.composerIcon, './' + icons.small)
+  assert.equal(card.logo, './' + icons.large)
+  for (const file of Object.values(icons)) checkDrawing(plugin + file)
   for (const id of ids) {
     const base = plugin + 'skills/' + id + '/'
     const metadata = read(base + 'agents/openai.yaml')
-    for (const size of ['small', 'large']) {
+    for (const [size, file] of Object.entries(icons)) {
       const pattern = new RegExp('^  icon_' + size + ': "([^"]+)"$', 'gm')
       const paths = [...metadata.matchAll(pattern)].map(m => m[1])
-      assert.deepEqual(paths, ['./assets/icon.svg'], id + '/' + size)
-    }
-    const svg = read(base + 'assets/icon.svg')
-    assert.match(svg, /<svg [^>]*viewBox="0 0 48 48"/, id)
-    assert.doesNotMatch(svg, /<(?:script|image|foreignObject|text|style|use)\b|\son\w+=|\bhref=|url\((?!#)/i, id)
-    const drawing = svg.replace(/<title>.*?<\/title>/g, '').replace(/#[a-f0-9]{6}\b/gi, '#').replace(/\s+/g, ' ')
-    assert.ok(!drawings.has(drawing), id)
-    drawings.add(drawing)
-    if (skills.includes(id)) {
-      assert.equal(read(id + '/assets/icon.svg'), svg)
-      assert.ok(!documents.has(id + '/assets/icon.svg'))
+      assert.deepEqual(paths, ['./' + file], id + '/' + size)
+      const svg = checkDrawing(base + file)
+      if (skills.includes(id)) {
+        assert.equal(read(id + '/' + file), svg)
+        assert.ok(!documents.has(id + '/' + file))
+      }
     }
   }
-  assert.equal(drawings.size, ids.length)
+  assert.equal(drawings.size, (ids.length + 1) * 2)
 })
 
 test('all specialist entries can be selected directly and reached from the general workflow', () => {
@@ -155,7 +169,6 @@ test('the marketplace offers only UI Skill Library with the pinned CLI server', 
   assert.equal(card.displayName, 'UI Skill Library')
   assert.ok(card.shortDescription.length <= 30)
   assert.equal(card.defaultPrompt.length, 3)
-  for (const icon of [card.logo, card.composerIcon]) assert.ok(read(plugin + icon).includes('<svg'))
   const mcp = json(plugin + 'mcp.json')
   assert.equal(mcp.$schema, 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json')
   const args = read('README.md').match(/^codex mcp add ui-skill-library -- npx (.+)$/m)[1].trim().split(' ')

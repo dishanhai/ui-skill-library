@@ -1,7 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Type on a shared baseline</title>
-  <rect x="2" y="3" width="44" height="42" rx="10" fill="#f5ead3"/>
-  <path d="M9 9h19v8h-2l-2-5h-3v19l3 1v2H13v-2l3-1V12h-3l-2 5H9Z" fill="#253945"/>
-  <path fill-rule="evenodd" d="M26 19h15v3h-6v3h5v9H27v-9h5v-3h-6Zm4 9v3h7v-3Z" fill="#b44e30"/>
-  <path d="M8 37h33" stroke="#b44e30" stroke-width="1.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Two type blocks on a shared baseline</title>
+  <defs>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
+  </defs>
+  <g transform="scale(.16)">
+    <path d="M21 75 56 51 161 41 173 62 182 230 146 261 28 259Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M139 153 169 130 257 126 277 146 277 229 248 257 144 259Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M21 75 56 51 161 41 173 62 182 230 146 261 28 259Z" fill="#b66339" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M21 75 56 51 161 41 173 62 182 230 146 261 28 259Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M30 79 57 55 156 46 142 69Z" fill="#e89955"/>
+    <path d="M30 79 57 55 156 46 142 69Z" fill="url(#pencil)" opacity="0.95"/>
+    <path d="M145 72 169 57 177 226 146 252Z" fill="#85422f"/>
+    <path d="M145 72 169 57 177 226 146 252Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M21 75Q76 69 139 66Q146 68 146 85L151 244Q150 253 136 253L32 252Q24 252 23 238Z" fill="#ffdfa0" stroke="#4a2c25" stroke-width="6.9"/>
+    <path d="M21 75Q76 69 139 66Q146 68 146 85L151 244Q150 253 136 253L32 252Q24 252 23 238Z" fill="url(#pencil)" opacity="0.88"/>
+    <path d="M30 81 136 72 135 193 122 235 41 243Z" fill="#ffedbd"/>
+    <path d="M30 81 136 72 135 193 122 235 41 243Z" fill="url(#pencil)" opacity="0.9"/>
+    <path d="M44 237 73 234M38 230 47 230M67 61 122 56M127 76 133 75" stroke="#cc8642" stroke-width="3.7"/>
+    <path d="M39 101 128 96 130 133 121 133Q116 110 96 111L98 209 116 213 115 222 63 223 63 214 78 210 75 112Q52 109 49 136L39 136Z" fill="#233d58" stroke="#273140" stroke-width="3.7"/>
+    <path d="M39 101 128 96 130 133 121 133Q116 110 96 111L98 209 116 213 115 222 63 223 63 214 78 210 75 112Q52 109 49 136L39 136Z" fill="url(#pencil)" opacity="0.58"/>
+    <path d="M45 105 115 102M81 117 84 197" stroke="#43677c" stroke-width="4"/>
+    <path d="M139 153 169 130 257 126 277 146 277 229 248 257 144 259Z" fill="#a34e31" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M139 153 169 130 257 126 277 146 277 229 248 257 144 259Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M148 151 170 132 259 130 244 149Z" fill="#dd8551"/>
+    <path d="M148 151 170 132 259 130 244 149Z" fill="url(#pencil)" opacity="0.97"/>
+    <path d="M140 152Q201 147 245 149L247 256Q192 261 144 258Z" fill="#ed5d42" stroke="#4a2c25" stroke-width="6"/>
+    <path d="M140 152Q201 147 245 149L247 256Q192 261 144 258Z" fill="url(#pencil)" opacity="0.88"/>
+    <path d="M149 249Q195 247 243 237L244 253 150 255Z" fill="#c74a34"/>
+    <path d="M160 183 230 180M192 166 193 204M169 204 220 202 221 234 169 235Z" stroke="#ffeebb" stroke-width="11.7"/>
+    <path d="M151 174 151 161 178 159M271 157 270 186" stroke="#ffad73" stroke-width="4"/>
+    <path d="M157 265 223 263M51 267 119 266" stroke="#854732" stroke-width="3.8"/>
+  </g>
 </svg>

@@ -1,15 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Folded azure panes</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A folded blue ribbon butterfly</title>
   <defs>
-    <linearGradient id="back" x1="0" y1="0" x2="1" y2=".8">
-      <stop stop-color="#49e3da"/><stop offset="1" stop-color="#1988f5"/>
-    </linearGradient>
-    <linearGradient id="front" x1=".45" y1=".1" x2=".7" y2="1">
-      <stop stop-color="#50baff"/><stop offset=".62" stop-color="#3570ec"/><stop offset="1" stop-color="#6243c9"/>
-    </linearGradient>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
   </defs>
-  <path d="M6 12Q6 6 12 6h26q6 0 6 6v14l-17 9-21-8Z" fill="url(#back)"/>
-  <path d="M4 19q0-5 5-5h15q4 0 6 4l7 13q2 4 7 4l-16 4H8q-4 0-4-5Z" fill="#1953bd"/>
-  <path d="M4 23q0 5 6 5h14c7 0 9-10 15-10h5v12c0 7-5 12-12 12H11q-7 0-7-7Z" fill="url(#front)"/>
-  <path d="M5 26q1 3 6 3h13c7 0 10-10 15-10h5" fill="none" stroke="#9deeff" stroke-width="1.4"/>
+  <g transform="scale(.16)">
+    <path d="M151 153 109 115 72 205 128 257Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M159 150 233 140 267 178 253 245 190 209Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M153 144Q154 114 99 85L23 71Q15 71 20 90L40 156 73 166 154 152Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M163 147 204 66 274 41Q284 39 280 50L268 128 226 147 169 153Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M142 123Q148 117 160 119Q183 142 172 204Q165 216 160 196Z" fill="none" stroke="#fff3d6" stroke-width="12.8"/>
+    <path d="M157 64 165 45M172 68 188 51" fill="none" stroke="#fff3d6" stroke-width="12.7"/>
+    <path d="M151 153 109 115 72 205 128 257Z" fill="#6ccbc1" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M151 153 109 115 72 205 128 257Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M146 152 78 201 127 251Z" fill="#b7ead5"/>
+    <path d="M146 152 78 201 127 251Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M130 253 145 155 163 190Z" fill="#2176ca" stroke="#4a2c25" stroke-width="4.6"/>
+    <path d="M130 253 145 155 163 190Z" fill="url(#pencil)" opacity="0.88"/>
+    <path d="M159 150 233 140 267 178 253 245 190 209Z" fill="#4594e7" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M159 150 233 140 267 178 253 245 190 209Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M171 153 233 144 259 177Z" fill="#9fdcd6"/>
+    <path d="M171 153 233 144 259 177Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M170 155 250 238 193 207Z" fill="#2861b4"/>
+    <path d="M170 155 250 238 193 207Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M80 204 147 153M172 153 260 179M188 170 250 238" stroke="#1f5b7b" stroke-width="4.5"/>
+    <path d="M153 144Q154 114 99 85L23 71Q15 71 20 90L40 156 73 166 154 152Z" fill="#4077d8" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M153 144Q154 114 99 85L23 71Q15 71 20 90L40 156 73 166 154 152Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M23 76 98 89Q143 120 147 144Z" fill="#75a5fb"/>
+    <path d="M23 76 98 89Q143 120 147 144Z" fill="url(#pencil)" opacity="0.96"/>
+    <path d="M44 154 62 123 145 151 70 162Z" fill="#1a51ab"/>
+    <path d="M44 154 62 123 145 151 70 162Z" fill="url(#pencil)" opacity="0.96"/>
+    <path d="M22 79 147 149" stroke="#1e4388" stroke-width="4.6"/>
+    <path d="M163 147 204 66 274 41Q284 39 280 50L268 128 226 147 169 153Z" fill="#55cdc2" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M163 147 204 66 274 41Q284 39 280 50L268 128 226 147 169 153Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M169 143 208 70 273 46Z" fill="#b2ecda"/>
+    <path d="M169 143 208 70 273 46Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M177 147 272 55 255 95 221 141Z" fill="#1c938e"/>
+    <path d="M177 147 272 55 255 95 221 141Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M171 146 276 45M220 142 266 113" stroke="#17596e" stroke-width="4.8"/>
+    <path d="M217 72 260 55M94 95 120 116M98 209 117 187" stroke="#e0fff5" stroke-width="4.7"/>
+    <path d="M142 123Q148 117 160 119Q183 142 172 204Q165 216 160 196Z" fill="#9ed6c7" stroke="#4a2c25" stroke-width="5.8"/>
+    <path d="M142 123Q148 117 160 119Q183 142 172 204Q165 216 160 196Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M150 128 160 153" stroke="#fff6dc" stroke-width="4.7"/>
+    <path d="M157 64 165 45M172 68 188 51" stroke="#4a2c25" stroke-width="5.7"/>
+  </g>
 </svg>

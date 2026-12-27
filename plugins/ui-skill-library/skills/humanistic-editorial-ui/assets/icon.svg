@@ -1,8 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Open pages and a vermilion ribbon</title>
-  <path d="M3 9q10-4 21 2 11-6 21-2v31q-11-3-21 2-10-5-21-2Z" fill="#a85334" stroke="#a85334" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M4 7q10-4 20 2v29q-10-6-20-3Z" fill="#fff0cc" stroke="#d9a570" stroke-width="1.4"/>
-  <path d="M44 7q-10-4-20 2v29q10-6 20-3Z" fill="#f7d9ab" stroke="#d9a570" stroke-width="1.4"/>
-  <path d="M9 15q5-1 10 1M9 21q5-1 10 1M9 27q4-1 7 .5" fill="none" stroke="#955636" stroke-width="2" stroke-linecap="round"/>
-  <path d="M30 6q4-1 8-1v21l-4-4-4 5Z" fill="#c14432"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A ribbon and a sprig inside a well-read book</title>
+  <defs>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
+  </defs>
+  <g transform="scale(.16)">
+    <path d="M18 117 78 93 169 112 245 86 283 193Q187 192 177 215Q170 218 156 213Q115 204 46 233Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M34 95Q94 62 136 89Q178 50 229 64L265 174Q204 154 171 200Q138 167 65 201Q53 146 34 95Z" fill="none" stroke="#fff3d6" stroke-width="13.3"/>
+    <path d="M131 184Q153 187 144 238L158 229 167 240Q171 205 155 190Q147 184 131 184Z" fill="none" stroke="#fff3d6" stroke-width="12.3"/>
+    <path d="M18 117 78 93 169 112 245 86 283 193Q187 192 177 215Q170 218 156 213Q115 204 46 233Z" fill="#c96547" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M18 117 78 93 169 112 245 86 283 193Q187 192 177 215Q170 218 156 213Q115 204 46 233Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M25 108 51 221Q121 198 154 206Q165 213 176 206Q198 186 276 186L245 76Q173 66 144 101L93 84Z" fill="#e7aa70" stroke="#4a2c25" stroke-width="5.7"/>
+    <path d="M25 108 51 221Q121 198 154 206Q165 213 176 206Q198 186 276 186L245 76Q173 66 144 101L93 84Z" fill="url(#pencil)" opacity="0.88"/>
+    <path d="M27 110 53 214Q106 195 154 202L141 185 45 104ZM245 81 272 180Q206 168 175 200L170 185Z" fill="#fff2c9"/>
+    <path d="M34 95Q94 62 136 89Q178 50 229 64L265 174Q204 154 171 200Q138 167 65 201Q53 146 34 95Z" fill="#fff1ce" stroke="#4a2c25" stroke-width="6.3"/>
+    <path d="M34 95Q94 62 136 89Q178 50 229 64L265 174Q204 154 171 200Q138 167 65 201Q53 146 34 95Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M129 87 141 89 175 190 173 199 152 184ZM44 101 75 190 65 197ZM77 189Q107 169 146 179Q101 177 77 189ZM176 187Q206 145 258 168Q206 155 176 187Z" fill="#f7cf9a"/>
+    <path d="M129 87 141 89 175 190 173 199 152 184ZM44 101 75 190 65 197ZM77 189Q107 169 146 179Q101 177 77 189ZM176 187Q206 145 258 168Q206 155 176 187Z" fill="url(#pencil)" opacity="0.94"/>
+    <path d="M136 89 169 192M34 116 55 203M199 183Q229 173 256 181" stroke="#aa6536" stroke-width="4.3"/>
+    <path d="M60 109Q88 94 109 101M63 118 86 111M184 155Q217 141 236 152M199 140 229 136" stroke="#eac28e" stroke-width="3.8"/>
+    <path d="M131 184Q153 187 144 238L158 229 167 240Q171 205 155 190Q147 184 131 184Z" fill="#e7583e" stroke="#4a2c25" stroke-width="5.3"/>
+    <path d="M131 184Q153 187 144 238L158 229 167 240Q171 205 155 190Q147 184 131 184Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M154 200Q159 206 157 221" stroke="#ff916d" stroke-width="3.5"/>
+    <path d="M98 176Q163 159 207 94" stroke="#5b451e" stroke-width="6"/>
+    <path d="M127 161Q116 141 131 128Q147 148 127 161Z" fill="#739330" stroke="#53441f" stroke-width="4.2"/>
+    <path d="M127 161Q116 141 131 128Q147 148 127 161Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M149 153Q169 139 190 158Q162 165 149 153Z" fill="#739330" stroke="#53441f" stroke-width="4.2"/>
+    <path d="M149 153Q169 139 190 158Q162 165 149 153Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M160 139Q149 119 163 108Q174 123 160 139Z" fill="#739330" stroke="#53441f" stroke-width="4.2"/>
+    <path d="M160 139Q149 119 163 108Q174 123 160 139Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M182 125Q210 110 224 126Q202 140 182 125Z" fill="#739330" stroke="#53441f" stroke-width="4.2"/>
+    <path d="M182 125Q210 110 224 126Q202 140 182 125Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M184 119Q167 109 177 89Q194 105 184 119Z" fill="#739330" stroke="#53441f" stroke-width="4.2"/>
+    <path d="M184 119Q167 109 177 89Q194 105 184 119Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M199 106Q195 82 219 75Q216 99 199 106Z" fill="#739330" stroke="#53441f" stroke-width="4.2"/>
+    <path d="M199 106Q195 82 219 75Q216 99 199 106Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M131 139 129 151M159 153 177 155M192 127 209 124M205 96 214 84" stroke="#bdcf59" stroke-width="3.8"/>
+  </g>
 </svg>

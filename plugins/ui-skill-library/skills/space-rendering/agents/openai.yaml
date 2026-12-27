@@ -2,5 +2,5 @@ interface:
   display_name: "Space Rendering · 宇宙星空渲染"
   short_description: "按镜头设计恒星、银河暗带与星云，检查星空背景的纵深与前景可读性"
   default_prompt: "使用 $ui-skill-library:space-rendering 设计一片从轨道望去的深空，比较亮星和尘埃对银河轮廓的影响，保留驾驶舱的准星与警告色。"
-  icon_small: "./assets/icon.svg"
+  icon_small: "./assets/icon-small.svg"
   icon_large: "./assets/icon.svg"

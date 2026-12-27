@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A curious black kitten in a box of branches</title>
+  <g>
+    <path d="M35 22C41 18 35 10 42 8" stroke="#fff3da" stroke-width="6.9"/>
+    <path d="M14 26Q10 21 13 15L14 6 21 11Q24 10 27 11L33 5Q35 8 35 15Q39 20 34 26Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M10 22 15 24 33 24 38 20 44 26 40 29 40 39 35 43 10 42 8 39 8 29 4 27Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M35 22C41 18 35 10 42 8" stroke="#452926" stroke-width="4.3"/>
+    <path d="M14 26Q10 21 13 15L14 6 21 11Q24 10 27 11L33 5Q35 8 35 15Q39 20 34 26Z" fill="#38262a" stroke="#452926" stroke-width="2.05"/>
+    <path d="M15 13 15 9 19 12ZM29 12 32 8 33 13Z" fill="#ffaf93"/>
+    <circle cx="19" cy="18" r="2.6" fill="#ffcd60"/>
+    <circle cx="29" cy="18" r="2.6" fill="#ffcd60"/>
+    <circle cx="20" cy="18" r="1.25" fill="#452926"/>
+    <circle cx="28" cy="18" r="1.25" fill="#452926"/>
+    <circle cx="24" cy="20.6" r="1.2" fill="#faad91"/>
+    <path d="M10 22 15 24 33 24 38 20 44 26 40 29 40 39 35 43 10 42 8 39 8 29 4 27Z" fill="#ffbf53" stroke="#452926" stroke-width="1.9"/>
+    <path d="M35 27 39 25 39 38 35 41ZM9 31 14 28 14 41 10 39Z" fill="#d88035"/>
+    <path d="M9 29 14 25M33 25 39 29" stroke="#452926" stroke-width="1.5"/>
+    <circle cx="17" cy="24" r="2.6" fill="#452926"/>
+    <circle cx="31" cy="24" r="2.6" fill="#452926"/>
+    <path d="M19 38 24 31 29 37" stroke="#452926" stroke-width="2.2"/>
+    <circle cx="19" cy="38" r="2" fill="#452926"/>
+    <circle cx="24" cy="31" r="2" fill="#452926"/>
+    <circle cx="29" cy="37" r="2" fill="#452926"/>
+  </g>
+</svg>

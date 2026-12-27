@@ -1,6 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Checked conversation</title>
-  <path d="M9 20V13q0-9 9-9h18q9 0 9 9v12q0 6-5 8v8l-9-7H17Z" fill="#7364ce"/>
-  <path d="M11 11h18q10 0 10 10v7q0 10-10 10H18L7 45v-9q-5-2-5-8v-8q0-9 9-9Z" fill="#22b6a3" stroke="#127d7c" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="m12 24 6 6 11-12" stroke="#f0fff7" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Looking closely at an interface</title>
+  <defs>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
+  </defs>
+  <g transform="scale(.16)">
+    <path d="M69 203 101 174 120 194 93 220Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M29 249Q47 215 64 196Q82 182 105 210Q111 217 68 273Q49 291 29 263Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <ellipse cx="146" cy="117" rx="93.6" ry="94.7" fill="none" stroke="#fff3d6" stroke-width="14.5"/>
+    <path d="M234 45 246 24M245 60 265 48M252 74 268 76" fill="none" stroke="#fff3d6" stroke-width="13.5"/>
+    <path d="M69 203 101 174 120 194 93 220Z" fill="#bf6334" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M69 203 101 174 120 194 93 220Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M29 249Q47 215 64 196Q82 182 105 210Q111 217 68 273Q49 291 29 263Z" fill="#e88639" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M29 249Q47 215 64 196Q82 182 105 210Q111 217 68 273Q49 291 29 263Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M37 249 68 199Q79 198 87 205L47 257Z" fill="#fbaa4a"/>
+    <path d="M37 249 68 199Q79 198 87 205L47 257Z" fill="url(#pencil)" opacity="0.9"/>
+    <path d="M48 237 70 205" stroke="#ffe8aa" stroke-width="5.8"/>
+    <path d="M29 250Q57 248 68 273Q48 288 29 261Z" fill="#ffbe54" stroke="#4a2c25" stroke-width="5.1"/>
+    <path d="M29 250Q57 248 68 273Q48 288 29 261Z" fill="url(#pencil)" opacity="0.88"/>
+    <ellipse cx="146" cy="117" rx="93.6" ry="94.7" fill="#ee9c39" stroke="#4a2c25" stroke-width="7.5"/>
+    <ellipse cx="146" cy="117" rx="93.6" ry="94.7" fill="url(#pencil)" opacity="0.87"/>
+    <ellipse cx="145" cy="116" rx="85.1" ry="87.2" fill="#ffdc81" stroke="#92502f" stroke-width="3.2"/>
+    <ellipse cx="145" cy="116" rx="85.1" ry="87.2" fill="url(#pencil)" opacity="0.9"/>
+    <ellipse cx="145" cy="117" rx="77.7" ry="78.7" fill="#d5f0db" stroke="#4a2c25" stroke-width="5.8"/>
+    <path d="M72 139Q53 45 152 41Q90 63 72 139Z" fill="#a2d9cb"/>
+    <path d="M72 139Q53 45 152 41Q90 63 72 139Z" fill="url(#pencil)" opacity="0.93"/>
+    <path d="M119 186Q191 180 218 104Q224 181 152 193Z" fill="#fff6d7"/>
+    <path d="M100 123 116 112 138 133 180 79 197 93 141 162Z" fill="#15a181" stroke="#1d6657" stroke-width="5.7"/>
+    <path d="M100 123 116 112 138 133 180 79 197 93 141 162Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M115 122 137 143 179 90" stroke="#60d6a1" stroke-width="4.3"/>
+    <path d="M93 89Q104 70 123 65M87 101 85 110" stroke="#fffefa" stroke-width="10"/>
+    <path d="M70 72Q88 44 123 33M136 33 146 32" stroke="#ffeba9" stroke-width="5"/>
+    <path d="M234 45 246 24M245 60 265 48M252 74 268 76" stroke="#4a2c25" stroke-width="6.5"/>
+  </g>
 </svg>

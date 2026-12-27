@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A little blue laptop taking flight</title>
+  <g>
+    <path d="M17 32Q4 32 7 27Q1 24 5 21Q2 16 6 12Q8 16 16 19ZM32 31Q44 29 41 24Q46 20 43 18Q46 13 43 10Q40 14 32 17Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M10 34 14 13Q14 11 17 11L36 8Q38 8 37 12L34 28 41 34 20 41Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M17 32Q4 32 7 27Q1 24 5 21Q2 16 6 12Q8 16 16 19ZM32 31Q44 29 41 24Q46 20 43 18Q46 13 43 10Q40 14 32 17Z" fill="#ffe6a4" stroke="#452926" stroke-width="2.05"/>
+    <path d="M6 21 10 23M42 18 39 21" stroke="#cc8847" stroke-width="1.7"/>
+    <path d="M10 34 14 13Q14 11 17 11L36 8Q38 8 37 12L34 28 41 34 20 41Z" fill="#4c86ed" stroke="#452926" stroke-width="2.05"/>
+    <path d="M14 30 17 14 34 11 32 25Z" fill="#274fa3" stroke="#452926" stroke-width="1.4"/>
+    <path d="M17 27 24 16 23 21 32 13 23 25 24 21Z" fill="#99e3ff"/>
+    <path d="M11 34 34 28" stroke="#452926" stroke-width="1.8"/>
+    <path d="M18 34 31 31M22 37 34 34" stroke="#fff1d3" stroke-width="2.7"/>
+  </g>
+</svg>

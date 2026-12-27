@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A short pencil sketching a loop</title>
+  <g>
+    <path d="M13 37C6 38 4 45 17 42C23 41 41 35 40 40Q40 42 36 43" stroke="#fff3da" stroke-width="5.3"/>
+    <path d="M17 27 30 6Q33 2 40 7Q45 11 41 15L28 32 14 39Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M8 25 11 27M13 21 14 24" stroke="#fff3da" stroke-width="4.8"/>
+    <path d="M13 37C6 38 4 45 17 42C23 41 41 35 40 40Q40 42 36 43" stroke="#116b65" stroke-width="2.7"/>
+    <path d="M17 27 30 6Q33 2 40 7Q45 11 41 15L28 32 14 39Z" fill="#ffc130" stroke="#452926" stroke-width="2.05"/>
+    <path d="M21 31 35 11 40 15 27 32Z" fill="#f3861f"/>
+    <path d="M17 27 22 27 24 30 28 32 14 39Z" fill="#ffdb9f" stroke="#452926" stroke-width="1.5"/>
+    <path d="M15 33Q18 33 20 36L14 39Z" fill="#452926"/>
+    <path d="M26 13 31 5Q35 2 41 8Q45 12 39 18Z" fill="#ff947f" stroke="#452926" stroke-width="1.65"/>
+    <path d="M25 14 28 10Q34 11 40 18L37 21Q32 15 25 14Z" fill="#e7d4aa" stroke="#452926" stroke-width="1.6"/>
+    <path d="M22 24 26 18" stroke="#fff09f" stroke-width="1.9"/>
+    <path d="M8 25 11 27M13 21 14 24" stroke="#452926" stroke-width="2.2"/>
+  </g>
+</svg>

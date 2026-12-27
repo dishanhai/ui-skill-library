@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A sprout on a smiling desktop computer</title>
+  <g>
+    <path d="M4 36 8 20Q9 15 17 13L37 13Q41 13 41 18L44 39Q43 42 15 43L5 40Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M27 11Q18 11 18 6Q25 4 27 11Q29 3 36 4Q36 10 27 11Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M4 36 8 20Q9 15 17 13L37 13Q41 13 41 18L44 39Q43 42 15 43L5 40Z" fill="#ffe5ab" stroke="#452926" stroke-width="2.05"/>
+    <path d="M6 37 10 19 16 15 15 42 6 39Z" fill="#d38650"/>
+    <path d="M16 15Q14 26 15 42M9 34 12 35M8 37 11 38M32 38 39 37" stroke="#452926" stroke-width="1.4"/>
+    <path d="M18 20Q18 17 22 17H36Q38 17 38 20L39 31Q38 33 35 33L20 34Q17 34 18 30Z" fill="#81ddc0" stroke="#452926" stroke-width="1.9"/>
+    <path d="M24 23V24M33 23V24M26 28Q29 31 31 28" stroke="#452926" stroke-width="2.4"/>
+    <path d="M20 21 22 19" stroke="#fffcee" stroke-width="1.7"/>
+    <path d="M27 11Q18 11 18 6Q25 4 27 11Q29 3 36 4Q36 10 27 11Z" fill="#98be3c" stroke="#452926" stroke-width="1.85"/>
+    <path d="M27 10 27 14" stroke="#452926" stroke-width="1.8"/>
+  </g>
+</svg>

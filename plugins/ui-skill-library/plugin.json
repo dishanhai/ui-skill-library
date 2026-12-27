@@ -16,7 +16,7 @@
         "developerName": "dishanhai",
         "capabilities": [],
         "logo": "./assets/icon.svg",
-        "composerIcon": "./assets/icon.svg",
+        "composerIcon": "./assets/icon-small.svg",
         "defaultPrompt": [
           "按八步标准只读审查这些界面，保留现有风格，按用户影响列出问题、证据和复验方法。",
           "用 Fluent 设计 Minecraft 配方选择器的 HTML 原型，保留物品槽、快捷转移和取消。",

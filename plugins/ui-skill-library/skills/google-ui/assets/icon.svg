@@ -1,8 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 48 48" fill="none">
-  <title>Playful Material shapes</title>
-  <path d="M4 20A16 16 0 0 1 20 4h7v13a4 4 0 0 1-4 4H4Z" fill="#3981ed"/>
-  <circle cx="37" cy="12.6" r="8.3" fill="#ed5647"/>
-  <path d="M4 25h13v12.5a6.5 6.5 0 0 1-13 0Z" fill="#f7b52b"/>
-  <path d="M21 25h23v3a16 16 0 0 1-16 16h-7Z" fill="#22a777"/>
-  <path d="M21 44q3-15 23-19H21Z" fill="#108468"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A four-colour folded paper windmill</title>
+  <defs>
+    <pattern id="pencil" width="57" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
+      <path stroke="#fffae8" opacity=".36" stroke-width="1.7" d="M-6 9 6-3M1 10 13-2M4 13Q12 4 16 2M8 24 28 1M24 9 33 0M26 13 36 3M43 3 31 19M40 13 52 0M38 22 55 3M47 20 59 7M50 20 60 8M2 35 16 20M3 37 20 19M20 24 30 14M12 39 26 24M14 43 21 34M29 29 36 19M28 36 41 23M24 46 38 30M35 39 48 25M45 33 56 22M47 35 53 28M48 41 59 29M49 48 57 40M1 53 12 41M12 49 21 40M21 54 30 43M30 51 39 40M41 48 50 38M44 51 51 44"/>
+      <path stroke="#75391c" opacity=".19" stroke-width="1.35" d="M2 18 11 8M12 14 24 0M12 20 19 13M19 19 33 4M35 19 44 9M48 8 56 1M-3 31 10 19M1 44 13 31M13 35 22 24M19 34 27 26M25 35 39 19M34 31 44 22M40 35 53 21M1 50 11 39M15 52 23 42M32 53 41 43M37 49 54 33M49 44 60 35M52 51 57 46"/>
+    </pattern>
+  </defs>
+  <g transform="scale(.16)">
+    <path d="M148 147 165 148L144 278Q133 290 127 277Z" fill="none" stroke="#fff3d6" stroke-width="13.7"/>
+    <path d="M149 132Q109 178 29 193Q57 218 94 222L178 184Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M103 95Q156 57 207 48Q239 54 272 85Q208 85 153 136Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M151 134 207 107Q226 127 241 176Q234 213 206 245Q185 176 151 134Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M149 134 105 163 53 106Q59 55 77 22Q91 38 149 134Z" fill="none" stroke="#fff3d6" stroke-width="14.7"/>
+    <path d="M148 147 165 148L144 278Q133 290 127 277Z" fill="#fab353" stroke="#4a2c25" stroke-width="6.7"/>
+    <path d="M148 147 165 148L144 278Q133 290 127 277Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M158 174 141 268" stroke="#a76539" stroke-width="3.2"/>
+    <path d="M149 132Q109 178 29 193Q57 218 94 222L178 184Z" fill="#589a41" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M149 132Q109 178 29 193Q57 218 94 222L178 184Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M90 218Q115 168 149 139L173 182Z" fill="#b1cf45"/>
+    <path d="M90 218Q115 168 149 139L173 182Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M94 216Q122 164 151 136" stroke="#46632e" stroke-width="4"/>
+    <path d="M103 95Q156 57 207 48Q239 54 272 85Q208 85 153 136Z" fill="#3577d9" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M103 95Q156 57 207 48Q239 54 272 85Q208 85 153 136Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M153 131Q188 62 210 54Q231 58 263 82Q202 84 153 131Z" fill="#20499b"/>
+    <path d="M153 131Q188 62 210 54Q231 58 263 82Q202 84 153 131Z" fill="url(#pencil)" opacity="1"/>
+    <path d="M141 79Q159 68 187 62M163 109 195 61" stroke="#a0ceff" stroke-width="4.3"/>
+    <path d="M151 134 207 107Q226 127 241 176Q234 213 206 245Q185 176 151 134Z" fill="#ffcb32" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M151 134 207 107Q226 127 241 176Q234 213 206 245Q185 176 151 134Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M155 134Q221 153 237 178Q222 204 209 230Q197 186 155 134Z" fill="#f49320"/>
+    <path d="M155 134Q221 153 237 178Q222 204 209 230Q197 186 155 134Z" fill="url(#pencil)" opacity="0.98"/>
+    <path d="M175 135 224 156M230 190 215 221" stroke="#fff09e" stroke-width="4.5"/>
+    <path d="M149 134 105 163 53 106Q59 55 77 22Q91 38 149 134Z" fill="#ff5d46" stroke="#4a2c25" stroke-width="7.7"/>
+    <path d="M149 134 105 163 53 106Q59 55 77 22Q91 38 149 134Z" fill="url(#pencil)" opacity="0.91"/>
+    <path d="M57 106Q115 111 143 134L103 156Z" fill="#cc3932"/>
+    <path d="M57 106Q115 111 143 134L103 156Z" fill="url(#pencil)" opacity="0.95"/>
+    <path d="M67 90 79 49M65 108Q94 111 130 126" stroke="#ffb37c" stroke-width="4.8"/>
+    <ellipse cx="153" cy="134" rx="16.1" ry="16.5" fill="#ffcd55" stroke="#4a2c25" stroke-width="5.9"/>
+    <ellipse cx="153" cy="134" rx="16.1" ry="16.5" fill="url(#pencil)" opacity="1"/>
+    <ellipse cx="148" cy="130" rx="5.3" ry="5.3" fill="#fffefa"/>
+  </g>
 </svg>

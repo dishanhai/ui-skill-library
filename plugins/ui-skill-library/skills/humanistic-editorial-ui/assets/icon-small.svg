@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A ribbon and a sprig inside a well-read book</title>
+  <g>
+    <path d="M4 18 19 12 38 10 44 32Q36 31 28 36Q23 34 10 39Z" stroke="#fff3da" stroke-width="4.7"/>
+    <path d="M6 13Q15 8 22 12Q28 6 37 7L42 29Q33 28 27 34Q21 31 11 35Z" stroke="#fff3da" stroke-width="4.5"/>
+    <path d="M20 32 25 34 25 43 22 41 19 43Z" stroke="#fff3da" stroke-width="4.2"/>
+    <path d="M4 18 19 12 38 10 44 32Q36 31 28 36Q23 34 10 39Z" fill="#bf5938" stroke="#452926" stroke-width="2.05"/>
+    <path d="M6 13Q15 8 22 12Q28 6 37 7L42 29Q33 28 27 34Q21 31 11 35Z" fill="#fff2cc" stroke="#452926" stroke-width="1.9"/>
+    <path d="M22 12 27 33M10 16 13 31M39 26 35 11" stroke="#ba733e" stroke-width="1.8"/>
+    <path d="M16 28Q26 24 33 13" stroke="#5b5525" stroke-width="2"/>
+    <path d="M18 27Q13 21 18 18Q22 22 18 27ZM22 25Q29 23 31 27Q24 30 22 25ZM25 22Q19 16 24 14Q27 15 25 22ZM28 20Q32 16 36 20Q34 23 28 20ZM29 17Q28 10 34 10Q35 15 29 17Z" fill="#749838"/>
+    <path d="M20 32 25 34 25 43 22 41 19 43Z" fill="#ef563b" stroke="#452926" stroke-width="1.5"/>
+  </g>
+</svg>
