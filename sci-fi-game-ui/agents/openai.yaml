@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sci-Fi Game UI · 科幻游戏界面"
+  short_description: "按玩家操作选择七种科幻风格，设计与评审驾驶舱、工业终端和装备界面"
+  default_prompt: "使用 $sci-fi-game-ui 为原创轨道站设计一套界面，比较驾驶舱视野与检修视角，演示如何定位 B2 堵塞并确认恢复。"

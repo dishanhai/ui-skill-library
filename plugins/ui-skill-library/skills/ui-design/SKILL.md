@@ -47,22 +47,29 @@ Use these sibling files relative to this skill. Load the relevant sections, exam
 | --- | --- |
 | Logos, bilingual wordmarks, branded app icons or product families | [Logo Design](../logo-design/SKILL.md) |
 | Sketches, ink, watercolor, drawn controls, field guides or patterns | [Hand-drawn](../hand-drawn/SKILL.md) |
+| Engraved backgrounds or hand-drawn editorial scenes | [HDEL editorial illustration](../hand-drawn/references/hdel.md) |
 | Oil painting, impasto, digital brushwork or a Van Gogh study | [Oil Painting](../oil-painting/SKILL.md) |
 | Preserve existing visuals, fix interaction or check accessibility | [Vibe UI/UX](../vibe-ui-ux/SKILL.md) |
 | Any game layer, including machinery under another skin | [Game Terminal UI](../game-terminal-ui/SKILL.md) and the matching [playbook section](../game-terminal-ui/references/playbook.md) |
+| Science-fiction games with cockpit instruments, equipment displays or industrial stations | [Sci-Fi Game UI](../sci-fi-game-ui/SKILL.md) and [seven approaches](../sci-fi-game-ui/references/styles.md) |
 | Apple platform conventions, type or materials | [Apple UI](../apple-ui/SKILL.md) |
 | Google, Material, Workspace or Gemini | [Google UI](../google-ui/SKILL.md) |
 | Windows, WinUI, Microsoft 365 or Fluent | [Microsoft Fluent](../microsoft-fluent/SKILL.md) |
 | GitHub, Primer or repository interfaces | [GitHub UI](../github-ui/SKILL.md) |
 | ROG, Zephyrus or Strix campaigns, Armoury Crate performance controls or an Ally launcher | [ROG UI](../rog-ui/SKILL.md) |
 | ASUS brand sites, Zenbook material studies or MyASUS settings and diagnosis | [ASUS UI](../asus-ui/SKILL.md) |
-| Tactile block controls and Minecraft Ore themes | [Ore UI](../ore-ui/SKILL.md) |
+| Tactile block controls or Minecraft Ore themes | [Ore UI](../ore-ui/SKILL.md) |
+| Pixel item families, frame alignment or icons obscured by slot overlays | [MC Pixel Art](../ore-ui/references/pixel-art.md) |
 | GTSH with project defaults or mixed regions | [GTSH UI Style Library](../gtsh-ui-style-library/SKILL.md) |
 | Star Lifter controls, observation or diagnostics | [Star Lifter UI](../star-lifter-ui/SKILL.md) |
 | Reading hierarchy, editorial text, page composition and organic ink motion | [Humanistic Editorial UI](../humanistic-editorial-ui/SKILL.md) |
 | An explicitly Ore-styled machine | [Ore Terminal](../ore-terminal/SKILL.md) and [the three-theme simulation](../ore-terminal/assets/column.html) |
 
 For GTSH, keep operating data and actions in the Star Lifter shell and editorial content in its reading region. The [artwork notes](../artwork/SOURCES.md) describe the two visual references. Apply project defaults only within that project. Respect explicit style choices elsewhere. Minecraft alone does not select Ore.
+
+For a sci-fi cockpit, keep the flight path clear. When a pilot opens maintenance, center the affected part and retain its identifier. Compare both tasks in the [orbital station](../sci-fi-game-ui/assets/console.html). Use the [engineering guide](../sci-fi-game-ui/references/engineering.md) for flow and fault recovery.
+
+Keep a background-only HDEL request behind the live controls. Try [directional hatching](../hand-drawn/assets/hdel.html) with motion paused. For pixel icons, compare the [slot study](../ore-ui/assets/pixel-art.html) at native size before zooming. Preserve the host's existing theme when only the artwork changes.
 
 For a hand-drawn field guide, keep wash behind the text and redraw map symbols at their smallest size. For oil-painted art select the [Van Gogh studies](../oil-painting/references/van-gogh.md) only when relevant. An illustrative background in a game menu must leave selection, errors and return prompts readable through every crop. Use the [offline comparison](../oil-painting/assets/study.html) to separate silhouettes, color and relief.
 
@@ -79,6 +86,8 @@ Open the [ROG and ASUS comparison](assets/compare.html) when a visual example he
 Use `get_ui_brief` per surface. Omit `style` when keeping an existing theme. Use the bare IDs from `list_ui_skills` for style and guide calls. The plugin prefix, `ui-design` and `ore-terminal` are invocation names outside that catalog. Use actual supported inputs from `keyboard`, `pointer`, `touch` and `gamepad`. Describe other devices separately.
 
 For artwork inside an interface, add `art` with `hand-drawn` or `oil-painting` independently of the control style. Leave it out for ordinary UI work. Older servers can lack the field or skill. Check discovery and use the bundled specialist if the brief lacks its guidance.
+
+Use `style: "sci-fi-game-ui"` for a requested science-fiction treatment. Read `styles` or `engineering` under that skill. HDEL is the `hdel` guide under `hand-drawn`. MC Pixel Art is the `pixel-art` guide under `ore-ui`. Read either guide directly when you only need its technique.
 
 For a GitHub-inspired recipe picker inside a game, start with the following calls.
 

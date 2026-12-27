@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白潮轨道站 · 七种游戏界面</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1119;color:#edf3f9;font:16px/1.6 system-ui,sans-serif}
+main{margin:auto;max-width:1110px;padding:clamp(12px,4vw,50px)}
+header,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:12px 0 24px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(22px,4vw,36px);letter-spacing:.08em}
+small,b,output,.num{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+small{font-size:14px;letter-spacing:.07em}
+header small,footer{color:#b4c4d7}
+button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;min-height:46px;padding:9px 15px;cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere}
+button:hover{outline:1px solid;outline-offset:-5px}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #ffe157;outline-offset:3px;box-shadow:0 0 0 3px #151515}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr));gap:6px;margin-bottom:16px}
+nav button{color:#c1cfde;text-align:left;border:0;border-top:2px solid #344454;padding:8px;background:#141f2c}
+nav small{display:block;font-size:12px}
+section{--ink:#a3e0ff;--bg:#112337;--warn:#ffcd8c;color:var(--ink);background:var(--bg);border:1px solid currentColor;padding:clamp(16px,4vw,38px);overflow-wrap:anywhere}
+h2{font-size:clamp(21px,3vw,29px)}
+.stage{min-height:290px;display:grid;align-content:center;gap:20px;padding:24px 0;position:relative}
+svg{display:block;width:100%;max-height:310px;color:inherit}
+.actions{justify-content:flex-start;padding-top:20px;border-top:1px solid currentColor}
+.actions p{flex:1 1 230px}
+button[aria-pressed=true],.key{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:bold}
+nav button[aria-pressed=true]{background:#d9ebf8;color:#122130;border-color:#fff}
+button[aria-disabled=true]{border-style:dashed;opacity:.82}
+footer{font-size:14px;margin-top:16px}
+.warn{color:var(--warn)}
+.num{font-size:clamp(28px,6vw,52px);line-height:1.15}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+.stack{display:grid;gap:12px}
+#hud{background:radial-gradient(ellipse at 90% 10%,#173953,transparent 65%),#060e19}
+#hud svg{max-height:355px}
+#planet{transition:transform .5s ease-out}
+#hud.bright #planet{transform:translate(-270px,80px)}
+#hud .stage{gap:4px}
+.scale{background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4%);height:8px}
+#flow{--bg:#162029;--ink:#8ee8df;--warn:#ffbe88}
+.bars{display:flex;gap:2%;background:linear-gradient(transparent calc(50% - 1px),currentColor 50%,transparent calc(50% + 1px));height:120px;border-inline:1px solid;padding:0 2%}
+.bars span{display:grid;grid-template-rows:1fr 1fr;flex:1}
+.bars i{align-self:end;background:currentColor}
+.bars i+i{background:repeating-linear-gradient(45deg,var(--warn) 0 4px,transparent 4px 6px);align-self:start}
+.pipe{padding:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pipe strong{padding:10px;border:2px solid}
+#chips{--bg:#e7e5d8;--ink:#303730;--warn:#8e350d;background:repeating-linear-gradient(90deg,transparent 0 29px,#3738280a 29px 30px),var(--bg)}
+.units{display:flex;gap:4px;height:36px}
+.units i{flex:1;border:1px solid}
+.solid{background:currentColor}
+.draft{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 5px)}
+#parts{--bg:#210f1c;--ink:#ff8e9d;--warn:#8cfbfa}
+#parts button{border-width:1px 1px 1px 6px}
+#parts .row small{color:var(--warn)}
+#map{--bg:#0a1e15;--ink:#affba5;--warn:#ffe18c;font-family:Consolas,monospace}
+.deck{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.deck button{min-height:86px}
+.deck span{height:0;border-top:4px double;width:24px}
+.deck span:last-of-type{color:var(--warn)}
+ol{list-style:none;padding:0;margin:0;max-height:155px;overflow:auto;scrollbar-gutter:stable}
+li{padding:5px 0;border-bottom:1px dotted}
+#suit{--bg:#2b2523;--ink:#ffe4bb;--warn:#ffd294;background:linear-gradient(155deg,#694934,transparent 55%),var(--bg)}
+.wrist{margin:auto;width:min(330px,88%);background:#112223;border:8px solid #847666;outline:4px solid #181616;box-shadow:0 7px 0 #322922;color:#beffec;padding:16px;transform:rotate(-6deg);border-radius:26px}
+.wrist .units{margin-top:12px}
+.wrist::before,.wrist::after{content:"";z-index:-1;position:absolute;width:55%;height:34px;left:22%;background:repeating-linear-gradient(90deg,#544436 0 8px,#30291f 8px 11px)}
+.wrist::before{bottom:calc(100% + 12px)}
+.wrist::after{top:calc(100% + 12px)}
+#suit.away .wrist{display:none}
+#cargo{--bg:#14253b;--ink:#e5f4ff;--warn:#ffd580}
+.slot{text-align:left;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-height:76px}
+.slot b{font-size:20px}
+.slot svg{width:42px;height:42px;color:#75e3ef;flex:none}
+.slot[aria-pressed=true] svg{color:#124067}
+.valid{outline:2px dashed #79eef4;outline-offset:3px}
+@media(max-width:640px){
+ .split{grid-template-columns:100%;gap:16px}
+ .stage{min-height:200px}
+ #suit .stage{min-height:310px}
+ .row small{letter-spacing:0}
+ .actions p{flex-basis:100%}
+ .actions button{flex:auto}
+ nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ nav button{padding:6px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#planet{transition:none}button:active{transform:none}}
+@media(forced-colors:active){
+ button[aria-pressed=true],.valid{outline:3px double Highlight;outline-offset:-5px}
+ button:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+ .bars i,.units i.solid,.units i.draft{forced-color-adjust:none;color:CanvasText}
+ .bars i+i{background:Highlight}
+ .wrist{transform:none}
+}
+</style>
+<main>
+<header><h1>白潮轨道站</h1><small>ORBIT 041　/　离线模拟</small></header>
+<nav aria-label="切换界面">
+ <button aria-controls="hud" aria-pressed="true"><small>01</small>驾驶舱</button>
+ <button aria-controls="flow"><small>02</small>供需</button>
+ <button aria-controls="chips"><small>03</small>芯片</button>
+ <button aria-controls="parts"><small>04</small>部件</button>
+ <button aria-controls="map"><small>05</small>舱图</button>
+ <button aria-controls="suit"><small>06</small>遥测</button>
+ <button aria-controls="cargo"><small>07</small>货仓</button>
+</nav>
+<section id="hud">
+ <div class="row"><h2>入港航线</h2><small>G / 04　泊位信标</small></div>
+ <div class="stage">
+  <div class="scale"></div>
+  <svg viewBox="0 0 740 290" aria-label="航向指示器中央的环形轨道站" role="img">
+   <defs>
+    <radialGradient id="globe" cx=".27" cy=".77" r=".72"><stop stop-color="#ffebbf"/><stop offset=".43" stop-color="#efa479"/><stop offset=".77" stop-color="#a55046"/><stop offset="1" stop-color="#301e37"/></radialGradient>
+    <pattern id="stars" width="97" height="83" patternUnits="userSpaceOnUse"><path d="M9 8h2m11 40h1m63 25h1M73 9h1M40 53h2m23-15h1" stroke="#cedffb" opacity=".75"/></pattern>
+    <clipPath id="edge"><circle cx="700" cy="-25" r="215"/></clipPath>
+    <path id="aim" d="M284 104v-26h26 M430 78h26v26 M456 185v26h-26 M310 211h-26v-26 M175 144h62m266 0h62M370 20v28m0 193v28"/>
+   </defs>
+   <rect width="740" height="290" fill="url(#stars)"/>
+   <g id="planet" clip-path="url(#edge)"><circle cx="700" cy="-25" r="215" fill="url(#globe)" stroke="#fff5cf" stroke-width="6"/>
+    <path d="M475 25Q610 100 870 32M505 80Q620 136 850 64M480 90Q610 184 870 94" fill="none" stroke="#fff2cf" opacity=".25" stroke-width="10"/></g>
+   <g transform="translate(370 145) rotate(-23)" stroke="#a3bed5" fill="#172534">
+    <path d="M-80 -6h160v12h-160zM-18 -40h36v80h-36z"/>
+    <ellipse rx="55" ry="27" fill="none" stroke="#13283a" stroke-width="12"/>
+    <ellipse rx="55" ry="27" fill="none" stroke-width="8" stroke-dasharray="21 3"/>
+    <path d="M-9 -53h18v106H-9zM-78 -25h12v50h-12zM66 -25h12v50H66z"/>
+    <circle r="13" fill="#102236"/><circle r="5" fill="#b3fff8"/>
+   </g>
+   <g fill="none"><use href="#aim" stroke="#071623" stroke-width="7"/><use href="#aim" stroke="#d9f8ff" stroke-width="3"/></g>
+  </svg>
+  <div class="row"><b>相对速度　12 m/s</b><b>距离　480 m</b></div>
+ </div>
+ <div class="actions"><p role="status">暗空 · 保持信标在方框内</p><button>切到亮面</button></div>
+</section>
+<section id="flow" hidden>
+ <div class="row"><h2>冷却液供需</h2><small>最近 12 分钟　/　每格 1 分钟</small></div>
+ <div class="stage">
+  <div class="row"><b>↑ 产出　<span id="supply">8</span> L/min</b><b class="warn">↓ 消耗　12 L/min</b></div>
+  <div class="bars" role="img"></div>
+  <div class="row"><small>量程 ±16 L/min</small><b>本分钟初库存 64 L</b></div>
+  <div class="pipe">混合器 → <strong>A1　8</strong> + <strong class="warn" id="b2">B2　× 堵塞</strong> L/min</div>
+ </div>
+ <div class="actions"><p role="status">净流量 −4 L/min · B2 滤网堵塞</p><button>清理 B2 滤网</button></div>
+</section>
+<section id="chips" hidden>
+ <div class="row"><h2>导航芯片</h2><small>容量 / 12 单元</small></div>
+ <div class="stage split">
+  <div class="stack"><b>◆ 已装　航迹记录　7</b><button data-cost="6">远距测绘　＋6</button><button data-cost="3">近场定位　＋3</button></div>
+  <div class="stack"><div class="num" id="usage">7 / 12</div><div class="units" aria-hidden="true"></div><span id="effect">可用空间 5 单元</span></div>
+ </div>
+ <div class="actions"><p role="status">选择芯片预览占用</p><button id="fit">安装</button><button id="cancel">取消</button></div>
+</section>
+<section id="parts" hidden>
+ <div class="row"><h2>巡检艇插槽</h2><small id="side">正面　/　整流罩</small></div>
+ <div class="stage split">
+  <svg viewBox="0 0 300 225" role="img" aria-label="巡检艇的光学头、侧翼与背板插槽">
+   <g stroke="currentColor" fill="#39172c" stroke-width="2">
+    <path d="M139 13h22l27 54 5 52 37 35v47h-30l-22-26h-56l-22 26H70v-47l37-35 5-52z"/>
+    <path d="M116 73l-50 37-17 55 58-32zm68 0 50 37 17 55-58-32zM125 130h50l-11 67h-28z"/>
+    <path d="M94 111v20m112-20v20M132 73h36l-7 25h-22z" fill="none"/>
+    <path id="cover" d="M129 112h42v48h-42z"/>
+   </g>
+   <g id="locator" stroke="#91fcff" fill="#143748" stroke-width="3"><circle r="10"/><path d="M10 0h52l18 -18h36" fill="none"/></g>
+  </svg>
+  <div class="stack"><button data-slot="0">C1　背板电池</button><button data-slot="1">A1　光学头</button><button data-slot="2">B1　左翼舵机</button></div>
+ </div>
+ <div class="actions"><p role="status"></p></div>
+</section>
+<section id="map" hidden>
+ <div class="row"><h2>舱室事件</h2><small>巡检记录　/　通道 D3 关闭</small></div>
+ <div class="stage split">
+  <div class="deck"><button>A1<br>泵房</button><span></span><button>B2<br>滤网舱</button><span style="grid-column:3;border:none;width:100%;height:28px;text-align:center">× D3</span><button style="grid-column:3">C3<br>气闸</button></div>
+  <div class="stack"><b id="logTitle"></b><ol tabindex="0" aria-label="所选舱室的日志"></ol></div>
+ </div>
+ <div class="actions"><p role="status">查看 B2 历史记录</p><button>模拟 A1 新事件</button></div>
+</section>
+<section id="suit" hidden>
+ <div class="row"><h2>舱外氧气</h2><small>巡检员　07</small></div>
+ <div class="stage">
+  <div class="wrist"><b>O₂　/　余量</b><div class="num">20%</div><div class="units" aria-hidden="true"></div></div>
+  <strong class="num warn" hidden>⚠ 氧气 20%<br>返回气闸 C3</strong>
+ </div>
+ <div class="actions"><p role="status">腕表可见 · 低氧，请返回 C3</p><button>移开手腕</button></div>
+</section>
+<section id="cargo" hidden>
+ <div class="row"><h2>补给交接</h2><small>每格上限　8 枚</small></div>
+ <div class="stage split">
+  <div class="stack"><b>巡检艇　/　货物</b><button class="slot" id="take"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="currentColor" d="M21 1 38 12 36 31 20 43 6 29 7 10z"/><path fill="#1e607c" d="M7 10 22 18 38 12 20 43z"/><path fill="#b2fbff" d="M7 10 21 1 22 18z"/></svg>冰晶<b>× 3</b></button><span>◇ 技术槽　导航仪 · 已锁定</span></div>
+  <div class="stack"><b>轨道站　/　货物</b><button class="slot" id="full" aria-disabled="true">S1　冰晶 · 满<b>× 8</b></button><button class="slot" id="drop">S2　冰晶<b>× 4</b></button></div>
+ </div>
+ <div class="actions"><p role="status">从巡检艇拿起一组冰晶</p><button id="back">取消拿取</button></div>
+</section>
+<footer><span>七个独立场景　·　切换时保留各自进度</span><span>Tab 移动焦点　/　Esc 返回导航</span></footer>
+</main>
+<script>
+'use strict'
+const el = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const say = (id, message) => { el('#' + id + ' [role=status]').textContent = message }
+const pressed = (button, active) => button.setAttribute('aria-pressed', String(active))
+const block = (button, disabled) => button.setAttribute('aria-disabled', String(disabled))
+const nav = all('nav button')
+function show(id) {
+  const selected = nav.find(b => b.getAttribute('aria-controls') === id) || nav[0]
+  for (const button of nav) {
+    pressed(button, button === selected)
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected
+  }
+}
+for (const button of nav) button.onclick = () => show(button.getAttribute('aria-controls'))
+show(location.hash.slice(1))
+window.addEventListener('hashchange', () => show(location.hash.slice(1)))
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return
+  if (!el('#cargo').hidden && held) return resetCargo()
+  if (!el('#chips').hidden && preview) return selectChip(null)
+  el('nav [aria-pressed=true]').focus()
+})
+
+el('#hud button').onclick = function () {
+  const bright = el('#hud').classList.toggle('bright')
+  this.textContent = bright ? '切回暗空' : '切到亮面'
+  say('hud', bright ? '亮面 · 对照准星的深色外缘' : '暗空 · 保持信标在方框内')
+}
+
+const supply = [15,14,14,16,15,14,13,12,8,8,8,8]
+function chart() {
+  const bars = el('.bars')
+  bars.replaceChildren()
+  bars.setAttribute('aria-label', '每分钟产出 ' + supply.join('、') + ' 升，每分钟消耗 12 升')
+  for (const amount of supply) {
+    const bar = document.createElement('span')
+    for (const value of [amount,12]) {
+      const segment = document.createElement('i')
+      segment.style.height = value / 16 * 100 + '%'
+      bar.append(segment)
+    }
+    bars.append(bar)
+  }
+}
+chart()
+el('#flow button').onclick = function () {
+  const clear = supply.at(-1) === 8
+  supply[supply.length - 1] = clear ? 14 : 8
+  chart()
+  el('#supply').textContent = supply.at(-1)
+  el('#b2').textContent = clear ? 'B2　6' : 'B2　× 堵塞'
+  el('#b2').classList.toggle('warn', !clear)
+  this.textContent = clear ? '模拟 B2 堵塞' : '清理 B2 滤网'
+  say('flow', clear ? '净流量 ＋2 L/min · B2 已恢复' : '净流量 −4 L/min · B2 滤网堵塞')
+}
+
+function segments(where, total, active, extra = 0) {
+  const meter = el(where + ' .units')
+  meter.replaceChildren()
+  for (let i = 0; i < total; i++) {
+    const unit = document.createElement('i')
+    unit.className = i < active ? 'solid' : i < active + extra ? 'draft' : ''
+    meter.append(unit)
+  }
+}
+let preview = null, fitted = false
+const candidates = all('[data-cost]')
+function selectChip(button) {
+  preview = button
+  const cost = Number(button?.dataset.cost || 0)
+  const used = fitted ? 10 : 7
+  for (const choice of candidates) pressed(choice, choice === button)
+  segments('#chips', 12, used, cost)
+  el('#usage').textContent = (cost ? used + ' → ' + (used + cost) : used) + ' / 12'
+  el('#effect').textContent = cost === 6 ? '测绘半径 ＋40 km' : cost === 3 || fitted ? '定位误差 −2 m' : '可用空间 5 单元'
+  const excess = used + cost - 12
+  block(el('#fit'), !fitted && cost !== 3)
+  block(el('#cancel'), !preview)
+  el('#fit').textContent = fitted ? '卸下近场定位' : '安装'
+  say('chips', excess > 0 ? '容量不足，超出 ' + excess + ' 单元' : cost ? '斜纹为预览 · 剩余 2 单元' : fitted ? '◆ 近场定位已装' : '选择芯片预览占用')
+}
+for (const choice of candidates) choice.onclick = () => {
+  if (fitted && choice === candidates[1]) return selectChip(null)
+  selectChip(choice)
+}
+el('#fit').onclick = () => {
+  if (!fitted && preview !== candidates[1]) return
+  fitted = !fitted
+  candidates[1].textContent = fitted ? '◆ 已装　近场定位　3' : '近场定位　＋3'
+  selectChip(null)
+}
+el('#cancel').onclick = () => selectChip(null)
+selectChip(null)
+
+const slots = all('[data-slot]')
+const pins = [[150,136,'C1 背板电池 · 接点松动，请检查卡扣'],[150,48,'A1 光学头 · 已校准'],[91,117,'B1 左翼舵机 · 响应正常']]
+function inspect(index) {
+  const [x,y,info] = pins[index]
+  el('#side').textContent = index ? '正面　/　整流罩' : '剖面　/　背板'
+  el('#cover').style.fill = index ? '' : '#143748'
+  el('#locator').setAttribute('transform','translate(' + x + ' ' + y + ')')
+  slots.forEach((button,i) => pressed(button,i === index))
+  say('parts', info)
+}
+slots.forEach((button,i) => { button.onclick = () => inspect(i) })
+inspect(1)
+
+const rooms = ['A1','B2','C3']
+const entries = [['泵组上线'],['滤网堵塞','巡检艇到达','滤网清理完成'],['通道 D3 关闭']]
+let room = 1
+function logRoom(index) {
+  room = index
+  el('#logTitle').textContent = rooms[index] + ' / 历史记录'
+  all('.deck button').forEach((button,i) => pressed(button,i === index))
+  el('ol').replaceChildren()
+  entries[index].forEach((event,i) => appendEvent(index,event,i))
+  say('map','查看 ' + rooms[index] + ' 历史记录')
+}
+function appendEvent(index,event,i) {
+  const item = document.createElement('li')
+  item.textContent = rooms[index] + ' #' + (i + 1) + '　' + event
+  el('ol').append(item)
+}
+all('.deck button').forEach((button,i) => { button.onclick = () => logRoom(i) })
+el('#map .actions button').onclick = () => {
+  const value = entries[0].length % 2 ? '泵组降速' : '泵组恢复'
+  entries[0].push(value)
+  if (!room) appendEvent(0,value,entries[0].length - 1)
+  say('map','A1 #' + entries[0].length + ' ' + value + ' · 仍在查看 ' + rooms[room])
+}
+logRoom(1)
+
+segments('#suit',10,2)
+el('#suit button').onclick = function () {
+  const away = el('#suit').classList.toggle('away')
+  el('#suit strong').hidden = !away
+  this.textContent = away ? '抬起手腕' : '移开手腕'
+  say('suit', away ? '腕表已离开视野 · 低氧 20%，返回 C3' : '腕表可见 · 低氧，请返回 C3')
+}
+
+let held = false, moved = false
+function cargo(message) {
+  pressed(el('#take'),held)
+  el('#take b').textContent = moved ? '× 0' : '× 3'
+  el('#drop b').textContent = moved ? '× 7' : '× 4'
+  el('#drop').classList.toggle('valid',held)
+  block(el('#take'),moved)
+  block(el('#drop'),!held)
+  block(el('#back'),!moved && !held)
+  el('#back').textContent = moved ? '撤销转移' : '取消拿取'
+  say('cargo',message)
+}
+function resetCargo() {
+  const changed = moved || held
+  moved = held = false
+  cargo(changed ? '已恢复原位 · 巡检艇 3 枚' : '从巡检艇拿起一组冰晶')
+}
+el('#take').onclick = () => {
+  if (moved) return
+  if (held) return resetCargo()
+  held = true
+  cargo('拿起 3 枚 · 选择 S2 放入，或取消')
+}
+el('#full').onclick = () => say('cargo','S1 已满 · ' + (held ? '仍拿着 3 枚，请选择 S2' : '无法继续堆叠'))
+el('#drop').onclick = () => {
+  if (!held) return
+  held = false
+  moved = true
+  cargo('转移完成 · S2 合计 7 枚')
+}
+el('#back').onclick = resetCargo
+resetCargo()
+</script>
+</html>

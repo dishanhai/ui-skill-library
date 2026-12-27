@@ -19,7 +19,8 @@
     "hand-drawn",
     "oil-painting",
     "rog-ui",
-    "asus-ui"
+    "asus-ui",
+    "sci-fi-game-ui"
   ],
   "files": [
     {
@@ -2438,6 +2439,31 @@
       "sha256": "4f6605397563434176f97e1acdd9418c419b35e1313c40bda711669cfdfe4d65"
     },
     {
+      "path": "plugins/ui-skill-library/skills/sci-fi-game-ui/SKILL.md",
+      "bytes": 3213,
+      "sha256": "854697759507c43eb09e060864552397ead1888ae891c117451707156112bb1b"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/sci-fi-game-ui/agents/openai.yaml",
+      "bytes": 371,
+      "sha256": "0c05867d600de590577f1059fc66decc27889b98bad02caedeaf59a2f80f1681"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/sci-fi-game-ui/assets/console.html",
+      "bytes": 19914,
+      "sha256": "b81278b66903bd5e1f92457a83e07a3b00b7df782623b45a6b025f80ffc4acdc"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/sci-fi-game-ui/references/engineering.md",
+      "bytes": 3501,
+      "sha256": "86dd4f7afa75236f129c25a90c7aef7cbeb7a2e0155cbd39d6b77c719dbf54c8"
+    },
+    {
+      "path": "plugins/ui-skill-library/skills/sci-fi-game-ui/references/styles.md",
+      "bytes": 4547,
+      "sha256": "7955d6bbfc762a8ed34e8796aea843c16baa14d10ac46a326d45533aca33c5e3"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/star-lifter-ui/SKILL.md",
       "bytes": 8550,
       "sha256": "bc7bdbbffa806461aa81585de4929f225921a855660ead2372d002ea7f6a9a6d"
@@ -2454,8 +2480,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/SKILL.md",
-      "bytes": 8399,
-      "sha256": "9dd18d575ad878e21908efcf906c2f3b22269c0ef65fd45854c65af5c9c0e421"
+      "bytes": 9770,
+      "sha256": "0c7d4a943bea94cae8f778a8833f05967f978d04b9f0c508a9c0809aa89c7622"
     },
     {
       "path": "plugins/ui-skill-library/skills/ui-design/agents/openai.yaml",
@@ -2561,6 +2587,31 @@
       "path": "rog-ui/references/sources.md",
       "bytes": 3585,
       "sha256": "4f6605397563434176f97e1acdd9418c419b35e1313c40bda711669cfdfe4d65"
+    },
+    {
+      "path": "sci-fi-game-ui/SKILL.md",
+      "bytes": 3213,
+      "sha256": "854697759507c43eb09e060864552397ead1888ae891c117451707156112bb1b"
+    },
+    {
+      "path": "sci-fi-game-ui/agents/openai.yaml",
+      "bytes": 354,
+      "sha256": "09ca1519e192455fd43338c5c0711818a54c8786571786e684579549c75ab41f"
+    },
+    {
+      "path": "sci-fi-game-ui/assets/console.html",
+      "bytes": 19914,
+      "sha256": "b81278b66903bd5e1f92457a83e07a3b00b7df782623b45a6b025f80ffc4acdc"
+    },
+    {
+      "path": "sci-fi-game-ui/references/engineering.md",
+      "bytes": 3501,
+      "sha256": "86dd4f7afa75236f129c25a90c7aef7cbeb7a2e0155cbd39d6b77c719dbf54c8"
+    },
+    {
+      "path": "sci-fi-game-ui/references/styles.md",
+      "bytes": 4547,
+      "sha256": "7955d6bbfc762a8ed34e8796aea843c16baa14d10ac46a326d45533aca33c5e3"
     },
     {
       "path": "scripts/build-library-plugin.mjs",
