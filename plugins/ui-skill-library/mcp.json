@@ -8,7 +8,7 @@
         "--yes",
         "--ignore-scripts",
         "--prefer-offline",
-        "--package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/31a88fbaed55d1f77c7c8263bcda1cb2d370915d",
+        "--package=https://codeload.github.com/dishanhai/ui-skill-library/tar.gz/d33786627a07f648b4d4a6932381101207b8060b",
         "ui-skill-library-mcp"
       ]
     }
