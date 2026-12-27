@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ui-skill-library",
-  "version": "1.6.0",
-  "description": "Design and audit interfaces for games, native apps, embedded panels and the web. Includes Space Rendering, Sci-Fi Game UI, Ore Terminal, MC Pixel Art for slots, HDEL illustration, painting and logo design.",
+  "version": "1.7.0",
+  "description": "Choose layouts by user task and audit UI for games, native apps, embedded panels and the web. Includes Space Rendering, Sci-Fi Game UI, Ore Terminal, MC Pixel Art for slots, HDEL illustration, painting and logo design.",
   "author": { "name": "dishanhai" },
   "repository": "https://github.com/dishanhai/ui-skill-library",
   "keywords": ["ui-design", "ux-audit", "hand-drawn", "hdel", "oil-painting", "van-gogh", "logo-design", "rog-ui", "asus-ui", "accessibility", "game-ui", "sci-fi-game-ui", "space-rendering", "starfield", "nebula", "ore-terminal", "minecraft", "mc-pixel-art", "ore-ui", "game-terminal-ui", "desktop", "mobile", "embedded", "web"],
@@ -10,8 +10,8 @@
     "com.openai": {
       "interface": {
         "displayName": "UI Skill Library",
-        "shortDescription": "跨平台与科幻游戏界面、八步审查、星空渲染、插画与品牌标志",
-        "longDescription": "按八步标准逐屏审查 UI/UX，给出证据、建议和复验方法。用原创离线示例比较七种科幻游戏界面、HDEL 手绘版画和 MC Pixel Art 槽位图标。切换亮星与尘埃层，观察银河暗带。可单独研究星空渲染，也可为现有界面搭配星空、手绘或油画。支持品牌标志校验、ROG 和 ASUS 产品展示与设备操作。含 Ore Terminal 和只读 MCP。首次启动 MCP 需要 Node.js 22.12+、npm 和网络。",
+        "shortDescription": "九类任务布局、八步 UI 审查、游戏终端与品牌设计",
+        "longDescription": "按浏览、比较、排障等九类任务选择布局，找出重复信息、无效操作和交互误判。用八步审查核对实际效果，在离线导入示例中比较列表与缩略图。提供七种科幻游戏界面、Ore Terminal、MC Pixel Art 槽位图标、星空渲染、HDEL 手绘版画和油画参考，支持品牌标志校验、ROG 和 ASUS 产品展示与设备操作。19 个技能均配独立图标。首次启动只读 MCP 需要 Node.js 22.12+、npm 和网络。",
         "category": "Developer Tools",
         "developerName": "dishanhai",
         "capabilities": [],
