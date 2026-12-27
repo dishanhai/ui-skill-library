@@ -45,8 +45,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 25615,
-      "sha256": "059bf6ed3ac3b7ae9653fc62d7f6a20c36bcb824cf9018ebbfebfbffa4595931"
+      "bytes": 28079,
+      "sha256": "5873f2b2b98f72f2fc801217c1bbb684686c148fd6d13203dc1b209d34537f68"
     },
     {
       "path": "apple-ui/SKILL.md",
@@ -2640,8 +2640,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 9585,
-      "sha256": "c414c8d4910bd637dfd57867052b32e57f86dbd1a23ec6df1736e8a685723131"
+      "bytes": 11020,
+      "sha256": "493fa147020b28354e4d9e44a5b927a5941973091be855b3f3856dfae2971258"
     },
     {
       "path": "tests/install.test.mjs",
@@ -2650,8 +2650,8 @@
     },
     {
       "path": "tests/library-plugin.test.mjs",
-      "bytes": 7674,
-      "sha256": "4a59e5082bfe779cfad02b8e1033293374682afa3ca79bbab24b5faf697e5c90"
+      "bytes": 8011,
+      "sha256": "1258adbcf1754f4c85ac762166275f1e772695986d9b9f9d03c1abd895a16940"
     },
     {
       "path": "tests/plugin.test.mjs",
@@ -2660,8 +2660,8 @@
     },
     {
       "path": "tests/server.test.mjs",
-      "bytes": 10041,
-      "sha256": "0743f19c5d6c61eac0f223586f60773c296741b049349ee4288c3673222ac58a"
+      "bytes": 11696,
+      "sha256": "584f72f450fb253483cb36d2bedf1d85e00fb5dbed8fd871a2f6aef7be5533aa"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",

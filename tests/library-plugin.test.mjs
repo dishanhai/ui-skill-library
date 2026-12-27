@@ -11,6 +11,7 @@ const entry = plugin + 'skills/ui-design/'
 const ore = plugin + 'skills/ore-terminal/'
 const read = path => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n')
 const json = path => JSON.parse(read(path))
+const externalAsset = /(?:\b(?:src|srcset|href|poster)\s*=|\b(?:url|fetch|import)\s*\()\s*["']?(?:https?:)?\/\/|@import\b/i
 const normalize = (file, bytes) => bytes.includes(0) || /\.(jpg|png)$/.test(file)
   ? bytes : Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'))
 
@@ -49,6 +50,9 @@ test('all specialist entries can be selected directly and reached from the gener
   }
   const expected = [...skills, 'ore-terminal']
   assert.deepEqual(links.filter(l => l.endsWith('/SKILL.md')).sort(), expected.map(k => '../' + k + '/SKILL.md').sort())
+  for (const name of ['Sci-Fi Game UI', 'HDEL', 'MC Pixel Art']) {
+    assert.ok(router.toLowerCase().includes(name.toLowerCase()), name)
+  }
   for (const id of [...expected, 'ui-design']) {
     const dir = plugin + 'skills/' + id + '/'
     assert.ok(read(dir + 'SKILL.md').startsWith('---\nname: ' + id + '\n'))
@@ -86,14 +90,16 @@ for (const [skill, guides, page] of [
   ['logo-design', ['cases', 'production'], 'proof'],
   ['rog-ui', ['showcase', 'controls', 'sources'], 'console'],
   ['asus-ui', ['showcase', 'controls', 'sources'], 'studio'],
-  ['hand-drawn', ['media', 'cases']],
+  ['sci-fi-game-ui', ['styles', 'engineering'], 'console'],
+  ['ore-ui', ['pixel-art'], 'pixel-art'],
+  ['hand-drawn', ['media', 'cases', 'hdel'], 'hdel'],
   ['oil-painting', ['paint', 'van-gogh'], 'study']
 ]) {
   test(skill + ' guides and examples resolve inside both packages, only Markdown reaches MCP', () => {
     const body = read(skill + '/SKILL.md')
     const links = [...body.matchAll(/\]\(((?:references|assets)\/[^)]+)\)/g)].map(m => m[1])
-    for (const guide of guides) assert.ok(links.includes('references/' + guide + '.md'))
-    if (page) assert.ok(links.includes('assets/' + page + '.html'))
+    for (const guide of guides) assert.ok(links.includes('references/' + guide + '.md'), guide)
+    assert.ok(links.includes('assets/' + page + '.html'), page)
     for (const link of links) {
       const path = skill + '/' + link
       const original = read(path)
@@ -101,7 +107,7 @@ for (const [skill, guides, page] of [
       if (link.endsWith('.md')) assert.equal(documents.get(path), original)
       else {
         assert.ok(!documents.has(path))
-        assert.doesNotMatch(original, /(?:src|href)="https?:/i)
+        assert.doesNotMatch(original, externalAsset, path)
       }
     }
   })
@@ -146,6 +152,6 @@ test('the comparison and all three studies work as local plugin entry points', (
   for (const path of [comparison, ...destinations]) {
     const file = resolve(root, path)
     assert.ok(file.startsWith(resolve(root, folder) + sep), path)
-    assert.doesNotMatch(readFileSync(file, 'utf8'), /(?:src|href)=["'](?:https?:)?\/\/|@import\s|url\(["']?https?:/i)
+    assert.doesNotMatch(readFileSync(file, 'utf8'), externalAsset, path)
   }
 })

@@ -82,6 +82,36 @@ test('both laptop styles keep the chosen host and resolve their own named guides
   }
 })
 
+test('game briefs combine Sci-Fi Game UI with hand-drawn art and keep pixel art under Ore UI', async () => {
+  const { tools } = await client.listTools()
+  const styles = tools.find(t => t.name === 'get_ui_brief').inputSchema.properties.style.enum
+  assert.deepEqual(styles, library.skills)
+  assert.equal(new Set(styles).size, 16)
+  const index = await call('list_ui_skills')
+  for (const [style, surface, input, art] of [
+    ['sci-fi-game-ui', 'game-terminal', 'gamepad', 'hand-drawn'],
+    ['ore-ui', 'game-inventory', 'pointer']
+  ]) {
+    const body = await call('get_ui_brief', { surface, style, inputs: [input], art })
+    const headings = body.split('\n').filter(line => line.startsWith('## '))
+    assert.ok(headings.includes('## ' + surface))
+    assert.ok(headings.includes('## input-' + input))
+    assert.ok(body.includes(target(style)))
+    assert.equal(body.includes(target('hand-drawn')), art === 'hand-drawn')
+  }
+  for (const [skill, guide] of [
+    ['sci-fi-game-ui', 'styles'], ['sci-fi-game-ui', 'engineering'],
+    ['hand-drawn', 'hdel'], ['ore-ui', 'pixel-art']
+  ]) {
+    const row = index.split('\n').find(line => line.startsWith('- ' + skill + ' · '))
+    assert.ok(row?.split(' · ').includes(guide), skill + '/' + guide)
+    assert.equal(await call('read_ui_guide', { skill, guide }), read(skill + '/references/' + guide + '.md'))
+  }
+  for (const id of ['hdel', 'pixel-art', 'mc-pixel-art', 'ui-design', 'ore-terminal']) {
+    assert.ok(!styles.includes(id), id)
+  }
+})
+
 test('a review adds the shared audit once and keeps the original host, input, style and art', async () => {
   const { tools } = await client.listTools()
   const schema = tools.find(t => t.name === 'get_ui_brief').inputSchema
@@ -96,6 +126,7 @@ test('a review adds the shared audit once and keeps the original host, input, st
     { surface: 'mobile', style: 'google-ui', inputs: ['touch'] },
     { surface: 'desktop', style: 'rog-ui', inputs: ['gamepad'] },
     { surface: 'web', style: 'asus-ui', art: 'oil-painting' },
+    { surface: 'game-terminal', style: 'sci-fi-game-ui', inputs: ['gamepad'], art: 'hand-drawn' },
     { surface: 'embedded' }, { surface: 'unknown' }
   ]) {
     const design = await call('get_ui_brief', args)
@@ -145,7 +176,8 @@ test('game briefs add exactly the matching playbook section independently of the
   assert.deepEqual([...rules.keys()].sort(), games.sort())
   for (const surface of [...games, 'web', 'desktop', 'mobile', 'embedded', 'unknown']) {
     for (const options of [{}, { style: 'ore-ui' }, { style: 'star-lifter-ui' }, { style: 'github-ui' },
-      { style: skill }, { style: 'apple-ui', art: 'hand-drawn' }, { art: 'oil-painting' }]) {
+      { style: skill }, { style: 'apple-ui', art: 'hand-drawn' }, { art: 'oil-painting' },
+      { style: 'sci-fi-game-ui', art: 'hand-drawn' }]) {
       const brief = await call('get_ui_brief', { surface, ...options })
       for (const [id, rule] of rules) {
         assert.ok(rule.length > 0)
