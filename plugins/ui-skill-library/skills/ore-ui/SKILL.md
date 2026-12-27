@@ -5,8 +5,10 @@ description: >
   Bedrock-style menus, or pixel game interfaces explicitly seeking tactile,
   block-based controls and game-native navigation. Includes world selection,
   settings, inventories and machine terminals in that visual language.
-  Exclude generic websites, glass UI, unrelated Minecraft logic and standalone
-  texture work unless an Ore-style interface is specifically requested.
+  Also use for MC Pixel Art checks on inventory items and slot icons, including
+  icon families and short frame sequences. 用于背包槽位的像素物品、系列变体与动画检查。
+  Exclude generic websites, glass UI,
+  unrelated Minecraft logic and standalone block, entity or world textures.
 ---
 
 # Ore UI
@@ -17,7 +19,9 @@ For UI reviews, use the [eight-step audit](../vibe-ui-ux/references/audit.md) wh
 
 ## Target surface
 
-Identify the final screen, its inputs and the smallest supported GUI scale. Use Classic Ore by default. Pressing a raised button lowers its face while the hit area and focus ring stay fixed. Releasing outside cancels the action. On a HUD, keep the reticle and movement controls clear. In a menu, restore focus to the control that opened a dialog.
+Identify the final screen, its inputs and the smallest supported GUI scale. Use Classic Ore for an unspecified Ore theme. Pressing a raised button lowers its face while the hit area and focus ring stay fixed. Releasing outside cancels the action. On a HUD, keep the reticle and movement controls clear. In a menu, restore focus to the control that opened a dialog.
+
+For MC Pixel Art in a slot, use the [item icon checks](references/pixel-art.md) and the offline [pixel study](assets/pixel-art.html). Keep the host theme and palette for icon-only work. For a navigation symbol, start with [iconography](references/iconography.md).
 
 For an inventory or machine terminal, keep native slot bounds, stack counts and transfer rules. Preview a drop, allow cancellation and wait for the matching server reply before changing confirmed quantities. Test edge hits and Back at each GUI scale. An HTML study can demonstrate these states. Verify input routing in the target client separately.
 

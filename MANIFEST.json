@@ -834,18 +834,18 @@
     },
     {
       "path": "ore-ui/README.md",
-      "bytes": 4728,
-      "sha256": "1588b54d215e8129ac6d17d8d3b2d64f98289dd5afb86ce8d7f028c26f3fa7d3"
+      "bytes": 4962,
+      "sha256": "06226d77999c2feb705b1ad5223c71979fc452c11b49a1c59ba6692b649675a0"
     },
     {
       "path": "ore-ui/SKILL.md",
-      "bytes": 5118,
-      "sha256": "ff1913119c36c5c92f24ef655806fe83809f9b0a6bb236b5a896f11baf19e5b7"
+      "bytes": 5554,
+      "sha256": "a07cc1194c04c70b18627c76f9a1e91c9b89caaf000412762e7a66484574222e"
     },
     {
       "path": "ore-ui/agents/openai.yaml",
-      "bytes": 242,
-      "sha256": "274aa77505a1eddb2b8924677d42865c02e9a73ad0a7cd1df842319c04525adb"
+      "bytes": 249,
+      "sha256": "6665318e70199cbf7bdac0864e0502f7e2f86853813c5bfd1cfafc185aab896f"
     },
     {
       "path": "ore-ui/assets/art/foundry.svg",
@@ -1003,6 +1003,11 @@
       "sha256": "7f56347c76aedc41f0e7c9850b11991aead991051e0ed70cbcd13bbe24bf87dc"
     },
     {
+      "path": "ore-ui/assets/pixel-art.html",
+      "bytes": 7912,
+      "sha256": "eea09ec0c479f5ccc1b8e07c0a7656d8ff9ab3fe9fc19b2ca28c14d9e429c388"
+    },
+    {
       "path": "ore-ui/assets/tokens.json",
       "bytes": 3140,
       "sha256": "d540d4f20eeb82c958c11a172d191201134de2796c5285bbb2ff6a4c49341afa"
@@ -1158,6 +1163,11 @@
       "sha256": "9788c1b0e7675cff734d4fc50ec65630201150e1343a072565eac8f2536a4e40"
     },
     {
+      "path": "ore-ui/references/pixel-art.md",
+      "bytes": 3326,
+      "sha256": "b85f7e4a41199e155ce1f0148280b052c7bad39ad5ea563259dc65b53ca2a4f4"
+    },
+    {
       "path": "ore-ui/references/pixel-rendering.md",
       "bytes": 8502,
       "sha256": "1b9a617793c6eff0af5ee62c8c22f4df3da3b990a25b23676212f95090061dd4"
@@ -1199,8 +1209,8 @@
     },
     {
       "path": "ore-ui/scripts/verify.py",
-      "bytes": 5391,
-      "sha256": "48004281aa368de25510d0f7afa3eb015619d6eac0b38b5f59fc340dc2fedbd5"
+      "bytes": 6025,
+      "sha256": "9f87f46b6445a4a9231c1baa91537cfa434d693848488125e9d764574ca9a13e"
     },
     {
       "path": "package.json",
@@ -2014,18 +2024,18 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/README.md",
-      "bytes": 4728,
-      "sha256": "1588b54d215e8129ac6d17d8d3b2d64f98289dd5afb86ce8d7f028c26f3fa7d3"
+      "bytes": 4962,
+      "sha256": "06226d77999c2feb705b1ad5223c71979fc452c11b49a1c59ba6692b649675a0"
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/SKILL.md",
-      "bytes": 5118,
-      "sha256": "ff1913119c36c5c92f24ef655806fe83809f9b0a6bb236b5a896f11baf19e5b7"
+      "bytes": 5554,
+      "sha256": "a07cc1194c04c70b18627c76f9a1e91c9b89caaf000412762e7a66484574222e"
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/agents/openai.yaml",
-      "bytes": 259,
-      "sha256": "9f42388e1a5514a368842d552966c894f7ca277c80adf9fc0daf50c82c8ee0ba"
+      "bytes": 266,
+      "sha256": "5d91faafd5c7345262a1e31becc26ad8caeef5f03889160e7d895ca1813fff50"
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/assets/art/foundry.svg",
@@ -2183,6 +2193,11 @@
       "sha256": "7f56347c76aedc41f0e7c9850b11991aead991051e0ed70cbcd13bbe24bf87dc"
     },
     {
+      "path": "plugins/ui-skill-library/skills/ore-ui/assets/pixel-art.html",
+      "bytes": 7912,
+      "sha256": "eea09ec0c479f5ccc1b8e07c0a7656d8ff9ab3fe9fc19b2ca28c14d9e429c388"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/ore-ui/assets/tokens.json",
       "bytes": 3140,
       "sha256": "d540d4f20eeb82c958c11a172d191201134de2796c5285bbb2ff6a4c49341afa"
@@ -2338,6 +2353,11 @@
       "sha256": "9788c1b0e7675cff734d4fc50ec65630201150e1343a072565eac8f2536a4e40"
     },
     {
+      "path": "plugins/ui-skill-library/skills/ore-ui/references/pixel-art.md",
+      "bytes": 3326,
+      "sha256": "b85f7e4a41199e155ce1f0148280b052c7bad39ad5ea563259dc65b53ca2a4f4"
+    },
+    {
       "path": "plugins/ui-skill-library/skills/ore-ui/references/pixel-rendering.md",
       "bytes": 8502,
       "sha256": "1b9a617793c6eff0af5ee62c8c22f4df3da3b990a25b23676212f95090061dd4"
@@ -2379,8 +2399,8 @@
     },
     {
       "path": "plugins/ui-skill-library/skills/ore-ui/scripts/verify.py",
-      "bytes": 5391,
-      "sha256": "48004281aa368de25510d0f7afa3eb015619d6eac0b38b5f59fc340dc2fedbd5"
+      "bytes": 6025,
+      "sha256": "9f87f46b6445a4a9231c1baa91537cfa434d693848488125e9d764574ca9a13e"
     },
     {
       "path": "plugins/ui-skill-library/skills/rog-ui/SKILL.md",

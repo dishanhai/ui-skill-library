@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key workshop · Ore UI</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:#f6f9f9; background:#151c21; font:1rem/1.45 system-ui,sans-serif }
+  main { max-width:900px; margin:auto; padding:clamp(14px,4vw,44px) }
+  h1 { margin:4px 0 8px; font-size:clamp(1.8rem,5vw,3rem); line-height:1.1; letter-spacing:-.04em }
+  small, figcaption, #frame { font: bold .875rem/1.4 Consolas,monospace; color:#ffbd60; letter-spacing:.05em }
+  p { color:#cbd4d8; margin:0 0 20px }
+  article { display:grid; grid-template-columns:1fr 1fr; gap:20px }
+  section, form { min-width:0; padding:clamp(12px,3vw,24px); background:#2c353b; border:2px solid #090e11; box-shadow:inset 0 3px #485359 }
+  section { display:grid; gap:12px; grid-template-columns:1fr 1fr }
+  figure { margin:0; text-align:center; display:grid; gap:6px; align-content:end }
+  figure:first-child { grid-column:1/-1 }
+  .tray { display:grid; min-height:84px; place-items:center; padding:12px 0; border:2px solid #10181b; background:#10181d; box-shadow:0 2px #546068 }
+  .light .tray { background:#e0e5dc }
+  canvas { image-rendering:pixelated }
+  #zoom { width:192px; height:192px; max-width:100%; object-fit:contain }
+  form { display:grid; align-content:start; gap:12px }
+  label { display:block; font-weight:600 }
+  select,button { width:100%; min-width:0; padding:8px; background:#d1d6d3; color:#10181b; border:2px solid #090e11; border-radius:0; min-height:48px; font:inherit; font-weight:600; box-shadow:inset 0 2px #fff, inset 0 -4px #697778; cursor:pointer }
+  select { margin-top:4px }
+  .checks, .actions { display:flex; gap:4px 8px; flex-wrap:wrap }
+  .checks label { cursor:pointer; display:flex; align-items:center; min-height:44px; gap:6px }
+  input { margin:0; width:20px; height:20px; accent-color:#ffbd60 }
+  button { flex:1 1 105px }
+  #step { color:white; background:#95500b; box-shadow:inset 0 2px #fcb658,inset 0 -4px #592b05 }
+  button:active, #step:active { box-shadow:inset 0 3px #090e11; padding:11px 8px 5px }
+  :focus-visible { outline:3px solid #fff8d9; outline-offset:3px }
+  #result { border-left:4px solid #ffbd60; padding-left:12px; margin:4px 0 0 }
+  footer { color:#b6c1c4; margin-top:16px; font-size:.9rem }
+  @media(max-width:680px) { article { grid-template-columns:1fr } }
+  @media(forced-colors:active) { :focus-visible { outline-color:Highlight } .tray { forced-color-adjust:none } }
+</style>
+<main>
+  <small>ORE UI &nbsp; / &nbsp; MC PIXEL ART</small>
+  <h1>Key workshop</h1>
+  <p>Three keys share one master. Find the fault at slot size, then check the enlarged grid.</p>
+  <article>
+    <section aria-label="The same item at three scales">
+      <figure>
+        <div class="tray"><canvas id="zoom" width="192" height="192" aria-hidden="true"></canvas></div>
+        <figcaption>12× · 16 × 16 GRID</figcaption>
+      </figure>
+      <figure>
+        <div class="tray"><canvas id="native" width="16" height="16" aria-hidden="true"></canvas></div>
+        <figcaption>1× SLOT</figcaption>
+      </figure>
+      <figure>
+        <div class="tray"><canvas id="triple" width="48" height="48" aria-hidden="true"></canvas></div>
+        <figcaption>3× SLOT</figcaption>
+      </figure>
+    </section>
+    <form>
+      <label>Key family
+        <select id="metal">
+          <option value="copper">Copper · one tooth</option>
+          <option value="silver">Silver · two teeth</option>
+          <option value="jade">Jade · long tooth</option>
+        </select>
+      </label>
+      <label>Fault to inspect
+        <select id="fault">
+          <option value="none">Clean master</option>
+          <option value="shaft">Broken shaft</option>
+          <option value="hole">Filled hole</option>
+          <option value="drift">Anchor drift</option>
+        </select>
+      </label>
+      <div class="checks">
+        <label><input type="checkbox" id="light">Light slot</label>
+        <label><input type="checkbox" id="count">Count</label>
+        <label><input type="checkbox" id="wear">Durability</label>
+      </div>
+      <div id="frame"></div>
+      <div class="actions">
+        <button type="button" id="step">Next frame</button>
+        <button type="button" id="restore">Reset</button>
+      </div>
+      <p role="status" id="result"></p>
+    </form>
+  </article>
+  <footer>The white corner marks the resting position of the ring. Frames advance by hand. Counts and wear are simulated overlays.</footer>
+</main>
+<script>
+  const el = id => document.getElementById(id)
+  const master = [
+    '................',
+    '....####........',
+    '...#LLLM#.......',
+    '..#LHMMMD#......',
+    '..#LM..MD#......',
+    '..#LM..MD#......',
+    '..#LMMMMD#......',
+    '...#MDDD#.......',
+    '....#LM#........',
+    '....#LM#........',
+    '....#LM#........',
+    '....#LM#........',
+    '....#LM#........',
+    '....####........',
+    '................',
+    '................'
+  ]
+  const keys = {
+    copper: { colors:['#ffdc92','#ec8a43','#94412c'], teeth:['LM#','DD#','###'] },
+    silver: { colors:['#ffffff','#a5cedc','#506788'], teeth:['LM#','###','MM#','###'] },
+    jade:   { colors:['#c6ffd1','#59deaa','#177164'], teeth:['LLLL#','MDDD#','####'] }
+  }
+  let frame = 0
+  function render() {
+    const key = keys[el('metal').value]
+    const fault = el('fault').value
+    const drift = fault === 'drift' && frame % 2
+    const [L,M,D] = key.colors
+    const palette = { L, M, D, H:'#fffbe9', '#':'#341f28' }
+    const pixels = master.map(row => [...row])
+    key.teeth.forEach((row,y) => pixels[y+10].splice(7,row.length,...row))
+    pixels[3][4] = 'M'
+    pixels[3][4+frame] = 'H'
+    if (fault === 'shaft') pixels[9].fill('.',4,8)
+    if (fault === 'hole') for (const y of [4,5]) pixels[y].fill('M',5,7)
+    document.querySelector('section').classList.toggle('light',el('light').checked)
+    for (const canvas of document.querySelectorAll('canvas')) {
+      const ctx = canvas.getContext('2d')
+      const scale = canvas.width / 16
+      ctx.setTransform(scale,0,0,scale,0,0)
+      ctx.clearRect(0,0,16,16)
+      function block(x,y,w,h,color) {
+        ctx.fillStyle = color
+        ctx.fillRect(x,y,w,h)
+      }
+      pixels.forEach((row,y) => row.forEach((cell,x) => {
+        if (cell !== '.') block(x+Number(drift),y,1,1,palette[cell])
+      }))
+      if (el('wear').checked) {
+        block(1,14,13,2,'#141414')
+        block(2,14,7,1,'#adf857')
+      }
+      if (el('count').checked) {
+        block(12,10,4,6,'#171b1c')
+        for (const [y,row] of ['111','001','111','100','111'].entries())
+          for (let x=0; x<3; x++) if (row[x]==='1') block(12+x,10+y,1,1,'white')
+      }
+      if (scale === 12) {
+        ctx.resetTransform()
+        for (let i=0; i<192; i+=12) {
+          block(i,0,1,192,'#8092a141')
+          block(0,i,192,1,'#8092a141')
+        }
+        block(45,9,15,3,'#fff')
+        block(45,9,3,15,'#fff')
+      }
+    }
+    const label = 'Frame ' + (frame+1) + ' / 4'
+    el('frame').textContent = label + (drift ? '   ·   +1 px' : '   ·   0 px')
+    const report = {
+      none:'The shaft is continuous and the ring has a clear 2 × 2 opening.',
+      shaft:'A missing row breaks the shaft just above the teeth.',
+      hole:'The slot background should show through the center of the ring.',
+      drift:drift ? 'The ring moved one pixel right. The corner stayed fixed.' : 'The ring is aligned. Step once to see it shift.'
+    }
+    el('result').textContent = label + '. ' + report[fault] +
+      (el('count').checked ? ' Stack of 2.' : '') + (el('wear').checked ? ' Durability 7 of 11.' : '')
+  }
+  const form = document.querySelector('form')
+  form.onchange = render
+  el('restore').onclick = () => { form.reset(); frame = 0; render() }
+  el('step').onclick = () => { frame = (frame+1)%4; render() }
+  render()
+</script>
+</html>

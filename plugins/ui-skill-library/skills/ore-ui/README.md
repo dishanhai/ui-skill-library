@@ -13,6 +13,7 @@
 | [熔炼终端](examples/machine-terminal.html) | 独立打开时演示 Industrial。先模拟拒绝，再重试、暂停、取消与连续生产。资源为本页模拟数据 |
 | [动效实验](examples/motion-playground.html) | 选择四个动作，切换慢放、连续重播、中断、减少动效。合成点击声默认关闭，勾选后按「按住试试」 |
 | [主题预览](examples/theme-preview.html) | 在 Classic、Industrial、Cosmic 之间切换，核对 28 个色值，操作校准样板，观察其状态在换肤后保留 |
+| [像素钥匙工坊](assets/pixel-art.html) | 独立打开，按[物品图标检查方法](references/pixel-art.md)对照三把原创钥匙。切换细柄断裂、孔洞填满和锚点漂移，逐帧检查数量与耐久条遮挡 |
 
 键盘用 Tab 或 Shift+Tab 进出控件组，方向键切页或调值，Enter 激活按钮，空格切换，Esc 关闭当前弹层或回到分组。窄屏可滚动。触摸可直接点选和放置。示例提供标准映射手柄的十字键和确认/返回按钮演示，文字输入仍依赖系统输入法。读屏器、实体手柄和触屏设备需按目标环境实测。
 

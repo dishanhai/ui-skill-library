@@ -31,6 +31,16 @@ def link(src, raw, offline=False):
         urls.add(raw)
         return
     dest = (src.parent / unquote(target.path)).resolve() if target.path else src
+    if src == ROOT / "SKILL.md" and raw == "../vibe-ui-ux/references/audit.md":
+        sibling = ROOT.parent / "vibe-ui-ux"
+        package = ROOT.parent.parent
+        packaged = ROOT.parent.name == "skills" and (
+            package.name == "ui-skill-library" or (package / "plugin.json").is_file()
+        )
+        if packaged or sibling.exists() or (ROOT.parent / "MANIFEST.json").is_file():
+            require(dest.is_file() and dest == sibling / "references" / "audit.md",
+                    f"{here} broken shared audit path {raw}")
+        return
     require(dest.is_file() and ROOT in dest.parents, f"{here} broken path {raw}")
     local.add((src, raw))
 
@@ -80,14 +90,15 @@ def main():
         for url in re.findall(r"\]\(([^)\s]+)\)", text):
             link(path, url)
 
-    for stem in PAGES:
-        file = ROOT / "examples" / (stem + ".html")
+    pages = [ROOT / "examples" / (stem + ".html") for stem in PAGES]
+    pages.append(ROOT / "assets" / "pixel-art.html")
+    for file in pages:
         page = Page(file)
         page.feed(read(file))
         page.close()
         missing = page.targets - page.ids
         require(not missing, f"{file.name} missing IDs {missing}")
-        if stem == "component-gallery":
+        if file.stem == "component-gallery":
             require(len(page.samples) == 16, "Button state samples incomplete")
 
     for path in ROOT.rglob("*.css"):
@@ -123,7 +134,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print(f"PASS {len(PAGES)} pages, {len(names)} components, {len(names)*16} state cells, "
+    print(f"PASS {len(pages)} pages, {len(names)} components, {len(names)*16} state cells, "
           f"{len(vectors)} SVGs, {len(local)} distinct source/local-link pairs")
     print(f"External references catalogued only: {len(urls)} URLs. No network access.")
     return 0
