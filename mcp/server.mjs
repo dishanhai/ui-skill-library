@@ -7,7 +7,7 @@ import { artStyles, brief, catalog, documents, inputs, skills, surfaces } from '
 
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const server = new McpServer({ name: 'ui-skill-library', version }, {
-  instructions: 'Use get_ui_brief for each interface surface. Identify the actual host independently of its preview. For standalone illustration, painting or identity work, use read_ui_guide directly.'
+  instructions: 'Use get_ui_brief for each interface surface. Identify the actual host independently of its preview. For standalone illustration, painting, space rendering or identity work, use read_ui_guide directly.'
 })
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 const text = value => ({ content: [{ type: 'text', text: value }] })
@@ -24,7 +24,7 @@ server.registerTool('get_ui_brief', {
     surface: z.enum(surfaces).describe('Where the action happens. Use game for unspecified game screens or unknown if the host is unclear.'),
     review: z.boolean().optional().describe('Include the shared UI/UX audit for reviews, cleanup or acceptance. Request once across surfaces.'),
     style: z.enum(skills).optional().describe('Requested style ID. Omit to keep existing visuals.'),
-    art: z.enum(artStyles).optional().describe('Optional illustration layer, independent of the interface style. Omit when no artwork is requested.'),
+    art: z.enum(artStyles).optional().describe('Optional artwork or sky background, independent of the interface style. Omit when no artwork is requested.'),
     inputs: z.array(z.enum(inputs)).max(inputs.length).optional().describe('Supported input methods to verify, e.g. keyboard and pointer.')
   },
   annotations

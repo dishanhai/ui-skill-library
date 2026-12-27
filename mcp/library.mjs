@@ -4,7 +4,7 @@ import { join } from 'node:path'
 const root = realpathSync(new URL('../', import.meta.url))
 const manifest = JSON.parse(readFileSync(join(root, 'MANIFEST.json'), 'utf8'))
 export const skills = manifest.skills
-export const artStyles = ['hand-drawn', 'oil-painting']
+export const artStyles = ['hand-drawn', 'oil-painting', 'space-rendering']
 export const documents = new Map()
 
 // Preload only published Markdown. Client arguments are never filesystem paths.

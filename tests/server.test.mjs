@@ -8,6 +8,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n')
 const library = JSON.parse(read('MANIFEST.json'))
+const treatments = ['hand-drawn', 'oil-painting', 'space-rendering']
 const target = id => read(id + '/SKILL.md').split('## Target surface\n')[1].split('\n## ')[0].trim()
 const client = new Client({ name: 'library-tests', version: '1.0.0' })
 const transport = new StdioClientTransport({
@@ -82,7 +83,7 @@ test('both laptop styles keep the chosen host and resolve their own named guides
   }
 })
 
-test('game briefs combine Sci-Fi Game UI with hand-drawn art and keep pixel art under Ore UI', async () => {
+test('game briefs combine cockpit or terminal controls with the requested art and keep pixel art under Ore UI', async () => {
   const { tools } = await client.listTools()
   const styles = tools.find(t => t.name === 'get_ui_brief').inputSchema.properties.style.enum
   assert.deepEqual(styles, library.skills)
@@ -90,6 +91,7 @@ test('game briefs combine Sci-Fi Game UI with hand-drawn art and keep pixel art 
   const index = await call('list_ui_skills')
   for (const [style, surface, input, art] of [
     ['sci-fi-game-ui', 'game-terminal', 'gamepad', 'hand-drawn'],
+    ['sci-fi-game-ui', 'game-hud', 'gamepad', 'space-rendering'],
     ['ore-ui', 'game-inventory', 'pointer']
   ]) {
     const body = await call('get_ui_brief', { surface, style, inputs: [input], art })
@@ -97,10 +99,11 @@ test('game briefs combine Sci-Fi Game UI with hand-drawn art and keep pixel art 
     assert.ok(headings.includes('## ' + surface))
     assert.ok(headings.includes('## input-' + input))
     assert.ok(body.includes(target(style)))
-    assert.equal(body.includes(target('hand-drawn')), art === 'hand-drawn')
+    for (const layer of treatments) assert.equal(body.includes(target(layer)), art === layer, layer)
   }
   for (const [skill, guide] of [
     ['sci-fi-game-ui', 'styles'], ['sci-fi-game-ui', 'engineering'],
+    ['space-rendering', 'rendering'], ['space-rendering', 'sources'],
     ['hand-drawn', 'hdel'], ['ore-ui', 'pixel-art']
   ]) {
     const row = index.split('\n').find(line => line.startsWith('- ' + skill + ' · '))
@@ -127,6 +130,7 @@ test('a review adds the shared audit once and keeps the original host, input, st
     { surface: 'desktop', style: 'rog-ui', inputs: ['gamepad'] },
     { surface: 'web', style: 'asus-ui', art: 'oil-painting' },
     { surface: 'game-terminal', style: 'sci-fi-game-ui', inputs: ['gamepad'], art: 'hand-drawn' },
+    { surface: 'game-hud', style: 'sci-fi-game-ui', inputs: ['gamepad'], art: 'space-rendering' },
     { surface: 'embedded' }, { surface: 'unknown' }
   ]) {
     const design = await call('get_ui_brief', args)
@@ -143,8 +147,9 @@ test('a review adds the shared audit once and keeps the original host, input, st
 test('art direction composes with host guidance without changing the controls or repeating a skill', async () => {
   const tools = (await client.listTools()).tools
   const schema = tools.find(t => t.name === 'get_ui_brief').inputSchema
-  const treatments = ['hand-drawn', 'oil-painting']
   assert.deepEqual(schema.properties.art.enum, treatments)
+  const index = await call('list_ui_skills')
+  assert.ok(index.split('\n').includes('Optional art layer · ' + treatments.join(', ')))
   assert.ok(!schema.required.includes('art'))
   for (const args of [
     { surface: 'game-menu', style: 'microsoft-fluent', inputs: ['gamepad'] },
@@ -177,7 +182,7 @@ test('game briefs add exactly the matching playbook section independently of the
   for (const surface of [...games, 'web', 'desktop', 'mobile', 'embedded', 'unknown']) {
     for (const options of [{}, { style: 'ore-ui' }, { style: 'star-lifter-ui' }, { style: 'github-ui' },
       { style: skill }, { style: 'apple-ui', art: 'hand-drawn' }, { art: 'oil-painting' },
-      { style: 'sci-fi-game-ui', art: 'hand-drawn' }]) {
+      { style: 'sci-fi-game-ui', art: 'hand-drawn' }, { style: 'sci-fi-game-ui', art: 'space-rendering' }]) {
       const brief = await call('get_ui_brief', { surface, ...options })
       for (const [id, rule] of rules) {
         assert.ok(rule.length > 0)

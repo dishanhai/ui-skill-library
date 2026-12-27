@@ -641,13 +641,13 @@
     },
     {
       "path": "mcp/library.mjs",
-      "bytes": 3908,
-      "sha256": "88f876f6c8a0570174403cf7e7ee09a8fcae49a7d50fe2f89cc3d7c40b90b106"
+      "bytes": 3927,
+      "sha256": "10fff9bc51c1bac050cea71477a6dbad5a278c35e036959d004c3f5396bd4b88"
     },
     {
       "path": "mcp/server.mjs",
-      "bytes": 3200,
-      "sha256": "ab2fd626dc9aa194f0145484fee55b4a504baf9176886e72ca6257f54bb92da8"
+      "bytes": 3224,
+      "sha256": "a0f79347f4643e0fdb57a5ab82cdea25671d5976ce119d9219928730a74aaf70"
     },
     {
       "path": "microsoft-fluent/SKILL.md",
@@ -2691,8 +2691,8 @@
     },
     {
       "path": "tests/design-briefs.md",
-      "bytes": 11020,
-      "sha256": "493fa147020b28354e4d9e44a5b927a5941973091be855b3f3856dfae2971258"
+      "bytes": 12084,
+      "sha256": "d825e1e7e63caae04a746998a43c9241a077fce9502032205f5063dd2d2162ae"
     },
     {
       "path": "tests/install.test.mjs",
@@ -2711,8 +2711,8 @@
     },
     {
       "path": "tests/server.test.mjs",
-      "bytes": 11696,
-      "sha256": "065d3f7ba2e9003b66fae9088b58bbec90fb21dc30563106f97ec8a8c5325259"
+      "bytes": 12178,
+      "sha256": "56f2444471e6489c3b899f7a105014ee78b685ebfb396a43512bd19e5197546f"
     },
     {
       "path": "vibe-ui-ux/SKILL.md",
